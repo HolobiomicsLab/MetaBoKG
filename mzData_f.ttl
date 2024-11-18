@@ -1,0 +1,58 @@
+@base <http://metaboKG.com/data/feature/> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix s:         <http://metaboKG.com/schema/> .
+@prefix e:         <http://metaboKG.com/data/evidence/> .
+@prefix MS:        <http://purl.obolibrary.org/obo/MS_> .
+@prefix OBI:       <http://purl.obolibrary.org/obo/OBI_> .
+@prefix ms:        <http://purl.obolibrary.org/obo/ms#>.
+@prefix PRIDE:     <http://purl.obolibrary.org/obo/pride#> .
+@prefix oboInOwl:  <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix lda2:      <https://github.com/ThallingerLab/LDA2/> .
+@prefix bao:       <http://www.bioassayontology.org/bao#>.
+@prefix BTO:       <https://www.ebi.ac.uk/ols/ontologies/bto/>.
+@prefix CL:        <https://www.ebi.ac.uk/ols/ontologies/cl/>.
+@prefix NCBITaxon: <https://www.ebi.ac.uk/ols/ontologies/ncbitaxon/>.
+@prefix MSIO:      <https://www.ebi.ac.uk/ols/ontologies/msio/>.
+
+<SMF_1>
+    a                           s:Small_molecule_feature ;
+    oboInOwl:id                 1 ;
+    s:SME_ID_REFS               e:evidence_A ;
+    s:SME_ID_REF_ambiguity_code 0 ;
+    s:has_adduct_ions           MS:1002821 ;
+    s:has_exp_mass_to_charge    <Exp_mass_to_charge_1> ;
+    s:has_ionization            MS:1000129 ;
+    s:has_retention_time        <Retention_time_SMF_1> ;
+    s:has_retention_time_start  <Retention_time_start_SMF_1> ;
+    s:has_retention_time_end    <Retention_time_end_SMF_1> ;
+    s:has_abundance_assay       <ASSAY_1_SMF_1>, <ASSAY_2_SMF_1> .
+
+<Exp_mass_to_charge_1>
+    a           MS:1003208 ;
+    OBI:0001937 "700.5276502"^^xsd:double .
+
+<Retention_time_SMF_1>
+    a           MS:1000894 ;
+    OBI:0001937 "1683.89551533767"^^xsd:double .
+
+<Retention_time_start_SMF_1>
+    a           s:Retention_time_start ;
+    OBI:0001937 "1655.08996582031"^^xsd:double .
+
+<Retention_time_end_SMF_1>
+    a           s:Retention_time_end ;
+    OBI:0001937 "1730.77001953125"^^xsd:double .
+
+<ASSAY_1_SMF_1>
+    a            MS:1002019 ; # MTD	quantification_method
+    oboInOwl:id  1 ;
+    OBI:0001937  "337992.625"^^xsd:double ;
+    ms:has_units PRIDE:0000330 . # MTD	small_molecule_feature-quantification_unit
+
+<ASSAY_2_SMF_1>
+    a            MS:1002019 ; # MTD	quantification_method
+    oboInOwl:id  2 ;
+    OBI:0001937  "249876.25"^^xsd:double ;
+    ms:has_units PRIDE:0000330 . # MTD	small_molecule_feature-quantification_unit

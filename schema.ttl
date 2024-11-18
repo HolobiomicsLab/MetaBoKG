@@ -1,12 +1,30 @@
 @base <http://metaboKG.com/schema/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix MS:   <http://purl.obolibrary.org/obo/MS_> .
-@prefix ms:   <http://purl.obolibrary.org/obo/ms#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix MS:    <http://purl.obolibrary.org/obo/MS_> .
+@prefix ms:    <http://purl.obolibrary.org/obo/ms#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix PRIDE: <http://purl.obolibrary.org/obo/pride#> .
+@prefix SIO:   <http://semanticscience.org/resource/SIO_>.
+
 
 MS:1000801
     ms:has_units MS:1000814 . # has unit counts per second
+
+<Small_molecule_feature>
+    a               owl:Class ;
+    rdfs:label      "Small Molecule Features" ;
+    rdfs:subClassOf MS:1003035, MS:1001828 . # small molecule and feature
+
+<Retention_time_start>
+    a               owl:Class ;
+    rdfs:label      "The start time of the feature on the retention time axis" ;
+    rdfs:subClassOf MS:1000894, SIO:000669 .
+
+<Retention_time_end>
+    a               owl:Class ;
+    rdfs:label      "The end time of the feature on the retention time axis" ;
+    rdfs:subClassOf MS:1000894, SIO:000670 .
 
 <Normalized_area_peak_picking>
     a               owl:Class ;
@@ -27,7 +45,7 @@ MS:1000801
 <has_ionization>
     a           owl:ObjectProperty ;
     rdfs:label  "has ionization" ;
-    rdfs:domain MS:1001828 ; # feature
+    rdfs:domain MS:1001828, <Small_molecule_feature> ; # feature
     rdfs:range  MS:1000465 . # scan polarity
 
 <has_lcms_feature>
@@ -63,7 +81,19 @@ MS:1000801
 <has_retention_time>
     a           owl:ObjectProperty ;
     rdfs:label  "has retention time" ;
-    rdfs:domain MS:1001828 ; # feature
+    rdfs:domain MS:1001828, <Small_molecule_feature> ; # feature
+    rdfs:range  MS:1000894 . # retention time
+
+<has_retention_time_start>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has retention start time" ;
+    rdfs:domain MS:1001828, <Retention_time_start> ; # feature
+    rdfs:range  MS:1000894 . # retention time
+
+<has_retention_time_end>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has retention end time" ;
+    rdfs:domain MS:1001828, <Retention_time_end> ; # feature
     rdfs:range  MS:1000894 . # retention time
 
 <has_usi>
@@ -101,6 +131,12 @@ MS:1000801
     rdfs:domain  MS:1003035 ;
     rdfs:range   MS:1000864 .
 
+<has_chemical_name>
+    a           owl:ObjectProperty ;
+    rdfs:label  "A potential chemical name of the reported compound" ;
+    rdfs:domain MS:1003035 ;
+    rdfs:range  xsd:string .
+
 <has_smiles>
     a            owl:ObjectProperty ;
     rdfs:label   "A potential molecule structure in the SMILES system" ;
@@ -137,7 +173,7 @@ MS:1000801
     rdfs:comment """following the general style in the 2013 IUPAC recommendations on terms relating to MS e.g. [M+H]1+,
                 [M+Na]1+, [M+NH4]1+, [M-H]1-, [M+Cl]1-, [M+H]1+. If the adduct classification is ambiguous with regards
                 to identification evidence it MAY be null.""" ;
-    rdfs:domain  MS:1003035 ;
+    rdfs:domain  MS:1003035, <Small_molecule_feature> ;
     rdfs:range   MS:1000353 .
 
 <has_reliability>
@@ -173,6 +209,65 @@ MS:1000801
     rdfs:domain  MS:1003035 ;
     rdfs:range   MS:1001153 . # search engine specific score
 
+<has_abundance_assays_showing>
+    a            owl:ObjectProperty ;
+    rdfs:label   "The small molecule’s abundance in every assay" ;
+    rdfs:comment "The abundance assay attributes come from the metadata provided in the MzTab file" ;
+    rdfs:domain  MS:1003035 ;
+    rdfs:range   MS:1001833 . # quantitation analysis summary
+
+<has_assay>
+    a           owl:ObjectProperty ;
+    rdfs:label  "The abundance assay used in the study" ;
+    rdfs:domain PRIDE:0000027 ;
+    rdfs:range  MS:1001833 .
+
+<has_assay>
+    a           owl:ObjectProperty ;
+    rdfs:label  "TThe feature’s abundance in assay" ;
+    rdfs:domain <Small_molecule_feature> ;
+    rdfs:range  MS:1001833 .
+
+<has_average_function>
+    a           owl:ObjectProperty ;
+    rdfs:label  "The average function used in the study" ;
+    rdfs:domain PRIDE:0000027 ;
+    rdfs:range  MS:1002882 .
+
+<SME_ID_REFS>
+    a            owl:ObjectProperty ;
+    rdfs:label   "Reference to the SME element" ;
+    rdfs:comment "References to the identification evidence (SME elements)." ;
+    rdfs:domain  MS:1003035 .
+# rdfs:range   MS:1001828 .
+
+<SME_ID_REF_ambiguity_code>
+    a            owl:ObjectProperty ;
+    rdfs:label   "Ambiguity code" ;
+    rdfs:comment """1=Ambiguous identification; 2=Only different evidence streams for the same molecule with no ambiguity;
+                3=Both ambiguous identification and multiple evidence streams.""" ;
+    rdfs:domain  MS:1003035 ;
+    rdfs:range   xsd:integer .
+
+<has_isotopomer>
+    a            owl:ObjectProperty ;
+    rdfs:label   "If de-isotoping has not been performed" ;
+    rdfs:comment """If de-isotoping has not been performed, then the
+                isotopomer quantified MUST be reported here
+                e.g. “+1”, “+2”, “13C peak” using CV terms.""" ;
+    rdfs:domain  <Small_molecule_feature> ;
+    rdfs:range   MS:1002957 .
+
+<has_exp_mass_to_charge>
+    a            owl:ObjectProperty ;
+    rdfs:label   "The experimental mass/charge value for the feature" ;
+    rdfs:comment """by default assumed to be the mean
+                across assays or a representative value. For
+                approaches that report isotopomers as SMF
+                rows, then the m/z of the isotopomer MUST be
+                reported here.""" ;
+    rdfs:domain  <Small_molecule_feature> ;
+    rdfs:range   MS:1003208 .
 
 #<has_chemical_name> a owl:ObjectProperty ; # replaced by rdfs:label
 #    rdfs:label "A possible chemical/common name for the molecule";
