@@ -1,0 +1,31 @@
+@prefix rml:        <http://w3id.org/rml/>.
+@prefix sd:         <https://w3id.org/okn/o/sd#>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix kg4di:      <https://w3id.org/kg4di/definedBy>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#>.
+
+
+<#FeatIntensity>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "intensity" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/Peak_intensity_{featID}_{id}" ;
+                             rml:class    MS:1003059 ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:associated_feature ;                   # Map @version
+                             rml:objectMap [ rml:template "http://metaboKG.com/data/feature/{Row_names}_{fileID}_1" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:feature_location ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/sourceFile/{fileName}_{fileID}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;
+                             rml:objectMap [ rml:reference "value" ;
+                                             rml:datatype  xsd:double ; ] ; ] .
+
+rml:DataFrame
+    a               rml:ReferenceFormulation ;
+    kg4di:definedBy "Pandas" .

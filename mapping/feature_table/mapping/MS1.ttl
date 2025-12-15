@@ -1,0 +1,111 @@
+@prefix rml:        <http://w3id.org/rml/>.
+@prefix sd:         <https://w3id.org/okn/o/sd#>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix kg4di:      <https://w3id.org/kg4di/definedBy>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#>.
+@prefix class:      <http://metaboKG.com/schema/class/> .
+@prefix featData:   <http://metaboKG.com/data/feature/> .
+
+<#FeatureMS1>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "feature" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/{Row_names}_{fileID}_1" ;
+                             rml:class    MS:1001828 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "{Row_names} feature from MS1 {fileID}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:featID ;
+                             rml:objectMap [ rml:reference "featID" ;
+                                             rml:datatype  xsd:integer ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_ms_level ;
+                             rml:objectMap [ rml:reference "ms_level" ;
+                                             rml:termType  rml:IRI ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:retention_time_med ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/feature/RT_med_{Row_names}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:mz_med ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/feature/MZ_med_{Row_names}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:nb_peaks ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/feature/Nb_peaks_{Row_names}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:correlation_group ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/feature/Group_{correlation_group_ID}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:feature_attributed_to_software ;
+                             rml:objectMap [ rml:template "http://purl.obolibrary.org/obo/MS_{software}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:feature_location ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/sourceFile/{fileName}_{fileID}" ] ; ] ;
+.
+
+<#RTMed>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "feature" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/RT_med_{Row_names}" ;
+                             rml:class    MS:1000894 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "{Row_names} Retention time median from" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:retention_time_median_from ;                   # Map @version
+                             rml:objectMap [ rml:constant MS:1002883 ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;
+                             rml:objectMap [ rml:reference "rtmed" ;
+                                             rml:datatype  xsd:double ; ] ; ] .
+
+<#MZMed>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "feature" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/MZ_med_{Row_names}" ;
+                             rml:class    MS:1000040 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "{Row_names} Mass to charge ratio median " ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:mz_median_from ;                   # Map @version
+                             rml:objectMap [ rml:constant MS:1002883 ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;
+                             rml:objectMap [ rml:reference "mzmed" ;
+                                             rml:datatype  xsd:double ; ] ; ] .
+
+<#NbPeaks>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "feature" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/Nb_peaks_{Row_names}" ;
+                             rml:class    MS:1003059 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "{Row_names} Number of peaks " ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;
+                             rml:objectMap [ rml:reference "npeaks" ;
+                                             rml:datatype  xsd:integer ; ] ; ] .
+
+<#CorrelationGroup>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "feature" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/feature/Group_{correlation_group_ID}" ;
+                             rml:class    class:CorrelationGroup ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "Correlation group {correlation_group_ID}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;
+                             rml:objectMap [ rml:reference "correlation_group_ID" ;
+                                             rml:datatype  xsd:integer ; ] ; ] .
+
+rml:DataFrame
+    a               rml:ReferenceFormulation ;
+    kg4di:definedBy "Pandas" .

@@ -1,0 +1,62 @@
+@prefix rml:        <http://w3id.org/rml/>.
+@prefix sd:         <https://w3id.org/okn/o/sd#>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix kg4di:      <https://w3id.org/kg4di/definedBy>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+
+
+<#Assay>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a                        rml:LogicalSource ;
+                             rml:source               [ a       sd:DatasetSpecification ;
+                                                        sd:name "metadata" ; ] ;
+                             rml:referenceFormulation rml:DataFrame ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/sample/assay_{Injection_order}" ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdf:type ;
+                             rml:objectMap [ rml:constant MS:1002110 ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "Assay {Injection_order}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:use_sample ;                   # Map @version
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/sample/sample_{Injection_order}" ; ] ; ] ;
+.
+
+<#Sample>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a                        rml:LogicalSource ;
+                             rml:source               [ a       sd:DatasetSpecification ;
+                                                        sd:name "metadata" ; ] ;
+                             rml:referenceFormulation rml:DataFrame ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/sample/sample_{Injection_order}" ;
+                             rml:class    MS:1000457 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "Sample {Injection_order}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:solvent ;
+                             rml:objectMap [ rml:reference "solvent" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:sample_creator ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/sample/Researcher_{Injection_order}" ; ] ; ] ;
+.
+
+<#Researcher>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a                        rml:LogicalSource ;
+                             rml:source               [ a       sd:DatasetSpecification ;
+                                                        sd:name "metadata" ; ] ;
+                             rml:referenceFormulation rml:DataFrame ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/sample/Researcher_{Injection_order}" ;
+                             rml:class    MS:1001271 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "Researcher {Injection_order}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+.
+
+rml:DataFrame
+    a               rml:ReferenceFormulation ;
+    kg4di:definedBy "Pandas" .

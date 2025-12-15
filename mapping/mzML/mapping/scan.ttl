@@ -1,0 +1,78 @@
+@prefix rml:        <http://w3id.org/rml/>.
+@prefix sd:         <https://w3id.org/okn/o/sd#>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix kg4di:      <https://w3id.org/kg4di/definedBy>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#>.
+@prefix class:      <http://metaboKG.com/schema/class/> .
+
+<#MassSpectrometer>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "instrument" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/scan/mass_spectrometer_{fileID}" ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdf:type ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "http://purl.obolibrary.org/obo/MS_{type}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Mass spectrometer {fileID}" ;
+                                             rml:termType rml:Literal ] ; ] .
+
+<#Scan>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "scan" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/scan/scan_{scanID}" ;
+                             rml:class    MS:1000441 ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Scan {scanID}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_combination ;  # Link the value to the new node
+                             rml:objectMap [ rml:template
+                                                     "http://purl.obolibrary.org/obo/MS_{has_combination}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_start_time ;
+                             rml:objectMap [ rml:template "http://metaboKG.com/data/scan/start_time_{scanID}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_filter ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/scan/filter_string_{scanID}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_ms_attributed ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/spectrum/spectrum_{specIndex}" ; ] ; ] ;
+.
+
+<#StartTime>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "scan" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/scan/start_time_{scanID}" ;
+                             rml:class    MS:1000016 ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Scan start time {scanID}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_start_time" ;
+                                             rml:datatype  xsd:double ; ] ; ] .
+
+<#Filter>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "scan" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/scan/filter_string_{scanID}" ;
+                             rml:class    MS:1000512 ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Scan filter string {scanID}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_filter" ; ] ; ] .
+
+rml:DataFrame
+    a               rml:ReferenceFormulation ;
+    kg4di:definedBy "Pandas" .

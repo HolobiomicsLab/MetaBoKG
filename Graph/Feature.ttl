@@ -1,0 +1,128 @@
+@base <http://metaboKG.com/data/feature/> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix specData:   <http://metaboKG.com/data/spectrum/> .
+@prefix annData:    <http://metaboKG.com/data/annotation/> .
+@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix class:      <http://metaboKG.com/schema/class/> .
+@prefix NCBITaxon:  <http://purl.obolibrary.org/obo/NCBITaxon_>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix BTO:        <http://purl.obolibrary.org/obo/BTO_>.
+@prefix CL:         <http://purl.obolibrary.org/obo/CL_>.
+@prefix MSIO:       <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix SIO:        <http://semanticscience.org/resource/SIO_>.
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+
+<Software_1>
+    a          MS:1000532 ;
+    rdfs:label "Xcalibur data software 1" .
+
+<retention_time_alignment_process>
+    a                           MS:1000745 ;
+    rdfs:label                  'retention time alignment process' ;
+    prop:software_associated    <Software_1> ;
+    prop:alignment_process_data specData:mass_spectrum_1_1 .
+
+<retention_time_median_process>
+    a                                MS:1002883 ;
+    rdfs:label                       'retention time median process' ;
+    prop:rt_median_process_data_from <retention_time_alignment_process> .
+
+<mz_median_process>
+    a                           MS:1002883 ;
+    rdfs:label                  'm/z median process' ;
+    prop:software_associated    <Software_1> ;
+    prop:mz_median_process_data specData:mass_spectrum_1_1 .
+
+<FT00019_1>
+    a                                   MS:1001828 ;
+    rdfs:label                          "FT00019 feature from MS1" ;
+    prop:featID                         1 ;
+    prop:has_ms_level                   specData:ms_level_1 ;
+    prop:retention_time_med             <RT_med_FT00019> ;
+    prop:mz_med                         <MZ_med_FT00019> ;
+    prop:nb_peaks                       <nb_peaks_FT00019> ;
+    prop:feature_intensity              <peak_intensity_1> ;
+    prop:has_annotation                 annData:Annotation_1 ;
+    prop:correlation_group              <group_11> ;
+    prop:feature_attributed_to_software <Software_1> ;
+    prop:feature_location               sourceData:feature_table_file .
+
+<RT_med_FT00019>
+    a                               MS:1000894 ;
+    rdfs:label                      "retention time median FT00019 1" ;
+    prop:retention_time_median_from <retention_time_median_process> ;
+    prov:value                      46.9390472970523 .
+
+<MZ_med_FT00019>
+    a                   MS:1000040 ;
+    rdfs:label          "mass to charge ratio median" ;
+    prop:mz_median_from <mz_median_process> ;
+    prov:value          101.977218079672 .
+
+<nb_peaks_FT00019>
+    a          MS:1003059 ;
+    rdfs:label "number of peaks" ;
+    prov:value 331 .
+
+<peak_intensity_1>
+    a                            MS:1000042 ;
+    rdfs:label                   "peak intensity 1 from file 20230711" ;
+    prop:peak_intensity_location sourceData:20230711_mzML_file ;
+    prov:value                   137243.507238295 .
+
+<group_11>
+    a          class:CorrelationGroup ;
+    rdfs:label "Correlation group 11" ;
+    prov:value 11 .
+
+<FT00019_2_1>
+    a                                   MS:1001828 ;
+    rdfs:label                          "FT00019 1 feature from MS2" ;
+    prop:has_ms_level                   specData:ms_level_2 ;
+    prop:retention_time                 <RT_FT00019_2_1> ;
+    prop:MS1_feature                    <FT00019_1> ;
+    prop:MS2_spectrum                   specData:mass_spectrum_1_2 ;
+    prop:has_charge                     <charge_state_1> ;
+    prop:feature_attributed_to_software <Software_1> ;
+    prop:feature_location               sourceData:ms2spectra_all_for_Sirius_file .
+
+<RT_FT00019_2_1>
+    a          MS:1000040 ;
+    rdfs:label "RT FT00019 1 MS2" ;
+    prov:value 51.26548 .
+
+<charge_state_1>
+    a          MS:1000041 ;
+    rdfs:label "charge 1 MS2" ;
+    prov:value 1 .
+
+<FT00019_2_2>
+    a                         MS:1001828 ;
+    rdfs:label                "FT00019 2 feature from MS2" ;
+    prop:has_ms_level         specData:ms_level_2 ;
+    prop:retention_time       <RT_FT00019_2_2> ;
+    prop:MS1_feature          <FT00019_1> ;
+    prop:from_data_processing <Data_processing_1> ;
+    prop:feature_location     sourceData:ms2spectra_all_for_Sirius_file .
+
+<RT_FT00019_2_2>
+    a          MS:1000040 ;
+    rdfs:label "RT FT00019 2 MS2" ;
+    prov:value 50.90095 .
+
+<TIC_Data_Filtering>
+    a                       MS:1001486 ;
+    rdfs:label              "TIC based filtering" ;
+    prop:filtering_based_on MS:1000285 ;
+    prop:feature_used       <FT00019_1>, <FT00019_2_1>, <FT00019_2_2> .
+
+<most_intense_MS2_spectra>
+    a                        MS:1001825 ;
+    rdfs:label               "list of most intense MS2 feature based on TIC" ;
+    prop:feature_filtered_by <TIC_Data_Filtering> ;
+    prop:feature_filtered    <FT00019_1>, <FT00019_2_1> . # check peak picking
+

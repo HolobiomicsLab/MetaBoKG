@@ -1,0 +1,121 @@
+@base <http://metaboKG.com/data/scan/> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix featData:   <http://metaboKG.com/data/feature/> .
+@prefix molData:    <http://metaboKG.com/data/molecule/> .
+@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix class:      <http://metaboKG.com/schema/class/> .
+@prefix NCBITaxon:  <http://purl.obolibrary.org/obo/NCBITaxon_>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix BTO:        <http://purl.obolibrary.org/obo/BTO_>.
+@prefix CL:         <http://purl.obolibrary.org/obo/CL_>.
+@prefix MSIO:       <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix SIO:        <http://semanticscience.org/resource/SIO_>.
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+
+<Mass_spectrometer>
+    a                      MS:1000463 ;
+    rdfs:label             "Mass spectrometer 1" ;
+    prop:chromatography    MSIO:0000148 ;
+    prop:ionization_source MS:1000073 ;
+    prop:mass_analyser     MS:1000484 ;
+    prop:detector          MS:1000112 .
+
+<scan_1_1_1>
+    a                       MS:1000441 ;
+    rdfs:label              "scan 1" ;
+    prop:scanID             107 ;
+    prop:has_combination    MS:1000795 ;
+    prop:has_start_time     <start_time_1_1_1> ;
+    prop:has_filter         <filter_string_1_1_1> ;
+    prop:has_preset_config  <preset_config_1_1_1> ;
+    prop:has_injection_time <injec_time_1_1_1> ;
+    prop:has_window         <scan_window_1_1_1_1> ;
+    prop:has_ms_attributed  <Mass_spectrometer> .
+
+<start_time_1_1_1>
+    a          MS:1000016 ;
+    rdfs:label "scan 1 start time" ;
+    prov:value 1.1551845 .
+
+<filter_string_1_1_1>
+    a          MS:1000512 ;
+    rdfs:label "scan 1 filter string" ;
+    prov:value "FTMS + p ESI Full ms [150.0000-1500.0000]" .
+
+<preset_config_1_1_1>
+    a          MS:1000616 ;
+    rdfs:label "scan 1 preset scan configuration" ;
+    prov:value 1 .
+
+<injec_time_1_1_1>
+    a          MS:1000927 ;
+    rdfs:label "scan 1 ion injection time" ;
+    prov:value 26.449829339981 .
+
+<scan_window_1_1_1_1>
+    a                       MS:1000549 ;
+    rdfs:label              "scan window" ;
+    prop:window_lower_limit <window_lower_limit_mz_1_1_1_1> ;
+    prop:window_upper_limit <window_upper_limit_mz_1_1_1_1> .
+
+<window_lower_limit_mz_1_1_1_1>
+    a          MS:1000501 ;
+    rdfs:label "scan window lower limit scan 1" ;
+    prov:value 150.0 .
+
+<window_upper_limit_mz_1_1_1_1>
+    a          MS:1000500 ;
+    rdfs:label "scan window upper limit scan 1" ;
+    prov:value 1500.0 .
+
+<scan_1_2_1>
+    a                       MS:1000441 ;
+    rdfs:label              "scan 2" ;
+    prop:scanIndex          107 ;
+    prop:has_start_time     <start_time_1_2_1> ;
+    prop:has_filter         <filter_string_1_2_1> ;
+    prop:has_preset_config  <preset_config_1_2_1> ;
+    prop:has_injection_time <injec_time_1_2_1> ;
+    prop:has_window         <scan_window_1_1_2_1> ;
+    prop:ms_associated      <Mass_spectrometer> .
+
+<start_time_1_2_1>
+    a          MS:1000016 ;
+    rdfs:label "scan 2 start time" ;
+    prov:value 1.1551845 .
+
+<filter_string_1_2_1>
+    a          MS:1000016 ;
+    rdfs:label "scan 2 filter string" ;
+    prov:value "FTMS + p ESI d Full ms2 194.1176@hcd30.00 [75.0000-215.0000]" .
+
+<preset_config_1_2_1>
+    a          MS:1000616 ;
+    rdfs:label "scan 2 preset scan configuration" ;
+    prov:value 2 .
+
+<injec_time_1_2_1>
+    a          MS:1000927 ;
+    rdfs:label "scan 2 ion injection time" ;
+    prov:value 99.999994039536 .
+
+<scan_window_1_1_2_1>
+    a                       MS:1000549 ;
+    rdfs:label              "scan window from scan 2" ;
+    prop:window_lower_limit <window_lower_limit_mz_1_1_2_1> ;
+    prop:window_upper_limit <window_upper_limit_mz_1_1_2_1> .
+
+<window_lower_limit_mz_1_1_2_1>
+    a          MS:1000501 ;
+    rdfs:label "scan window lower limit scan 2" ;
+    prov:value 75.0 .
+
+<window_upper_limit_mz_1_1_2_1>
+    a          MS:1000500 ;
+    rdfs:label "scan window upper limit scan 2" ;
+    prov:value 215.0 .
+

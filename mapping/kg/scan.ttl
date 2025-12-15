@@ -1,0 +1,6256 @@
+@base <http://metaboKG.com/data/scan/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scanData: <http://metaboKG.com/data/scan/> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<mass_spectrometer_0> a MS:1000031 ;
+    rdfs:label "Mass spectrometer 0" .
+
+<scan_1> a MS:1000441 ;
+    rdfs:label "Scan 1" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_1> ;
+    prop:has_ms_attributed specData:spectrum_0 ;
+    prop:has_start_time <start_time_1> .
+
+<scan_10> a MS:1000441 ;
+    rdfs:label "Scan 10" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_10> ;
+    prop:has_ms_attributed specData:spectrum_9 ;
+    prop:has_start_time <start_time_10> .
+
+<scan_100> a MS:1000441 ;
+    rdfs:label "Scan 100" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_100> ;
+    prop:has_ms_attributed specData:spectrum_99 ;
+    prop:has_start_time <start_time_100> .
+
+<scan_101> a MS:1000441 ;
+    rdfs:label "Scan 101" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_101> ;
+    prop:has_ms_attributed specData:spectrum_100 ;
+    prop:has_start_time <start_time_101> .
+
+<scan_102> a MS:1000441 ;
+    rdfs:label "Scan 102" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_102> ;
+    prop:has_ms_attributed specData:spectrum_101 ;
+    prop:has_start_time <start_time_102> .
+
+<scan_103> a MS:1000441 ;
+    rdfs:label "Scan 103" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_103> ;
+    prop:has_ms_attributed specData:spectrum_102 ;
+    prop:has_start_time <start_time_103> .
+
+<scan_104> a MS:1000441 ;
+    rdfs:label "Scan 104" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_104> ;
+    prop:has_ms_attributed specData:spectrum_103 ;
+    prop:has_start_time <start_time_104> .
+
+<scan_105> a MS:1000441 ;
+    rdfs:label "Scan 105" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_105> ;
+    prop:has_ms_attributed specData:spectrum_104 ;
+    prop:has_start_time <start_time_105> .
+
+<scan_106> a MS:1000441 ;
+    rdfs:label "Scan 106" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_106> ;
+    prop:has_ms_attributed specData:spectrum_105 ;
+    prop:has_start_time <start_time_106> .
+
+<scan_107> a MS:1000441 ;
+    rdfs:label "Scan 107" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_107> ;
+    prop:has_ms_attributed specData:spectrum_106 ;
+    prop:has_start_time <start_time_107> .
+
+<scan_108> a MS:1000441 ;
+    rdfs:label "Scan 108" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_108> ;
+    prop:has_ms_attributed specData:spectrum_107 ;
+    prop:has_start_time <start_time_108> .
+
+<scan_109> a MS:1000441 ;
+    rdfs:label "Scan 109" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_109> ;
+    prop:has_ms_attributed specData:spectrum_108 ;
+    prop:has_start_time <start_time_109> .
+
+<scan_11> a MS:1000441 ;
+    rdfs:label "Scan 11" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_11> ;
+    prop:has_ms_attributed specData:spectrum_10 ;
+    prop:has_start_time <start_time_11> .
+
+<scan_110> a MS:1000441 ;
+    rdfs:label "Scan 110" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_110> ;
+    prop:has_ms_attributed specData:spectrum_109 ;
+    prop:has_start_time <start_time_110> .
+
+<scan_111> a MS:1000441 ;
+    rdfs:label "Scan 111" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_111> ;
+    prop:has_ms_attributed specData:spectrum_110 ;
+    prop:has_start_time <start_time_111> .
+
+<scan_112> a MS:1000441 ;
+    rdfs:label "Scan 112" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_112> ;
+    prop:has_ms_attributed specData:spectrum_111 ;
+    prop:has_start_time <start_time_112> .
+
+<scan_113> a MS:1000441 ;
+    rdfs:label "Scan 113" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_113> ;
+    prop:has_ms_attributed specData:spectrum_112 ;
+    prop:has_start_time <start_time_113> .
+
+<scan_114> a MS:1000441 ;
+    rdfs:label "Scan 114" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_114> ;
+    prop:has_ms_attributed specData:spectrum_113 ;
+    prop:has_start_time <start_time_114> .
+
+<scan_115> a MS:1000441 ;
+    rdfs:label "Scan 115" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_115> ;
+    prop:has_ms_attributed specData:spectrum_114 ;
+    prop:has_start_time <start_time_115> .
+
+<scan_116> a MS:1000441 ;
+    rdfs:label "Scan 116" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_116> ;
+    prop:has_ms_attributed specData:spectrum_115 ;
+    prop:has_start_time <start_time_116> .
+
+<scan_117> a MS:1000441 ;
+    rdfs:label "Scan 117" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_117> ;
+    prop:has_ms_attributed specData:spectrum_116 ;
+    prop:has_start_time <start_time_117> .
+
+<scan_118> a MS:1000441 ;
+    rdfs:label "Scan 118" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_118> ;
+    prop:has_ms_attributed specData:spectrum_117 ;
+    prop:has_start_time <start_time_118> .
+
+<scan_119> a MS:1000441 ;
+    rdfs:label "Scan 119" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_119> ;
+    prop:has_ms_attributed specData:spectrum_118 ;
+    prop:has_start_time <start_time_119> .
+
+<scan_12> a MS:1000441 ;
+    rdfs:label "Scan 12" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_12> ;
+    prop:has_ms_attributed specData:spectrum_11 ;
+    prop:has_start_time <start_time_12> .
+
+<scan_120> a MS:1000441 ;
+    rdfs:label "Scan 120" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_120> ;
+    prop:has_ms_attributed specData:spectrum_119 ;
+    prop:has_start_time <start_time_120> .
+
+<scan_121> a MS:1000441 ;
+    rdfs:label "Scan 121" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_121> ;
+    prop:has_ms_attributed specData:spectrum_120 ;
+    prop:has_start_time <start_time_121> .
+
+<scan_122> a MS:1000441 ;
+    rdfs:label "Scan 122" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_122> ;
+    prop:has_ms_attributed specData:spectrum_121 ;
+    prop:has_start_time <start_time_122> .
+
+<scan_123> a MS:1000441 ;
+    rdfs:label "Scan 123" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_123> ;
+    prop:has_ms_attributed specData:spectrum_122 ;
+    prop:has_start_time <start_time_123> .
+
+<scan_124> a MS:1000441 ;
+    rdfs:label "Scan 124" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_124> ;
+    prop:has_ms_attributed specData:spectrum_123 ;
+    prop:has_start_time <start_time_124> .
+
+<scan_125> a MS:1000441 ;
+    rdfs:label "Scan 125" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_125> ;
+    prop:has_ms_attributed specData:spectrum_124 ;
+    prop:has_start_time <start_time_125> .
+
+<scan_126> a MS:1000441 ;
+    rdfs:label "Scan 126" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_126> ;
+    prop:has_ms_attributed specData:spectrum_125 ;
+    prop:has_start_time <start_time_126> .
+
+<scan_127> a MS:1000441 ;
+    rdfs:label "Scan 127" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_127> ;
+    prop:has_ms_attributed specData:spectrum_126 ;
+    prop:has_start_time <start_time_127> .
+
+<scan_128> a MS:1000441 ;
+    rdfs:label "Scan 128" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_128> ;
+    prop:has_ms_attributed specData:spectrum_127 ;
+    prop:has_start_time <start_time_128> .
+
+<scan_129> a MS:1000441 ;
+    rdfs:label "Scan 129" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_129> ;
+    prop:has_ms_attributed specData:spectrum_128 ;
+    prop:has_start_time <start_time_129> .
+
+<scan_13> a MS:1000441 ;
+    rdfs:label "Scan 13" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_13> ;
+    prop:has_ms_attributed specData:spectrum_12 ;
+    prop:has_start_time <start_time_13> .
+
+<scan_130> a MS:1000441 ;
+    rdfs:label "Scan 130" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_130> ;
+    prop:has_ms_attributed specData:spectrum_129 ;
+    prop:has_start_time <start_time_130> .
+
+<scan_131> a MS:1000441 ;
+    rdfs:label "Scan 131" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_131> ;
+    prop:has_ms_attributed specData:spectrum_130 ;
+    prop:has_start_time <start_time_131> .
+
+<scan_132> a MS:1000441 ;
+    rdfs:label "Scan 132" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_132> ;
+    prop:has_ms_attributed specData:spectrum_131 ;
+    prop:has_start_time <start_time_132> .
+
+<scan_133> a MS:1000441 ;
+    rdfs:label "Scan 133" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_133> ;
+    prop:has_ms_attributed specData:spectrum_132 ;
+    prop:has_start_time <start_time_133> .
+
+<scan_134> a MS:1000441 ;
+    rdfs:label "Scan 134" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_134> ;
+    prop:has_ms_attributed specData:spectrum_133 ;
+    prop:has_start_time <start_time_134> .
+
+<scan_135> a MS:1000441 ;
+    rdfs:label "Scan 135" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_135> ;
+    prop:has_ms_attributed specData:spectrum_134 ;
+    prop:has_start_time <start_time_135> .
+
+<scan_136> a MS:1000441 ;
+    rdfs:label "Scan 136" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_136> ;
+    prop:has_ms_attributed specData:spectrum_135 ;
+    prop:has_start_time <start_time_136> .
+
+<scan_137> a MS:1000441 ;
+    rdfs:label "Scan 137" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_137> ;
+    prop:has_ms_attributed specData:spectrum_136 ;
+    prop:has_start_time <start_time_137> .
+
+<scan_138> a MS:1000441 ;
+    rdfs:label "Scan 138" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_138> ;
+    prop:has_ms_attributed specData:spectrum_137 ;
+    prop:has_start_time <start_time_138> .
+
+<scan_139> a MS:1000441 ;
+    rdfs:label "Scan 139" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_139> ;
+    prop:has_ms_attributed specData:spectrum_138 ;
+    prop:has_start_time <start_time_139> .
+
+<scan_14> a MS:1000441 ;
+    rdfs:label "Scan 14" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_14> ;
+    prop:has_ms_attributed specData:spectrum_13 ;
+    prop:has_start_time <start_time_14> .
+
+<scan_140> a MS:1000441 ;
+    rdfs:label "Scan 140" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_140> ;
+    prop:has_ms_attributed specData:spectrum_139 ;
+    prop:has_start_time <start_time_140> .
+
+<scan_141> a MS:1000441 ;
+    rdfs:label "Scan 141" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_141> ;
+    prop:has_ms_attributed specData:spectrum_140 ;
+    prop:has_start_time <start_time_141> .
+
+<scan_142> a MS:1000441 ;
+    rdfs:label "Scan 142" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_142> ;
+    prop:has_ms_attributed specData:spectrum_141 ;
+    prop:has_start_time <start_time_142> .
+
+<scan_143> a MS:1000441 ;
+    rdfs:label "Scan 143" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_143> ;
+    prop:has_ms_attributed specData:spectrum_142 ;
+    prop:has_start_time <start_time_143> .
+
+<scan_144> a MS:1000441 ;
+    rdfs:label "Scan 144" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_144> ;
+    prop:has_ms_attributed specData:spectrum_143 ;
+    prop:has_start_time <start_time_144> .
+
+<scan_145> a MS:1000441 ;
+    rdfs:label "Scan 145" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_145> ;
+    prop:has_ms_attributed specData:spectrum_144 ;
+    prop:has_start_time <start_time_145> .
+
+<scan_146> a MS:1000441 ;
+    rdfs:label "Scan 146" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_146> ;
+    prop:has_ms_attributed specData:spectrum_145 ;
+    prop:has_start_time <start_time_146> .
+
+<scan_147> a MS:1000441 ;
+    rdfs:label "Scan 147" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_147> ;
+    prop:has_ms_attributed specData:spectrum_146 ;
+    prop:has_start_time <start_time_147> .
+
+<scan_148> a MS:1000441 ;
+    rdfs:label "Scan 148" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_148> ;
+    prop:has_ms_attributed specData:spectrum_147 ;
+    prop:has_start_time <start_time_148> .
+
+<scan_149> a MS:1000441 ;
+    rdfs:label "Scan 149" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_149> ;
+    prop:has_ms_attributed specData:spectrum_148 ;
+    prop:has_start_time <start_time_149> .
+
+<scan_15> a MS:1000441 ;
+    rdfs:label "Scan 15" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_15> ;
+    prop:has_ms_attributed specData:spectrum_14 ;
+    prop:has_start_time <start_time_15> .
+
+<scan_150> a MS:1000441 ;
+    rdfs:label "Scan 150" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_150> ;
+    prop:has_ms_attributed specData:spectrum_149 ;
+    prop:has_start_time <start_time_150> .
+
+<scan_151> a MS:1000441 ;
+    rdfs:label "Scan 151" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_151> ;
+    prop:has_ms_attributed specData:spectrum_150 ;
+    prop:has_start_time <start_time_151> .
+
+<scan_152> a MS:1000441 ;
+    rdfs:label "Scan 152" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_152> ;
+    prop:has_ms_attributed specData:spectrum_151 ;
+    prop:has_start_time <start_time_152> .
+
+<scan_153> a MS:1000441 ;
+    rdfs:label "Scan 153" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_153> ;
+    prop:has_ms_attributed specData:spectrum_152 ;
+    prop:has_start_time <start_time_153> .
+
+<scan_154> a MS:1000441 ;
+    rdfs:label "Scan 154" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_154> ;
+    prop:has_ms_attributed specData:spectrum_153 ;
+    prop:has_start_time <start_time_154> .
+
+<scan_155> a MS:1000441 ;
+    rdfs:label "Scan 155" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_155> ;
+    prop:has_ms_attributed specData:spectrum_154 ;
+    prop:has_start_time <start_time_155> .
+
+<scan_156> a MS:1000441 ;
+    rdfs:label "Scan 156" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_156> ;
+    prop:has_ms_attributed specData:spectrum_155 ;
+    prop:has_start_time <start_time_156> .
+
+<scan_157> a MS:1000441 ;
+    rdfs:label "Scan 157" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_157> ;
+    prop:has_ms_attributed specData:spectrum_156 ;
+    prop:has_start_time <start_time_157> .
+
+<scan_158> a MS:1000441 ;
+    rdfs:label "Scan 158" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_158> ;
+    prop:has_ms_attributed specData:spectrum_157 ;
+    prop:has_start_time <start_time_158> .
+
+<scan_159> a MS:1000441 ;
+    rdfs:label "Scan 159" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_159> ;
+    prop:has_ms_attributed specData:spectrum_158 ;
+    prop:has_start_time <start_time_159> .
+
+<scan_16> a MS:1000441 ;
+    rdfs:label "Scan 16" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_16> ;
+    prop:has_ms_attributed specData:spectrum_15 ;
+    prop:has_start_time <start_time_16> .
+
+<scan_160> a MS:1000441 ;
+    rdfs:label "Scan 160" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_160> ;
+    prop:has_ms_attributed specData:spectrum_159 ;
+    prop:has_start_time <start_time_160> .
+
+<scan_161> a MS:1000441 ;
+    rdfs:label "Scan 161" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_161> ;
+    prop:has_ms_attributed specData:spectrum_160 ;
+    prop:has_start_time <start_time_161> .
+
+<scan_162> a MS:1000441 ;
+    rdfs:label "Scan 162" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_162> ;
+    prop:has_ms_attributed specData:spectrum_161 ;
+    prop:has_start_time <start_time_162> .
+
+<scan_163> a MS:1000441 ;
+    rdfs:label "Scan 163" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_163> ;
+    prop:has_ms_attributed specData:spectrum_162 ;
+    prop:has_start_time <start_time_163> .
+
+<scan_164> a MS:1000441 ;
+    rdfs:label "Scan 164" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_164> ;
+    prop:has_ms_attributed specData:spectrum_163 ;
+    prop:has_start_time <start_time_164> .
+
+<scan_165> a MS:1000441 ;
+    rdfs:label "Scan 165" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_165> ;
+    prop:has_ms_attributed specData:spectrum_164 ;
+    prop:has_start_time <start_time_165> .
+
+<scan_166> a MS:1000441 ;
+    rdfs:label "Scan 166" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_166> ;
+    prop:has_ms_attributed specData:spectrum_165 ;
+    prop:has_start_time <start_time_166> .
+
+<scan_167> a MS:1000441 ;
+    rdfs:label "Scan 167" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_167> ;
+    prop:has_ms_attributed specData:spectrum_166 ;
+    prop:has_start_time <start_time_167> .
+
+<scan_168> a MS:1000441 ;
+    rdfs:label "Scan 168" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_168> ;
+    prop:has_ms_attributed specData:spectrum_167 ;
+    prop:has_start_time <start_time_168> .
+
+<scan_169> a MS:1000441 ;
+    rdfs:label "Scan 169" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_169> ;
+    prop:has_ms_attributed specData:spectrum_168 ;
+    prop:has_start_time <start_time_169> .
+
+<scan_17> a MS:1000441 ;
+    rdfs:label "Scan 17" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_17> ;
+    prop:has_ms_attributed specData:spectrum_16 ;
+    prop:has_start_time <start_time_17> .
+
+<scan_170> a MS:1000441 ;
+    rdfs:label "Scan 170" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_170> ;
+    prop:has_ms_attributed specData:spectrum_169 ;
+    prop:has_start_time <start_time_170> .
+
+<scan_171> a MS:1000441 ;
+    rdfs:label "Scan 171" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_171> ;
+    prop:has_ms_attributed specData:spectrum_170 ;
+    prop:has_start_time <start_time_171> .
+
+<scan_172> a MS:1000441 ;
+    rdfs:label "Scan 172" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_172> ;
+    prop:has_ms_attributed specData:spectrum_171 ;
+    prop:has_start_time <start_time_172> .
+
+<scan_173> a MS:1000441 ;
+    rdfs:label "Scan 173" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_173> ;
+    prop:has_ms_attributed specData:spectrum_172 ;
+    prop:has_start_time <start_time_173> .
+
+<scan_174> a MS:1000441 ;
+    rdfs:label "Scan 174" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_174> ;
+    prop:has_ms_attributed specData:spectrum_173 ;
+    prop:has_start_time <start_time_174> .
+
+<scan_175> a MS:1000441 ;
+    rdfs:label "Scan 175" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_175> ;
+    prop:has_ms_attributed specData:spectrum_174 ;
+    prop:has_start_time <start_time_175> .
+
+<scan_176> a MS:1000441 ;
+    rdfs:label "Scan 176" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_176> ;
+    prop:has_ms_attributed specData:spectrum_175 ;
+    prop:has_start_time <start_time_176> .
+
+<scan_177> a MS:1000441 ;
+    rdfs:label "Scan 177" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_177> ;
+    prop:has_ms_attributed specData:spectrum_176 ;
+    prop:has_start_time <start_time_177> .
+
+<scan_178> a MS:1000441 ;
+    rdfs:label "Scan 178" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_178> ;
+    prop:has_ms_attributed specData:spectrum_177 ;
+    prop:has_start_time <start_time_178> .
+
+<scan_179> a MS:1000441 ;
+    rdfs:label "Scan 179" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_179> ;
+    prop:has_ms_attributed specData:spectrum_178 ;
+    prop:has_start_time <start_time_179> .
+
+<scan_18> a MS:1000441 ;
+    rdfs:label "Scan 18" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_18> ;
+    prop:has_ms_attributed specData:spectrum_17 ;
+    prop:has_start_time <start_time_18> .
+
+<scan_180> a MS:1000441 ;
+    rdfs:label "Scan 180" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_180> ;
+    prop:has_ms_attributed specData:spectrum_179 ;
+    prop:has_start_time <start_time_180> .
+
+<scan_181> a MS:1000441 ;
+    rdfs:label "Scan 181" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_181> ;
+    prop:has_ms_attributed specData:spectrum_180 ;
+    prop:has_start_time <start_time_181> .
+
+<scan_182> a MS:1000441 ;
+    rdfs:label "Scan 182" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_182> ;
+    prop:has_ms_attributed specData:spectrum_181 ;
+    prop:has_start_time <start_time_182> .
+
+<scan_183> a MS:1000441 ;
+    rdfs:label "Scan 183" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_183> ;
+    prop:has_ms_attributed specData:spectrum_182 ;
+    prop:has_start_time <start_time_183> .
+
+<scan_184> a MS:1000441 ;
+    rdfs:label "Scan 184" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_184> ;
+    prop:has_ms_attributed specData:spectrum_183 ;
+    prop:has_start_time <start_time_184> .
+
+<scan_185> a MS:1000441 ;
+    rdfs:label "Scan 185" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_185> ;
+    prop:has_ms_attributed specData:spectrum_184 ;
+    prop:has_start_time <start_time_185> .
+
+<scan_186> a MS:1000441 ;
+    rdfs:label "Scan 186" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_186> ;
+    prop:has_ms_attributed specData:spectrum_185 ;
+    prop:has_start_time <start_time_186> .
+
+<scan_187> a MS:1000441 ;
+    rdfs:label "Scan 187" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_187> ;
+    prop:has_ms_attributed specData:spectrum_186 ;
+    prop:has_start_time <start_time_187> .
+
+<scan_188> a MS:1000441 ;
+    rdfs:label "Scan 188" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_188> ;
+    prop:has_ms_attributed specData:spectrum_187 ;
+    prop:has_start_time <start_time_188> .
+
+<scan_189> a MS:1000441 ;
+    rdfs:label "Scan 189" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_189> ;
+    prop:has_ms_attributed specData:spectrum_188 ;
+    prop:has_start_time <start_time_189> .
+
+<scan_19> a MS:1000441 ;
+    rdfs:label "Scan 19" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_19> ;
+    prop:has_ms_attributed specData:spectrum_18 ;
+    prop:has_start_time <start_time_19> .
+
+<scan_190> a MS:1000441 ;
+    rdfs:label "Scan 190" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_190> ;
+    prop:has_ms_attributed specData:spectrum_189 ;
+    prop:has_start_time <start_time_190> .
+
+<scan_191> a MS:1000441 ;
+    rdfs:label "Scan 191" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_191> ;
+    prop:has_ms_attributed specData:spectrum_190 ;
+    prop:has_start_time <start_time_191> .
+
+<scan_192> a MS:1000441 ;
+    rdfs:label "Scan 192" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_192> ;
+    prop:has_ms_attributed specData:spectrum_191 ;
+    prop:has_start_time <start_time_192> .
+
+<scan_193> a MS:1000441 ;
+    rdfs:label "Scan 193" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_193> ;
+    prop:has_ms_attributed specData:spectrum_192 ;
+    prop:has_start_time <start_time_193> .
+
+<scan_194> a MS:1000441 ;
+    rdfs:label "Scan 194" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_194> ;
+    prop:has_ms_attributed specData:spectrum_193 ;
+    prop:has_start_time <start_time_194> .
+
+<scan_195> a MS:1000441 ;
+    rdfs:label "Scan 195" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_195> ;
+    prop:has_ms_attributed specData:spectrum_194 ;
+    prop:has_start_time <start_time_195> .
+
+<scan_196> a MS:1000441 ;
+    rdfs:label "Scan 196" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_196> ;
+    prop:has_ms_attributed specData:spectrum_195 ;
+    prop:has_start_time <start_time_196> .
+
+<scan_197> a MS:1000441 ;
+    rdfs:label "Scan 197" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_197> ;
+    prop:has_ms_attributed specData:spectrum_196 ;
+    prop:has_start_time <start_time_197> .
+
+<scan_198> a MS:1000441 ;
+    rdfs:label "Scan 198" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_198> ;
+    prop:has_ms_attributed specData:spectrum_197 ;
+    prop:has_start_time <start_time_198> .
+
+<scan_199> a MS:1000441 ;
+    rdfs:label "Scan 199" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_199> ;
+    prop:has_ms_attributed specData:spectrum_198 ;
+    prop:has_start_time <start_time_199> .
+
+<scan_2> a MS:1000441 ;
+    rdfs:label "Scan 2" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_2> ;
+    prop:has_ms_attributed specData:spectrum_1 ;
+    prop:has_start_time <start_time_2> .
+
+<scan_20> a MS:1000441 ;
+    rdfs:label "Scan 20" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_20> ;
+    prop:has_ms_attributed specData:spectrum_19 ;
+    prop:has_start_time <start_time_20> .
+
+<scan_200> a MS:1000441 ;
+    rdfs:label "Scan 200" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_200> ;
+    prop:has_ms_attributed specData:spectrum_199 ;
+    prop:has_start_time <start_time_200> .
+
+<scan_201> a MS:1000441 ;
+    rdfs:label "Scan 201" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_201> ;
+    prop:has_ms_attributed specData:spectrum_200 ;
+    prop:has_start_time <start_time_201> .
+
+<scan_202> a MS:1000441 ;
+    rdfs:label "Scan 202" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_202> ;
+    prop:has_ms_attributed specData:spectrum_201 ;
+    prop:has_start_time <start_time_202> .
+
+<scan_203> a MS:1000441 ;
+    rdfs:label "Scan 203" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_203> ;
+    prop:has_ms_attributed specData:spectrum_202 ;
+    prop:has_start_time <start_time_203> .
+
+<scan_204> a MS:1000441 ;
+    rdfs:label "Scan 204" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_204> ;
+    prop:has_ms_attributed specData:spectrum_203 ;
+    prop:has_start_time <start_time_204> .
+
+<scan_205> a MS:1000441 ;
+    rdfs:label "Scan 205" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_205> ;
+    prop:has_ms_attributed specData:spectrum_204 ;
+    prop:has_start_time <start_time_205> .
+
+<scan_206> a MS:1000441 ;
+    rdfs:label "Scan 206" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_206> ;
+    prop:has_ms_attributed specData:spectrum_205 ;
+    prop:has_start_time <start_time_206> .
+
+<scan_207> a MS:1000441 ;
+    rdfs:label "Scan 207" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_207> ;
+    prop:has_ms_attributed specData:spectrum_206 ;
+    prop:has_start_time <start_time_207> .
+
+<scan_208> a MS:1000441 ;
+    rdfs:label "Scan 208" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_208> ;
+    prop:has_ms_attributed specData:spectrum_207 ;
+    prop:has_start_time <start_time_208> .
+
+<scan_209> a MS:1000441 ;
+    rdfs:label "Scan 209" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_209> ;
+    prop:has_ms_attributed specData:spectrum_208 ;
+    prop:has_start_time <start_time_209> .
+
+<scan_21> a MS:1000441 ;
+    rdfs:label "Scan 21" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_21> ;
+    prop:has_ms_attributed specData:spectrum_20 ;
+    prop:has_start_time <start_time_21> .
+
+<scan_210> a MS:1000441 ;
+    rdfs:label "Scan 210" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_210> ;
+    prop:has_ms_attributed specData:spectrum_209 ;
+    prop:has_start_time <start_time_210> .
+
+<scan_211> a MS:1000441 ;
+    rdfs:label "Scan 211" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_211> ;
+    prop:has_ms_attributed specData:spectrum_210 ;
+    prop:has_start_time <start_time_211> .
+
+<scan_212> a MS:1000441 ;
+    rdfs:label "Scan 212" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_212> ;
+    prop:has_ms_attributed specData:spectrum_211 ;
+    prop:has_start_time <start_time_212> .
+
+<scan_213> a MS:1000441 ;
+    rdfs:label "Scan 213" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_213> ;
+    prop:has_ms_attributed specData:spectrum_212 ;
+    prop:has_start_time <start_time_213> .
+
+<scan_214> a MS:1000441 ;
+    rdfs:label "Scan 214" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_214> ;
+    prop:has_ms_attributed specData:spectrum_213 ;
+    prop:has_start_time <start_time_214> .
+
+<scan_215> a MS:1000441 ;
+    rdfs:label "Scan 215" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_215> ;
+    prop:has_ms_attributed specData:spectrum_214 ;
+    prop:has_start_time <start_time_215> .
+
+<scan_216> a MS:1000441 ;
+    rdfs:label "Scan 216" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_216> ;
+    prop:has_ms_attributed specData:spectrum_215 ;
+    prop:has_start_time <start_time_216> .
+
+<scan_217> a MS:1000441 ;
+    rdfs:label "Scan 217" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_217> ;
+    prop:has_ms_attributed specData:spectrum_216 ;
+    prop:has_start_time <start_time_217> .
+
+<scan_218> a MS:1000441 ;
+    rdfs:label "Scan 218" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_218> ;
+    prop:has_ms_attributed specData:spectrum_217 ;
+    prop:has_start_time <start_time_218> .
+
+<scan_219> a MS:1000441 ;
+    rdfs:label "Scan 219" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_219> ;
+    prop:has_ms_attributed specData:spectrum_218 ;
+    prop:has_start_time <start_time_219> .
+
+<scan_22> a MS:1000441 ;
+    rdfs:label "Scan 22" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_22> ;
+    prop:has_ms_attributed specData:spectrum_21 ;
+    prop:has_start_time <start_time_22> .
+
+<scan_220> a MS:1000441 ;
+    rdfs:label "Scan 220" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_220> ;
+    prop:has_ms_attributed specData:spectrum_219 ;
+    prop:has_start_time <start_time_220> .
+
+<scan_221> a MS:1000441 ;
+    rdfs:label "Scan 221" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_221> ;
+    prop:has_ms_attributed specData:spectrum_220 ;
+    prop:has_start_time <start_time_221> .
+
+<scan_222> a MS:1000441 ;
+    rdfs:label "Scan 222" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_222> ;
+    prop:has_ms_attributed specData:spectrum_221 ;
+    prop:has_start_time <start_time_222> .
+
+<scan_223> a MS:1000441 ;
+    rdfs:label "Scan 223" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_223> ;
+    prop:has_ms_attributed specData:spectrum_222 ;
+    prop:has_start_time <start_time_223> .
+
+<scan_224> a MS:1000441 ;
+    rdfs:label "Scan 224" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_224> ;
+    prop:has_ms_attributed specData:spectrum_223 ;
+    prop:has_start_time <start_time_224> .
+
+<scan_225> a MS:1000441 ;
+    rdfs:label "Scan 225" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_225> ;
+    prop:has_ms_attributed specData:spectrum_224 ;
+    prop:has_start_time <start_time_225> .
+
+<scan_226> a MS:1000441 ;
+    rdfs:label "Scan 226" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_226> ;
+    prop:has_ms_attributed specData:spectrum_225 ;
+    prop:has_start_time <start_time_226> .
+
+<scan_227> a MS:1000441 ;
+    rdfs:label "Scan 227" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_227> ;
+    prop:has_ms_attributed specData:spectrum_226 ;
+    prop:has_start_time <start_time_227> .
+
+<scan_228> a MS:1000441 ;
+    rdfs:label "Scan 228" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_228> ;
+    prop:has_ms_attributed specData:spectrum_227 ;
+    prop:has_start_time <start_time_228> .
+
+<scan_229> a MS:1000441 ;
+    rdfs:label "Scan 229" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_229> ;
+    prop:has_ms_attributed specData:spectrum_228 ;
+    prop:has_start_time <start_time_229> .
+
+<scan_23> a MS:1000441 ;
+    rdfs:label "Scan 23" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_23> ;
+    prop:has_ms_attributed specData:spectrum_22 ;
+    prop:has_start_time <start_time_23> .
+
+<scan_230> a MS:1000441 ;
+    rdfs:label "Scan 230" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_230> ;
+    prop:has_ms_attributed specData:spectrum_229 ;
+    prop:has_start_time <start_time_230> .
+
+<scan_231> a MS:1000441 ;
+    rdfs:label "Scan 231" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_231> ;
+    prop:has_ms_attributed specData:spectrum_230 ;
+    prop:has_start_time <start_time_231> .
+
+<scan_232> a MS:1000441 ;
+    rdfs:label "Scan 232" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_232> ;
+    prop:has_ms_attributed specData:spectrum_231 ;
+    prop:has_start_time <start_time_232> .
+
+<scan_233> a MS:1000441 ;
+    rdfs:label "Scan 233" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_233> ;
+    prop:has_ms_attributed specData:spectrum_232 ;
+    prop:has_start_time <start_time_233> .
+
+<scan_234> a MS:1000441 ;
+    rdfs:label "Scan 234" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_234> ;
+    prop:has_ms_attributed specData:spectrum_233 ;
+    prop:has_start_time <start_time_234> .
+
+<scan_235> a MS:1000441 ;
+    rdfs:label "Scan 235" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_235> ;
+    prop:has_ms_attributed specData:spectrum_234 ;
+    prop:has_start_time <start_time_235> .
+
+<scan_236> a MS:1000441 ;
+    rdfs:label "Scan 236" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_236> ;
+    prop:has_ms_attributed specData:spectrum_235 ;
+    prop:has_start_time <start_time_236> .
+
+<scan_237> a MS:1000441 ;
+    rdfs:label "Scan 237" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_237> ;
+    prop:has_ms_attributed specData:spectrum_236 ;
+    prop:has_start_time <start_time_237> .
+
+<scan_238> a MS:1000441 ;
+    rdfs:label "Scan 238" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_238> ;
+    prop:has_ms_attributed specData:spectrum_237 ;
+    prop:has_start_time <start_time_238> .
+
+<scan_239> a MS:1000441 ;
+    rdfs:label "Scan 239" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_239> ;
+    prop:has_ms_attributed specData:spectrum_238 ;
+    prop:has_start_time <start_time_239> .
+
+<scan_24> a MS:1000441 ;
+    rdfs:label "Scan 24" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_24> ;
+    prop:has_ms_attributed specData:spectrum_23 ;
+    prop:has_start_time <start_time_24> .
+
+<scan_240> a MS:1000441 ;
+    rdfs:label "Scan 240" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_240> ;
+    prop:has_ms_attributed specData:spectrum_239 ;
+    prop:has_start_time <start_time_240> .
+
+<scan_241> a MS:1000441 ;
+    rdfs:label "Scan 241" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_241> ;
+    prop:has_ms_attributed specData:spectrum_240 ;
+    prop:has_start_time <start_time_241> .
+
+<scan_242> a MS:1000441 ;
+    rdfs:label "Scan 242" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_242> ;
+    prop:has_ms_attributed specData:spectrum_241 ;
+    prop:has_start_time <start_time_242> .
+
+<scan_243> a MS:1000441 ;
+    rdfs:label "Scan 243" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_243> ;
+    prop:has_ms_attributed specData:spectrum_242 ;
+    prop:has_start_time <start_time_243> .
+
+<scan_244> a MS:1000441 ;
+    rdfs:label "Scan 244" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_244> ;
+    prop:has_ms_attributed specData:spectrum_243 ;
+    prop:has_start_time <start_time_244> .
+
+<scan_245> a MS:1000441 ;
+    rdfs:label "Scan 245" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_245> ;
+    prop:has_ms_attributed specData:spectrum_244 ;
+    prop:has_start_time <start_time_245> .
+
+<scan_246> a MS:1000441 ;
+    rdfs:label "Scan 246" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_246> ;
+    prop:has_ms_attributed specData:spectrum_245 ;
+    prop:has_start_time <start_time_246> .
+
+<scan_247> a MS:1000441 ;
+    rdfs:label "Scan 247" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_247> ;
+    prop:has_ms_attributed specData:spectrum_246 ;
+    prop:has_start_time <start_time_247> .
+
+<scan_248> a MS:1000441 ;
+    rdfs:label "Scan 248" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_248> ;
+    prop:has_ms_attributed specData:spectrum_247 ;
+    prop:has_start_time <start_time_248> .
+
+<scan_249> a MS:1000441 ;
+    rdfs:label "Scan 249" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_249> ;
+    prop:has_ms_attributed specData:spectrum_248 ;
+    prop:has_start_time <start_time_249> .
+
+<scan_25> a MS:1000441 ;
+    rdfs:label "Scan 25" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_25> ;
+    prop:has_ms_attributed specData:spectrum_24 ;
+    prop:has_start_time <start_time_25> .
+
+<scan_250> a MS:1000441 ;
+    rdfs:label "Scan 250" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_250> ;
+    prop:has_ms_attributed specData:spectrum_249 ;
+    prop:has_start_time <start_time_250> .
+
+<scan_251> a MS:1000441 ;
+    rdfs:label "Scan 251" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_251> ;
+    prop:has_ms_attributed specData:spectrum_250 ;
+    prop:has_start_time <start_time_251> .
+
+<scan_252> a MS:1000441 ;
+    rdfs:label "Scan 252" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_252> ;
+    prop:has_ms_attributed specData:spectrum_251 ;
+    prop:has_start_time <start_time_252> .
+
+<scan_253> a MS:1000441 ;
+    rdfs:label "Scan 253" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_253> ;
+    prop:has_ms_attributed specData:spectrum_252 ;
+    prop:has_start_time <start_time_253> .
+
+<scan_254> a MS:1000441 ;
+    rdfs:label "Scan 254" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_254> ;
+    prop:has_ms_attributed specData:spectrum_253 ;
+    prop:has_start_time <start_time_254> .
+
+<scan_255> a MS:1000441 ;
+    rdfs:label "Scan 255" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_255> ;
+    prop:has_ms_attributed specData:spectrum_254 ;
+    prop:has_start_time <start_time_255> .
+
+<scan_256> a MS:1000441 ;
+    rdfs:label "Scan 256" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_256> ;
+    prop:has_ms_attributed specData:spectrum_255 ;
+    prop:has_start_time <start_time_256> .
+
+<scan_257> a MS:1000441 ;
+    rdfs:label "Scan 257" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_257> ;
+    prop:has_ms_attributed specData:spectrum_256 ;
+    prop:has_start_time <start_time_257> .
+
+<scan_258> a MS:1000441 ;
+    rdfs:label "Scan 258" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_258> ;
+    prop:has_ms_attributed specData:spectrum_257 ;
+    prop:has_start_time <start_time_258> .
+
+<scan_259> a MS:1000441 ;
+    rdfs:label "Scan 259" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_259> ;
+    prop:has_ms_attributed specData:spectrum_258 ;
+    prop:has_start_time <start_time_259> .
+
+<scan_26> a MS:1000441 ;
+    rdfs:label "Scan 26" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_26> ;
+    prop:has_ms_attributed specData:spectrum_25 ;
+    prop:has_start_time <start_time_26> .
+
+<scan_260> a MS:1000441 ;
+    rdfs:label "Scan 260" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_260> ;
+    prop:has_ms_attributed specData:spectrum_259 ;
+    prop:has_start_time <start_time_260> .
+
+<scan_261> a MS:1000441 ;
+    rdfs:label "Scan 261" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_261> ;
+    prop:has_ms_attributed specData:spectrum_260 ;
+    prop:has_start_time <start_time_261> .
+
+<scan_262> a MS:1000441 ;
+    rdfs:label "Scan 262" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_262> ;
+    prop:has_ms_attributed specData:spectrum_261 ;
+    prop:has_start_time <start_time_262> .
+
+<scan_263> a MS:1000441 ;
+    rdfs:label "Scan 263" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_263> ;
+    prop:has_ms_attributed specData:spectrum_262 ;
+    prop:has_start_time <start_time_263> .
+
+<scan_264> a MS:1000441 ;
+    rdfs:label "Scan 264" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_264> ;
+    prop:has_ms_attributed specData:spectrum_263 ;
+    prop:has_start_time <start_time_264> .
+
+<scan_265> a MS:1000441 ;
+    rdfs:label "Scan 265" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_265> ;
+    prop:has_ms_attributed specData:spectrum_264 ;
+    prop:has_start_time <start_time_265> .
+
+<scan_266> a MS:1000441 ;
+    rdfs:label "Scan 266" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_266> ;
+    prop:has_ms_attributed specData:spectrum_265 ;
+    prop:has_start_time <start_time_266> .
+
+<scan_267> a MS:1000441 ;
+    rdfs:label "Scan 267" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_267> ;
+    prop:has_ms_attributed specData:spectrum_266 ;
+    prop:has_start_time <start_time_267> .
+
+<scan_268> a MS:1000441 ;
+    rdfs:label "Scan 268" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_268> ;
+    prop:has_ms_attributed specData:spectrum_267 ;
+    prop:has_start_time <start_time_268> .
+
+<scan_269> a MS:1000441 ;
+    rdfs:label "Scan 269" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_269> ;
+    prop:has_ms_attributed specData:spectrum_268 ;
+    prop:has_start_time <start_time_269> .
+
+<scan_27> a MS:1000441 ;
+    rdfs:label "Scan 27" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_27> ;
+    prop:has_ms_attributed specData:spectrum_26 ;
+    prop:has_start_time <start_time_27> .
+
+<scan_270> a MS:1000441 ;
+    rdfs:label "Scan 270" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_270> ;
+    prop:has_ms_attributed specData:spectrum_269 ;
+    prop:has_start_time <start_time_270> .
+
+<scan_271> a MS:1000441 ;
+    rdfs:label "Scan 271" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_271> ;
+    prop:has_ms_attributed specData:spectrum_270 ;
+    prop:has_start_time <start_time_271> .
+
+<scan_272> a MS:1000441 ;
+    rdfs:label "Scan 272" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_272> ;
+    prop:has_ms_attributed specData:spectrum_271 ;
+    prop:has_start_time <start_time_272> .
+
+<scan_273> a MS:1000441 ;
+    rdfs:label "Scan 273" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_273> ;
+    prop:has_ms_attributed specData:spectrum_272 ;
+    prop:has_start_time <start_time_273> .
+
+<scan_274> a MS:1000441 ;
+    rdfs:label "Scan 274" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_274> ;
+    prop:has_ms_attributed specData:spectrum_273 ;
+    prop:has_start_time <start_time_274> .
+
+<scan_275> a MS:1000441 ;
+    rdfs:label "Scan 275" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_275> ;
+    prop:has_ms_attributed specData:spectrum_274 ;
+    prop:has_start_time <start_time_275> .
+
+<scan_276> a MS:1000441 ;
+    rdfs:label "Scan 276" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_276> ;
+    prop:has_ms_attributed specData:spectrum_275 ;
+    prop:has_start_time <start_time_276> .
+
+<scan_277> a MS:1000441 ;
+    rdfs:label "Scan 277" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_277> ;
+    prop:has_ms_attributed specData:spectrum_276 ;
+    prop:has_start_time <start_time_277> .
+
+<scan_278> a MS:1000441 ;
+    rdfs:label "Scan 278" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_278> ;
+    prop:has_ms_attributed specData:spectrum_277 ;
+    prop:has_start_time <start_time_278> .
+
+<scan_279> a MS:1000441 ;
+    rdfs:label "Scan 279" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_279> ;
+    prop:has_ms_attributed specData:spectrum_278 ;
+    prop:has_start_time <start_time_279> .
+
+<scan_28> a MS:1000441 ;
+    rdfs:label "Scan 28" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_28> ;
+    prop:has_ms_attributed specData:spectrum_27 ;
+    prop:has_start_time <start_time_28> .
+
+<scan_280> a MS:1000441 ;
+    rdfs:label "Scan 280" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_280> ;
+    prop:has_ms_attributed specData:spectrum_279 ;
+    prop:has_start_time <start_time_280> .
+
+<scan_281> a MS:1000441 ;
+    rdfs:label "Scan 281" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_281> ;
+    prop:has_ms_attributed specData:spectrum_280 ;
+    prop:has_start_time <start_time_281> .
+
+<scan_282> a MS:1000441 ;
+    rdfs:label "Scan 282" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_282> ;
+    prop:has_ms_attributed specData:spectrum_281 ;
+    prop:has_start_time <start_time_282> .
+
+<scan_283> a MS:1000441 ;
+    rdfs:label "Scan 283" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_283> ;
+    prop:has_ms_attributed specData:spectrum_282 ;
+    prop:has_start_time <start_time_283> .
+
+<scan_284> a MS:1000441 ;
+    rdfs:label "Scan 284" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_284> ;
+    prop:has_ms_attributed specData:spectrum_283 ;
+    prop:has_start_time <start_time_284> .
+
+<scan_285> a MS:1000441 ;
+    rdfs:label "Scan 285" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_285> ;
+    prop:has_ms_attributed specData:spectrum_284 ;
+    prop:has_start_time <start_time_285> .
+
+<scan_286> a MS:1000441 ;
+    rdfs:label "Scan 286" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_286> ;
+    prop:has_ms_attributed specData:spectrum_285 ;
+    prop:has_start_time <start_time_286> .
+
+<scan_287> a MS:1000441 ;
+    rdfs:label "Scan 287" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_287> ;
+    prop:has_ms_attributed specData:spectrum_286 ;
+    prop:has_start_time <start_time_287> .
+
+<scan_288> a MS:1000441 ;
+    rdfs:label "Scan 288" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_288> ;
+    prop:has_ms_attributed specData:spectrum_287 ;
+    prop:has_start_time <start_time_288> .
+
+<scan_289> a MS:1000441 ;
+    rdfs:label "Scan 289" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_289> ;
+    prop:has_ms_attributed specData:spectrum_288 ;
+    prop:has_start_time <start_time_289> .
+
+<scan_29> a MS:1000441 ;
+    rdfs:label "Scan 29" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_29> ;
+    prop:has_ms_attributed specData:spectrum_28 ;
+    prop:has_start_time <start_time_29> .
+
+<scan_290> a MS:1000441 ;
+    rdfs:label "Scan 290" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_290> ;
+    prop:has_ms_attributed specData:spectrum_289 ;
+    prop:has_start_time <start_time_290> .
+
+<scan_291> a MS:1000441 ;
+    rdfs:label "Scan 291" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_291> ;
+    prop:has_ms_attributed specData:spectrum_290 ;
+    prop:has_start_time <start_time_291> .
+
+<scan_292> a MS:1000441 ;
+    rdfs:label "Scan 292" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_292> ;
+    prop:has_ms_attributed specData:spectrum_291 ;
+    prop:has_start_time <start_time_292> .
+
+<scan_293> a MS:1000441 ;
+    rdfs:label "Scan 293" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_293> ;
+    prop:has_ms_attributed specData:spectrum_292 ;
+    prop:has_start_time <start_time_293> .
+
+<scan_294> a MS:1000441 ;
+    rdfs:label "Scan 294" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_294> ;
+    prop:has_ms_attributed specData:spectrum_293 ;
+    prop:has_start_time <start_time_294> .
+
+<scan_295> a MS:1000441 ;
+    rdfs:label "Scan 295" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_295> ;
+    prop:has_ms_attributed specData:spectrum_294 ;
+    prop:has_start_time <start_time_295> .
+
+<scan_296> a MS:1000441 ;
+    rdfs:label "Scan 296" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_296> ;
+    prop:has_ms_attributed specData:spectrum_295 ;
+    prop:has_start_time <start_time_296> .
+
+<scan_297> a MS:1000441 ;
+    rdfs:label "Scan 297" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_297> ;
+    prop:has_ms_attributed specData:spectrum_296 ;
+    prop:has_start_time <start_time_297> .
+
+<scan_298> a MS:1000441 ;
+    rdfs:label "Scan 298" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_298> ;
+    prop:has_ms_attributed specData:spectrum_297 ;
+    prop:has_start_time <start_time_298> .
+
+<scan_299> a MS:1000441 ;
+    rdfs:label "Scan 299" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_299> ;
+    prop:has_ms_attributed specData:spectrum_298 ;
+    prop:has_start_time <start_time_299> .
+
+<scan_3> a MS:1000441 ;
+    rdfs:label "Scan 3" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_3> ;
+    prop:has_ms_attributed specData:spectrum_2 ;
+    prop:has_start_time <start_time_3> .
+
+<scan_30> a MS:1000441 ;
+    rdfs:label "Scan 30" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_30> ;
+    prop:has_ms_attributed specData:spectrum_29 ;
+    prop:has_start_time <start_time_30> .
+
+<scan_300> a MS:1000441 ;
+    rdfs:label "Scan 300" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_300> ;
+    prop:has_ms_attributed specData:spectrum_299 ;
+    prop:has_start_time <start_time_300> .
+
+<scan_301> a MS:1000441 ;
+    rdfs:label "Scan 301" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_301> ;
+    prop:has_ms_attributed specData:spectrum_300 ;
+    prop:has_start_time <start_time_301> .
+
+<scan_302> a MS:1000441 ;
+    rdfs:label "Scan 302" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_302> ;
+    prop:has_ms_attributed specData:spectrum_301 ;
+    prop:has_start_time <start_time_302> .
+
+<scan_303> a MS:1000441 ;
+    rdfs:label "Scan 303" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_303> ;
+    prop:has_ms_attributed specData:spectrum_302 ;
+    prop:has_start_time <start_time_303> .
+
+<scan_304> a MS:1000441 ;
+    rdfs:label "Scan 304" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_304> ;
+    prop:has_ms_attributed specData:spectrum_303 ;
+    prop:has_start_time <start_time_304> .
+
+<scan_305> a MS:1000441 ;
+    rdfs:label "Scan 305" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_305> ;
+    prop:has_ms_attributed specData:spectrum_304 ;
+    prop:has_start_time <start_time_305> .
+
+<scan_306> a MS:1000441 ;
+    rdfs:label "Scan 306" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_306> ;
+    prop:has_ms_attributed specData:spectrum_305 ;
+    prop:has_start_time <start_time_306> .
+
+<scan_307> a MS:1000441 ;
+    rdfs:label "Scan 307" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_307> ;
+    prop:has_ms_attributed specData:spectrum_306 ;
+    prop:has_start_time <start_time_307> .
+
+<scan_308> a MS:1000441 ;
+    rdfs:label "Scan 308" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_308> ;
+    prop:has_ms_attributed specData:spectrum_307 ;
+    prop:has_start_time <start_time_308> .
+
+<scan_309> a MS:1000441 ;
+    rdfs:label "Scan 309" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_309> ;
+    prop:has_ms_attributed specData:spectrum_308 ;
+    prop:has_start_time <start_time_309> .
+
+<scan_31> a MS:1000441 ;
+    rdfs:label "Scan 31" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_31> ;
+    prop:has_ms_attributed specData:spectrum_30 ;
+    prop:has_start_time <start_time_31> .
+
+<scan_310> a MS:1000441 ;
+    rdfs:label "Scan 310" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_310> ;
+    prop:has_ms_attributed specData:spectrum_309 ;
+    prop:has_start_time <start_time_310> .
+
+<scan_311> a MS:1000441 ;
+    rdfs:label "Scan 311" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_311> ;
+    prop:has_ms_attributed specData:spectrum_310 ;
+    prop:has_start_time <start_time_311> .
+
+<scan_312> a MS:1000441 ;
+    rdfs:label "Scan 312" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_312> ;
+    prop:has_ms_attributed specData:spectrum_311 ;
+    prop:has_start_time <start_time_312> .
+
+<scan_313> a MS:1000441 ;
+    rdfs:label "Scan 313" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_313> ;
+    prop:has_ms_attributed specData:spectrum_312 ;
+    prop:has_start_time <start_time_313> .
+
+<scan_314> a MS:1000441 ;
+    rdfs:label "Scan 314" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_314> ;
+    prop:has_ms_attributed specData:spectrum_313 ;
+    prop:has_start_time <start_time_314> .
+
+<scan_315> a MS:1000441 ;
+    rdfs:label "Scan 315" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_315> ;
+    prop:has_ms_attributed specData:spectrum_314 ;
+    prop:has_start_time <start_time_315> .
+
+<scan_316> a MS:1000441 ;
+    rdfs:label "Scan 316" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_316> ;
+    prop:has_ms_attributed specData:spectrum_315 ;
+    prop:has_start_time <start_time_316> .
+
+<scan_317> a MS:1000441 ;
+    rdfs:label "Scan 317" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_317> ;
+    prop:has_ms_attributed specData:spectrum_316 ;
+    prop:has_start_time <start_time_317> .
+
+<scan_318> a MS:1000441 ;
+    rdfs:label "Scan 318" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_318> ;
+    prop:has_ms_attributed specData:spectrum_317 ;
+    prop:has_start_time <start_time_318> .
+
+<scan_319> a MS:1000441 ;
+    rdfs:label "Scan 319" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_319> ;
+    prop:has_ms_attributed specData:spectrum_318 ;
+    prop:has_start_time <start_time_319> .
+
+<scan_32> a MS:1000441 ;
+    rdfs:label "Scan 32" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_32> ;
+    prop:has_ms_attributed specData:spectrum_31 ;
+    prop:has_start_time <start_time_32> .
+
+<scan_320> a MS:1000441 ;
+    rdfs:label "Scan 320" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_320> ;
+    prop:has_ms_attributed specData:spectrum_319 ;
+    prop:has_start_time <start_time_320> .
+
+<scan_321> a MS:1000441 ;
+    rdfs:label "Scan 321" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_321> ;
+    prop:has_ms_attributed specData:spectrum_320 ;
+    prop:has_start_time <start_time_321> .
+
+<scan_322> a MS:1000441 ;
+    rdfs:label "Scan 322" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_322> ;
+    prop:has_ms_attributed specData:spectrum_321 ;
+    prop:has_start_time <start_time_322> .
+
+<scan_323> a MS:1000441 ;
+    rdfs:label "Scan 323" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_323> ;
+    prop:has_ms_attributed specData:spectrum_322 ;
+    prop:has_start_time <start_time_323> .
+
+<scan_324> a MS:1000441 ;
+    rdfs:label "Scan 324" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_324> ;
+    prop:has_ms_attributed specData:spectrum_323 ;
+    prop:has_start_time <start_time_324> .
+
+<scan_325> a MS:1000441 ;
+    rdfs:label "Scan 325" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_325> ;
+    prop:has_ms_attributed specData:spectrum_324 ;
+    prop:has_start_time <start_time_325> .
+
+<scan_326> a MS:1000441 ;
+    rdfs:label "Scan 326" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_326> ;
+    prop:has_ms_attributed specData:spectrum_325 ;
+    prop:has_start_time <start_time_326> .
+
+<scan_327> a MS:1000441 ;
+    rdfs:label "Scan 327" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_327> ;
+    prop:has_ms_attributed specData:spectrum_326 ;
+    prop:has_start_time <start_time_327> .
+
+<scan_328> a MS:1000441 ;
+    rdfs:label "Scan 328" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_328> ;
+    prop:has_ms_attributed specData:spectrum_327 ;
+    prop:has_start_time <start_time_328> .
+
+<scan_329> a MS:1000441 ;
+    rdfs:label "Scan 329" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_329> ;
+    prop:has_ms_attributed specData:spectrum_328 ;
+    prop:has_start_time <start_time_329> .
+
+<scan_33> a MS:1000441 ;
+    rdfs:label "Scan 33" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_33> ;
+    prop:has_ms_attributed specData:spectrum_32 ;
+    prop:has_start_time <start_time_33> .
+
+<scan_330> a MS:1000441 ;
+    rdfs:label "Scan 330" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_330> ;
+    prop:has_ms_attributed specData:spectrum_329 ;
+    prop:has_start_time <start_time_330> .
+
+<scan_331> a MS:1000441 ;
+    rdfs:label "Scan 331" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_331> ;
+    prop:has_ms_attributed specData:spectrum_330 ;
+    prop:has_start_time <start_time_331> .
+
+<scan_332> a MS:1000441 ;
+    rdfs:label "Scan 332" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_332> ;
+    prop:has_ms_attributed specData:spectrum_331 ;
+    prop:has_start_time <start_time_332> .
+
+<scan_333> a MS:1000441 ;
+    rdfs:label "Scan 333" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_333> ;
+    prop:has_ms_attributed specData:spectrum_332 ;
+    prop:has_start_time <start_time_333> .
+
+<scan_334> a MS:1000441 ;
+    rdfs:label "Scan 334" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_334> ;
+    prop:has_ms_attributed specData:spectrum_333 ;
+    prop:has_start_time <start_time_334> .
+
+<scan_335> a MS:1000441 ;
+    rdfs:label "Scan 335" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_335> ;
+    prop:has_ms_attributed specData:spectrum_334 ;
+    prop:has_start_time <start_time_335> .
+
+<scan_336> a MS:1000441 ;
+    rdfs:label "Scan 336" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_336> ;
+    prop:has_ms_attributed specData:spectrum_335 ;
+    prop:has_start_time <start_time_336> .
+
+<scan_337> a MS:1000441 ;
+    rdfs:label "Scan 337" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_337> ;
+    prop:has_ms_attributed specData:spectrum_336 ;
+    prop:has_start_time <start_time_337> .
+
+<scan_338> a MS:1000441 ;
+    rdfs:label "Scan 338" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_338> ;
+    prop:has_ms_attributed specData:spectrum_337 ;
+    prop:has_start_time <start_time_338> .
+
+<scan_339> a MS:1000441 ;
+    rdfs:label "Scan 339" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_339> ;
+    prop:has_ms_attributed specData:spectrum_338 ;
+    prop:has_start_time <start_time_339> .
+
+<scan_34> a MS:1000441 ;
+    rdfs:label "Scan 34" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_34> ;
+    prop:has_ms_attributed specData:spectrum_33 ;
+    prop:has_start_time <start_time_34> .
+
+<scan_340> a MS:1000441 ;
+    rdfs:label "Scan 340" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_340> ;
+    prop:has_ms_attributed specData:spectrum_339 ;
+    prop:has_start_time <start_time_340> .
+
+<scan_341> a MS:1000441 ;
+    rdfs:label "Scan 341" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_341> ;
+    prop:has_ms_attributed specData:spectrum_340 ;
+    prop:has_start_time <start_time_341> .
+
+<scan_342> a MS:1000441 ;
+    rdfs:label "Scan 342" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_342> ;
+    prop:has_ms_attributed specData:spectrum_341 ;
+    prop:has_start_time <start_time_342> .
+
+<scan_343> a MS:1000441 ;
+    rdfs:label "Scan 343" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_343> ;
+    prop:has_ms_attributed specData:spectrum_342 ;
+    prop:has_start_time <start_time_343> .
+
+<scan_344> a MS:1000441 ;
+    rdfs:label "Scan 344" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_344> ;
+    prop:has_ms_attributed specData:spectrum_343 ;
+    prop:has_start_time <start_time_344> .
+
+<scan_345> a MS:1000441 ;
+    rdfs:label "Scan 345" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_345> ;
+    prop:has_ms_attributed specData:spectrum_344 ;
+    prop:has_start_time <start_time_345> .
+
+<scan_346> a MS:1000441 ;
+    rdfs:label "Scan 346" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_346> ;
+    prop:has_ms_attributed specData:spectrum_345 ;
+    prop:has_start_time <start_time_346> .
+
+<scan_347> a MS:1000441 ;
+    rdfs:label "Scan 347" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_347> ;
+    prop:has_ms_attributed specData:spectrum_346 ;
+    prop:has_start_time <start_time_347> .
+
+<scan_348> a MS:1000441 ;
+    rdfs:label "Scan 348" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_348> ;
+    prop:has_ms_attributed specData:spectrum_347 ;
+    prop:has_start_time <start_time_348> .
+
+<scan_349> a MS:1000441 ;
+    rdfs:label "Scan 349" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_349> ;
+    prop:has_ms_attributed specData:spectrum_348 ;
+    prop:has_start_time <start_time_349> .
+
+<scan_35> a MS:1000441 ;
+    rdfs:label "Scan 35" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_35> ;
+    prop:has_ms_attributed specData:spectrum_34 ;
+    prop:has_start_time <start_time_35> .
+
+<scan_350> a MS:1000441 ;
+    rdfs:label "Scan 350" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_350> ;
+    prop:has_ms_attributed specData:spectrum_349 ;
+    prop:has_start_time <start_time_350> .
+
+<scan_351> a MS:1000441 ;
+    rdfs:label "Scan 351" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_351> ;
+    prop:has_ms_attributed specData:spectrum_350 ;
+    prop:has_start_time <start_time_351> .
+
+<scan_352> a MS:1000441 ;
+    rdfs:label "Scan 352" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_352> ;
+    prop:has_ms_attributed specData:spectrum_351 ;
+    prop:has_start_time <start_time_352> .
+
+<scan_353> a MS:1000441 ;
+    rdfs:label "Scan 353" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_353> ;
+    prop:has_ms_attributed specData:spectrum_352 ;
+    prop:has_start_time <start_time_353> .
+
+<scan_354> a MS:1000441 ;
+    rdfs:label "Scan 354" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_354> ;
+    prop:has_ms_attributed specData:spectrum_353 ;
+    prop:has_start_time <start_time_354> .
+
+<scan_355> a MS:1000441 ;
+    rdfs:label "Scan 355" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_355> ;
+    prop:has_ms_attributed specData:spectrum_354 ;
+    prop:has_start_time <start_time_355> .
+
+<scan_356> a MS:1000441 ;
+    rdfs:label "Scan 356" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_356> ;
+    prop:has_ms_attributed specData:spectrum_355 ;
+    prop:has_start_time <start_time_356> .
+
+<scan_357> a MS:1000441 ;
+    rdfs:label "Scan 357" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_357> ;
+    prop:has_ms_attributed specData:spectrum_356 ;
+    prop:has_start_time <start_time_357> .
+
+<scan_358> a MS:1000441 ;
+    rdfs:label "Scan 358" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_358> ;
+    prop:has_ms_attributed specData:spectrum_357 ;
+    prop:has_start_time <start_time_358> .
+
+<scan_359> a MS:1000441 ;
+    rdfs:label "Scan 359" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_359> ;
+    prop:has_ms_attributed specData:spectrum_358 ;
+    prop:has_start_time <start_time_359> .
+
+<scan_36> a MS:1000441 ;
+    rdfs:label "Scan 36" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_36> ;
+    prop:has_ms_attributed specData:spectrum_35 ;
+    prop:has_start_time <start_time_36> .
+
+<scan_360> a MS:1000441 ;
+    rdfs:label "Scan 360" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_360> ;
+    prop:has_ms_attributed specData:spectrum_359 ;
+    prop:has_start_time <start_time_360> .
+
+<scan_361> a MS:1000441 ;
+    rdfs:label "Scan 361" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_361> ;
+    prop:has_ms_attributed specData:spectrum_360 ;
+    prop:has_start_time <start_time_361> .
+
+<scan_362> a MS:1000441 ;
+    rdfs:label "Scan 362" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_362> ;
+    prop:has_ms_attributed specData:spectrum_361 ;
+    prop:has_start_time <start_time_362> .
+
+<scan_363> a MS:1000441 ;
+    rdfs:label "Scan 363" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_363> ;
+    prop:has_ms_attributed specData:spectrum_362 ;
+    prop:has_start_time <start_time_363> .
+
+<scan_364> a MS:1000441 ;
+    rdfs:label "Scan 364" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_364> ;
+    prop:has_ms_attributed specData:spectrum_363 ;
+    prop:has_start_time <start_time_364> .
+
+<scan_365> a MS:1000441 ;
+    rdfs:label "Scan 365" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_365> ;
+    prop:has_ms_attributed specData:spectrum_364 ;
+    prop:has_start_time <start_time_365> .
+
+<scan_366> a MS:1000441 ;
+    rdfs:label "Scan 366" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_366> ;
+    prop:has_ms_attributed specData:spectrum_365 ;
+    prop:has_start_time <start_time_366> .
+
+<scan_367> a MS:1000441 ;
+    rdfs:label "Scan 367" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_367> ;
+    prop:has_ms_attributed specData:spectrum_366 ;
+    prop:has_start_time <start_time_367> .
+
+<scan_368> a MS:1000441 ;
+    rdfs:label "Scan 368" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_368> ;
+    prop:has_ms_attributed specData:spectrum_367 ;
+    prop:has_start_time <start_time_368> .
+
+<scan_369> a MS:1000441 ;
+    rdfs:label "Scan 369" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_369> ;
+    prop:has_ms_attributed specData:spectrum_368 ;
+    prop:has_start_time <start_time_369> .
+
+<scan_37> a MS:1000441 ;
+    rdfs:label "Scan 37" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_37> ;
+    prop:has_ms_attributed specData:spectrum_36 ;
+    prop:has_start_time <start_time_37> .
+
+<scan_370> a MS:1000441 ;
+    rdfs:label "Scan 370" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_370> ;
+    prop:has_ms_attributed specData:spectrum_369 ;
+    prop:has_start_time <start_time_370> .
+
+<scan_371> a MS:1000441 ;
+    rdfs:label "Scan 371" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_371> ;
+    prop:has_ms_attributed specData:spectrum_370 ;
+    prop:has_start_time <start_time_371> .
+
+<scan_372> a MS:1000441 ;
+    rdfs:label "Scan 372" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_372> ;
+    prop:has_ms_attributed specData:spectrum_371 ;
+    prop:has_start_time <start_time_372> .
+
+<scan_373> a MS:1000441 ;
+    rdfs:label "Scan 373" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_373> ;
+    prop:has_ms_attributed specData:spectrum_372 ;
+    prop:has_start_time <start_time_373> .
+
+<scan_374> a MS:1000441 ;
+    rdfs:label "Scan 374" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_374> ;
+    prop:has_ms_attributed specData:spectrum_373 ;
+    prop:has_start_time <start_time_374> .
+
+<scan_375> a MS:1000441 ;
+    rdfs:label "Scan 375" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_375> ;
+    prop:has_ms_attributed specData:spectrum_374 ;
+    prop:has_start_time <start_time_375> .
+
+<scan_376> a MS:1000441 ;
+    rdfs:label "Scan 376" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_376> ;
+    prop:has_ms_attributed specData:spectrum_375 ;
+    prop:has_start_time <start_time_376> .
+
+<scan_377> a MS:1000441 ;
+    rdfs:label "Scan 377" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_377> ;
+    prop:has_ms_attributed specData:spectrum_376 ;
+    prop:has_start_time <start_time_377> .
+
+<scan_378> a MS:1000441 ;
+    rdfs:label "Scan 378" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_378> ;
+    prop:has_ms_attributed specData:spectrum_377 ;
+    prop:has_start_time <start_time_378> .
+
+<scan_379> a MS:1000441 ;
+    rdfs:label "Scan 379" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_379> ;
+    prop:has_ms_attributed specData:spectrum_378 ;
+    prop:has_start_time <start_time_379> .
+
+<scan_38> a MS:1000441 ;
+    rdfs:label "Scan 38" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_38> ;
+    prop:has_ms_attributed specData:spectrum_37 ;
+    prop:has_start_time <start_time_38> .
+
+<scan_380> a MS:1000441 ;
+    rdfs:label "Scan 380" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_380> ;
+    prop:has_ms_attributed specData:spectrum_379 ;
+    prop:has_start_time <start_time_380> .
+
+<scan_381> a MS:1000441 ;
+    rdfs:label "Scan 381" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_381> ;
+    prop:has_ms_attributed specData:spectrum_380 ;
+    prop:has_start_time <start_time_381> .
+
+<scan_382> a MS:1000441 ;
+    rdfs:label "Scan 382" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_382> ;
+    prop:has_ms_attributed specData:spectrum_381 ;
+    prop:has_start_time <start_time_382> .
+
+<scan_383> a MS:1000441 ;
+    rdfs:label "Scan 383" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_383> ;
+    prop:has_ms_attributed specData:spectrum_382 ;
+    prop:has_start_time <start_time_383> .
+
+<scan_384> a MS:1000441 ;
+    rdfs:label "Scan 384" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_384> ;
+    prop:has_ms_attributed specData:spectrum_383 ;
+    prop:has_start_time <start_time_384> .
+
+<scan_385> a MS:1000441 ;
+    rdfs:label "Scan 385" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_385> ;
+    prop:has_ms_attributed specData:spectrum_384 ;
+    prop:has_start_time <start_time_385> .
+
+<scan_386> a MS:1000441 ;
+    rdfs:label "Scan 386" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_386> ;
+    prop:has_ms_attributed specData:spectrum_385 ;
+    prop:has_start_time <start_time_386> .
+
+<scan_387> a MS:1000441 ;
+    rdfs:label "Scan 387" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_387> ;
+    prop:has_ms_attributed specData:spectrum_386 ;
+    prop:has_start_time <start_time_387> .
+
+<scan_388> a MS:1000441 ;
+    rdfs:label "Scan 388" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_388> ;
+    prop:has_ms_attributed specData:spectrum_387 ;
+    prop:has_start_time <start_time_388> .
+
+<scan_389> a MS:1000441 ;
+    rdfs:label "Scan 389" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_389> ;
+    prop:has_ms_attributed specData:spectrum_388 ;
+    prop:has_start_time <start_time_389> .
+
+<scan_39> a MS:1000441 ;
+    rdfs:label "Scan 39" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_39> ;
+    prop:has_ms_attributed specData:spectrum_38 ;
+    prop:has_start_time <start_time_39> .
+
+<scan_390> a MS:1000441 ;
+    rdfs:label "Scan 390" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_390> ;
+    prop:has_ms_attributed specData:spectrum_389 ;
+    prop:has_start_time <start_time_390> .
+
+<scan_391> a MS:1000441 ;
+    rdfs:label "Scan 391" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_391> ;
+    prop:has_ms_attributed specData:spectrum_390 ;
+    prop:has_start_time <start_time_391> .
+
+<scan_392> a MS:1000441 ;
+    rdfs:label "Scan 392" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_392> ;
+    prop:has_ms_attributed specData:spectrum_391 ;
+    prop:has_start_time <start_time_392> .
+
+<scan_393> a MS:1000441 ;
+    rdfs:label "Scan 393" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_393> ;
+    prop:has_ms_attributed specData:spectrum_392 ;
+    prop:has_start_time <start_time_393> .
+
+<scan_394> a MS:1000441 ;
+    rdfs:label "Scan 394" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_394> ;
+    prop:has_ms_attributed specData:spectrum_393 ;
+    prop:has_start_time <start_time_394> .
+
+<scan_395> a MS:1000441 ;
+    rdfs:label "Scan 395" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_395> ;
+    prop:has_ms_attributed specData:spectrum_394 ;
+    prop:has_start_time <start_time_395> .
+
+<scan_396> a MS:1000441 ;
+    rdfs:label "Scan 396" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_396> ;
+    prop:has_ms_attributed specData:spectrum_395 ;
+    prop:has_start_time <start_time_396> .
+
+<scan_397> a MS:1000441 ;
+    rdfs:label "Scan 397" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_397> ;
+    prop:has_ms_attributed specData:spectrum_396 ;
+    prop:has_start_time <start_time_397> .
+
+<scan_398> a MS:1000441 ;
+    rdfs:label "Scan 398" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_398> ;
+    prop:has_ms_attributed specData:spectrum_397 ;
+    prop:has_start_time <start_time_398> .
+
+<scan_399> a MS:1000441 ;
+    rdfs:label "Scan 399" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_399> ;
+    prop:has_ms_attributed specData:spectrum_398 ;
+    prop:has_start_time <start_time_399> .
+
+<scan_4> a MS:1000441 ;
+    rdfs:label "Scan 4" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_4> ;
+    prop:has_ms_attributed specData:spectrum_3 ;
+    prop:has_start_time <start_time_4> .
+
+<scan_40> a MS:1000441 ;
+    rdfs:label "Scan 40" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_40> ;
+    prop:has_ms_attributed specData:spectrum_39 ;
+    prop:has_start_time <start_time_40> .
+
+<scan_400> a MS:1000441 ;
+    rdfs:label "Scan 400" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_400> ;
+    prop:has_ms_attributed specData:spectrum_399 ;
+    prop:has_start_time <start_time_400> .
+
+<scan_401> a MS:1000441 ;
+    rdfs:label "Scan 401" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_401> ;
+    prop:has_ms_attributed specData:spectrum_400 ;
+    prop:has_start_time <start_time_401> .
+
+<scan_402> a MS:1000441 ;
+    rdfs:label "Scan 402" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_402> ;
+    prop:has_ms_attributed specData:spectrum_401 ;
+    prop:has_start_time <start_time_402> .
+
+<scan_403> a MS:1000441 ;
+    rdfs:label "Scan 403" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_403> ;
+    prop:has_ms_attributed specData:spectrum_402 ;
+    prop:has_start_time <start_time_403> .
+
+<scan_404> a MS:1000441 ;
+    rdfs:label "Scan 404" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_404> ;
+    prop:has_ms_attributed specData:spectrum_403 ;
+    prop:has_start_time <start_time_404> .
+
+<scan_405> a MS:1000441 ;
+    rdfs:label "Scan 405" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_405> ;
+    prop:has_ms_attributed specData:spectrum_404 ;
+    prop:has_start_time <start_time_405> .
+
+<scan_406> a MS:1000441 ;
+    rdfs:label "Scan 406" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_406> ;
+    prop:has_ms_attributed specData:spectrum_405 ;
+    prop:has_start_time <start_time_406> .
+
+<scan_407> a MS:1000441 ;
+    rdfs:label "Scan 407" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_407> ;
+    prop:has_ms_attributed specData:spectrum_406 ;
+    prop:has_start_time <start_time_407> .
+
+<scan_408> a MS:1000441 ;
+    rdfs:label "Scan 408" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_408> ;
+    prop:has_ms_attributed specData:spectrum_407 ;
+    prop:has_start_time <start_time_408> .
+
+<scan_409> a MS:1000441 ;
+    rdfs:label "Scan 409" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_409> ;
+    prop:has_ms_attributed specData:spectrum_408 ;
+    prop:has_start_time <start_time_409> .
+
+<scan_41> a MS:1000441 ;
+    rdfs:label "Scan 41" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_41> ;
+    prop:has_ms_attributed specData:spectrum_40 ;
+    prop:has_start_time <start_time_41> .
+
+<scan_410> a MS:1000441 ;
+    rdfs:label "Scan 410" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_410> ;
+    prop:has_ms_attributed specData:spectrum_409 ;
+    prop:has_start_time <start_time_410> .
+
+<scan_411> a MS:1000441 ;
+    rdfs:label "Scan 411" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_411> ;
+    prop:has_ms_attributed specData:spectrum_410 ;
+    prop:has_start_time <start_time_411> .
+
+<scan_412> a MS:1000441 ;
+    rdfs:label "Scan 412" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_412> ;
+    prop:has_ms_attributed specData:spectrum_411 ;
+    prop:has_start_time <start_time_412> .
+
+<scan_413> a MS:1000441 ;
+    rdfs:label "Scan 413" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_413> ;
+    prop:has_ms_attributed specData:spectrum_412 ;
+    prop:has_start_time <start_time_413> .
+
+<scan_414> a MS:1000441 ;
+    rdfs:label "Scan 414" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_414> ;
+    prop:has_ms_attributed specData:spectrum_413 ;
+    prop:has_start_time <start_time_414> .
+
+<scan_415> a MS:1000441 ;
+    rdfs:label "Scan 415" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_415> ;
+    prop:has_ms_attributed specData:spectrum_414 ;
+    prop:has_start_time <start_time_415> .
+
+<scan_416> a MS:1000441 ;
+    rdfs:label "Scan 416" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_416> ;
+    prop:has_ms_attributed specData:spectrum_415 ;
+    prop:has_start_time <start_time_416> .
+
+<scan_417> a MS:1000441 ;
+    rdfs:label "Scan 417" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_417> ;
+    prop:has_ms_attributed specData:spectrum_416 ;
+    prop:has_start_time <start_time_417> .
+
+<scan_418> a MS:1000441 ;
+    rdfs:label "Scan 418" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_418> ;
+    prop:has_ms_attributed specData:spectrum_417 ;
+    prop:has_start_time <start_time_418> .
+
+<scan_419> a MS:1000441 ;
+    rdfs:label "Scan 419" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_419> ;
+    prop:has_ms_attributed specData:spectrum_418 ;
+    prop:has_start_time <start_time_419> .
+
+<scan_42> a MS:1000441 ;
+    rdfs:label "Scan 42" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_42> ;
+    prop:has_ms_attributed specData:spectrum_41 ;
+    prop:has_start_time <start_time_42> .
+
+<scan_420> a MS:1000441 ;
+    rdfs:label "Scan 420" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_420> ;
+    prop:has_ms_attributed specData:spectrum_419 ;
+    prop:has_start_time <start_time_420> .
+
+<scan_421> a MS:1000441 ;
+    rdfs:label "Scan 421" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_421> ;
+    prop:has_ms_attributed specData:spectrum_420 ;
+    prop:has_start_time <start_time_421> .
+
+<scan_422> a MS:1000441 ;
+    rdfs:label "Scan 422" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_422> ;
+    prop:has_ms_attributed specData:spectrum_421 ;
+    prop:has_start_time <start_time_422> .
+
+<scan_423> a MS:1000441 ;
+    rdfs:label "Scan 423" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_423> ;
+    prop:has_ms_attributed specData:spectrum_422 ;
+    prop:has_start_time <start_time_423> .
+
+<scan_424> a MS:1000441 ;
+    rdfs:label "Scan 424" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_424> ;
+    prop:has_ms_attributed specData:spectrum_423 ;
+    prop:has_start_time <start_time_424> .
+
+<scan_425> a MS:1000441 ;
+    rdfs:label "Scan 425" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_425> ;
+    prop:has_ms_attributed specData:spectrum_424 ;
+    prop:has_start_time <start_time_425> .
+
+<scan_426> a MS:1000441 ;
+    rdfs:label "Scan 426" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_426> ;
+    prop:has_ms_attributed specData:spectrum_425 ;
+    prop:has_start_time <start_time_426> .
+
+<scan_427> a MS:1000441 ;
+    rdfs:label "Scan 427" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_427> ;
+    prop:has_ms_attributed specData:spectrum_426 ;
+    prop:has_start_time <start_time_427> .
+
+<scan_428> a MS:1000441 ;
+    rdfs:label "Scan 428" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_428> ;
+    prop:has_ms_attributed specData:spectrum_427 ;
+    prop:has_start_time <start_time_428> .
+
+<scan_429> a MS:1000441 ;
+    rdfs:label "Scan 429" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_429> ;
+    prop:has_ms_attributed specData:spectrum_428 ;
+    prop:has_start_time <start_time_429> .
+
+<scan_43> a MS:1000441 ;
+    rdfs:label "Scan 43" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_43> ;
+    prop:has_ms_attributed specData:spectrum_42 ;
+    prop:has_start_time <start_time_43> .
+
+<scan_430> a MS:1000441 ;
+    rdfs:label "Scan 430" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_430> ;
+    prop:has_ms_attributed specData:spectrum_429 ;
+    prop:has_start_time <start_time_430> .
+
+<scan_431> a MS:1000441 ;
+    rdfs:label "Scan 431" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_431> ;
+    prop:has_ms_attributed specData:spectrum_430 ;
+    prop:has_start_time <start_time_431> .
+
+<scan_432> a MS:1000441 ;
+    rdfs:label "Scan 432" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_432> ;
+    prop:has_ms_attributed specData:spectrum_431 ;
+    prop:has_start_time <start_time_432> .
+
+<scan_433> a MS:1000441 ;
+    rdfs:label "Scan 433" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_433> ;
+    prop:has_ms_attributed specData:spectrum_432 ;
+    prop:has_start_time <start_time_433> .
+
+<scan_434> a MS:1000441 ;
+    rdfs:label "Scan 434" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_434> ;
+    prop:has_ms_attributed specData:spectrum_433 ;
+    prop:has_start_time <start_time_434> .
+
+<scan_435> a MS:1000441 ;
+    rdfs:label "Scan 435" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_435> ;
+    prop:has_ms_attributed specData:spectrum_434 ;
+    prop:has_start_time <start_time_435> .
+
+<scan_436> a MS:1000441 ;
+    rdfs:label "Scan 436" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_436> ;
+    prop:has_ms_attributed specData:spectrum_435 ;
+    prop:has_start_time <start_time_436> .
+
+<scan_437> a MS:1000441 ;
+    rdfs:label "Scan 437" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_437> ;
+    prop:has_ms_attributed specData:spectrum_436 ;
+    prop:has_start_time <start_time_437> .
+
+<scan_438> a MS:1000441 ;
+    rdfs:label "Scan 438" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_438> ;
+    prop:has_ms_attributed specData:spectrum_437 ;
+    prop:has_start_time <start_time_438> .
+
+<scan_439> a MS:1000441 ;
+    rdfs:label "Scan 439" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_439> ;
+    prop:has_ms_attributed specData:spectrum_438 ;
+    prop:has_start_time <start_time_439> .
+
+<scan_44> a MS:1000441 ;
+    rdfs:label "Scan 44" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_44> ;
+    prop:has_ms_attributed specData:spectrum_43 ;
+    prop:has_start_time <start_time_44> .
+
+<scan_440> a MS:1000441 ;
+    rdfs:label "Scan 440" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_440> ;
+    prop:has_ms_attributed specData:spectrum_439 ;
+    prop:has_start_time <start_time_440> .
+
+<scan_441> a MS:1000441 ;
+    rdfs:label "Scan 441" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_441> ;
+    prop:has_ms_attributed specData:spectrum_440 ;
+    prop:has_start_time <start_time_441> .
+
+<scan_442> a MS:1000441 ;
+    rdfs:label "Scan 442" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_442> ;
+    prop:has_ms_attributed specData:spectrum_441 ;
+    prop:has_start_time <start_time_442> .
+
+<scan_443> a MS:1000441 ;
+    rdfs:label "Scan 443" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_443> ;
+    prop:has_ms_attributed specData:spectrum_442 ;
+    prop:has_start_time <start_time_443> .
+
+<scan_444> a MS:1000441 ;
+    rdfs:label "Scan 444" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_444> ;
+    prop:has_ms_attributed specData:spectrum_443 ;
+    prop:has_start_time <start_time_444> .
+
+<scan_445> a MS:1000441 ;
+    rdfs:label "Scan 445" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_445> ;
+    prop:has_ms_attributed specData:spectrum_444 ;
+    prop:has_start_time <start_time_445> .
+
+<scan_446> a MS:1000441 ;
+    rdfs:label "Scan 446" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_446> ;
+    prop:has_ms_attributed specData:spectrum_445 ;
+    prop:has_start_time <start_time_446> .
+
+<scan_45> a MS:1000441 ;
+    rdfs:label "Scan 45" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_45> ;
+    prop:has_ms_attributed specData:spectrum_44 ;
+    prop:has_start_time <start_time_45> .
+
+<scan_46> a MS:1000441 ;
+    rdfs:label "Scan 46" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_46> ;
+    prop:has_ms_attributed specData:spectrum_45 ;
+    prop:has_start_time <start_time_46> .
+
+<scan_47> a MS:1000441 ;
+    rdfs:label "Scan 47" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_47> ;
+    prop:has_ms_attributed specData:spectrum_46 ;
+    prop:has_start_time <start_time_47> .
+
+<scan_48> a MS:1000441 ;
+    rdfs:label "Scan 48" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_48> ;
+    prop:has_ms_attributed specData:spectrum_47 ;
+    prop:has_start_time <start_time_48> .
+
+<scan_49> a MS:1000441 ;
+    rdfs:label "Scan 49" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_49> ;
+    prop:has_ms_attributed specData:spectrum_48 ;
+    prop:has_start_time <start_time_49> .
+
+<scan_5> a MS:1000441 ;
+    rdfs:label "Scan 5" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_5> ;
+    prop:has_ms_attributed specData:spectrum_4 ;
+    prop:has_start_time <start_time_5> .
+
+<scan_50> a MS:1000441 ;
+    rdfs:label "Scan 50" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_50> ;
+    prop:has_ms_attributed specData:spectrum_49 ;
+    prop:has_start_time <start_time_50> .
+
+<scan_51> a MS:1000441 ;
+    rdfs:label "Scan 51" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_51> ;
+    prop:has_ms_attributed specData:spectrum_50 ;
+    prop:has_start_time <start_time_51> .
+
+<scan_52> a MS:1000441 ;
+    rdfs:label "Scan 52" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_52> ;
+    prop:has_ms_attributed specData:spectrum_51 ;
+    prop:has_start_time <start_time_52> .
+
+<scan_53> a MS:1000441 ;
+    rdfs:label "Scan 53" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_53> ;
+    prop:has_ms_attributed specData:spectrum_52 ;
+    prop:has_start_time <start_time_53> .
+
+<scan_54> a MS:1000441 ;
+    rdfs:label "Scan 54" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_54> ;
+    prop:has_ms_attributed specData:spectrum_53 ;
+    prop:has_start_time <start_time_54> .
+
+<scan_55> a MS:1000441 ;
+    rdfs:label "Scan 55" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_55> ;
+    prop:has_ms_attributed specData:spectrum_54 ;
+    prop:has_start_time <start_time_55> .
+
+<scan_56> a MS:1000441 ;
+    rdfs:label "Scan 56" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_56> ;
+    prop:has_ms_attributed specData:spectrum_55 ;
+    prop:has_start_time <start_time_56> .
+
+<scan_57> a MS:1000441 ;
+    rdfs:label "Scan 57" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_57> ;
+    prop:has_ms_attributed specData:spectrum_56 ;
+    prop:has_start_time <start_time_57> .
+
+<scan_58> a MS:1000441 ;
+    rdfs:label "Scan 58" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_58> ;
+    prop:has_ms_attributed specData:spectrum_57 ;
+    prop:has_start_time <start_time_58> .
+
+<scan_59> a MS:1000441 ;
+    rdfs:label "Scan 59" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_59> ;
+    prop:has_ms_attributed specData:spectrum_58 ;
+    prop:has_start_time <start_time_59> .
+
+<scan_6> a MS:1000441 ;
+    rdfs:label "Scan 6" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_6> ;
+    prop:has_ms_attributed specData:spectrum_5 ;
+    prop:has_start_time <start_time_6> .
+
+<scan_60> a MS:1000441 ;
+    rdfs:label "Scan 60" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_60> ;
+    prop:has_ms_attributed specData:spectrum_59 ;
+    prop:has_start_time <start_time_60> .
+
+<scan_61> a MS:1000441 ;
+    rdfs:label "Scan 61" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_61> ;
+    prop:has_ms_attributed specData:spectrum_60 ;
+    prop:has_start_time <start_time_61> .
+
+<scan_62> a MS:1000441 ;
+    rdfs:label "Scan 62" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_62> ;
+    prop:has_ms_attributed specData:spectrum_61 ;
+    prop:has_start_time <start_time_62> .
+
+<scan_63> a MS:1000441 ;
+    rdfs:label "Scan 63" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_63> ;
+    prop:has_ms_attributed specData:spectrum_62 ;
+    prop:has_start_time <start_time_63> .
+
+<scan_64> a MS:1000441 ;
+    rdfs:label "Scan 64" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_64> ;
+    prop:has_ms_attributed specData:spectrum_63 ;
+    prop:has_start_time <start_time_64> .
+
+<scan_65> a MS:1000441 ;
+    rdfs:label "Scan 65" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_65> ;
+    prop:has_ms_attributed specData:spectrum_64 ;
+    prop:has_start_time <start_time_65> .
+
+<scan_66> a MS:1000441 ;
+    rdfs:label "Scan 66" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_66> ;
+    prop:has_ms_attributed specData:spectrum_65 ;
+    prop:has_start_time <start_time_66> .
+
+<scan_67> a MS:1000441 ;
+    rdfs:label "Scan 67" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_67> ;
+    prop:has_ms_attributed specData:spectrum_66 ;
+    prop:has_start_time <start_time_67> .
+
+<scan_68> a MS:1000441 ;
+    rdfs:label "Scan 68" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_68> ;
+    prop:has_ms_attributed specData:spectrum_67 ;
+    prop:has_start_time <start_time_68> .
+
+<scan_69> a MS:1000441 ;
+    rdfs:label "Scan 69" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_69> ;
+    prop:has_ms_attributed specData:spectrum_68 ;
+    prop:has_start_time <start_time_69> .
+
+<scan_7> a MS:1000441 ;
+    rdfs:label "Scan 7" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_7> ;
+    prop:has_ms_attributed specData:spectrum_6 ;
+    prop:has_start_time <start_time_7> .
+
+<scan_70> a MS:1000441 ;
+    rdfs:label "Scan 70" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_70> ;
+    prop:has_ms_attributed specData:spectrum_69 ;
+    prop:has_start_time <start_time_70> .
+
+<scan_71> a MS:1000441 ;
+    rdfs:label "Scan 71" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_71> ;
+    prop:has_ms_attributed specData:spectrum_70 ;
+    prop:has_start_time <start_time_71> .
+
+<scan_72> a MS:1000441 ;
+    rdfs:label "Scan 72" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_72> ;
+    prop:has_ms_attributed specData:spectrum_71 ;
+    prop:has_start_time <start_time_72> .
+
+<scan_73> a MS:1000441 ;
+    rdfs:label "Scan 73" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_73> ;
+    prop:has_ms_attributed specData:spectrum_72 ;
+    prop:has_start_time <start_time_73> .
+
+<scan_74> a MS:1000441 ;
+    rdfs:label "Scan 74" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_74> ;
+    prop:has_ms_attributed specData:spectrum_73 ;
+    prop:has_start_time <start_time_74> .
+
+<scan_75> a MS:1000441 ;
+    rdfs:label "Scan 75" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_75> ;
+    prop:has_ms_attributed specData:spectrum_74 ;
+    prop:has_start_time <start_time_75> .
+
+<scan_76> a MS:1000441 ;
+    rdfs:label "Scan 76" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_76> ;
+    prop:has_ms_attributed specData:spectrum_75 ;
+    prop:has_start_time <start_time_76> .
+
+<scan_77> a MS:1000441 ;
+    rdfs:label "Scan 77" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_77> ;
+    prop:has_ms_attributed specData:spectrum_76 ;
+    prop:has_start_time <start_time_77> .
+
+<scan_78> a MS:1000441 ;
+    rdfs:label "Scan 78" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_78> ;
+    prop:has_ms_attributed specData:spectrum_77 ;
+    prop:has_start_time <start_time_78> .
+
+<scan_79> a MS:1000441 ;
+    rdfs:label "Scan 79" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_79> ;
+    prop:has_ms_attributed specData:spectrum_78 ;
+    prop:has_start_time <start_time_79> .
+
+<scan_8> a MS:1000441 ;
+    rdfs:label "Scan 8" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_8> ;
+    prop:has_ms_attributed specData:spectrum_7 ;
+    prop:has_start_time <start_time_8> .
+
+<scan_80> a MS:1000441 ;
+    rdfs:label "Scan 80" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_80> ;
+    prop:has_ms_attributed specData:spectrum_79 ;
+    prop:has_start_time <start_time_80> .
+
+<scan_81> a MS:1000441 ;
+    rdfs:label "Scan 81" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_81> ;
+    prop:has_ms_attributed specData:spectrum_80 ;
+    prop:has_start_time <start_time_81> .
+
+<scan_82> a MS:1000441 ;
+    rdfs:label "Scan 82" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_82> ;
+    prop:has_ms_attributed specData:spectrum_81 ;
+    prop:has_start_time <start_time_82> .
+
+<scan_83> a MS:1000441 ;
+    rdfs:label "Scan 83" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_83> ;
+    prop:has_ms_attributed specData:spectrum_82 ;
+    prop:has_start_time <start_time_83> .
+
+<scan_84> a MS:1000441 ;
+    rdfs:label "Scan 84" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_84> ;
+    prop:has_ms_attributed specData:spectrum_83 ;
+    prop:has_start_time <start_time_84> .
+
+<scan_85> a MS:1000441 ;
+    rdfs:label "Scan 85" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_85> ;
+    prop:has_ms_attributed specData:spectrum_84 ;
+    prop:has_start_time <start_time_85> .
+
+<scan_86> a MS:1000441 ;
+    rdfs:label "Scan 86" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_86> ;
+    prop:has_ms_attributed specData:spectrum_85 ;
+    prop:has_start_time <start_time_86> .
+
+<scan_87> a MS:1000441 ;
+    rdfs:label "Scan 87" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_87> ;
+    prop:has_ms_attributed specData:spectrum_86 ;
+    prop:has_start_time <start_time_87> .
+
+<scan_88> a MS:1000441 ;
+    rdfs:label "Scan 88" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_88> ;
+    prop:has_ms_attributed specData:spectrum_87 ;
+    prop:has_start_time <start_time_88> .
+
+<scan_89> a MS:1000441 ;
+    rdfs:label "Scan 89" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_89> ;
+    prop:has_ms_attributed specData:spectrum_88 ;
+    prop:has_start_time <start_time_89> .
+
+<scan_9> a MS:1000441 ;
+    rdfs:label "Scan 9" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_9> ;
+    prop:has_ms_attributed specData:spectrum_8 ;
+    prop:has_start_time <start_time_9> .
+
+<scan_90> a MS:1000441 ;
+    rdfs:label "Scan 90" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_90> ;
+    prop:has_ms_attributed specData:spectrum_89 ;
+    prop:has_start_time <start_time_90> .
+
+<scan_91> a MS:1000441 ;
+    rdfs:label "Scan 91" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_91> ;
+    prop:has_ms_attributed specData:spectrum_90 ;
+    prop:has_start_time <start_time_91> .
+
+<scan_92> a MS:1000441 ;
+    rdfs:label "Scan 92" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_92> ;
+    prop:has_ms_attributed specData:spectrum_91 ;
+    prop:has_start_time <start_time_92> .
+
+<scan_93> a MS:1000441 ;
+    rdfs:label "Scan 93" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_93> ;
+    prop:has_ms_attributed specData:spectrum_92 ;
+    prop:has_start_time <start_time_93> .
+
+<scan_94> a MS:1000441 ;
+    rdfs:label "Scan 94" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_94> ;
+    prop:has_ms_attributed specData:spectrum_93 ;
+    prop:has_start_time <start_time_94> .
+
+<scan_95> a MS:1000441 ;
+    rdfs:label "Scan 95" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_95> ;
+    prop:has_ms_attributed specData:spectrum_94 ;
+    prop:has_start_time <start_time_95> .
+
+<scan_96> a MS:1000441 ;
+    rdfs:label "Scan 96" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_96> ;
+    prop:has_ms_attributed specData:spectrum_95 ;
+    prop:has_start_time <start_time_96> .
+
+<scan_97> a MS:1000441 ;
+    rdfs:label "Scan 97" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_97> ;
+    prop:has_ms_attributed specData:spectrum_96 ;
+    prop:has_start_time <start_time_97> .
+
+<scan_98> a MS:1000441 ;
+    rdfs:label "Scan 98" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_98> ;
+    prop:has_ms_attributed specData:spectrum_97 ;
+    prop:has_start_time <start_time_98> .
+
+<scan_99> a MS:1000441 ;
+    rdfs:label "Scan 99" ;
+    prop:has_combination MS:1000795 ;
+    prop:has_filter <filter_string_99> ;
+    prop:has_ms_attributed specData:spectrum_98 ;
+    prop:has_start_time <start_time_99> .
+
+<filter_string_1> a MS:1000512 ;
+    rdfs:label "Scan filter string 1" .
+
+<filter_string_10> a MS:1000512 ;
+    rdfs:label "Scan filter string 10" .
+
+<filter_string_100> a MS:1000512 ;
+    rdfs:label "Scan filter string 100" .
+
+<filter_string_101> a MS:1000512 ;
+    rdfs:label "Scan filter string 101" .
+
+<filter_string_102> a MS:1000512 ;
+    rdfs:label "Scan filter string 102" .
+
+<filter_string_103> a MS:1000512 ;
+    rdfs:label "Scan filter string 103" .
+
+<filter_string_104> a MS:1000512 ;
+    rdfs:label "Scan filter string 104" .
+
+<filter_string_105> a MS:1000512 ;
+    rdfs:label "Scan filter string 105" .
+
+<filter_string_106> a MS:1000512 ;
+    rdfs:label "Scan filter string 106" .
+
+<filter_string_107> a MS:1000512 ;
+    rdfs:label "Scan filter string 107" .
+
+<filter_string_108> a MS:1000512 ;
+    rdfs:label "Scan filter string 108" .
+
+<filter_string_109> a MS:1000512 ;
+    rdfs:label "Scan filter string 109" .
+
+<filter_string_11> a MS:1000512 ;
+    rdfs:label "Scan filter string 11" .
+
+<filter_string_110> a MS:1000512 ;
+    rdfs:label "Scan filter string 110" .
+
+<filter_string_111> a MS:1000512 ;
+    rdfs:label "Scan filter string 111" .
+
+<filter_string_112> a MS:1000512 ;
+    rdfs:label "Scan filter string 112" .
+
+<filter_string_113> a MS:1000512 ;
+    rdfs:label "Scan filter string 113" .
+
+<filter_string_114> a MS:1000512 ;
+    rdfs:label "Scan filter string 114" .
+
+<filter_string_115> a MS:1000512 ;
+    rdfs:label "Scan filter string 115" .
+
+<filter_string_116> a MS:1000512 ;
+    rdfs:label "Scan filter string 116" .
+
+<filter_string_117> a MS:1000512 ;
+    rdfs:label "Scan filter string 117" .
+
+<filter_string_118> a MS:1000512 ;
+    rdfs:label "Scan filter string 118" .
+
+<filter_string_119> a MS:1000512 ;
+    rdfs:label "Scan filter string 119" .
+
+<filter_string_12> a MS:1000512 ;
+    rdfs:label "Scan filter string 12" .
+
+<filter_string_120> a MS:1000512 ;
+    rdfs:label "Scan filter string 120" .
+
+<filter_string_121> a MS:1000512 ;
+    rdfs:label "Scan filter string 121" .
+
+<filter_string_122> a MS:1000512 ;
+    rdfs:label "Scan filter string 122" .
+
+<filter_string_123> a MS:1000512 ;
+    rdfs:label "Scan filter string 123" .
+
+<filter_string_124> a MS:1000512 ;
+    rdfs:label "Scan filter string 124" .
+
+<filter_string_125> a MS:1000512 ;
+    rdfs:label "Scan filter string 125" .
+
+<filter_string_126> a MS:1000512 ;
+    rdfs:label "Scan filter string 126" .
+
+<filter_string_127> a MS:1000512 ;
+    rdfs:label "Scan filter string 127" .
+
+<filter_string_128> a MS:1000512 ;
+    rdfs:label "Scan filter string 128" .
+
+<filter_string_129> a MS:1000512 ;
+    rdfs:label "Scan filter string 129" .
+
+<filter_string_13> a MS:1000512 ;
+    rdfs:label "Scan filter string 13" .
+
+<filter_string_130> a MS:1000512 ;
+    rdfs:label "Scan filter string 130" .
+
+<filter_string_131> a MS:1000512 ;
+    rdfs:label "Scan filter string 131" .
+
+<filter_string_132> a MS:1000512 ;
+    rdfs:label "Scan filter string 132" .
+
+<filter_string_133> a MS:1000512 ;
+    rdfs:label "Scan filter string 133" .
+
+<filter_string_134> a MS:1000512 ;
+    rdfs:label "Scan filter string 134" .
+
+<filter_string_135> a MS:1000512 ;
+    rdfs:label "Scan filter string 135" .
+
+<filter_string_136> a MS:1000512 ;
+    rdfs:label "Scan filter string 136" .
+
+<filter_string_137> a MS:1000512 ;
+    rdfs:label "Scan filter string 137" .
+
+<filter_string_138> a MS:1000512 ;
+    rdfs:label "Scan filter string 138" .
+
+<filter_string_139> a MS:1000512 ;
+    rdfs:label "Scan filter string 139" .
+
+<filter_string_14> a MS:1000512 ;
+    rdfs:label "Scan filter string 14" .
+
+<filter_string_140> a MS:1000512 ;
+    rdfs:label "Scan filter string 140" .
+
+<filter_string_141> a MS:1000512 ;
+    rdfs:label "Scan filter string 141" .
+
+<filter_string_142> a MS:1000512 ;
+    rdfs:label "Scan filter string 142" .
+
+<filter_string_143> a MS:1000512 ;
+    rdfs:label "Scan filter string 143" .
+
+<filter_string_144> a MS:1000512 ;
+    rdfs:label "Scan filter string 144" .
+
+<filter_string_145> a MS:1000512 ;
+    rdfs:label "Scan filter string 145" .
+
+<filter_string_146> a MS:1000512 ;
+    rdfs:label "Scan filter string 146" .
+
+<filter_string_147> a MS:1000512 ;
+    rdfs:label "Scan filter string 147" .
+
+<filter_string_148> a MS:1000512 ;
+    rdfs:label "Scan filter string 148" .
+
+<filter_string_149> a MS:1000512 ;
+    rdfs:label "Scan filter string 149" .
+
+<filter_string_15> a MS:1000512 ;
+    rdfs:label "Scan filter string 15" .
+
+<filter_string_150> a MS:1000512 ;
+    rdfs:label "Scan filter string 150" .
+
+<filter_string_151> a MS:1000512 ;
+    rdfs:label "Scan filter string 151" .
+
+<filter_string_152> a MS:1000512 ;
+    rdfs:label "Scan filter string 152" .
+
+<filter_string_153> a MS:1000512 ;
+    rdfs:label "Scan filter string 153" .
+
+<filter_string_154> a MS:1000512 ;
+    rdfs:label "Scan filter string 154" .
+
+<filter_string_155> a MS:1000512 ;
+    rdfs:label "Scan filter string 155" .
+
+<filter_string_156> a MS:1000512 ;
+    rdfs:label "Scan filter string 156" .
+
+<filter_string_157> a MS:1000512 ;
+    rdfs:label "Scan filter string 157" .
+
+<filter_string_158> a MS:1000512 ;
+    rdfs:label "Scan filter string 158" .
+
+<filter_string_159> a MS:1000512 ;
+    rdfs:label "Scan filter string 159" .
+
+<filter_string_16> a MS:1000512 ;
+    rdfs:label "Scan filter string 16" .
+
+<filter_string_160> a MS:1000512 ;
+    rdfs:label "Scan filter string 160" .
+
+<filter_string_161> a MS:1000512 ;
+    rdfs:label "Scan filter string 161" .
+
+<filter_string_162> a MS:1000512 ;
+    rdfs:label "Scan filter string 162" .
+
+<filter_string_163> a MS:1000512 ;
+    rdfs:label "Scan filter string 163" .
+
+<filter_string_164> a MS:1000512 ;
+    rdfs:label "Scan filter string 164" .
+
+<filter_string_165> a MS:1000512 ;
+    rdfs:label "Scan filter string 165" .
+
+<filter_string_166> a MS:1000512 ;
+    rdfs:label "Scan filter string 166" .
+
+<filter_string_167> a MS:1000512 ;
+    rdfs:label "Scan filter string 167" .
+
+<filter_string_168> a MS:1000512 ;
+    rdfs:label "Scan filter string 168" .
+
+<filter_string_169> a MS:1000512 ;
+    rdfs:label "Scan filter string 169" .
+
+<filter_string_17> a MS:1000512 ;
+    rdfs:label "Scan filter string 17" .
+
+<filter_string_170> a MS:1000512 ;
+    rdfs:label "Scan filter string 170" .
+
+<filter_string_171> a MS:1000512 ;
+    rdfs:label "Scan filter string 171" .
+
+<filter_string_172> a MS:1000512 ;
+    rdfs:label "Scan filter string 172" .
+
+<filter_string_173> a MS:1000512 ;
+    rdfs:label "Scan filter string 173" .
+
+<filter_string_174> a MS:1000512 ;
+    rdfs:label "Scan filter string 174" .
+
+<filter_string_175> a MS:1000512 ;
+    rdfs:label "Scan filter string 175" .
+
+<filter_string_176> a MS:1000512 ;
+    rdfs:label "Scan filter string 176" .
+
+<filter_string_177> a MS:1000512 ;
+    rdfs:label "Scan filter string 177" .
+
+<filter_string_178> a MS:1000512 ;
+    rdfs:label "Scan filter string 178" .
+
+<filter_string_179> a MS:1000512 ;
+    rdfs:label "Scan filter string 179" .
+
+<filter_string_18> a MS:1000512 ;
+    rdfs:label "Scan filter string 18" .
+
+<filter_string_180> a MS:1000512 ;
+    rdfs:label "Scan filter string 180" .
+
+<filter_string_181> a MS:1000512 ;
+    rdfs:label "Scan filter string 181" .
+
+<filter_string_182> a MS:1000512 ;
+    rdfs:label "Scan filter string 182" .
+
+<filter_string_183> a MS:1000512 ;
+    rdfs:label "Scan filter string 183" .
+
+<filter_string_184> a MS:1000512 ;
+    rdfs:label "Scan filter string 184" .
+
+<filter_string_185> a MS:1000512 ;
+    rdfs:label "Scan filter string 185" .
+
+<filter_string_186> a MS:1000512 ;
+    rdfs:label "Scan filter string 186" .
+
+<filter_string_187> a MS:1000512 ;
+    rdfs:label "Scan filter string 187" .
+
+<filter_string_188> a MS:1000512 ;
+    rdfs:label "Scan filter string 188" .
+
+<filter_string_189> a MS:1000512 ;
+    rdfs:label "Scan filter string 189" .
+
+<filter_string_19> a MS:1000512 ;
+    rdfs:label "Scan filter string 19" .
+
+<filter_string_190> a MS:1000512 ;
+    rdfs:label "Scan filter string 190" .
+
+<filter_string_191> a MS:1000512 ;
+    rdfs:label "Scan filter string 191" .
+
+<filter_string_192> a MS:1000512 ;
+    rdfs:label "Scan filter string 192" .
+
+<filter_string_193> a MS:1000512 ;
+    rdfs:label "Scan filter string 193" .
+
+<filter_string_194> a MS:1000512 ;
+    rdfs:label "Scan filter string 194" .
+
+<filter_string_195> a MS:1000512 ;
+    rdfs:label "Scan filter string 195" .
+
+<filter_string_196> a MS:1000512 ;
+    rdfs:label "Scan filter string 196" .
+
+<filter_string_197> a MS:1000512 ;
+    rdfs:label "Scan filter string 197" .
+
+<filter_string_198> a MS:1000512 ;
+    rdfs:label "Scan filter string 198" .
+
+<filter_string_199> a MS:1000512 ;
+    rdfs:label "Scan filter string 199" .
+
+<filter_string_2> a MS:1000512 ;
+    rdfs:label "Scan filter string 2" .
+
+<filter_string_20> a MS:1000512 ;
+    rdfs:label "Scan filter string 20" .
+
+<filter_string_200> a MS:1000512 ;
+    rdfs:label "Scan filter string 200" .
+
+<filter_string_201> a MS:1000512 ;
+    rdfs:label "Scan filter string 201" .
+
+<filter_string_202> a MS:1000512 ;
+    rdfs:label "Scan filter string 202" .
+
+<filter_string_203> a MS:1000512 ;
+    rdfs:label "Scan filter string 203" .
+
+<filter_string_204> a MS:1000512 ;
+    rdfs:label "Scan filter string 204" .
+
+<filter_string_205> a MS:1000512 ;
+    rdfs:label "Scan filter string 205" .
+
+<filter_string_206> a MS:1000512 ;
+    rdfs:label "Scan filter string 206" .
+
+<filter_string_207> a MS:1000512 ;
+    rdfs:label "Scan filter string 207" .
+
+<filter_string_208> a MS:1000512 ;
+    rdfs:label "Scan filter string 208" .
+
+<filter_string_209> a MS:1000512 ;
+    rdfs:label "Scan filter string 209" .
+
+<filter_string_21> a MS:1000512 ;
+    rdfs:label "Scan filter string 21" .
+
+<filter_string_210> a MS:1000512 ;
+    rdfs:label "Scan filter string 210" .
+
+<filter_string_211> a MS:1000512 ;
+    rdfs:label "Scan filter string 211" .
+
+<filter_string_212> a MS:1000512 ;
+    rdfs:label "Scan filter string 212" .
+
+<filter_string_213> a MS:1000512 ;
+    rdfs:label "Scan filter string 213" .
+
+<filter_string_214> a MS:1000512 ;
+    rdfs:label "Scan filter string 214" .
+
+<filter_string_215> a MS:1000512 ;
+    rdfs:label "Scan filter string 215" .
+
+<filter_string_216> a MS:1000512 ;
+    rdfs:label "Scan filter string 216" .
+
+<filter_string_217> a MS:1000512 ;
+    rdfs:label "Scan filter string 217" .
+
+<filter_string_218> a MS:1000512 ;
+    rdfs:label "Scan filter string 218" .
+
+<filter_string_219> a MS:1000512 ;
+    rdfs:label "Scan filter string 219" .
+
+<filter_string_22> a MS:1000512 ;
+    rdfs:label "Scan filter string 22" .
+
+<filter_string_220> a MS:1000512 ;
+    rdfs:label "Scan filter string 220" .
+
+<filter_string_221> a MS:1000512 ;
+    rdfs:label "Scan filter string 221" .
+
+<filter_string_222> a MS:1000512 ;
+    rdfs:label "Scan filter string 222" .
+
+<filter_string_223> a MS:1000512 ;
+    rdfs:label "Scan filter string 223" .
+
+<filter_string_224> a MS:1000512 ;
+    rdfs:label "Scan filter string 224" .
+
+<filter_string_225> a MS:1000512 ;
+    rdfs:label "Scan filter string 225" .
+
+<filter_string_226> a MS:1000512 ;
+    rdfs:label "Scan filter string 226" .
+
+<filter_string_227> a MS:1000512 ;
+    rdfs:label "Scan filter string 227" .
+
+<filter_string_228> a MS:1000512 ;
+    rdfs:label "Scan filter string 228" .
+
+<filter_string_229> a MS:1000512 ;
+    rdfs:label "Scan filter string 229" .
+
+<filter_string_23> a MS:1000512 ;
+    rdfs:label "Scan filter string 23" .
+
+<filter_string_230> a MS:1000512 ;
+    rdfs:label "Scan filter string 230" .
+
+<filter_string_231> a MS:1000512 ;
+    rdfs:label "Scan filter string 231" .
+
+<filter_string_232> a MS:1000512 ;
+    rdfs:label "Scan filter string 232" .
+
+<filter_string_233> a MS:1000512 ;
+    rdfs:label "Scan filter string 233" .
+
+<filter_string_234> a MS:1000512 ;
+    rdfs:label "Scan filter string 234" .
+
+<filter_string_235> a MS:1000512 ;
+    rdfs:label "Scan filter string 235" .
+
+<filter_string_236> a MS:1000512 ;
+    rdfs:label "Scan filter string 236" .
+
+<filter_string_237> a MS:1000512 ;
+    rdfs:label "Scan filter string 237" .
+
+<filter_string_238> a MS:1000512 ;
+    rdfs:label "Scan filter string 238" .
+
+<filter_string_239> a MS:1000512 ;
+    rdfs:label "Scan filter string 239" .
+
+<filter_string_24> a MS:1000512 ;
+    rdfs:label "Scan filter string 24" .
+
+<filter_string_240> a MS:1000512 ;
+    rdfs:label "Scan filter string 240" .
+
+<filter_string_241> a MS:1000512 ;
+    rdfs:label "Scan filter string 241" .
+
+<filter_string_242> a MS:1000512 ;
+    rdfs:label "Scan filter string 242" .
+
+<filter_string_243> a MS:1000512 ;
+    rdfs:label "Scan filter string 243" .
+
+<filter_string_244> a MS:1000512 ;
+    rdfs:label "Scan filter string 244" .
+
+<filter_string_245> a MS:1000512 ;
+    rdfs:label "Scan filter string 245" .
+
+<filter_string_246> a MS:1000512 ;
+    rdfs:label "Scan filter string 246" .
+
+<filter_string_247> a MS:1000512 ;
+    rdfs:label "Scan filter string 247" .
+
+<filter_string_248> a MS:1000512 ;
+    rdfs:label "Scan filter string 248" .
+
+<filter_string_249> a MS:1000512 ;
+    rdfs:label "Scan filter string 249" .
+
+<filter_string_25> a MS:1000512 ;
+    rdfs:label "Scan filter string 25" .
+
+<filter_string_250> a MS:1000512 ;
+    rdfs:label "Scan filter string 250" .
+
+<filter_string_251> a MS:1000512 ;
+    rdfs:label "Scan filter string 251" .
+
+<filter_string_252> a MS:1000512 ;
+    rdfs:label "Scan filter string 252" .
+
+<filter_string_253> a MS:1000512 ;
+    rdfs:label "Scan filter string 253" .
+
+<filter_string_254> a MS:1000512 ;
+    rdfs:label "Scan filter string 254" .
+
+<filter_string_255> a MS:1000512 ;
+    rdfs:label "Scan filter string 255" .
+
+<filter_string_256> a MS:1000512 ;
+    rdfs:label "Scan filter string 256" .
+
+<filter_string_257> a MS:1000512 ;
+    rdfs:label "Scan filter string 257" .
+
+<filter_string_258> a MS:1000512 ;
+    rdfs:label "Scan filter string 258" .
+
+<filter_string_259> a MS:1000512 ;
+    rdfs:label "Scan filter string 259" .
+
+<filter_string_26> a MS:1000512 ;
+    rdfs:label "Scan filter string 26" .
+
+<filter_string_260> a MS:1000512 ;
+    rdfs:label "Scan filter string 260" .
+
+<filter_string_261> a MS:1000512 ;
+    rdfs:label "Scan filter string 261" .
+
+<filter_string_262> a MS:1000512 ;
+    rdfs:label "Scan filter string 262" .
+
+<filter_string_263> a MS:1000512 ;
+    rdfs:label "Scan filter string 263" .
+
+<filter_string_264> a MS:1000512 ;
+    rdfs:label "Scan filter string 264" .
+
+<filter_string_265> a MS:1000512 ;
+    rdfs:label "Scan filter string 265" .
+
+<filter_string_266> a MS:1000512 ;
+    rdfs:label "Scan filter string 266" .
+
+<filter_string_267> a MS:1000512 ;
+    rdfs:label "Scan filter string 267" .
+
+<filter_string_268> a MS:1000512 ;
+    rdfs:label "Scan filter string 268" .
+
+<filter_string_269> a MS:1000512 ;
+    rdfs:label "Scan filter string 269" .
+
+<filter_string_27> a MS:1000512 ;
+    rdfs:label "Scan filter string 27" .
+
+<filter_string_270> a MS:1000512 ;
+    rdfs:label "Scan filter string 270" .
+
+<filter_string_271> a MS:1000512 ;
+    rdfs:label "Scan filter string 271" .
+
+<filter_string_272> a MS:1000512 ;
+    rdfs:label "Scan filter string 272" .
+
+<filter_string_273> a MS:1000512 ;
+    rdfs:label "Scan filter string 273" .
+
+<filter_string_274> a MS:1000512 ;
+    rdfs:label "Scan filter string 274" .
+
+<filter_string_275> a MS:1000512 ;
+    rdfs:label "Scan filter string 275" .
+
+<filter_string_276> a MS:1000512 ;
+    rdfs:label "Scan filter string 276" .
+
+<filter_string_277> a MS:1000512 ;
+    rdfs:label "Scan filter string 277" .
+
+<filter_string_278> a MS:1000512 ;
+    rdfs:label "Scan filter string 278" .
+
+<filter_string_279> a MS:1000512 ;
+    rdfs:label "Scan filter string 279" .
+
+<filter_string_28> a MS:1000512 ;
+    rdfs:label "Scan filter string 28" .
+
+<filter_string_280> a MS:1000512 ;
+    rdfs:label "Scan filter string 280" .
+
+<filter_string_281> a MS:1000512 ;
+    rdfs:label "Scan filter string 281" .
+
+<filter_string_282> a MS:1000512 ;
+    rdfs:label "Scan filter string 282" .
+
+<filter_string_283> a MS:1000512 ;
+    rdfs:label "Scan filter string 283" .
+
+<filter_string_284> a MS:1000512 ;
+    rdfs:label "Scan filter string 284" .
+
+<filter_string_285> a MS:1000512 ;
+    rdfs:label "Scan filter string 285" .
+
+<filter_string_286> a MS:1000512 ;
+    rdfs:label "Scan filter string 286" .
+
+<filter_string_287> a MS:1000512 ;
+    rdfs:label "Scan filter string 287" .
+
+<filter_string_288> a MS:1000512 ;
+    rdfs:label "Scan filter string 288" .
+
+<filter_string_289> a MS:1000512 ;
+    rdfs:label "Scan filter string 289" .
+
+<filter_string_29> a MS:1000512 ;
+    rdfs:label "Scan filter string 29" .
+
+<filter_string_290> a MS:1000512 ;
+    rdfs:label "Scan filter string 290" .
+
+<filter_string_291> a MS:1000512 ;
+    rdfs:label "Scan filter string 291" .
+
+<filter_string_292> a MS:1000512 ;
+    rdfs:label "Scan filter string 292" .
+
+<filter_string_293> a MS:1000512 ;
+    rdfs:label "Scan filter string 293" .
+
+<filter_string_294> a MS:1000512 ;
+    rdfs:label "Scan filter string 294" .
+
+<filter_string_295> a MS:1000512 ;
+    rdfs:label "Scan filter string 295" .
+
+<filter_string_296> a MS:1000512 ;
+    rdfs:label "Scan filter string 296" .
+
+<filter_string_297> a MS:1000512 ;
+    rdfs:label "Scan filter string 297" .
+
+<filter_string_298> a MS:1000512 ;
+    rdfs:label "Scan filter string 298" .
+
+<filter_string_299> a MS:1000512 ;
+    rdfs:label "Scan filter string 299" .
+
+<filter_string_3> a MS:1000512 ;
+    rdfs:label "Scan filter string 3" .
+
+<filter_string_30> a MS:1000512 ;
+    rdfs:label "Scan filter string 30" .
+
+<filter_string_300> a MS:1000512 ;
+    rdfs:label "Scan filter string 300" .
+
+<filter_string_301> a MS:1000512 ;
+    rdfs:label "Scan filter string 301" .
+
+<filter_string_302> a MS:1000512 ;
+    rdfs:label "Scan filter string 302" .
+
+<filter_string_303> a MS:1000512 ;
+    rdfs:label "Scan filter string 303" .
+
+<filter_string_304> a MS:1000512 ;
+    rdfs:label "Scan filter string 304" .
+
+<filter_string_305> a MS:1000512 ;
+    rdfs:label "Scan filter string 305" .
+
+<filter_string_306> a MS:1000512 ;
+    rdfs:label "Scan filter string 306" .
+
+<filter_string_307> a MS:1000512 ;
+    rdfs:label "Scan filter string 307" .
+
+<filter_string_308> a MS:1000512 ;
+    rdfs:label "Scan filter string 308" .
+
+<filter_string_309> a MS:1000512 ;
+    rdfs:label "Scan filter string 309" .
+
+<filter_string_31> a MS:1000512 ;
+    rdfs:label "Scan filter string 31" .
+
+<filter_string_310> a MS:1000512 ;
+    rdfs:label "Scan filter string 310" .
+
+<filter_string_311> a MS:1000512 ;
+    rdfs:label "Scan filter string 311" .
+
+<filter_string_312> a MS:1000512 ;
+    rdfs:label "Scan filter string 312" .
+
+<filter_string_313> a MS:1000512 ;
+    rdfs:label "Scan filter string 313" .
+
+<filter_string_314> a MS:1000512 ;
+    rdfs:label "Scan filter string 314" .
+
+<filter_string_315> a MS:1000512 ;
+    rdfs:label "Scan filter string 315" .
+
+<filter_string_316> a MS:1000512 ;
+    rdfs:label "Scan filter string 316" .
+
+<filter_string_317> a MS:1000512 ;
+    rdfs:label "Scan filter string 317" .
+
+<filter_string_318> a MS:1000512 ;
+    rdfs:label "Scan filter string 318" .
+
+<filter_string_319> a MS:1000512 ;
+    rdfs:label "Scan filter string 319" .
+
+<filter_string_32> a MS:1000512 ;
+    rdfs:label "Scan filter string 32" .
+
+<filter_string_320> a MS:1000512 ;
+    rdfs:label "Scan filter string 320" .
+
+<filter_string_321> a MS:1000512 ;
+    rdfs:label "Scan filter string 321" .
+
+<filter_string_322> a MS:1000512 ;
+    rdfs:label "Scan filter string 322" .
+
+<filter_string_323> a MS:1000512 ;
+    rdfs:label "Scan filter string 323" .
+
+<filter_string_324> a MS:1000512 ;
+    rdfs:label "Scan filter string 324" .
+
+<filter_string_325> a MS:1000512 ;
+    rdfs:label "Scan filter string 325" .
+
+<filter_string_326> a MS:1000512 ;
+    rdfs:label "Scan filter string 326" .
+
+<filter_string_327> a MS:1000512 ;
+    rdfs:label "Scan filter string 327" .
+
+<filter_string_328> a MS:1000512 ;
+    rdfs:label "Scan filter string 328" .
+
+<filter_string_329> a MS:1000512 ;
+    rdfs:label "Scan filter string 329" .
+
+<filter_string_33> a MS:1000512 ;
+    rdfs:label "Scan filter string 33" .
+
+<filter_string_330> a MS:1000512 ;
+    rdfs:label "Scan filter string 330" .
+
+<filter_string_331> a MS:1000512 ;
+    rdfs:label "Scan filter string 331" .
+
+<filter_string_332> a MS:1000512 ;
+    rdfs:label "Scan filter string 332" .
+
+<filter_string_333> a MS:1000512 ;
+    rdfs:label "Scan filter string 333" .
+
+<filter_string_334> a MS:1000512 ;
+    rdfs:label "Scan filter string 334" .
+
+<filter_string_335> a MS:1000512 ;
+    rdfs:label "Scan filter string 335" .
+
+<filter_string_336> a MS:1000512 ;
+    rdfs:label "Scan filter string 336" .
+
+<filter_string_337> a MS:1000512 ;
+    rdfs:label "Scan filter string 337" .
+
+<filter_string_338> a MS:1000512 ;
+    rdfs:label "Scan filter string 338" .
+
+<filter_string_339> a MS:1000512 ;
+    rdfs:label "Scan filter string 339" .
+
+<filter_string_34> a MS:1000512 ;
+    rdfs:label "Scan filter string 34" .
+
+<filter_string_340> a MS:1000512 ;
+    rdfs:label "Scan filter string 340" .
+
+<filter_string_341> a MS:1000512 ;
+    rdfs:label "Scan filter string 341" .
+
+<filter_string_342> a MS:1000512 ;
+    rdfs:label "Scan filter string 342" .
+
+<filter_string_343> a MS:1000512 ;
+    rdfs:label "Scan filter string 343" .
+
+<filter_string_344> a MS:1000512 ;
+    rdfs:label "Scan filter string 344" .
+
+<filter_string_345> a MS:1000512 ;
+    rdfs:label "Scan filter string 345" .
+
+<filter_string_346> a MS:1000512 ;
+    rdfs:label "Scan filter string 346" .
+
+<filter_string_347> a MS:1000512 ;
+    rdfs:label "Scan filter string 347" .
+
+<filter_string_348> a MS:1000512 ;
+    rdfs:label "Scan filter string 348" .
+
+<filter_string_349> a MS:1000512 ;
+    rdfs:label "Scan filter string 349" .
+
+<filter_string_35> a MS:1000512 ;
+    rdfs:label "Scan filter string 35" .
+
+<filter_string_350> a MS:1000512 ;
+    rdfs:label "Scan filter string 350" .
+
+<filter_string_351> a MS:1000512 ;
+    rdfs:label "Scan filter string 351" .
+
+<filter_string_352> a MS:1000512 ;
+    rdfs:label "Scan filter string 352" .
+
+<filter_string_353> a MS:1000512 ;
+    rdfs:label "Scan filter string 353" .
+
+<filter_string_354> a MS:1000512 ;
+    rdfs:label "Scan filter string 354" .
+
+<filter_string_355> a MS:1000512 ;
+    rdfs:label "Scan filter string 355" .
+
+<filter_string_356> a MS:1000512 ;
+    rdfs:label "Scan filter string 356" .
+
+<filter_string_357> a MS:1000512 ;
+    rdfs:label "Scan filter string 357" .
+
+<filter_string_358> a MS:1000512 ;
+    rdfs:label "Scan filter string 358" .
+
+<filter_string_359> a MS:1000512 ;
+    rdfs:label "Scan filter string 359" .
+
+<filter_string_36> a MS:1000512 ;
+    rdfs:label "Scan filter string 36" .
+
+<filter_string_360> a MS:1000512 ;
+    rdfs:label "Scan filter string 360" .
+
+<filter_string_361> a MS:1000512 ;
+    rdfs:label "Scan filter string 361" .
+
+<filter_string_362> a MS:1000512 ;
+    rdfs:label "Scan filter string 362" .
+
+<filter_string_363> a MS:1000512 ;
+    rdfs:label "Scan filter string 363" .
+
+<filter_string_364> a MS:1000512 ;
+    rdfs:label "Scan filter string 364" .
+
+<filter_string_365> a MS:1000512 ;
+    rdfs:label "Scan filter string 365" .
+
+<filter_string_366> a MS:1000512 ;
+    rdfs:label "Scan filter string 366" .
+
+<filter_string_367> a MS:1000512 ;
+    rdfs:label "Scan filter string 367" .
+
+<filter_string_368> a MS:1000512 ;
+    rdfs:label "Scan filter string 368" .
+
+<filter_string_369> a MS:1000512 ;
+    rdfs:label "Scan filter string 369" .
+
+<filter_string_37> a MS:1000512 ;
+    rdfs:label "Scan filter string 37" .
+
+<filter_string_370> a MS:1000512 ;
+    rdfs:label "Scan filter string 370" .
+
+<filter_string_371> a MS:1000512 ;
+    rdfs:label "Scan filter string 371" .
+
+<filter_string_372> a MS:1000512 ;
+    rdfs:label "Scan filter string 372" .
+
+<filter_string_373> a MS:1000512 ;
+    rdfs:label "Scan filter string 373" .
+
+<filter_string_374> a MS:1000512 ;
+    rdfs:label "Scan filter string 374" .
+
+<filter_string_375> a MS:1000512 ;
+    rdfs:label "Scan filter string 375" .
+
+<filter_string_376> a MS:1000512 ;
+    rdfs:label "Scan filter string 376" .
+
+<filter_string_377> a MS:1000512 ;
+    rdfs:label "Scan filter string 377" .
+
+<filter_string_378> a MS:1000512 ;
+    rdfs:label "Scan filter string 378" .
+
+<filter_string_379> a MS:1000512 ;
+    rdfs:label "Scan filter string 379" .
+
+<filter_string_38> a MS:1000512 ;
+    rdfs:label "Scan filter string 38" .
+
+<filter_string_380> a MS:1000512 ;
+    rdfs:label "Scan filter string 380" .
+
+<filter_string_381> a MS:1000512 ;
+    rdfs:label "Scan filter string 381" .
+
+<filter_string_382> a MS:1000512 ;
+    rdfs:label "Scan filter string 382" .
+
+<filter_string_383> a MS:1000512 ;
+    rdfs:label "Scan filter string 383" .
+
+<filter_string_384> a MS:1000512 ;
+    rdfs:label "Scan filter string 384" .
+
+<filter_string_385> a MS:1000512 ;
+    rdfs:label "Scan filter string 385" .
+
+<filter_string_386> a MS:1000512 ;
+    rdfs:label "Scan filter string 386" .
+
+<filter_string_387> a MS:1000512 ;
+    rdfs:label "Scan filter string 387" .
+
+<filter_string_388> a MS:1000512 ;
+    rdfs:label "Scan filter string 388" .
+
+<filter_string_389> a MS:1000512 ;
+    rdfs:label "Scan filter string 389" .
+
+<filter_string_39> a MS:1000512 ;
+    rdfs:label "Scan filter string 39" .
+
+<filter_string_390> a MS:1000512 ;
+    rdfs:label "Scan filter string 390" .
+
+<filter_string_391> a MS:1000512 ;
+    rdfs:label "Scan filter string 391" .
+
+<filter_string_392> a MS:1000512 ;
+    rdfs:label "Scan filter string 392" .
+
+<filter_string_393> a MS:1000512 ;
+    rdfs:label "Scan filter string 393" .
+
+<filter_string_394> a MS:1000512 ;
+    rdfs:label "Scan filter string 394" .
+
+<filter_string_395> a MS:1000512 ;
+    rdfs:label "Scan filter string 395" .
+
+<filter_string_396> a MS:1000512 ;
+    rdfs:label "Scan filter string 396" .
+
+<filter_string_397> a MS:1000512 ;
+    rdfs:label "Scan filter string 397" .
+
+<filter_string_398> a MS:1000512 ;
+    rdfs:label "Scan filter string 398" .
+
+<filter_string_399> a MS:1000512 ;
+    rdfs:label "Scan filter string 399" .
+
+<filter_string_4> a MS:1000512 ;
+    rdfs:label "Scan filter string 4" .
+
+<filter_string_40> a MS:1000512 ;
+    rdfs:label "Scan filter string 40" .
+
+<filter_string_400> a MS:1000512 ;
+    rdfs:label "Scan filter string 400" .
+
+<filter_string_401> a MS:1000512 ;
+    rdfs:label "Scan filter string 401" .
+
+<filter_string_402> a MS:1000512 ;
+    rdfs:label "Scan filter string 402" .
+
+<filter_string_403> a MS:1000512 ;
+    rdfs:label "Scan filter string 403" .
+
+<filter_string_404> a MS:1000512 ;
+    rdfs:label "Scan filter string 404" .
+
+<filter_string_405> a MS:1000512 ;
+    rdfs:label "Scan filter string 405" .
+
+<filter_string_406> a MS:1000512 ;
+    rdfs:label "Scan filter string 406" .
+
+<filter_string_407> a MS:1000512 ;
+    rdfs:label "Scan filter string 407" .
+
+<filter_string_408> a MS:1000512 ;
+    rdfs:label "Scan filter string 408" .
+
+<filter_string_409> a MS:1000512 ;
+    rdfs:label "Scan filter string 409" .
+
+<filter_string_41> a MS:1000512 ;
+    rdfs:label "Scan filter string 41" .
+
+<filter_string_410> a MS:1000512 ;
+    rdfs:label "Scan filter string 410" .
+
+<filter_string_411> a MS:1000512 ;
+    rdfs:label "Scan filter string 411" .
+
+<filter_string_412> a MS:1000512 ;
+    rdfs:label "Scan filter string 412" .
+
+<filter_string_413> a MS:1000512 ;
+    rdfs:label "Scan filter string 413" .
+
+<filter_string_414> a MS:1000512 ;
+    rdfs:label "Scan filter string 414" .
+
+<filter_string_415> a MS:1000512 ;
+    rdfs:label "Scan filter string 415" .
+
+<filter_string_416> a MS:1000512 ;
+    rdfs:label "Scan filter string 416" .
+
+<filter_string_417> a MS:1000512 ;
+    rdfs:label "Scan filter string 417" .
+
+<filter_string_418> a MS:1000512 ;
+    rdfs:label "Scan filter string 418" .
+
+<filter_string_419> a MS:1000512 ;
+    rdfs:label "Scan filter string 419" .
+
+<filter_string_42> a MS:1000512 ;
+    rdfs:label "Scan filter string 42" .
+
+<filter_string_420> a MS:1000512 ;
+    rdfs:label "Scan filter string 420" .
+
+<filter_string_421> a MS:1000512 ;
+    rdfs:label "Scan filter string 421" .
+
+<filter_string_422> a MS:1000512 ;
+    rdfs:label "Scan filter string 422" .
+
+<filter_string_423> a MS:1000512 ;
+    rdfs:label "Scan filter string 423" .
+
+<filter_string_424> a MS:1000512 ;
+    rdfs:label "Scan filter string 424" .
+
+<filter_string_425> a MS:1000512 ;
+    rdfs:label "Scan filter string 425" .
+
+<filter_string_426> a MS:1000512 ;
+    rdfs:label "Scan filter string 426" .
+
+<filter_string_427> a MS:1000512 ;
+    rdfs:label "Scan filter string 427" .
+
+<filter_string_428> a MS:1000512 ;
+    rdfs:label "Scan filter string 428" .
+
+<filter_string_429> a MS:1000512 ;
+    rdfs:label "Scan filter string 429" .
+
+<filter_string_43> a MS:1000512 ;
+    rdfs:label "Scan filter string 43" .
+
+<filter_string_430> a MS:1000512 ;
+    rdfs:label "Scan filter string 430" .
+
+<filter_string_431> a MS:1000512 ;
+    rdfs:label "Scan filter string 431" .
+
+<filter_string_432> a MS:1000512 ;
+    rdfs:label "Scan filter string 432" .
+
+<filter_string_433> a MS:1000512 ;
+    rdfs:label "Scan filter string 433" .
+
+<filter_string_434> a MS:1000512 ;
+    rdfs:label "Scan filter string 434" .
+
+<filter_string_435> a MS:1000512 ;
+    rdfs:label "Scan filter string 435" .
+
+<filter_string_436> a MS:1000512 ;
+    rdfs:label "Scan filter string 436" .
+
+<filter_string_437> a MS:1000512 ;
+    rdfs:label "Scan filter string 437" .
+
+<filter_string_438> a MS:1000512 ;
+    rdfs:label "Scan filter string 438" .
+
+<filter_string_439> a MS:1000512 ;
+    rdfs:label "Scan filter string 439" .
+
+<filter_string_44> a MS:1000512 ;
+    rdfs:label "Scan filter string 44" .
+
+<filter_string_440> a MS:1000512 ;
+    rdfs:label "Scan filter string 440" .
+
+<filter_string_441> a MS:1000512 ;
+    rdfs:label "Scan filter string 441" .
+
+<filter_string_442> a MS:1000512 ;
+    rdfs:label "Scan filter string 442" .
+
+<filter_string_443> a MS:1000512 ;
+    rdfs:label "Scan filter string 443" .
+
+<filter_string_444> a MS:1000512 ;
+    rdfs:label "Scan filter string 444" .
+
+<filter_string_445> a MS:1000512 ;
+    rdfs:label "Scan filter string 445" .
+
+<filter_string_446> a MS:1000512 ;
+    rdfs:label "Scan filter string 446" .
+
+<filter_string_45> a MS:1000512 ;
+    rdfs:label "Scan filter string 45" .
+
+<filter_string_46> a MS:1000512 ;
+    rdfs:label "Scan filter string 46" .
+
+<filter_string_47> a MS:1000512 ;
+    rdfs:label "Scan filter string 47" .
+
+<filter_string_48> a MS:1000512 ;
+    rdfs:label "Scan filter string 48" .
+
+<filter_string_49> a MS:1000512 ;
+    rdfs:label "Scan filter string 49" .
+
+<filter_string_5> a MS:1000512 ;
+    rdfs:label "Scan filter string 5" .
+
+<filter_string_50> a MS:1000512 ;
+    rdfs:label "Scan filter string 50" .
+
+<filter_string_51> a MS:1000512 ;
+    rdfs:label "Scan filter string 51" .
+
+<filter_string_52> a MS:1000512 ;
+    rdfs:label "Scan filter string 52" .
+
+<filter_string_53> a MS:1000512 ;
+    rdfs:label "Scan filter string 53" .
+
+<filter_string_54> a MS:1000512 ;
+    rdfs:label "Scan filter string 54" .
+
+<filter_string_55> a MS:1000512 ;
+    rdfs:label "Scan filter string 55" .
+
+<filter_string_56> a MS:1000512 ;
+    rdfs:label "Scan filter string 56" .
+
+<filter_string_57> a MS:1000512 ;
+    rdfs:label "Scan filter string 57" .
+
+<filter_string_58> a MS:1000512 ;
+    rdfs:label "Scan filter string 58" .
+
+<filter_string_59> a MS:1000512 ;
+    rdfs:label "Scan filter string 59" .
+
+<filter_string_6> a MS:1000512 ;
+    rdfs:label "Scan filter string 6" .
+
+<filter_string_60> a MS:1000512 ;
+    rdfs:label "Scan filter string 60" .
+
+<filter_string_61> a MS:1000512 ;
+    rdfs:label "Scan filter string 61" .
+
+<filter_string_62> a MS:1000512 ;
+    rdfs:label "Scan filter string 62" .
+
+<filter_string_63> a MS:1000512 ;
+    rdfs:label "Scan filter string 63" .
+
+<filter_string_64> a MS:1000512 ;
+    rdfs:label "Scan filter string 64" .
+
+<filter_string_65> a MS:1000512 ;
+    rdfs:label "Scan filter string 65" .
+
+<filter_string_66> a MS:1000512 ;
+    rdfs:label "Scan filter string 66" .
+
+<filter_string_67> a MS:1000512 ;
+    rdfs:label "Scan filter string 67" .
+
+<filter_string_68> a MS:1000512 ;
+    rdfs:label "Scan filter string 68" .
+
+<filter_string_69> a MS:1000512 ;
+    rdfs:label "Scan filter string 69" .
+
+<filter_string_7> a MS:1000512 ;
+    rdfs:label "Scan filter string 7" .
+
+<filter_string_70> a MS:1000512 ;
+    rdfs:label "Scan filter string 70" .
+
+<filter_string_71> a MS:1000512 ;
+    rdfs:label "Scan filter string 71" .
+
+<filter_string_72> a MS:1000512 ;
+    rdfs:label "Scan filter string 72" .
+
+<filter_string_73> a MS:1000512 ;
+    rdfs:label "Scan filter string 73" .
+
+<filter_string_74> a MS:1000512 ;
+    rdfs:label "Scan filter string 74" .
+
+<filter_string_75> a MS:1000512 ;
+    rdfs:label "Scan filter string 75" .
+
+<filter_string_76> a MS:1000512 ;
+    rdfs:label "Scan filter string 76" .
+
+<filter_string_77> a MS:1000512 ;
+    rdfs:label "Scan filter string 77" .
+
+<filter_string_78> a MS:1000512 ;
+    rdfs:label "Scan filter string 78" .
+
+<filter_string_79> a MS:1000512 ;
+    rdfs:label "Scan filter string 79" .
+
+<filter_string_8> a MS:1000512 ;
+    rdfs:label "Scan filter string 8" .
+
+<filter_string_80> a MS:1000512 ;
+    rdfs:label "Scan filter string 80" .
+
+<filter_string_81> a MS:1000512 ;
+    rdfs:label "Scan filter string 81" .
+
+<filter_string_82> a MS:1000512 ;
+    rdfs:label "Scan filter string 82" .
+
+<filter_string_83> a MS:1000512 ;
+    rdfs:label "Scan filter string 83" .
+
+<filter_string_84> a MS:1000512 ;
+    rdfs:label "Scan filter string 84" .
+
+<filter_string_85> a MS:1000512 ;
+    rdfs:label "Scan filter string 85" .
+
+<filter_string_86> a MS:1000512 ;
+    rdfs:label "Scan filter string 86" .
+
+<filter_string_87> a MS:1000512 ;
+    rdfs:label "Scan filter string 87" .
+
+<filter_string_88> a MS:1000512 ;
+    rdfs:label "Scan filter string 88" .
+
+<filter_string_89> a MS:1000512 ;
+    rdfs:label "Scan filter string 89" .
+
+<filter_string_9> a MS:1000512 ;
+    rdfs:label "Scan filter string 9" .
+
+<filter_string_90> a MS:1000512 ;
+    rdfs:label "Scan filter string 90" .
+
+<filter_string_91> a MS:1000512 ;
+    rdfs:label "Scan filter string 91" .
+
+<filter_string_92> a MS:1000512 ;
+    rdfs:label "Scan filter string 92" .
+
+<filter_string_93> a MS:1000512 ;
+    rdfs:label "Scan filter string 93" .
+
+<filter_string_94> a MS:1000512 ;
+    rdfs:label "Scan filter string 94" .
+
+<filter_string_95> a MS:1000512 ;
+    rdfs:label "Scan filter string 95" .
+
+<filter_string_96> a MS:1000512 ;
+    rdfs:label "Scan filter string 96" .
+
+<filter_string_97> a MS:1000512 ;
+    rdfs:label "Scan filter string 97" .
+
+<filter_string_98> a MS:1000512 ;
+    rdfs:label "Scan filter string 98" .
+
+<filter_string_99> a MS:1000512 ;
+    rdfs:label "Scan filter string 99" .
+
+<start_time_1> a MS:1000016 ;
+    rdfs:label "Scan start time 1" ;
+    prov:value 4.80036e+02 .
+
+<start_time_10> a MS:1000016 ;
+    rdfs:label "Scan start time 10" ;
+    prov:value 4.82443e+02 .
+
+<start_time_100> a MS:1000016 ;
+    rdfs:label "Scan start time 100" ;
+    prov:value 5.06576e+02 .
+
+<start_time_101> a MS:1000016 ;
+    rdfs:label "Scan start time 101" ;
+    prov:value 5.06843e+02 .
+
+<start_time_102> a MS:1000016 ;
+    rdfs:label "Scan start time 102" ;
+    prov:value 5.07111e+02 .
+
+<start_time_103> a MS:1000016 ;
+    rdfs:label "Scan start time 103" ;
+    prov:value 5.07378e+02 .
+
+<start_time_104> a MS:1000016 ;
+    rdfs:label "Scan start time 104" ;
+    prov:value 5.07646e+02 .
+
+<start_time_105> a MS:1000016 ;
+    rdfs:label "Scan start time 105" ;
+    prov:value 5.07913e+02 .
+
+<start_time_106> a MS:1000016 ;
+    rdfs:label "Scan start time 106" ;
+    prov:value 5.08181e+02 .
+
+<start_time_107> a MS:1000016 ;
+    rdfs:label "Scan start time 107" ;
+    prov:value 5.08448e+02 .
+
+<start_time_108> a MS:1000016 ;
+    rdfs:label "Scan start time 108" ;
+    prov:value 5.08716e+02 .
+
+<start_time_109> a MS:1000016 ;
+    rdfs:label "Scan start time 109" ;
+    prov:value 5.08983e+02 .
+
+<start_time_11> a MS:1000016 ;
+    rdfs:label "Scan start time 11" ;
+    prov:value 4.82711e+02 .
+
+<start_time_110> a MS:1000016 ;
+    rdfs:label "Scan start time 110" ;
+    prov:value 5.09251e+02 .
+
+<start_time_111> a MS:1000016 ;
+    rdfs:label "Scan start time 111" ;
+    prov:value 5.09518e+02 .
+
+<start_time_112> a MS:1000016 ;
+    rdfs:label "Scan start time 112" ;
+    prov:value 5.09786e+02 .
+
+<start_time_113> a MS:1000016 ;
+    rdfs:label "Scan start time 113" ;
+    prov:value 5.10053e+02 .
+
+<start_time_114> a MS:1000016 ;
+    rdfs:label "Scan start time 114" ;
+    prov:value 5.1032e+02 .
+
+<start_time_115> a MS:1000016 ;
+    rdfs:label "Scan start time 115" ;
+    prov:value 5.10588e+02 .
+
+<start_time_116> a MS:1000016 ;
+    rdfs:label "Scan start time 116" ;
+    prov:value 5.10856e+02 .
+
+<start_time_117> a MS:1000016 ;
+    rdfs:label "Scan start time 117" ;
+    prov:value 5.11123e+02 .
+
+<start_time_118> a MS:1000016 ;
+    rdfs:label "Scan start time 118" ;
+    prov:value 5.1139e+02 .
+
+<start_time_119> a MS:1000016 ;
+    rdfs:label "Scan start time 119" ;
+    prov:value 5.11658e+02 .
+
+<start_time_12> a MS:1000016 ;
+    rdfs:label "Scan start time 12" ;
+    prov:value 4.82978e+02 .
+
+<start_time_120> a MS:1000016 ;
+    rdfs:label "Scan start time 120" ;
+    prov:value 5.11925e+02 .
+
+<start_time_121> a MS:1000016 ;
+    rdfs:label "Scan start time 121" ;
+    prov:value 5.12193e+02 .
+
+<start_time_122> a MS:1000016 ;
+    rdfs:label "Scan start time 122" ;
+    prov:value 5.1246e+02 .
+
+<start_time_123> a MS:1000016 ;
+    rdfs:label "Scan start time 123" ;
+    prov:value 5.12728e+02 .
+
+<start_time_124> a MS:1000016 ;
+    rdfs:label "Scan start time 124" ;
+    prov:value 5.12995e+02 .
+
+<start_time_125> a MS:1000016 ;
+    rdfs:label "Scan start time 125" ;
+    prov:value 5.13263e+02 .
+
+<start_time_126> a MS:1000016 ;
+    rdfs:label "Scan start time 126" ;
+    prov:value 5.1353e+02 .
+
+<start_time_127> a MS:1000016 ;
+    rdfs:label "Scan start time 127" ;
+    prov:value 5.13798e+02 .
+
+<start_time_128> a MS:1000016 ;
+    rdfs:label "Scan start time 128" ;
+    prov:value 5.14065e+02 .
+
+<start_time_129> a MS:1000016 ;
+    rdfs:label "Scan start time 129" ;
+    prov:value 5.14333e+02 .
+
+<start_time_13> a MS:1000016 ;
+    rdfs:label "Scan start time 13" ;
+    prov:value 4.83246e+02 .
+
+<start_time_130> a MS:1000016 ;
+    rdfs:label "Scan start time 130" ;
+    prov:value 5.146e+02 .
+
+<start_time_131> a MS:1000016 ;
+    rdfs:label "Scan start time 131" ;
+    prov:value 5.14868e+02 .
+
+<start_time_132> a MS:1000016 ;
+    rdfs:label "Scan start time 132" ;
+    prov:value 5.15135e+02 .
+
+<start_time_133> a MS:1000016 ;
+    rdfs:label "Scan start time 133" ;
+    prov:value 5.15403e+02 .
+
+<start_time_134> a MS:1000016 ;
+    rdfs:label "Scan start time 134" ;
+    prov:value 5.1567e+02 .
+
+<start_time_135> a MS:1000016 ;
+    rdfs:label "Scan start time 135" ;
+    prov:value 5.15938e+02 .
+
+<start_time_136> a MS:1000016 ;
+    rdfs:label "Scan start time 136" ;
+    prov:value 5.16205e+02 .
+
+<start_time_137> a MS:1000016 ;
+    rdfs:label "Scan start time 137" ;
+    prov:value 5.16472e+02 .
+
+<start_time_138> a MS:1000016 ;
+    rdfs:label "Scan start time 138" ;
+    prov:value 5.1674e+02 .
+
+<start_time_139> a MS:1000016 ;
+    rdfs:label "Scan start time 139" ;
+    prov:value 5.17007e+02 .
+
+<start_time_14> a MS:1000016 ;
+    rdfs:label "Scan start time 14" ;
+    prov:value 4.83513e+02 .
+
+<start_time_140> a MS:1000016 ;
+    rdfs:label "Scan start time 140" ;
+    prov:value 5.17275e+02 .
+
+<start_time_141> a MS:1000016 ;
+    rdfs:label "Scan start time 141" ;
+    prov:value 5.17542e+02 .
+
+<start_time_142> a MS:1000016 ;
+    rdfs:label "Scan start time 142" ;
+    prov:value 5.1781e+02 .
+
+<start_time_143> a MS:1000016 ;
+    rdfs:label "Scan start time 143" ;
+    prov:value 5.18077e+02 .
+
+<start_time_144> a MS:1000016 ;
+    rdfs:label "Scan start time 144" ;
+    prov:value 5.18345e+02 .
+
+<start_time_145> a MS:1000016 ;
+    rdfs:label "Scan start time 145" ;
+    prov:value 5.18612e+02 .
+
+<start_time_146> a MS:1000016 ;
+    rdfs:label "Scan start time 146" ;
+    prov:value 5.18935e+02 .
+
+<start_time_147> a MS:1000016 ;
+    rdfs:label "Scan start time 147" ;
+    prov:value 5.19203e+02 .
+
+<start_time_148> a MS:1000016 ;
+    rdfs:label "Scan start time 148" ;
+    prov:value 5.1947e+02 .
+
+<start_time_149> a MS:1000016 ;
+    rdfs:label "Scan start time 149" ;
+    prov:value 5.19738e+02 .
+
+<start_time_15> a MS:1000016 ;
+    rdfs:label "Scan start time 15" ;
+    prov:value 4.8384e+02 .
+
+<start_time_150> a MS:1000016 ;
+    rdfs:label "Scan start time 150" ;
+    prov:value 5.20005e+02 .
+
+<start_time_151> a MS:1000016 ;
+    rdfs:label "Scan start time 151" ;
+    prov:value 5.20273e+02 .
+
+<start_time_152> a MS:1000016 ;
+    rdfs:label "Scan start time 152" ;
+    prov:value 5.2054e+02 .
+
+<start_time_153> a MS:1000016 ;
+    rdfs:label "Scan start time 153" ;
+    prov:value 5.20808e+02 .
+
+<start_time_154> a MS:1000016 ;
+    rdfs:label "Scan start time 154" ;
+    prov:value 5.21075e+02 .
+
+<start_time_155> a MS:1000016 ;
+    rdfs:label "Scan start time 155" ;
+    prov:value 5.21343e+02 .
+
+<start_time_156> a MS:1000016 ;
+    rdfs:label "Scan start time 156" ;
+    prov:value 5.2161e+02 .
+
+<start_time_157> a MS:1000016 ;
+    rdfs:label "Scan start time 157" ;
+    prov:value 5.21878e+02 .
+
+<start_time_158> a MS:1000016 ;
+    rdfs:label "Scan start time 158" ;
+    prov:value 5.22145e+02 .
+
+<start_time_159> a MS:1000016 ;
+    rdfs:label "Scan start time 159" ;
+    prov:value 5.22413e+02 .
+
+<start_time_16> a MS:1000016 ;
+    rdfs:label "Scan start time 16" ;
+    prov:value 4.84108e+02 .
+
+<start_time_160> a MS:1000016 ;
+    rdfs:label "Scan start time 160" ;
+    prov:value 5.2268e+02 .
+
+<start_time_161> a MS:1000016 ;
+    rdfs:label "Scan start time 161" ;
+    prov:value 5.22948e+02 .
+
+<start_time_162> a MS:1000016 ;
+    rdfs:label "Scan start time 162" ;
+    prov:value 5.23215e+02 .
+
+<start_time_163> a MS:1000016 ;
+    rdfs:label "Scan start time 163" ;
+    prov:value 5.23483e+02 .
+
+<start_time_164> a MS:1000016 ;
+    rdfs:label "Scan start time 164" ;
+    prov:value 5.2375e+02 .
+
+<start_time_165> a MS:1000016 ;
+    rdfs:label "Scan start time 165" ;
+    prov:value 5.24018e+02 .
+
+<start_time_166> a MS:1000016 ;
+    rdfs:label "Scan start time 166" ;
+    prov:value 5.24285e+02 .
+
+<start_time_167> a MS:1000016 ;
+    rdfs:label "Scan start time 167" ;
+    prov:value 5.24552e+02 .
+
+<start_time_168> a MS:1000016 ;
+    rdfs:label "Scan start time 168" ;
+    prov:value 5.2482e+02 .
+
+<start_time_169> a MS:1000016 ;
+    rdfs:label "Scan start time 169" ;
+    prov:value 5.25087e+02 .
+
+<start_time_17> a MS:1000016 ;
+    rdfs:label "Scan start time 17" ;
+    prov:value 4.84375e+02 .
+
+<start_time_170> a MS:1000016 ;
+    rdfs:label "Scan start time 170" ;
+    prov:value 5.25355e+02 .
+
+<start_time_171> a MS:1000016 ;
+    rdfs:label "Scan start time 171" ;
+    prov:value 5.25622e+02 .
+
+<start_time_172> a MS:1000016 ;
+    rdfs:label "Scan start time 172" ;
+    prov:value 5.2589e+02 .
+
+<start_time_173> a MS:1000016 ;
+    rdfs:label "Scan start time 173" ;
+    prov:value 5.26157e+02 .
+
+<start_time_174> a MS:1000016 ;
+    rdfs:label "Scan start time 174" ;
+    prov:value 5.26425e+02 .
+
+<start_time_175> a MS:1000016 ;
+    rdfs:label "Scan start time 175" ;
+    prov:value 5.26692e+02 .
+
+<start_time_176> a MS:1000016 ;
+    rdfs:label "Scan start time 176" ;
+    prov:value 5.2696e+02 .
+
+<start_time_177> a MS:1000016 ;
+    rdfs:label "Scan start time 177" ;
+    prov:value 5.27227e+02 .
+
+<start_time_178> a MS:1000016 ;
+    rdfs:label "Scan start time 178" ;
+    prov:value 5.27495e+02 .
+
+<start_time_179> a MS:1000016 ;
+    rdfs:label "Scan start time 179" ;
+    prov:value 5.27762e+02 .
+
+<start_time_18> a MS:1000016 ;
+    rdfs:label "Scan start time 18" ;
+    prov:value 4.84643e+02 .
+
+<start_time_180> a MS:1000016 ;
+    rdfs:label "Scan start time 180" ;
+    prov:value 5.2803e+02 .
+
+<start_time_181> a MS:1000016 ;
+    rdfs:label "Scan start time 181" ;
+    prov:value 5.28297e+02 .
+
+<start_time_182> a MS:1000016 ;
+    rdfs:label "Scan start time 182" ;
+    prov:value 5.28565e+02 .
+
+<start_time_183> a MS:1000016 ;
+    rdfs:label "Scan start time 183" ;
+    prov:value 5.28879e+02 .
+
+<start_time_184> a MS:1000016 ;
+    rdfs:label "Scan start time 184" ;
+    prov:value 5.29147e+02 .
+
+<start_time_185> a MS:1000016 ;
+    rdfs:label "Scan start time 185" ;
+    prov:value 5.29414e+02 .
+
+<start_time_186> a MS:1000016 ;
+    rdfs:label "Scan start time 186" ;
+    prov:value 5.29682e+02 .
+
+<start_time_187> a MS:1000016 ;
+    rdfs:label "Scan start time 187" ;
+    prov:value 5.29949e+02 .
+
+<start_time_188> a MS:1000016 ;
+    rdfs:label "Scan start time 188" ;
+    prov:value 5.30217e+02 .
+
+<start_time_189> a MS:1000016 ;
+    rdfs:label "Scan start time 189" ;
+    prov:value 5.30484e+02 .
+
+<start_time_19> a MS:1000016 ;
+    rdfs:label "Scan start time 19" ;
+    prov:value 4.8491e+02 .
+
+<start_time_190> a MS:1000016 ;
+    rdfs:label "Scan start time 190" ;
+    prov:value 5.30752e+02 .
+
+<start_time_191> a MS:1000016 ;
+    rdfs:label "Scan start time 191" ;
+    prov:value 5.31019e+02 .
+
+<start_time_192> a MS:1000016 ;
+    rdfs:label "Scan start time 192" ;
+    prov:value 5.31287e+02 .
+
+<start_time_193> a MS:1000016 ;
+    rdfs:label "Scan start time 193" ;
+    prov:value 5.31554e+02 .
+
+<start_time_194> a MS:1000016 ;
+    rdfs:label "Scan start time 194" ;
+    prov:value 5.31821e+02 .
+
+<start_time_195> a MS:1000016 ;
+    rdfs:label "Scan start time 195" ;
+    prov:value 5.32089e+02 .
+
+<start_time_196> a MS:1000016 ;
+    rdfs:label "Scan start time 196" ;
+    prov:value 5.32356e+02 .
+
+<start_time_197> a MS:1000016 ;
+    rdfs:label "Scan start time 197" ;
+    prov:value 5.32624e+02 .
+
+<start_time_198> a MS:1000016 ;
+    rdfs:label "Scan start time 198" ;
+    prov:value 5.32891e+02 .
+
+<start_time_199> a MS:1000016 ;
+    rdfs:label "Scan start time 199" ;
+    prov:value 5.33159e+02 .
+
+<start_time_2> a MS:1000016 ;
+    rdfs:label "Scan start time 2" ;
+    prov:value 4.80303e+02 .
+
+<start_time_20> a MS:1000016 ;
+    rdfs:label "Scan start time 20" ;
+    prov:value 4.85178e+02 .
+
+<start_time_200> a MS:1000016 ;
+    rdfs:label "Scan start time 200" ;
+    prov:value 5.33426e+02 .
+
+<start_time_201> a MS:1000016 ;
+    rdfs:label "Scan start time 201" ;
+    prov:value 5.33694e+02 .
+
+<start_time_202> a MS:1000016 ;
+    rdfs:label "Scan start time 202" ;
+    prov:value 5.34015e+02 .
+
+<start_time_203> a MS:1000016 ;
+    rdfs:label "Scan start time 203" ;
+    prov:value 5.34282e+02 .
+
+<start_time_204> a MS:1000016 ;
+    rdfs:label "Scan start time 204" ;
+    prov:value 5.3455e+02 .
+
+<start_time_205> a MS:1000016 ;
+    rdfs:label "Scan start time 205" ;
+    prov:value 5.34817e+02 .
+
+<start_time_206> a MS:1000016 ;
+    rdfs:label "Scan start time 206" ;
+    prov:value 5.35085e+02 .
+
+<start_time_207> a MS:1000016 ;
+    rdfs:label "Scan start time 207" ;
+    prov:value 5.35352e+02 .
+
+<start_time_208> a MS:1000016 ;
+    rdfs:label "Scan start time 208" ;
+    prov:value 5.3562e+02 .
+
+<start_time_209> a MS:1000016 ;
+    rdfs:label "Scan start time 209" ;
+    prov:value 5.35887e+02 .
+
+<start_time_21> a MS:1000016 ;
+    rdfs:label "Scan start time 21" ;
+    prov:value 4.85445e+02 .
+
+<start_time_210> a MS:1000016 ;
+    rdfs:label "Scan start time 210" ;
+    prov:value 5.36154e+02 .
+
+<start_time_211> a MS:1000016 ;
+    rdfs:label "Scan start time 211" ;
+    prov:value 5.36422e+02 .
+
+<start_time_212> a MS:1000016 ;
+    rdfs:label "Scan start time 212" ;
+    prov:value 5.36689e+02 .
+
+<start_time_213> a MS:1000016 ;
+    rdfs:label "Scan start time 213" ;
+    prov:value 5.36957e+02 .
+
+<start_time_214> a MS:1000016 ;
+    rdfs:label "Scan start time 214" ;
+    prov:value 5.37224e+02 .
+
+<start_time_215> a MS:1000016 ;
+    rdfs:label "Scan start time 215" ;
+    prov:value 5.37492e+02 .
+
+<start_time_216> a MS:1000016 ;
+    rdfs:label "Scan start time 216" ;
+    prov:value 5.37759e+02 .
+
+<start_time_217> a MS:1000016 ;
+    rdfs:label "Scan start time 217" ;
+    prov:value 5.38027e+02 .
+
+<start_time_218> a MS:1000016 ;
+    rdfs:label "Scan start time 218" ;
+    prov:value 5.38294e+02 .
+
+<start_time_219> a MS:1000016 ;
+    rdfs:label "Scan start time 219" ;
+    prov:value 5.38562e+02 .
+
+<start_time_22> a MS:1000016 ;
+    rdfs:label "Scan start time 22" ;
+    prov:value 4.85713e+02 .
+
+<start_time_220> a MS:1000016 ;
+    rdfs:label "Scan start time 220" ;
+    prov:value 5.38892e+02 .
+
+<start_time_221> a MS:1000016 ;
+    rdfs:label "Scan start time 221" ;
+    prov:value 5.3916e+02 .
+
+<start_time_222> a MS:1000016 ;
+    rdfs:label "Scan start time 222" ;
+    prov:value 5.39427e+02 .
+
+<start_time_223> a MS:1000016 ;
+    rdfs:label "Scan start time 223" ;
+    prov:value 5.39694e+02 .
+
+<start_time_224> a MS:1000016 ;
+    rdfs:label "Scan start time 224" ;
+    prov:value 5.39962e+02 .
+
+<start_time_225> a MS:1000016 ;
+    rdfs:label "Scan start time 225" ;
+    prov:value 5.40229e+02 .
+
+<start_time_226> a MS:1000016 ;
+    rdfs:label "Scan start time 226" ;
+    prov:value 5.40497e+02 .
+
+<start_time_227> a MS:1000016 ;
+    rdfs:label "Scan start time 227" ;
+    prov:value 5.40764e+02 .
+
+<start_time_228> a MS:1000016 ;
+    rdfs:label "Scan start time 228" ;
+    prov:value 5.41032e+02 .
+
+<start_time_229> a MS:1000016 ;
+    rdfs:label "Scan start time 229" ;
+    prov:value 5.41299e+02 .
+
+<start_time_23> a MS:1000016 ;
+    rdfs:label "Scan start time 23" ;
+    prov:value 4.8598e+02 .
+
+<start_time_230> a MS:1000016 ;
+    rdfs:label "Scan start time 230" ;
+    prov:value 5.41567e+02 .
+
+<start_time_231> a MS:1000016 ;
+    rdfs:label "Scan start time 231" ;
+    prov:value 5.41834e+02 .
+
+<start_time_232> a MS:1000016 ;
+    rdfs:label "Scan start time 232" ;
+    prov:value 5.42102e+02 .
+
+<start_time_233> a MS:1000016 ;
+    rdfs:label "Scan start time 233" ;
+    prov:value 5.42369e+02 .
+
+<start_time_234> a MS:1000016 ;
+    rdfs:label "Scan start time 234" ;
+    prov:value 5.42637e+02 .
+
+<start_time_235> a MS:1000016 ;
+    rdfs:label "Scan start time 235" ;
+    prov:value 5.42904e+02 .
+
+<start_time_236> a MS:1000016 ;
+    rdfs:label "Scan start time 236" ;
+    prov:value 5.43172e+02 .
+
+<start_time_237> a MS:1000016 ;
+    rdfs:label "Scan start time 237" ;
+    prov:value 5.43439e+02 .
+
+<start_time_238> a MS:1000016 ;
+    rdfs:label "Scan start time 238" ;
+    prov:value 5.43707e+02 .
+
+<start_time_239> a MS:1000016 ;
+    rdfs:label "Scan start time 239" ;
+    prov:value 5.43974e+02 .
+
+<start_time_24> a MS:1000016 ;
+    rdfs:label "Scan start time 24" ;
+    prov:value 4.86248e+02 .
+
+<start_time_240> a MS:1000016 ;
+    rdfs:label "Scan start time 240" ;
+    prov:value 5.44241e+02 .
+
+<start_time_241> a MS:1000016 ;
+    rdfs:label "Scan start time 241" ;
+    prov:value 5.44509e+02 .
+
+<start_time_242> a MS:1000016 ;
+    rdfs:label "Scan start time 242" ;
+    prov:value 5.44776e+02 .
+
+<start_time_243> a MS:1000016 ;
+    rdfs:label "Scan start time 243" ;
+    prov:value 5.45044e+02 .
+
+<start_time_244> a MS:1000016 ;
+    rdfs:label "Scan start time 244" ;
+    prov:value 5.45311e+02 .
+
+<start_time_245> a MS:1000016 ;
+    rdfs:label "Scan start time 245" ;
+    prov:value 5.45579e+02 .
+
+<start_time_246> a MS:1000016 ;
+    rdfs:label "Scan start time 246" ;
+    prov:value 5.45846e+02 .
+
+<start_time_247> a MS:1000016 ;
+    rdfs:label "Scan start time 247" ;
+    prov:value 5.46114e+02 .
+
+<start_time_248> a MS:1000016 ;
+    rdfs:label "Scan start time 248" ;
+    prov:value 5.46381e+02 .
+
+<start_time_249> a MS:1000016 ;
+    rdfs:label "Scan start time 249" ;
+    prov:value 5.46649e+02 .
+
+<start_time_25> a MS:1000016 ;
+    rdfs:label "Scan start time 25" ;
+    prov:value 4.86515e+02 .
+
+<start_time_250> a MS:1000016 ;
+    rdfs:label "Scan start time 250" ;
+    prov:value 5.46916e+02 .
+
+<start_time_251> a MS:1000016 ;
+    rdfs:label "Scan start time 251" ;
+    prov:value 5.47184e+02 .
+
+<start_time_252> a MS:1000016 ;
+    rdfs:label "Scan start time 252" ;
+    prov:value 5.47451e+02 .
+
+<start_time_253> a MS:1000016 ;
+    rdfs:label "Scan start time 253" ;
+    prov:value 5.47719e+02 .
+
+<start_time_254> a MS:1000016 ;
+    rdfs:label "Scan start time 254" ;
+    prov:value 5.47986e+02 .
+
+<start_time_255> a MS:1000016 ;
+    rdfs:label "Scan start time 255" ;
+    prov:value 5.48254e+02 .
+
+<start_time_256> a MS:1000016 ;
+    rdfs:label "Scan start time 256" ;
+    prov:value 5.48521e+02 .
+
+<start_time_257> a MS:1000016 ;
+    rdfs:label "Scan start time 257" ;
+    prov:value 5.48854e+02 .
+
+<start_time_258> a MS:1000016 ;
+    rdfs:label "Scan start time 258" ;
+    prov:value 5.49121e+02 .
+
+<start_time_259> a MS:1000016 ;
+    rdfs:label "Scan start time 259" ;
+    prov:value 5.49389e+02 .
+
+<start_time_26> a MS:1000016 ;
+    rdfs:label "Scan start time 26" ;
+    prov:value 4.86783e+02 .
+
+<start_time_260> a MS:1000016 ;
+    rdfs:label "Scan start time 260" ;
+    prov:value 5.49656e+02 .
+
+<start_time_261> a MS:1000016 ;
+    rdfs:label "Scan start time 261" ;
+    prov:value 5.49924e+02 .
+
+<start_time_262> a MS:1000016 ;
+    rdfs:label "Scan start time 262" ;
+    prov:value 5.50191e+02 .
+
+<start_time_263> a MS:1000016 ;
+    rdfs:label "Scan start time 263" ;
+    prov:value 5.50459e+02 .
+
+<start_time_264> a MS:1000016 ;
+    rdfs:label "Scan start time 264" ;
+    prov:value 5.50726e+02 .
+
+<start_time_265> a MS:1000016 ;
+    rdfs:label "Scan start time 265" ;
+    prov:value 5.50994e+02 .
+
+<start_time_266> a MS:1000016 ;
+    rdfs:label "Scan start time 266" ;
+    prov:value 5.51261e+02 .
+
+<start_time_267> a MS:1000016 ;
+    rdfs:label "Scan start time 267" ;
+    prov:value 5.51529e+02 .
+
+<start_time_268> a MS:1000016 ;
+    rdfs:label "Scan start time 268" ;
+    prov:value 5.51796e+02 .
+
+<start_time_269> a MS:1000016 ;
+    rdfs:label "Scan start time 269" ;
+    prov:value 5.52064e+02 .
+
+<start_time_27> a MS:1000016 ;
+    rdfs:label "Scan start time 27" ;
+    prov:value 4.8705e+02 .
+
+<start_time_270> a MS:1000016 ;
+    rdfs:label "Scan start time 270" ;
+    prov:value 5.52331e+02 .
+
+<start_time_271> a MS:1000016 ;
+    rdfs:label "Scan start time 271" ;
+    prov:value 5.52598e+02 .
+
+<start_time_272> a MS:1000016 ;
+    rdfs:label "Scan start time 272" ;
+    prov:value 5.52866e+02 .
+
+<start_time_273> a MS:1000016 ;
+    rdfs:label "Scan start time 273" ;
+    prov:value 5.53133e+02 .
+
+<start_time_274> a MS:1000016 ;
+    rdfs:label "Scan start time 274" ;
+    prov:value 5.53401e+02 .
+
+<start_time_275> a MS:1000016 ;
+    rdfs:label "Scan start time 275" ;
+    prov:value 5.53668e+02 .
+
+<start_time_276> a MS:1000016 ;
+    rdfs:label "Scan start time 276" ;
+    prov:value 5.53936e+02 .
+
+<start_time_277> a MS:1000016 ;
+    rdfs:label "Scan start time 277" ;
+    prov:value 5.54203e+02 .
+
+<start_time_278> a MS:1000016 ;
+    rdfs:label "Scan start time 278" ;
+    prov:value 5.54471e+02 .
+
+<start_time_279> a MS:1000016 ;
+    rdfs:label "Scan start time 279" ;
+    prov:value 5.54738e+02 .
+
+<start_time_28> a MS:1000016 ;
+    rdfs:label "Scan start time 28" ;
+    prov:value 4.87318e+02 .
+
+<start_time_280> a MS:1000016 ;
+    rdfs:label "Scan start time 280" ;
+    prov:value 5.55006e+02 .
+
+<start_time_281> a MS:1000016 ;
+    rdfs:label "Scan start time 281" ;
+    prov:value 5.55273e+02 .
+
+<start_time_282> a MS:1000016 ;
+    rdfs:label "Scan start time 282" ;
+    prov:value 5.55541e+02 .
+
+<start_time_283> a MS:1000016 ;
+    rdfs:label "Scan start time 283" ;
+    prov:value 5.55808e+02 .
+
+<start_time_284> a MS:1000016 ;
+    rdfs:label "Scan start time 284" ;
+    prov:value 5.56076e+02 .
+
+<start_time_285> a MS:1000016 ;
+    rdfs:label "Scan start time 285" ;
+    prov:value 5.56343e+02 .
+
+<start_time_286> a MS:1000016 ;
+    rdfs:label "Scan start time 286" ;
+    prov:value 5.56611e+02 .
+
+<start_time_287> a MS:1000016 ;
+    rdfs:label "Scan start time 287" ;
+    prov:value 5.56878e+02 .
+
+<start_time_288> a MS:1000016 ;
+    rdfs:label "Scan start time 288" ;
+    prov:value 5.57145e+02 .
+
+<start_time_289> a MS:1000016 ;
+    rdfs:label "Scan start time 289" ;
+    prov:value 5.57413e+02 .
+
+<start_time_29> a MS:1000016 ;
+    rdfs:label "Scan start time 29" ;
+    prov:value 4.87585e+02 .
+
+<start_time_290> a MS:1000016 ;
+    rdfs:label "Scan start time 290" ;
+    prov:value 5.5768e+02 .
+
+<start_time_291> a MS:1000016 ;
+    rdfs:label "Scan start time 291" ;
+    prov:value 5.57948e+02 .
+
+<start_time_292> a MS:1000016 ;
+    rdfs:label "Scan start time 292" ;
+    prov:value 5.58216e+02 .
+
+<start_time_293> a MS:1000016 ;
+    rdfs:label "Scan start time 293" ;
+    prov:value 5.58483e+02 .
+
+<start_time_294> a MS:1000016 ;
+    rdfs:label "Scan start time 294" ;
+    prov:value 5.5875e+02 .
+
+<start_time_295> a MS:1000016 ;
+    rdfs:label "Scan start time 295" ;
+    prov:value 5.59018e+02 .
+
+<start_time_296> a MS:1000016 ;
+    rdfs:label "Scan start time 296" ;
+    prov:value 5.59285e+02 .
+
+<start_time_297> a MS:1000016 ;
+    rdfs:label "Scan start time 297" ;
+    prov:value 5.59553e+02 .
+
+<start_time_298> a MS:1000016 ;
+    rdfs:label "Scan start time 298" ;
+    prov:value 5.5982e+02 .
+
+<start_time_299> a MS:1000016 ;
+    rdfs:label "Scan start time 299" ;
+    prov:value 5.60088e+02 .
+
+<start_time_3> a MS:1000016 ;
+    rdfs:label "Scan start time 3" ;
+    prov:value 4.80571e+02 .
+
+<start_time_30> a MS:1000016 ;
+    rdfs:label "Scan start time 30" ;
+    prov:value 4.87853e+02 .
+
+<start_time_300> a MS:1000016 ;
+    rdfs:label "Scan start time 300" ;
+    prov:value 5.60355e+02 .
+
+<start_time_301> a MS:1000016 ;
+    rdfs:label "Scan start time 301" ;
+    prov:value 5.60623e+02 .
+
+<start_time_302> a MS:1000016 ;
+    rdfs:label "Scan start time 302" ;
+    prov:value 5.6089e+02 .
+
+<start_time_303> a MS:1000016 ;
+    rdfs:label "Scan start time 303" ;
+    prov:value 5.61158e+02 .
+
+<start_time_304> a MS:1000016 ;
+    rdfs:label "Scan start time 304" ;
+    prov:value 5.61425e+02 .
+
+<start_time_305> a MS:1000016 ;
+    rdfs:label "Scan start time 305" ;
+    prov:value 5.61693e+02 .
+
+<start_time_306> a MS:1000016 ;
+    rdfs:label "Scan start time 306" ;
+    prov:value 5.6196e+02 .
+
+<start_time_307> a MS:1000016 ;
+    rdfs:label "Scan start time 307" ;
+    prov:value 5.62228e+02 .
+
+<start_time_308> a MS:1000016 ;
+    rdfs:label "Scan start time 308" ;
+    prov:value 5.62495e+02 .
+
+<start_time_309> a MS:1000016 ;
+    rdfs:label "Scan start time 309" ;
+    prov:value 5.62763e+02 .
+
+<start_time_31> a MS:1000016 ;
+    rdfs:label "Scan start time 31" ;
+    prov:value 4.8812e+02 .
+
+<start_time_310> a MS:1000016 ;
+    rdfs:label "Scan start time 310" ;
+    prov:value 5.6303e+02 .
+
+<start_time_311> a MS:1000016 ;
+    rdfs:label "Scan start time 311" ;
+    prov:value 5.63297e+02 .
+
+<start_time_312> a MS:1000016 ;
+    rdfs:label "Scan start time 312" ;
+    prov:value 5.63565e+02 .
+
+<start_time_313> a MS:1000016 ;
+    rdfs:label "Scan start time 313" ;
+    prov:value 5.63895e+02 .
+
+<start_time_314> a MS:1000016 ;
+    rdfs:label "Scan start time 314" ;
+    prov:value 5.64163e+02 .
+
+<start_time_315> a MS:1000016 ;
+    rdfs:label "Scan start time 315" ;
+    prov:value 5.6443e+02 .
+
+<start_time_316> a MS:1000016 ;
+    rdfs:label "Scan start time 316" ;
+    prov:value 5.64698e+02 .
+
+<start_time_317> a MS:1000016 ;
+    rdfs:label "Scan start time 317" ;
+    prov:value 5.64965e+02 .
+
+<start_time_318> a MS:1000016 ;
+    rdfs:label "Scan start time 318" ;
+    prov:value 5.65233e+02 .
+
+<start_time_319> a MS:1000016 ;
+    rdfs:label "Scan start time 319" ;
+    prov:value 5.655e+02 .
+
+<start_time_32> a MS:1000016 ;
+    rdfs:label "Scan start time 32" ;
+    prov:value 4.88388e+02 .
+
+<start_time_320> a MS:1000016 ;
+    rdfs:label "Scan start time 320" ;
+    prov:value 5.65768e+02 .
+
+<start_time_321> a MS:1000016 ;
+    rdfs:label "Scan start time 321" ;
+    prov:value 5.66035e+02 .
+
+<start_time_322> a MS:1000016 ;
+    rdfs:label "Scan start time 322" ;
+    prov:value 5.66302e+02 .
+
+<start_time_323> a MS:1000016 ;
+    rdfs:label "Scan start time 323" ;
+    prov:value 5.6657e+02 .
+
+<start_time_324> a MS:1000016 ;
+    rdfs:label "Scan start time 324" ;
+    prov:value 5.66837e+02 .
+
+<start_time_325> a MS:1000016 ;
+    rdfs:label "Scan start time 325" ;
+    prov:value 5.67105e+02 .
+
+<start_time_326> a MS:1000016 ;
+    rdfs:label "Scan start time 326" ;
+    prov:value 5.67372e+02 .
+
+<start_time_327> a MS:1000016 ;
+    rdfs:label "Scan start time 327" ;
+    prov:value 5.6764e+02 .
+
+<start_time_328> a MS:1000016 ;
+    rdfs:label "Scan start time 328" ;
+    prov:value 5.67907e+02 .
+
+<start_time_329> a MS:1000016 ;
+    rdfs:label "Scan start time 329" ;
+    prov:value 5.68175e+02 .
+
+<start_time_33> a MS:1000016 ;
+    rdfs:label "Scan start time 33" ;
+    prov:value 4.88655e+02 .
+
+<start_time_330> a MS:1000016 ;
+    rdfs:label "Scan start time 330" ;
+    prov:value 5.68442e+02 .
+
+<start_time_331> a MS:1000016 ;
+    rdfs:label "Scan start time 331" ;
+    prov:value 5.6871e+02 .
+
+<start_time_332> a MS:1000016 ;
+    rdfs:label "Scan start time 332" ;
+    prov:value 5.68977e+02 .
+
+<start_time_333> a MS:1000016 ;
+    rdfs:label "Scan start time 333" ;
+    prov:value 5.69245e+02 .
+
+<start_time_334> a MS:1000016 ;
+    rdfs:label "Scan start time 334" ;
+    prov:value 5.69512e+02 .
+
+<start_time_335> a MS:1000016 ;
+    rdfs:label "Scan start time 335" ;
+    prov:value 5.6978e+02 .
+
+<start_time_336> a MS:1000016 ;
+    rdfs:label "Scan start time 336" ;
+    prov:value 5.70047e+02 .
+
+<start_time_337> a MS:1000016 ;
+    rdfs:label "Scan start time 337" ;
+    prov:value 5.70315e+02 .
+
+<start_time_338> a MS:1000016 ;
+    rdfs:label "Scan start time 338" ;
+    prov:value 5.70582e+02 .
+
+<start_time_339> a MS:1000016 ;
+    rdfs:label "Scan start time 339" ;
+    prov:value 5.7085e+02 .
+
+<start_time_34> a MS:1000016 ;
+    rdfs:label "Scan start time 34" ;
+    prov:value 4.88923e+02 .
+
+<start_time_340> a MS:1000016 ;
+    rdfs:label "Scan start time 340" ;
+    prov:value 5.71117e+02 .
+
+<start_time_341> a MS:1000016 ;
+    rdfs:label "Scan start time 341" ;
+    prov:value 5.71385e+02 .
+
+<start_time_342> a MS:1000016 ;
+    rdfs:label "Scan start time 342" ;
+    prov:value 5.71652e+02 .
+
+<start_time_343> a MS:1000016 ;
+    rdfs:label "Scan start time 343" ;
+    prov:value 5.7192e+02 .
+
+<start_time_344> a MS:1000016 ;
+    rdfs:label "Scan start time 344" ;
+    prov:value 5.72187e+02 .
+
+<start_time_345> a MS:1000016 ;
+    rdfs:label "Scan start time 345" ;
+    prov:value 5.72454e+02 .
+
+<start_time_346> a MS:1000016 ;
+    rdfs:label "Scan start time 346" ;
+    prov:value 5.72722e+02 .
+
+<start_time_347> a MS:1000016 ;
+    rdfs:label "Scan start time 347" ;
+    prov:value 5.72989e+02 .
+
+<start_time_348> a MS:1000016 ;
+    rdfs:label "Scan start time 348" ;
+    prov:value 5.73257e+02 .
+
+<start_time_349> a MS:1000016 ;
+    rdfs:label "Scan start time 349" ;
+    prov:value 5.73524e+02 .
+
+<start_time_35> a MS:1000016 ;
+    rdfs:label "Scan start time 35" ;
+    prov:value 4.8919e+02 .
+
+<start_time_350> a MS:1000016 ;
+    rdfs:label "Scan start time 350" ;
+    prov:value 5.7386e+02 .
+
+<start_time_351> a MS:1000016 ;
+    rdfs:label "Scan start time 351" ;
+    prov:value 5.74128e+02 .
+
+<start_time_352> a MS:1000016 ;
+    rdfs:label "Scan start time 352" ;
+    prov:value 5.74395e+02 .
+
+<start_time_353> a MS:1000016 ;
+    rdfs:label "Scan start time 353" ;
+    prov:value 5.74663e+02 .
+
+<start_time_354> a MS:1000016 ;
+    rdfs:label "Scan start time 354" ;
+    prov:value 5.7493e+02 .
+
+<start_time_355> a MS:1000016 ;
+    rdfs:label "Scan start time 355" ;
+    prov:value 5.75198e+02 .
+
+<start_time_356> a MS:1000016 ;
+    rdfs:label "Scan start time 356" ;
+    prov:value 5.75465e+02 .
+
+<start_time_357> a MS:1000016 ;
+    rdfs:label "Scan start time 357" ;
+    prov:value 5.75733e+02 .
+
+<start_time_358> a MS:1000016 ;
+    rdfs:label "Scan start time 358" ;
+    prov:value 5.76e+02 .
+
+<start_time_359> a MS:1000016 ;
+    rdfs:label "Scan start time 359" ;
+    prov:value 5.76268e+02 .
+
+<start_time_36> a MS:1000016 ;
+    rdfs:label "Scan start time 36" ;
+    prov:value 4.89458e+02 .
+
+<start_time_360> a MS:1000016 ;
+    rdfs:label "Scan start time 360" ;
+    prov:value 5.76535e+02 .
+
+<start_time_361> a MS:1000016 ;
+    rdfs:label "Scan start time 361" ;
+    prov:value 5.76803e+02 .
+
+<start_time_362> a MS:1000016 ;
+    rdfs:label "Scan start time 362" ;
+    prov:value 5.7707e+02 .
+
+<start_time_363> a MS:1000016 ;
+    rdfs:label "Scan start time 363" ;
+    prov:value 5.77338e+02 .
+
+<start_time_364> a MS:1000016 ;
+    rdfs:label "Scan start time 364" ;
+    prov:value 5.77605e+02 .
+
+<start_time_365> a MS:1000016 ;
+    rdfs:label "Scan start time 365" ;
+    prov:value 5.77872e+02 .
+
+<start_time_366> a MS:1000016 ;
+    rdfs:label "Scan start time 366" ;
+    prov:value 5.7814e+02 .
+
+<start_time_367> a MS:1000016 ;
+    rdfs:label "Scan start time 367" ;
+    prov:value 5.78407e+02 .
+
+<start_time_368> a MS:1000016 ;
+    rdfs:label "Scan start time 368" ;
+    prov:value 5.78675e+02 .
+
+<start_time_369> a MS:1000016 ;
+    rdfs:label "Scan start time 369" ;
+    prov:value 5.79015e+02 .
+
+<start_time_37> a MS:1000016 ;
+    rdfs:label "Scan start time 37" ;
+    prov:value 4.89725e+02 .
+
+<start_time_370> a MS:1000016 ;
+    rdfs:label "Scan start time 370" ;
+    prov:value 5.79282e+02 .
+
+<start_time_371> a MS:1000016 ;
+    rdfs:label "Scan start time 371" ;
+    prov:value 5.7955e+02 .
+
+<start_time_372> a MS:1000016 ;
+    rdfs:label "Scan start time 372" ;
+    prov:value 5.79817e+02 .
+
+<start_time_373> a MS:1000016 ;
+    rdfs:label "Scan start time 373" ;
+    prov:value 5.80084e+02 .
+
+<start_time_374> a MS:1000016 ;
+    rdfs:label "Scan start time 374" ;
+    prov:value 5.80352e+02 .
+
+<start_time_375> a MS:1000016 ;
+    rdfs:label "Scan start time 375" ;
+    prov:value 5.80619e+02 .
+
+<start_time_376> a MS:1000016 ;
+    rdfs:label "Scan start time 376" ;
+    prov:value 5.80887e+02 .
+
+<start_time_377> a MS:1000016 ;
+    rdfs:label "Scan start time 377" ;
+    prov:value 5.81154e+02 .
+
+<start_time_378> a MS:1000016 ;
+    rdfs:label "Scan start time 378" ;
+    prov:value 5.81422e+02 .
+
+<start_time_379> a MS:1000016 ;
+    rdfs:label "Scan start time 379" ;
+    prov:value 5.81689e+02 .
+
+<start_time_38> a MS:1000016 ;
+    rdfs:label "Scan start time 38" ;
+    prov:value 4.89992e+02 .
+
+<start_time_380> a MS:1000016 ;
+    rdfs:label "Scan start time 380" ;
+    prov:value 5.81957e+02 .
+
+<start_time_381> a MS:1000016 ;
+    rdfs:label "Scan start time 381" ;
+    prov:value 5.82224e+02 .
+
+<start_time_382> a MS:1000016 ;
+    rdfs:label "Scan start time 382" ;
+    prov:value 5.82492e+02 .
+
+<start_time_383> a MS:1000016 ;
+    rdfs:label "Scan start time 383" ;
+    prov:value 5.82759e+02 .
+
+<start_time_384> a MS:1000016 ;
+    rdfs:label "Scan start time 384" ;
+    prov:value 5.83027e+02 .
+
+<start_time_385> a MS:1000016 ;
+    rdfs:label "Scan start time 385" ;
+    prov:value 5.83294e+02 .
+
+<start_time_386> a MS:1000016 ;
+    rdfs:label "Scan start time 386" ;
+    prov:value 5.83562e+02 .
+
+<start_time_387> a MS:1000016 ;
+    rdfs:label "Scan start time 387" ;
+    prov:value 5.83897e+02 .
+
+<start_time_388> a MS:1000016 ;
+    rdfs:label "Scan start time 388" ;
+    prov:value 5.84164e+02 .
+
+<start_time_389> a MS:1000016 ;
+    rdfs:label "Scan start time 389" ;
+    prov:value 5.84432e+02 .
+
+<start_time_39> a MS:1000016 ;
+    rdfs:label "Scan start time 39" ;
+    prov:value 4.9026e+02 .
+
+<start_time_390> a MS:1000016 ;
+    rdfs:label "Scan start time 390" ;
+    prov:value 5.84699e+02 .
+
+<start_time_391> a MS:1000016 ;
+    rdfs:label "Scan start time 391" ;
+    prov:value 5.84967e+02 .
+
+<start_time_392> a MS:1000016 ;
+    rdfs:label "Scan start time 392" ;
+    prov:value 5.85234e+02 .
+
+<start_time_393> a MS:1000016 ;
+    rdfs:label "Scan start time 393" ;
+    prov:value 5.85502e+02 .
+
+<start_time_394> a MS:1000016 ;
+    rdfs:label "Scan start time 394" ;
+    prov:value 5.85769e+02 .
+
+<start_time_395> a MS:1000016 ;
+    rdfs:label "Scan start time 395" ;
+    prov:value 5.86037e+02 .
+
+<start_time_396> a MS:1000016 ;
+    rdfs:label "Scan start time 396" ;
+    prov:value 5.86304e+02 .
+
+<start_time_397> a MS:1000016 ;
+    rdfs:label "Scan start time 397" ;
+    prov:value 5.86572e+02 .
+
+<start_time_398> a MS:1000016 ;
+    rdfs:label "Scan start time 398" ;
+    prov:value 5.86839e+02 .
+
+<start_time_399> a MS:1000016 ;
+    rdfs:label "Scan start time 399" ;
+    prov:value 5.87106e+02 .
+
+<start_time_4> a MS:1000016 ;
+    rdfs:label "Scan start time 4" ;
+    prov:value 4.80838e+02 .
+
+<start_time_40> a MS:1000016 ;
+    rdfs:label "Scan start time 40" ;
+    prov:value 4.90527e+02 .
+
+<start_time_400> a MS:1000016 ;
+    rdfs:label "Scan start time 400" ;
+    prov:value 5.87374e+02 .
+
+<start_time_401> a MS:1000016 ;
+    rdfs:label "Scan start time 401" ;
+    prov:value 5.87641e+02 .
+
+<start_time_402> a MS:1000016 ;
+    rdfs:label "Scan start time 402" ;
+    prov:value 5.87909e+02 .
+
+<start_time_403> a MS:1000016 ;
+    rdfs:label "Scan start time 403" ;
+    prov:value 5.88176e+02 .
+
+<start_time_404> a MS:1000016 ;
+    rdfs:label "Scan start time 404" ;
+    prov:value 5.88444e+02 .
+
+<start_time_405> a MS:1000016 ;
+    rdfs:label "Scan start time 405" ;
+    prov:value 5.88775e+02 .
+
+<start_time_406> a MS:1000016 ;
+    rdfs:label "Scan start time 406" ;
+    prov:value 5.89042e+02 .
+
+<start_time_407> a MS:1000016 ;
+    rdfs:label "Scan start time 407" ;
+    prov:value 5.8931e+02 .
+
+<start_time_408> a MS:1000016 ;
+    rdfs:label "Scan start time 408" ;
+    prov:value 5.89577e+02 .
+
+<start_time_409> a MS:1000016 ;
+    rdfs:label "Scan start time 409" ;
+    prov:value 5.89844e+02 .
+
+<start_time_41> a MS:1000016 ;
+    rdfs:label "Scan start time 41" ;
+    prov:value 4.90795e+02 .
+
+<start_time_410> a MS:1000016 ;
+    rdfs:label "Scan start time 410" ;
+    prov:value 5.90112e+02 .
+
+<start_time_411> a MS:1000016 ;
+    rdfs:label "Scan start time 411" ;
+    prov:value 5.90379e+02 .
+
+<start_time_412> a MS:1000016 ;
+    rdfs:label "Scan start time 412" ;
+    prov:value 5.90647e+02 .
+
+<start_time_413> a MS:1000016 ;
+    rdfs:label "Scan start time 413" ;
+    prov:value 5.90914e+02 .
+
+<start_time_414> a MS:1000016 ;
+    rdfs:label "Scan start time 414" ;
+    prov:value 5.91182e+02 .
+
+<start_time_415> a MS:1000016 ;
+    rdfs:label "Scan start time 415" ;
+    prov:value 5.91449e+02 .
+
+<start_time_416> a MS:1000016 ;
+    rdfs:label "Scan start time 416" ;
+    prov:value 5.91717e+02 .
+
+<start_time_417> a MS:1000016 ;
+    rdfs:label "Scan start time 417" ;
+    prov:value 5.91984e+02 .
+
+<start_time_418> a MS:1000016 ;
+    rdfs:label "Scan start time 418" ;
+    prov:value 5.92252e+02 .
+
+<start_time_419> a MS:1000016 ;
+    rdfs:label "Scan start time 419" ;
+    prov:value 5.92519e+02 .
+
+<start_time_42> a MS:1000016 ;
+    rdfs:label "Scan start time 42" ;
+    prov:value 4.91062e+02 .
+
+<start_time_420> a MS:1000016 ;
+    rdfs:label "Scan start time 420" ;
+    prov:value 5.92787e+02 .
+
+<start_time_421> a MS:1000016 ;
+    rdfs:label "Scan start time 421" ;
+    prov:value 5.93054e+02 .
+
+<start_time_422> a MS:1000016 ;
+    rdfs:label "Scan start time 422" ;
+    prov:value 5.93322e+02 .
+
+<start_time_423> a MS:1000016 ;
+    rdfs:label "Scan start time 423" ;
+    prov:value 5.93589e+02 .
+
+<start_time_424> a MS:1000016 ;
+    rdfs:label "Scan start time 424" ;
+    prov:value 5.93857e+02 .
+
+<start_time_425> a MS:1000016 ;
+    rdfs:label "Scan start time 425" ;
+    prov:value 5.94124e+02 .
+
+<start_time_426> a MS:1000016 ;
+    rdfs:label "Scan start time 426" ;
+    prov:value 5.94392e+02 .
+
+<start_time_427> a MS:1000016 ;
+    rdfs:label "Scan start time 427" ;
+    prov:value 5.94659e+02 .
+
+<start_time_428> a MS:1000016 ;
+    rdfs:label "Scan start time 428" ;
+    prov:value 5.94927e+02 .
+
+<start_time_429> a MS:1000016 ;
+    rdfs:label "Scan start time 429" ;
+    prov:value 5.95194e+02 .
+
+<start_time_43> a MS:1000016 ;
+    rdfs:label "Scan start time 43" ;
+    prov:value 4.9133e+02 .
+
+<start_time_430> a MS:1000016 ;
+    rdfs:label "Scan start time 430" ;
+    prov:value 5.95461e+02 .
+
+<start_time_431> a MS:1000016 ;
+    rdfs:label "Scan start time 431" ;
+    prov:value 5.95729e+02 .
+
+<start_time_432> a MS:1000016 ;
+    rdfs:label "Scan start time 432" ;
+    prov:value 5.95996e+02 .
+
+<start_time_433> a MS:1000016 ;
+    rdfs:label "Scan start time 433" ;
+    prov:value 5.96264e+02 .
+
+<start_time_434> a MS:1000016 ;
+    rdfs:label "Scan start time 434" ;
+    prov:value 5.96531e+02 .
+
+<start_time_435> a MS:1000016 ;
+    rdfs:label "Scan start time 435" ;
+    prov:value 5.96799e+02 .
+
+<start_time_436> a MS:1000016 ;
+    rdfs:label "Scan start time 436" ;
+    prov:value 5.97066e+02 .
+
+<start_time_437> a MS:1000016 ;
+    rdfs:label "Scan start time 437" ;
+    prov:value 5.97334e+02 .
+
+<start_time_438> a MS:1000016 ;
+    rdfs:label "Scan start time 438" ;
+    prov:value 5.97601e+02 .
+
+<start_time_439> a MS:1000016 ;
+    rdfs:label "Scan start time 439" ;
+    prov:value 5.97869e+02 .
+
+<start_time_44> a MS:1000016 ;
+    rdfs:label "Scan start time 44" ;
+    prov:value 4.91597e+02 .
+
+<start_time_440> a MS:1000016 ;
+    rdfs:label "Scan start time 440" ;
+    prov:value 5.98136e+02 .
+
+<start_time_441> a MS:1000016 ;
+    rdfs:label "Scan start time 441" ;
+    prov:value 5.98404e+02 .
+
+<start_time_442> a MS:1000016 ;
+    rdfs:label "Scan start time 442" ;
+    prov:value 5.98671e+02 .
+
+<start_time_443> a MS:1000016 ;
+    rdfs:label "Scan start time 443" ;
+    prov:value 5.99005e+02 .
+
+<start_time_444> a MS:1000016 ;
+    rdfs:label "Scan start time 444" ;
+    prov:value 5.99273e+02 .
+
+<start_time_445> a MS:1000016 ;
+    rdfs:label "Scan start time 445" ;
+    prov:value 5.9954e+02 .
+
+<start_time_446> a MS:1000016 ;
+    rdfs:label "Scan start time 446" ;
+    prov:value 5.99808e+02 .
+
+<start_time_45> a MS:1000016 ;
+    rdfs:label "Scan start time 45" ;
+    prov:value 4.91865e+02 .
+
+<start_time_46> a MS:1000016 ;
+    rdfs:label "Scan start time 46" ;
+    prov:value 4.92132e+02 .
+
+<start_time_47> a MS:1000016 ;
+    rdfs:label "Scan start time 47" ;
+    prov:value 4.924e+02 .
+
+<start_time_48> a MS:1000016 ;
+    rdfs:label "Scan start time 48" ;
+    prov:value 4.92667e+02 .
+
+<start_time_49> a MS:1000016 ;
+    rdfs:label "Scan start time 49" ;
+    prov:value 4.92935e+02 .
+
+<start_time_5> a MS:1000016 ;
+    rdfs:label "Scan start time 5" ;
+    prov:value 4.81106e+02 .
+
+<start_time_50> a MS:1000016 ;
+    rdfs:label "Scan start time 50" ;
+    prov:value 4.93202e+02 .
+
+<start_time_51> a MS:1000016 ;
+    rdfs:label "Scan start time 51" ;
+    prov:value 4.9347e+02 .
+
+<start_time_52> a MS:1000016 ;
+    rdfs:label "Scan start time 52" ;
+    prov:value 4.93737e+02 .
+
+<start_time_53> a MS:1000016 ;
+    rdfs:label "Scan start time 53" ;
+    prov:value 4.94005e+02 .
+
+<start_time_54> a MS:1000016 ;
+    rdfs:label "Scan start time 54" ;
+    prov:value 4.94272e+02 .
+
+<start_time_55> a MS:1000016 ;
+    rdfs:label "Scan start time 55" ;
+    prov:value 4.94539e+02 .
+
+<start_time_56> a MS:1000016 ;
+    rdfs:label "Scan start time 56" ;
+    prov:value 4.94807e+02 .
+
+<start_time_57> a MS:1000016 ;
+    rdfs:label "Scan start time 57" ;
+    prov:value 4.95074e+02 .
+
+<start_time_58> a MS:1000016 ;
+    rdfs:label "Scan start time 58" ;
+    prov:value 4.95342e+02 .
+
+<start_time_59> a MS:1000016 ;
+    rdfs:label "Scan start time 59" ;
+    prov:value 4.95609e+02 .
+
+<start_time_6> a MS:1000016 ;
+    rdfs:label "Scan start time 6" ;
+    prov:value 4.81373e+02 .
+
+<start_time_60> a MS:1000016 ;
+    rdfs:label "Scan start time 60" ;
+    prov:value 4.95877e+02 .
+
+<start_time_61> a MS:1000016 ;
+    rdfs:label "Scan start time 61" ;
+    prov:value 4.96144e+02 .
+
+<start_time_62> a MS:1000016 ;
+    rdfs:label "Scan start time 62" ;
+    prov:value 4.96412e+02 .
+
+<start_time_63> a MS:1000016 ;
+    rdfs:label "Scan start time 63" ;
+    prov:value 4.96679e+02 .
+
+<start_time_64> a MS:1000016 ;
+    rdfs:label "Scan start time 64" ;
+    prov:value 4.96947e+02 .
+
+<start_time_65> a MS:1000016 ;
+    rdfs:label "Scan start time 65" ;
+    prov:value 4.97214e+02 .
+
+<start_time_66> a MS:1000016 ;
+    rdfs:label "Scan start time 66" ;
+    prov:value 4.97482e+02 .
+
+<start_time_67> a MS:1000016 ;
+    rdfs:label "Scan start time 67" ;
+    prov:value 4.97749e+02 .
+
+<start_time_68> a MS:1000016 ;
+    rdfs:label "Scan start time 68" ;
+    prov:value 4.98017e+02 .
+
+<start_time_69> a MS:1000016 ;
+    rdfs:label "Scan start time 69" ;
+    prov:value 4.98284e+02 .
+
+<start_time_7> a MS:1000016 ;
+    rdfs:label "Scan start time 7" ;
+    prov:value 4.81641e+02 .
+
+<start_time_70> a MS:1000016 ;
+    rdfs:label "Scan start time 70" ;
+    prov:value 4.98552e+02 .
+
+<start_time_71> a MS:1000016 ;
+    rdfs:label "Scan start time 71" ;
+    prov:value 4.98819e+02 .
+
+<start_time_72> a MS:1000016 ;
+    rdfs:label "Scan start time 72" ;
+    prov:value 4.99087e+02 .
+
+<start_time_73> a MS:1000016 ;
+    rdfs:label "Scan start time 73" ;
+    prov:value 4.99354e+02 .
+
+<start_time_74> a MS:1000016 ;
+    rdfs:label "Scan start time 74" ;
+    prov:value 4.99622e+02 .
+
+<start_time_75> a MS:1000016 ;
+    rdfs:label "Scan start time 75" ;
+    prov:value 4.99889e+02 .
+
+<start_time_76> a MS:1000016 ;
+    rdfs:label "Scan start time 76" ;
+    prov:value 5.00157e+02 .
+
+<start_time_77> a MS:1000016 ;
+    rdfs:label "Scan start time 77" ;
+    prov:value 5.00424e+02 .
+
+<start_time_78> a MS:1000016 ;
+    rdfs:label "Scan start time 78" ;
+    prov:value 5.00691e+02 .
+
+<start_time_79> a MS:1000016 ;
+    rdfs:label "Scan start time 79" ;
+    prov:value 5.00959e+02 .
+
+<start_time_8> a MS:1000016 ;
+    rdfs:label "Scan start time 8" ;
+    prov:value 4.81908e+02 .
+
+<start_time_80> a MS:1000016 ;
+    rdfs:label "Scan start time 80" ;
+    prov:value 5.01226e+02 .
+
+<start_time_81> a MS:1000016 ;
+    rdfs:label "Scan start time 81" ;
+    prov:value 5.01494e+02 .
+
+<start_time_82> a MS:1000016 ;
+    rdfs:label "Scan start time 82" ;
+    prov:value 5.01761e+02 .
+
+<start_time_83> a MS:1000016 ;
+    rdfs:label "Scan start time 83" ;
+    prov:value 5.02029e+02 .
+
+<start_time_84> a MS:1000016 ;
+    rdfs:label "Scan start time 84" ;
+    prov:value 5.02296e+02 .
+
+<start_time_85> a MS:1000016 ;
+    rdfs:label "Scan start time 85" ;
+    prov:value 5.02564e+02 .
+
+<start_time_86> a MS:1000016 ;
+    rdfs:label "Scan start time 86" ;
+    prov:value 5.02831e+02 .
+
+<start_time_87> a MS:1000016 ;
+    rdfs:label "Scan start time 87" ;
+    prov:value 5.03099e+02 .
+
+<start_time_88> a MS:1000016 ;
+    rdfs:label "Scan start time 88" ;
+    prov:value 5.03366e+02 .
+
+<start_time_89> a MS:1000016 ;
+    rdfs:label "Scan start time 89" ;
+    prov:value 5.03634e+02 .
+
+<start_time_9> a MS:1000016 ;
+    rdfs:label "Scan start time 9" ;
+    prov:value 4.82176e+02 .
+
+<start_time_90> a MS:1000016 ;
+    rdfs:label "Scan start time 90" ;
+    prov:value 5.03901e+02 .
+
+<start_time_91> a MS:1000016 ;
+    rdfs:label "Scan start time 91" ;
+    prov:value 5.04169e+02 .
+
+<start_time_92> a MS:1000016 ;
+    rdfs:label "Scan start time 92" ;
+    prov:value 5.04436e+02 .
+
+<start_time_93> a MS:1000016 ;
+    rdfs:label "Scan start time 93" ;
+    prov:value 5.04704e+02 .
+
+<start_time_94> a MS:1000016 ;
+    rdfs:label "Scan start time 94" ;
+    prov:value 5.04971e+02 .
+
+<start_time_95> a MS:1000016 ;
+    rdfs:label "Scan start time 95" ;
+    prov:value 5.05238e+02 .
+
+<start_time_96> a MS:1000016 ;
+    rdfs:label "Scan start time 96" ;
+    prov:value 5.05506e+02 .
+
+<start_time_97> a MS:1000016 ;
+    rdfs:label "Scan start time 97" ;
+    prov:value 5.05773e+02 .
+
+<start_time_98> a MS:1000016 ;
+    rdfs:label "Scan start time 98" ;
+    prov:value 5.06041e+02 .
+
+<start_time_99> a MS:1000016 ;
+    rdfs:label "Scan start time 99" ;
+    prov:value 5.06308e+02 .
+

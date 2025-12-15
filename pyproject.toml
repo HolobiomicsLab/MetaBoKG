@@ -1,0 +1,11 @@
+[project]
+name = "metabokg"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "morph-kgc>=2.9.0",
+    "pandas>=2.1.0, <3.0.0",
+    "rdflib>=6.1.1, <7.3.0",
+]

@@ -1,0 +1,52 @@
+@base <http://metaboKG.com/data/sourceFile/> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xs:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix specData:   <http://metaboKG.com/data/spectrum/> .
+@prefix featData:   <http://metaboKG.com/data/feature/> .
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+
+<Metadata_final_1>
+    a           MS:1000577 ;
+    rdfs:label  "metadata_final_withDDA_injection_number.txt" ;
+    prop:format MS:1001369 ;
+    # prop:content sampleData:Sample_1 ;
+    prov:value  <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/metadata_final_withDDA_injection_number.txt> .
+
+<20230711_mzML_file>
+    a           MS:1000577 ;
+    rdfs:label  "20230711_HR_MRIOMB320_C18_pos_SOLVMIX1_Sample_SAMEA7920356_R04_R1.mzML" ;
+    prop:format MS:1000584 ;
+    #prop:content specData:mass_spectrum_1_1, specData:mass_spectrum_1_2 ;
+    prov:value  <file:///C:/Users/matth/Downloads/20230711.mzML> .
+
+<feature_table_file>
+    a                MS:1000577 ;
+    rdfs:label       "feature_table.txt" ;
+    prop:format      MS:1001369 ;
+    prop:data_source <20230711_mzML_file> ;
+    prov:value       <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/feature_table.txt> .
+
+<ms2spectra_all_for_Sirius_file>
+    a                MS:1000577 ;
+    rdfs:label       "ms2spectra_all_for_Sirius.mgf" ;
+    prop:format      MS:1001062 ;
+    prop:data_source <20230711_mzML_file> ;
+    prov:value       <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> .
+
+<spectra_filtered_file>
+    a                MS:1000577 ;
+    rdfs:label       "spectra_filtered.mgf" ;
+    prop:format      MS:1001062 ;
+    prop:data_source <20230711_mzML_file> ;
+    prov:value       <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> .
+
+<GNPS-NIST14-MATCHES_file>
+    a                MS:1000577 ;
+    rdfs:label       "GNPS-NIST14-MATCHES" ;
+    prop:format      MS:1001062 ;
+    prop:data_source <20230711_mzML_file> ;
+    prov:value       <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> .

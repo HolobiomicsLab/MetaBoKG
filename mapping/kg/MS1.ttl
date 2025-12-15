@@ -1,0 +1,1404 @@
+@base <http://metaboKG.com/data/feature/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<FT00001_0_1> a MS:1001828 ;
+    rdfs:label "FT00001 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 1 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00001> ;
+    prop:nb_peaks <Nb_peaks_FT00001> ;
+    prop:retention_time_med <RT_med_FT00001> .
+
+<FT00002_0_1> a MS:1001828 ;
+    rdfs:label "FT00002 feature from MS1 0" ;
+    prop:correlation_group <Group_3765> ;
+    prop:featID 2 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00002> ;
+    prop:nb_peaks <Nb_peaks_FT00002> ;
+    prop:retention_time_med <RT_med_FT00002> .
+
+<FT00003_0_1> a MS:1001828 ;
+    rdfs:label "FT00003 feature from MS1 0" ;
+    prop:correlation_group <Group_30> ;
+    prop:featID 3 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00003> ;
+    prop:nb_peaks <Nb_peaks_FT00003> ;
+    prop:retention_time_med <RT_med_FT00003> .
+
+<FT00004_0_1> a MS:1001828 ;
+    rdfs:label "FT00004 feature from MS1 0" ;
+    prop:correlation_group <Group_93> ;
+    prop:featID 4 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00004> ;
+    prop:nb_peaks <Nb_peaks_FT00004> ;
+    prop:retention_time_med <RT_med_FT00004> .
+
+<FT00005_0_1> a MS:1001828 ;
+    rdfs:label "FT00005 feature from MS1 0" ;
+    prop:correlation_group <Group_93> ;
+    prop:featID 5 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00005> ;
+    prop:nb_peaks <Nb_peaks_FT00005> ;
+    prop:retention_time_med <RT_med_FT00005> .
+
+<FT00006_0_1> a MS:1001828 ;
+    rdfs:label "FT00006 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 6 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00006> ;
+    prop:nb_peaks <Nb_peaks_FT00006> ;
+    prop:retention_time_med <RT_med_FT00006> .
+
+<FT00007_0_1> a MS:1001828 ;
+    rdfs:label "FT00007 feature from MS1 0" ;
+    prop:correlation_group <Group_63> ;
+    prop:featID 7 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00007> ;
+    prop:nb_peaks <Nb_peaks_FT00007> ;
+    prop:retention_time_med <RT_med_FT00007> .
+
+<FT00008_0_1> a MS:1001828 ;
+    rdfs:label "FT00008 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 8 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00008> ;
+    prop:nb_peaks <Nb_peaks_FT00008> ;
+    prop:retention_time_med <RT_med_FT00008> .
+
+<FT00009_0_1> a MS:1001828 ;
+    rdfs:label "FT00009 feature from MS1 0" ;
+    prop:correlation_group <Group_1425> ;
+    prop:featID 9 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00009> ;
+    prop:nb_peaks <Nb_peaks_FT00009> ;
+    prop:retention_time_med <RT_med_FT00009> .
+
+<FT00010_0_1> a MS:1001828 ;
+    rdfs:label "FT00010 feature from MS1 0" ;
+    prop:correlation_group <Group_2402> ;
+    prop:featID 10 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00010> ;
+    prop:nb_peaks <Nb_peaks_FT00010> ;
+    prop:retention_time_med <RT_med_FT00010> .
+
+<FT00011_0_1> a MS:1001828 ;
+    rdfs:label "FT00011 feature from MS1 0" ;
+    prop:correlation_group <Group_4682> ;
+    prop:featID 11 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00011> ;
+    prop:nb_peaks <Nb_peaks_FT00011> ;
+    prop:retention_time_med <RT_med_FT00011> .
+
+<FT00012_0_1> a MS:1001828 ;
+    rdfs:label "FT00012 feature from MS1 0" ;
+    prop:correlation_group <Group_944> ;
+    prop:featID 12 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00012> ;
+    prop:nb_peaks <Nb_peaks_FT00012> ;
+    prop:retention_time_med <RT_med_FT00012> .
+
+<FT00013_0_1> a MS:1001828 ;
+    rdfs:label "FT00013 feature from MS1 0" ;
+    prop:correlation_group <Group_52> ;
+    prop:featID 13 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00013> ;
+    prop:nb_peaks <Nb_peaks_FT00013> ;
+    prop:retention_time_med <RT_med_FT00013> .
+
+<FT00014_0_1> a MS:1001828 ;
+    rdfs:label "FT00014 feature from MS1 0" ;
+    prop:correlation_group <Group_63> ;
+    prop:featID 14 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00014> ;
+    prop:nb_peaks <Nb_peaks_FT00014> ;
+    prop:retention_time_med <RT_med_FT00014> .
+
+<FT00015_0_1> a MS:1001828 ;
+    rdfs:label "FT00015 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 15 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00015> ;
+    prop:nb_peaks <Nb_peaks_FT00015> ;
+    prop:retention_time_med <RT_med_FT00015> .
+
+<FT00016_0_1> a MS:1001828 ;
+    rdfs:label "FT00016 feature from MS1 0" ;
+    prop:correlation_group <Group_4736> ;
+    prop:featID 16 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00016> ;
+    prop:nb_peaks <Nb_peaks_FT00016> ;
+    prop:retention_time_med <RT_med_FT00016> .
+
+<FT00017_0_1> a MS:1001828 ;
+    rdfs:label "FT00017 feature from MS1 0" ;
+    prop:correlation_group <Group_5085> ;
+    prop:featID 17 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00017> ;
+    prop:nb_peaks <Nb_peaks_FT00017> ;
+    prop:retention_time_med <RT_med_FT00017> .
+
+<FT00018_0_1> a MS:1001828 ;
+    rdfs:label "FT00018 feature from MS1 0" ;
+    prop:correlation_group <Group_2836> ;
+    prop:featID 18 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00018> ;
+    prop:nb_peaks <Nb_peaks_FT00018> ;
+    prop:retention_time_med <RT_med_FT00018> .
+
+<FT00019_0_1> a MS:1001828 ;
+    rdfs:label "FT00019 feature from MS1 0" ;
+    prop:correlation_group <Group_4209> ;
+    prop:featID 19 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00019> ;
+    prop:nb_peaks <Nb_peaks_FT00019> ;
+    prop:retention_time_med <RT_med_FT00019> .
+
+<FT00020_0_1> a MS:1001828 ;
+    rdfs:label "FT00020 feature from MS1 0" ;
+    prop:correlation_group <Group_73> ;
+    prop:featID 20 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00020> ;
+    prop:nb_peaks <Nb_peaks_FT00020> ;
+    prop:retention_time_med <RT_med_FT00020> .
+
+<FT00021_0_1> a MS:1001828 ;
+    rdfs:label "FT00021 feature from MS1 0" ;
+    prop:correlation_group <Group_63> ;
+    prop:featID 21 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00021> ;
+    prop:nb_peaks <Nb_peaks_FT00021> ;
+    prop:retention_time_med <RT_med_FT00021> .
+
+<FT00022_0_1> a MS:1001828 ;
+    rdfs:label "FT00022 feature from MS1 0" ;
+    prop:correlation_group <Group_7> ;
+    prop:featID 22 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00022> ;
+    prop:nb_peaks <Nb_peaks_FT00022> ;
+    prop:retention_time_med <RT_med_FT00022> .
+
+<FT00023_0_1> a MS:1001828 ;
+    rdfs:label "FT00023 feature from MS1 0" ;
+    prop:correlation_group <Group_4209> ;
+    prop:featID 23 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00023> ;
+    prop:nb_peaks <Nb_peaks_FT00023> ;
+    prop:retention_time_med <RT_med_FT00023> .
+
+<FT00024_0_1> a MS:1001828 ;
+    rdfs:label "FT00024 feature from MS1 0" ;
+    prop:correlation_group <Group_2297> ;
+    prop:featID 24 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00024> ;
+    prop:nb_peaks <Nb_peaks_FT00024> ;
+    prop:retention_time_med <RT_med_FT00024> .
+
+<FT00025_0_1> a MS:1001828 ;
+    rdfs:label "FT00025 feature from MS1 0" ;
+    prop:correlation_group <Group_5> ;
+    prop:featID 25 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00025> ;
+    prop:nb_peaks <Nb_peaks_FT00025> ;
+    prop:retention_time_med <RT_med_FT00025> .
+
+<FT00026_0_1> a MS:1001828 ;
+    rdfs:label "FT00026 feature from MS1 0" ;
+    prop:correlation_group <Group_582> ;
+    prop:featID 26 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00026> ;
+    prop:nb_peaks <Nb_peaks_FT00026> ;
+    prop:retention_time_med <RT_med_FT00026> .
+
+<FT00027_0_1> a MS:1001828 ;
+    rdfs:label "FT00027 feature from MS1 0" ;
+    prop:correlation_group <Group_2960> ;
+    prop:featID 27 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00027> ;
+    prop:nb_peaks <Nb_peaks_FT00027> ;
+    prop:retention_time_med <RT_med_FT00027> .
+
+<FT00028_0_1> a MS:1001828 ;
+    rdfs:label "FT00028 feature from MS1 0" ;
+    prop:correlation_group <Group_63> ;
+    prop:featID 28 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00028> ;
+    prop:nb_peaks <Nb_peaks_FT00028> ;
+    prop:retention_time_med <RT_med_FT00028> .
+
+<FT00029_0_1> a MS:1001828 ;
+    rdfs:label "FT00029 feature from MS1 0" ;
+    prop:correlation_group <Group_141> ;
+    prop:featID 29 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00029> ;
+    prop:nb_peaks <Nb_peaks_FT00029> ;
+    prop:retention_time_med <RT_med_FT00029> .
+
+<FT00030_0_1> a MS:1001828 ;
+    rdfs:label "FT00030 feature from MS1 0" ;
+    prop:correlation_group <Group_465> ;
+    prop:featID 30 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00030> ;
+    prop:nb_peaks <Nb_peaks_FT00030> ;
+    prop:retention_time_med <RT_med_FT00030> .
+
+<FT00031_0_1> a MS:1001828 ;
+    rdfs:label "FT00031 feature from MS1 0" ;
+    prop:correlation_group <Group_3014> ;
+    prop:featID 31 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00031> ;
+    prop:nb_peaks <Nb_peaks_FT00031> ;
+    prop:retention_time_med <RT_med_FT00031> .
+
+<FT00032_0_1> a MS:1001828 ;
+    rdfs:label "FT00032 feature from MS1 0" ;
+    prop:correlation_group <Group_4> ;
+    prop:featID 32 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00032> ;
+    prop:nb_peaks <Nb_peaks_FT00032> ;
+    prop:retention_time_med <RT_med_FT00032> .
+
+<FT00033_0_1> a MS:1001828 ;
+    rdfs:label "FT00033 feature from MS1 0" ;
+    prop:correlation_group <Group_4> ;
+    prop:featID 33 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00033> ;
+    prop:nb_peaks <Nb_peaks_FT00033> ;
+    prop:retention_time_med <RT_med_FT00033> .
+
+<FT00034_0_1> a MS:1001828 ;
+    rdfs:label "FT00034 feature from MS1 0" ;
+    prop:correlation_group <Group_466> ;
+    prop:featID 34 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00034> ;
+    prop:nb_peaks <Nb_peaks_FT00034> ;
+    prop:retention_time_med <RT_med_FT00034> .
+
+<FT00035_0_1> a MS:1001828 ;
+    rdfs:label "FT00035 feature from MS1 0" ;
+    prop:correlation_group <Group_1950> ;
+    prop:featID 35 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00035> ;
+    prop:nb_peaks <Nb_peaks_FT00035> ;
+    prop:retention_time_med <RT_med_FT00035> .
+
+<FT00036_0_1> a MS:1001828 ;
+    rdfs:label "FT00036 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 36 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00036> ;
+    prop:nb_peaks <Nb_peaks_FT00036> ;
+    prop:retention_time_med <RT_med_FT00036> .
+
+<FT00037_0_1> a MS:1001828 ;
+    rdfs:label "FT00037 feature from MS1 0" ;
+    prop:correlation_group <Group_2436> ;
+    prop:featID 37 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00037> ;
+    prop:nb_peaks <Nb_peaks_FT00037> ;
+    prop:retention_time_med <RT_med_FT00037> .
+
+<FT00038_0_1> a MS:1001828 ;
+    rdfs:label "FT00038 feature from MS1 0" ;
+    prop:correlation_group <Group_1208> ;
+    prop:featID 38 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00038> ;
+    prop:nb_peaks <Nb_peaks_FT00038> ;
+    prop:retention_time_med <RT_med_FT00038> .
+
+<FT00039_0_1> a MS:1001828 ;
+    rdfs:label "FT00039 feature from MS1 0" ;
+    prop:correlation_group <Group_1721> ;
+    prop:featID 39 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00039> ;
+    prop:nb_peaks <Nb_peaks_FT00039> ;
+    prop:retention_time_med <RT_med_FT00039> .
+
+<FT00040_0_1> a MS:1001828 ;
+    rdfs:label "FT00040 feature from MS1 0" ;
+    prop:correlation_group <Group_2566> ;
+    prop:featID 40 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00040> ;
+    prop:nb_peaks <Nb_peaks_FT00040> ;
+    prop:retention_time_med <RT_med_FT00040> .
+
+<FT00041_0_1> a MS:1001828 ;
+    rdfs:label "FT00041 feature from MS1 0" ;
+    prop:correlation_group <Group_141> ;
+    prop:featID 41 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00041> ;
+    prop:nb_peaks <Nb_peaks_FT00041> ;
+    prop:retention_time_med <RT_med_FT00041> .
+
+<FT00042_0_1> a MS:1001828 ;
+    rdfs:label "FT00042 feature from MS1 0" ;
+    prop:correlation_group <Group_3444> ;
+    prop:featID 42 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00042> ;
+    prop:nb_peaks <Nb_peaks_FT00042> ;
+    prop:retention_time_med <RT_med_FT00042> .
+
+<FT00043_0_1> a MS:1001828 ;
+    rdfs:label "FT00043 feature from MS1 0" ;
+    prop:correlation_group <Group_3445> ;
+    prop:featID 43 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00043> ;
+    prop:nb_peaks <Nb_peaks_FT00043> ;
+    prop:retention_time_med <RT_med_FT00043> .
+
+<FT00044_0_1> a MS:1001828 ;
+    rdfs:label "FT00044 feature from MS1 0" ;
+    prop:correlation_group <Group_11> ;
+    prop:featID 44 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00044> ;
+    prop:nb_peaks <Nb_peaks_FT00044> ;
+    prop:retention_time_med <RT_med_FT00044> .
+
+<FT00045_0_1> a MS:1001828 ;
+    rdfs:label "FT00045 feature from MS1 0" ;
+    prop:correlation_group <Group_16> ;
+    prop:featID 45 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00045> ;
+    prop:nb_peaks <Nb_peaks_FT00045> ;
+    prop:retention_time_med <RT_med_FT00045> .
+
+<FT00046_0_1> a MS:1001828 ;
+    rdfs:label "FT00046 feature from MS1 0" ;
+    prop:correlation_group <Group_20> ;
+    prop:featID 46 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00046> ;
+    prop:nb_peaks <Nb_peaks_FT00046> ;
+    prop:retention_time_med <RT_med_FT00046> .
+
+<FT00047_0_1> a MS:1001828 ;
+    rdfs:label "FT00047 feature from MS1 0" ;
+    prop:correlation_group <Group_141> ;
+    prop:featID 47 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00047> ;
+    prop:nb_peaks <Nb_peaks_FT00047> ;
+    prop:retention_time_med <RT_med_FT00047> .
+
+<FT00048_0_1> a MS:1001828 ;
+    rdfs:label "FT00048 feature from MS1 0" ;
+    prop:correlation_group <Group_13> ;
+    prop:featID 48 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00048> ;
+    prop:nb_peaks <Nb_peaks_FT00048> ;
+    prop:retention_time_med <RT_med_FT00048> .
+
+<FT00049_0_1> a MS:1001828 ;
+    rdfs:label "FT00049 feature from MS1 0" ;
+    prop:correlation_group <Group_2309> ;
+    prop:featID 49 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00049> ;
+    prop:nb_peaks <Nb_peaks_FT00049> ;
+    prop:retention_time_med <RT_med_FT00049> .
+
+<FT00050_0_1> a MS:1001828 ;
+    rdfs:label "FT00050 feature from MS1 0" ;
+    prop:correlation_group <Group_16> ;
+    prop:featID 50 ;
+    prop:feature_attributed_to_software MS:1001582 ;
+    prop:feature_location sourceData:feature_table_xcms_all_annotated_CAMERA_0 ;
+    prop:has_ms_level specData:ms_level_1 ;
+    prop:mz_med <MZ_med_FT00050> ;
+    prop:nb_peaks <Nb_peaks_FT00050> ;
+    prop:retention_time_med <RT_med_FT00050> .
+
+<Group_1208> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 1208" ;
+    prov:value 1208 .
+
+<Group_13> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 13" ;
+    prov:value 13 .
+
+<Group_1425> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 1425" ;
+    prov:value 1425 .
+
+<Group_1721> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 1721" ;
+    prov:value 1721 .
+
+<Group_1950> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 1950" ;
+    prov:value 1950 .
+
+<Group_20> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 20" ;
+    prov:value 20 .
+
+<Group_2297> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2297" ;
+    prov:value 2297 .
+
+<Group_2309> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2309" ;
+    prov:value 2309 .
+
+<Group_2402> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2402" ;
+    prov:value 2402 .
+
+<Group_2436> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2436" ;
+    prov:value 2436 .
+
+<Group_2566> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2566" ;
+    prov:value 2566 .
+
+<Group_2836> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2836" ;
+    prov:value 2836 .
+
+<Group_2960> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 2960" ;
+    prov:value 2960 .
+
+<Group_30> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 30" ;
+    prov:value 30 .
+
+<Group_3014> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 3014" ;
+    prov:value 3014 .
+
+<Group_3444> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 3444" ;
+    prov:value 3444 .
+
+<Group_3445> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 3445" ;
+    prov:value 3445 .
+
+<Group_3765> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 3765" ;
+    prov:value 3765 .
+
+<Group_465> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 465" ;
+    prov:value 465 .
+
+<Group_466> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 466" ;
+    prov:value 466 .
+
+<Group_4682> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 4682" ;
+    prov:value 4682 .
+
+<Group_4736> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 4736" ;
+    prov:value 4736 .
+
+<Group_5> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 5" ;
+    prov:value 5 .
+
+<Group_5085> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 5085" ;
+    prov:value 5085 .
+
+<Group_52> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 52" ;
+    prov:value 52 .
+
+<Group_582> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 582" ;
+    prov:value 582 .
+
+<Group_7> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 7" ;
+    prov:value 7 .
+
+<Group_73> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 73" ;
+    prov:value 73 .
+
+<Group_944> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 944" ;
+    prov:value 944 .
+
+<MZ_med_FT00001> a MS:1000040 ;
+    rdfs:label "FT00001 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.000244e+02 .
+
+<MZ_med_FT00002> a MS:1000040 ;
+    rdfs:label "FT00002 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.000758e+02 .
+
+<MZ_med_FT00003> a MS:1000040 ;
+    rdfs:label "FT00003 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.005101e+02 .
+
+<MZ_med_FT00004> a MS:1000040 ;
+    rdfs:label "FT00004 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.0051e+02 .
+
+<MZ_med_FT00005> a MS:1000040 ;
+    rdfs:label "FT00005 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.009568e+02 .
+
+<MZ_med_FT00006> a MS:1000040 ;
+    rdfs:label "FT00006 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.009755e+02 .
+
+<MZ_med_FT00007> a MS:1000040 ;
+    rdfs:label "FT00007 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.009834e+02 .
+
+<MZ_med_FT00008> a MS:1000040 ;
+    rdfs:label "FT00008 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.010253e+02 .
+
+<MZ_med_FT00009> a MS:1000040 ;
+    rdfs:label "FT00009 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.011074e+02 .
+
+<MZ_med_FT00010> a MS:1000040 ;
+    rdfs:label "FT00010 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.011075e+02 .
+
+<MZ_med_FT00011> a MS:1000040 ;
+    rdfs:label "FT00011 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.011075e+02 .
+
+<MZ_med_FT00012> a MS:1000040 ;
+    rdfs:label "FT00012 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.011074e+02 .
+
+<MZ_med_FT00013> a MS:1000040 ;
+    rdfs:label "FT00013 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.015088e+02 .
+
+<MZ_med_FT00014> a MS:1000040 ;
+    rdfs:label "FT00014 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.019772e+02 .
+
+<MZ_med_FT00015> a MS:1000040 ;
+    rdfs:label "FT00015 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.02022e+02 .
+
+<MZ_med_FT00016> a MS:1000040 ;
+    rdfs:label "FT00016 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.02034e+02 .
+
+<MZ_med_FT00017> a MS:1000040 ;
+    rdfs:label "FT00017 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.02034e+02 .
+
+<MZ_med_FT00018> a MS:1000040 ;
+    rdfs:label "FT00018 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.020339e+02 .
+
+<MZ_med_FT00019> a MS:1000040 ;
+    rdfs:label "FT00019 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.021278e+02 .
+
+<MZ_med_FT00020> a MS:1000040 ;
+    rdfs:label "FT00020 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.021279e+02 .
+
+<MZ_med_FT00021> a MS:1000040 ;
+    rdfs:label "FT00021 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.029779e+02 .
+
+<MZ_med_FT00022> a MS:1000040 ;
+    rdfs:label "FT00022 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.030542e+02 .
+
+<MZ_med_FT00023> a MS:1000040 ;
+    rdfs:label "FT00023 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.031312e+02 .
+
+<MZ_med_FT00024> a MS:1000040 ;
+    rdfs:label "FT00024 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.031312e+02 .
+
+<MZ_med_FT00025> a MS:1000040 ;
+    rdfs:label "FT00025 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.033154e+02 .
+
+<MZ_med_FT00026> a MS:1000040 ;
+    rdfs:label "FT00026 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.038018e+02 .
+
+<MZ_med_FT00027> a MS:1000040 ;
+    rdfs:label "FT00027 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.039555e+02 .
+
+<MZ_med_FT00028> a MS:1000040 ;
+    rdfs:label "FT00028 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.039746e+02 .
+
+<MZ_med_FT00029> a MS:1000040 ;
+    rdfs:label "FT00029 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.041071e+02 .
+
+<MZ_med_FT00030> a MS:1000040 ;
+    rdfs:label "FT00030 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.041071e+02 .
+
+<MZ_med_FT00031> a MS:1000040 ;
+    rdfs:label "FT00031 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.041071e+02 .
+
+<MZ_med_FT00032> a MS:1000040 ;
+    rdfs:label "FT00032 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.047131e+02 .
+
+<MZ_med_FT00033> a MS:1000040 ;
+    rdfs:label "FT00033 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.048246e+02 .
+
+<MZ_med_FT00034> a MS:1000040 ;
+    rdfs:label "FT00034 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.04936e+02 .
+
+<MZ_med_FT00035> a MS:1000040 ;
+    rdfs:label "FT00035 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.049635e+02 .
+
+<MZ_med_FT00036> a MS:1000040 ;
+    rdfs:label "FT00036 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.050034e+02 .
+
+<MZ_med_FT00037> a MS:1000040 ;
+    rdfs:label "FT00037 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.050449e+02 .
+
+<MZ_med_FT00038> a MS:1000040 ;
+    rdfs:label "FT00038 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.050449e+02 .
+
+<MZ_med_FT00039> a MS:1000040 ;
+    rdfs:label "FT00039 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.050449e+02 .
+
+<MZ_med_FT00040> a MS:1000040 ;
+    rdfs:label "FT00040 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.050449e+02 .
+
+<MZ_med_FT00041> a MS:1000040 ;
+    rdfs:label "FT00041 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.051105e+02 .
+
+<MZ_med_FT00042> a MS:1000040 ;
+    rdfs:label "FT00042 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.05935e+02 .
+
+<MZ_med_FT00043> a MS:1000040 ;
+    rdfs:label "FT00043 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.05935e+02 .
+
+<MZ_med_FT00044> a MS:1000040 ;
+    rdfs:label "FT00044 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060042e+02 .
+
+<MZ_med_FT00045> a MS:1000040 ;
+    rdfs:label "FT00045 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060361e+02 .
+
+<MZ_med_FT00046> a MS:1000040 ;
+    rdfs:label "FT00046 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060428e+02 .
+
+<MZ_med_FT00047> a MS:1000040 ;
+    rdfs:label "FT00047 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060864e+02 .
+
+<MZ_med_FT00048> a MS:1000040 ;
+    rdfs:label "FT00048 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060864e+02 .
+
+<MZ_med_FT00049> a MS:1000040 ;
+    rdfs:label "FT00049 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.060864e+02 .
+
+<MZ_med_FT00050> a MS:1000040 ;
+    rdfs:label "FT00050 Mass to charge ratio median " ;
+    prop:mz_median_from MS:1002883 ;
+    prov:value 1.061475e+02 .
+
+<Nb_peaks_FT00001> a MS:1003059 ;
+    rdfs:label "FT00001 Number of peaks " ;
+    prov:value 285 .
+
+<Nb_peaks_FT00002> a MS:1003059 ;
+    rdfs:label "FT00002 Number of peaks " ;
+    prov:value 42 .
+
+<Nb_peaks_FT00003> a MS:1003059 ;
+    rdfs:label "FT00003 Number of peaks " ;
+    prov:value 38 .
+
+<Nb_peaks_FT00004> a MS:1003059 ;
+    rdfs:label "FT00004 Number of peaks " ;
+    prov:value 25 .
+
+<Nb_peaks_FT00005> a MS:1003059 ;
+    rdfs:label "FT00005 Number of peaks " ;
+    prov:value 28 .
+
+<Nb_peaks_FT00006> a MS:1003059 ;
+    rdfs:label "FT00006 Number of peaks " ;
+    prov:value 460 .
+
+<Nb_peaks_FT00007> a MS:1003059 ;
+    rdfs:label "FT00007 Number of peaks " ;
+    prov:value 35 .
+
+<Nb_peaks_FT00008> a MS:1003059 ;
+    rdfs:label "FT00008 Number of peaks " ;
+    prov:value 275 .
+
+<Nb_peaks_FT00009> a MS:1003059 ;
+    rdfs:label "FT00009 Number of peaks " ;
+    prov:value 38 .
+
+<Nb_peaks_FT00010> a MS:1003059 ;
+    rdfs:label "FT00010 Number of peaks " ;
+    prov:value 66 .
+
+<Nb_peaks_FT00011> a MS:1003059 ;
+    rdfs:label "FT00011 Number of peaks " ;
+    prov:value 18 .
+
+<Nb_peaks_FT00012> a MS:1003059 ;
+    rdfs:label "FT00012 Number of peaks " ;
+    prov:value 3 .
+
+<Nb_peaks_FT00013> a MS:1003059 ;
+    rdfs:label "FT00013 Number of peaks " ;
+    prov:value 18 .
+
+<Nb_peaks_FT00014> a MS:1003059 ;
+    rdfs:label "FT00014 Number of peaks " ;
+    prov:value 331 .
+
+<Nb_peaks_FT00015> a MS:1003059 ;
+    rdfs:label "FT00015 Number of peaks " ;
+    prov:value 269 .
+
+<Nb_peaks_FT00016> a MS:1003059 ;
+    rdfs:label "FT00016 Number of peaks " ;
+    prov:value 94 .
+
+<Nb_peaks_FT00017> a MS:1003059 ;
+    rdfs:label "FT00017 Number of peaks " ;
+    prov:value 99 .
+
+<Nb_peaks_FT00018> a MS:1003059 ;
+    rdfs:label "FT00018 Number of peaks " ;
+    prov:value 23 .
+
+<Nb_peaks_FT00019> a MS:1003059 ;
+    rdfs:label "FT00019 Number of peaks " ;
+    prov:value 341 .
+
+<Nb_peaks_FT00020> a MS:1003059 ;
+    rdfs:label "FT00020 Number of peaks " ;
+    prov:value 159 .
+
+<Nb_peaks_FT00021> a MS:1003059 ;
+    rdfs:label "FT00021 Number of peaks " ;
+    prov:value 149 .
+
+<Nb_peaks_FT00022> a MS:1003059 ;
+    rdfs:label "FT00022 Number of peaks " ;
+    prov:value 6 .
+
+<Nb_peaks_FT00023> a MS:1003059 ;
+    rdfs:label "FT00023 Number of peaks " ;
+    prov:value 325 .
+
+<Nb_peaks_FT00024> a MS:1003059 ;
+    rdfs:label "FT00024 Number of peaks " ;
+    prov:value 292 .
+
+<Nb_peaks_FT00025> a MS:1003059 ;
+    rdfs:label "FT00025 Number of peaks " ;
+    prov:value 255 .
+
+<Nb_peaks_FT00026> a MS:1003059 ;
+    rdfs:label "FT00026 Number of peaks " ;
+    prov:value 1 .
+
+<Nb_peaks_FT00027> a MS:1003059 ;
+    rdfs:label "FT00027 Number of peaks " ;
+    prov:value 80 .
+
+<Nb_peaks_FT00028> a MS:1003059 ;
+    rdfs:label "FT00028 Number of peaks " ;
+    prov:value 129 .
+
+<Nb_peaks_FT00029> a MS:1003059 ;
+    rdfs:label "FT00029 Number of peaks " ;
+    prov:value 245 .
+
+<Nb_peaks_FT00030> a MS:1003059 ;
+    rdfs:label "FT00030 Number of peaks " ;
+    prov:value 80 .
+
+<Nb_peaks_FT00031> a MS:1003059 ;
+    rdfs:label "FT00031 Number of peaks " ;
+    prov:value 81 .
+
+<Nb_peaks_FT00032> a MS:1003059 ;
+    rdfs:label "FT00032 Number of peaks " ;
+    prov:value 298 .
+
+<Nb_peaks_FT00033> a MS:1003059 ;
+    rdfs:label "FT00033 Number of peaks " ;
+    prov:value 215 .
+
+<Nb_peaks_FT00034> a MS:1003059 ;
+    rdfs:label "FT00034 Number of peaks " ;
+    prov:value 3 .
+
+<Nb_peaks_FT00035> a MS:1003059 ;
+    rdfs:label "FT00035 Number of peaks " ;
+    prov:value 17 .
+
+<Nb_peaks_FT00036> a MS:1003059 ;
+    rdfs:label "FT00036 Number of peaks " ;
+    prov:value 267 .
+
+<Nb_peaks_FT00037> a MS:1003059 ;
+    rdfs:label "FT00037 Number of peaks " ;
+    prov:value 1072 .
+
+<Nb_peaks_FT00038> a MS:1003059 ;
+    rdfs:label "FT00038 Number of peaks " ;
+    prov:value 743 .
+
+<Nb_peaks_FT00039> a MS:1003059 ;
+    rdfs:label "FT00039 Number of peaks " ;
+    prov:value 513 .
+
+<Nb_peaks_FT00040> a MS:1003059 ;
+    rdfs:label "FT00040 Number of peaks " ;
+    prov:value 1135 .
+
+<Nb_peaks_FT00041> a MS:1003059 ;
+    rdfs:label "FT00041 Number of peaks " ;
+    prov:value 30 .
+
+<Nb_peaks_FT00042> a MS:1003059 ;
+    rdfs:label "FT00042 Number of peaks " ;
+    prov:value 82 .
+
+<Nb_peaks_FT00043> a MS:1003059 ;
+    rdfs:label "FT00043 Number of peaks " ;
+    prov:value 43 .
+
+<Nb_peaks_FT00044> a MS:1003059 ;
+    rdfs:label "FT00044 Number of peaks " ;
+    prov:value 103 .
+
+<Nb_peaks_FT00045> a MS:1003059 ;
+    rdfs:label "FT00045 Number of peaks " ;
+    prov:value 76 .
+
+<Nb_peaks_FT00046> a MS:1003059 ;
+    rdfs:label "FT00046 Number of peaks " ;
+    prov:value 12 .
+
+<Nb_peaks_FT00047> a MS:1003059 ;
+    rdfs:label "FT00047 Number of peaks " ;
+    prov:value 351 .
+
+<Nb_peaks_FT00048> a MS:1003059 ;
+    rdfs:label "FT00048 Number of peaks " ;
+    prov:value 73 .
+
+<Nb_peaks_FT00049> a MS:1003059 ;
+    rdfs:label "FT00049 Number of peaks " ;
+    prov:value 65 .
+
+<Nb_peaks_FT00050> a MS:1003059 ;
+    rdfs:label "FT00050 Number of peaks " ;
+    prov:value 54 .
+
+<RT_med_FT00001> a MS:1000894 ;
+    rdfs:label "FT00001 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.518632e+01 .
+
+<RT_med_FT00002> a MS:1000894 ;
+    rdfs:label "FT00002 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 3.21614e+01 .
+
+<RT_med_FT00003> a MS:1000894 ;
+    rdfs:label "FT00003 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.848824e+02 .
+
+<RT_med_FT00004> a MS:1000894 ;
+    rdfs:label "FT00004 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.410107e+02 .
+
+<RT_med_FT00005> a MS:1000894 ;
+    rdfs:label "FT00005 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.410246e+02 .
+
+<RT_med_FT00006> a MS:1000894 ;
+    rdfs:label "FT00006 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.560756e+01 .
+
+<RT_med_FT00007> a MS:1000894 ;
+    rdfs:label "FT00007 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.697368e+01 .
+
+<RT_med_FT00008> a MS:1000894 ;
+    rdfs:label "FT00008 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.521019e+01 .
+
+<RT_med_FT00009> a MS:1000894 ;
+    rdfs:label "FT00009 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.174056e+02 .
+
+<RT_med_FT00010> a MS:1000894 ;
+    rdfs:label "FT00010 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.740093e+02 .
+
+<RT_med_FT00011> a MS:1000894 ;
+    rdfs:label "FT00011 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.567623e+02 .
+
+<RT_med_FT00012> a MS:1000894 ;
+    rdfs:label "FT00012 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.583656e+02 .
+
+<RT_med_FT00013> a MS:1000894 ;
+    rdfs:label "FT00013 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.488095e+02 .
+
+<RT_med_FT00014> a MS:1000894 ;
+    rdfs:label "FT00014 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.693905e+01 .
+
+<RT_med_FT00015> a MS:1000894 ;
+    rdfs:label "FT00015 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.518486e+01 .
+
+<RT_med_FT00016> a MS:1000894 ;
+    rdfs:label "FT00016 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 3.910512e+02 .
+
+<RT_med_FT00017> a MS:1000894 ;
+    rdfs:label "FT00017 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.058897e+02 .
+
+<RT_med_FT00018> a MS:1000894 ;
+    rdfs:label "FT00018 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.21964e+02 .
+
+<RT_med_FT00019> a MS:1000894 ;
+    rdfs:label "FT00019 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.194987e+01 .
+
+<RT_med_FT00020> a MS:1000894 ;
+    rdfs:label "FT00020 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.086239e+01 .
+
+<RT_med_FT00021> a MS:1000894 ;
+    rdfs:label "FT00021 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.677274e+01 .
+
+<RT_med_FT00022> a MS:1000894 ;
+    rdfs:label "FT00022 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 3.780727e+02 .
+
+<RT_med_FT00023> a MS:1000894 ;
+    rdfs:label "FT00023 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.192001e+01 .
+
+<RT_med_FT00024> a MS:1000894 ;
+    rdfs:label "FT00024 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.113799e+01 .
+
+<RT_med_FT00025> a MS:1000894 ;
+    rdfs:label "FT00025 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.161849e+02 .
+
+<RT_med_FT00026> a MS:1000894 ;
+    rdfs:label "FT00026 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 3.776936e+02 .
+
+<RT_med_FT00027> a MS:1000894 ;
+    rdfs:label "FT00027 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.492825e+02 .
+
+<RT_med_FT00028> a MS:1000894 ;
+    rdfs:label "FT00028 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.69179e+01 .
+
+<RT_med_FT00029> a MS:1000894 ;
+    rdfs:label "FT00029 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.941551e+01 .
+
+<RT_med_FT00030> a MS:1000894 ;
+    rdfs:label "FT00030 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.109706e+02 .
+
+<RT_med_FT00031> a MS:1000894 ;
+    rdfs:label "FT00031 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.414474e+02 .
+
+<RT_med_FT00032> a MS:1000894 ;
+    rdfs:label "FT00032 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.101553e+02 .
+
+<RT_med_FT00033> a MS:1000894 ;
+    rdfs:label "FT00033 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.10214e+02 .
+
+<RT_med_FT00034> a MS:1000894 ;
+    rdfs:label "FT00034 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.112683e+02 .
+
+<RT_med_FT00035> a MS:1000894 ;
+    rdfs:label "FT00035 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 5.516343e+01 .
+
+<RT_med_FT00036> a MS:1000894 ;
+    rdfs:label "FT00036 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.532064e+01 .
+
+<RT_med_FT00037> a MS:1000894 ;
+    rdfs:label "FT00037 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.762206e+02 .
+
+<RT_med_FT00038> a MS:1000894 ;
+    rdfs:label "FT00038 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.510563e+02 .
+
+<RT_med_FT00039> a MS:1000894 ;
+    rdfs:label "FT00039 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.324256e+02 .
+
+<RT_med_FT00040> a MS:1000894 ;
+    rdfs:label "FT00040 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.077418e+02 .
+
+<RT_med_FT00041> a MS:1000894 ;
+    rdfs:label "FT00041 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.942228e+01 .
+
+<RT_med_FT00042> a MS:1000894 ;
+    rdfs:label "FT00042 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 9.766268e+01 .
+
+<RT_med_FT00043> a MS:1000894 ;
+    rdfs:label "FT00043 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 1.14532e+02 .
+
+<RT_med_FT00044> a MS:1000894 ;
+    rdfs:label "FT00044 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.541259e+01 .
+
+<RT_med_FT00045> a MS:1000894 ;
+    rdfs:label "FT00045 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.898427e+02 .
+
+<RT_med_FT00046> a MS:1000894 ;
+    rdfs:label "FT00046 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.605308e+02 .
+
+<RT_med_FT00047> a MS:1000894 ;
+    rdfs:label "FT00047 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.913061e+01 .
+
+<RT_med_FT00048> a MS:1000894 ;
+    rdfs:label "FT00048 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 2.482947e+02 .
+
+<RT_med_FT00049> a MS:1000894 ;
+    rdfs:label "FT00049 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 6.078946e+01 .
+
+<RT_med_FT00050> a MS:1000894 ;
+    rdfs:label "FT00050 Retention time median from" ;
+    prop:retention_time_median_from MS:1002883 ;
+    prov:value 4.898427e+02 .
+
+<Group_16> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 16" ;
+    prov:value 16 .
+
+<Group_4> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 4" ;
+    prov:value 4 .
+
+<Group_4209> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 4209" ;
+    prov:value 4209 .
+
+<Group_93> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 93" ;
+    prov:value 93 .
+
+<Group_141> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 141" ;
+    prov:value 141 .
+
+<Group_63> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 63" ;
+    prov:value 63 .
+
+<Group_11> a class:CorrelationGroup ;
+    rdfs:label "Correlation group 11" ;
+    prov:value 11 .
+

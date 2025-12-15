@@ -1,0 +1,129 @@
+@prefix rml:        <http://w3id.org/rml/>.
+@prefix sd:         <https://w3id.org/okn/o/sd#>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix kg4di:      <https://w3id.org/kg4di/definedBy>.
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#>.
+@prefix class:      <http://metaboKG.com/schema/class/> .
+
+<#Spectrum>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/spectrum_{index}" ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdf:type ;                   # Map @version
+                             rml:objectMap [ rml:template "http://purl.obolibrary.org/obo/MS_{type}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;                   # Map @version
+                             rml:objectMap [ rml:template "spectrum {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:specID ;                   # Map @version
+                             rml:objectMap [ rml:reference "index" ;
+                                             rml:datatype  xsd:integer ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_ms_level ;                   # Map @version
+                             rml:objectMap [ rml:template "http://metaboKG.com/data/spectrum/{has_ms_level}" ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_polarity ;                   # Map @version
+                             rml:objectMap [ rml:template "http://purl.obolibrary.org/obo/MS_{has_polarity}" ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_representation ;                   # Map @version
+                             rml:objectMap [ rml:template
+                                                     "http://purl.obolibrary.org/obo/MS_{has_representation}" ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_base_peak_mz ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/spectrum/base_peak_mz_{index}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_base_peak_intensity ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/spectrum/base_peak_intensity_{index}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_TIC ;
+                             rml:objectMap [ rml:template "http://metaboKG.com/data/spectrum/TIC_{index}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_lowest_mz ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/spectrum/lowest_observed_mz_{index}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_highest_mz ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/spectrum/highest_observed_{index}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_ms_attributed ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/scan/mass_spectrometer_{fileID}" ; ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prop:has_spectrum_location ;
+                             rml:objectMap [ rml:template
+                                                     "http://metaboKG.com/data/sourceFile/{fileName}_mzML_{fileID}" ; ] ; ] ;
+.
+
+<#BasePeakMz>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/base_peak_mz_{index}" ;
+                             rml:class    MS:1000504 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "base peak mz {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_base_peak_mz" ;
+                                             rml:datatype  xsd:double ] ; ] .
+
+<#BasePeakIntensity>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/base_peak_intensity_{index}" ;
+                             rml:class    MS:1000505 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "base peak intensity {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_base_peak_intensity" ;
+                                             rml:datatype  xsd:double ] ; ] .
+
+<#TIC>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/TIC_{index}" ;
+                             rml:class    MS:1000285 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Total ion current {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_TIC" ;
+                                             rml:datatype  xsd:double ] ; ] .
+
+<#LowestMZ>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/lowest_observed_mz_{index}" ;
+                             rml:class    MS:1000285 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Lowest observed {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_lowest_mz" ;
+                                             rml:datatype  xsd:double ] ; ] .
+
+<#HighestMZ>
+    a                      rml:TriplesMap ;
+    rml:logicalSource      [ a          rml:LogicalSource ;
+                             rml:source [ a       sd:DatasetSpecification ;
+                                          sd:name "spectrum" ; ] ; ] ;
+    rml:subjectMap         [ rml:template "http://metaboKG.com/data/spectrum/highest_observed_{index}" ;
+                             rml:class    MS:1000285 ; ] ;
+    rml:predicateObjectMap [ rml:predicate rdfs:label ;  # Link the value to the new node
+                             rml:objectMap [ rml:template "Highest observed {index}" ;
+                                             rml:termType rml:Literal ] ; ] ;
+    rml:predicateObjectMap [ rml:predicate prov:value ;  # Link the value to the new node
+                             rml:objectMap [ rml:reference "has_highest_mz" ;
+                                             rml:datatype  xsd:double ] ; ] .
+
+rml:DataFrame
+    a               rml:ReferenceFormulation ;
+    kg4di:definedBy "Pandas" .
