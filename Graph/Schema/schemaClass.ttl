@@ -1,0 +1,268 @@
+@base <http://metaboKG.com/schema/class/>.
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix MS:        <http://purl.obolibrary.org/obo/MS_>.
+@prefix OBI:       <http://purl.obolibrary.org/obo/OBI_>.
+@prefix SIO:       <http://semanticscience.org/resource/SIO_>.
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>.
+@prefix EMI:       <https://purl.org/emi#>.
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix npc:       <https://purl.org/npc#> .
+@prefix AFO:       <http://purl.allotrope.org/ontologies/result#AFR_>.
+@prefix PRIDE:     <http://purl.obolibrary.org/obo/PRIDE_>.
+
+<H-HCOO_ion>
+    a               owl:Class ;
+    rdfs:label      "M-HCOO ion" ;
+    rdfs:subClassOf MS:1002807 .
+
+<Annotation_list>
+    a               owl:Class ;
+    rdfs:label      "Annotation list" ;
+    rdfs:subClassOf MS:1002438 .
+
+<Annotation>
+    a               owl:Class ;
+    rdfs:label      "Annotation" ;
+    rdfs:subClassOf MS:1001405 .
+
+<MS2Query>
+    a               owl:Class ;
+    rdfs:label      "MS2Query" ;
+    rdfs:subClassOf MS:1001456 .
+
+<canopus>
+    a               owl:Class ;
+    rdfs:label      "canopus" ;
+    rdfs:subClassOf MS:1001456 .
+
+<GNPS>
+    a               owl:Class ;
+    rdfs:label      "GNPS" ;
+    rdfs:subClassOf MS:1001456, MS:1001457 .
+
+<matchms>
+    a               owl:Class ;
+    rdfs:label      "matchms" ;
+    rdfs:subClassOf MS:1001457 .
+
+<sirius>
+    a               owl:Class ;
+    rdfs:label      "sirius" ;
+    rdfs:subClassOf MS:1001457 .
+
+<mzmine>
+    a               owl:Class ;
+    rdfs:label      "mzmine" ;
+    rdfs:subClassOf MS:1001457 .
+
+<LibraryQuality>
+    a               owl:Class ;
+    rdfs:label      "Library Quality" ;
+    rdfs:subClassOf MS:1003171 .
+
+<BronzeQuality>
+    a               owl:Class ;
+    rdfs:label      "Bronze library quality" ;
+    rdfs:subClassOf <LibraryQuality> .
+
+<GoldQuality>
+    a               owl:Class ;
+    rdfs:label      "Gold library quality" ;
+    rdfs:subClassOf <LibraryQuality> .
+
+<precursor_ion_formula>
+    a               owl:Class ;
+    rdfs:label      "precursor ion molecular formula" ;
+    rdfs:subClassOf PRIDE:0000263, MS:1000866 .
+
+<precursor_mz>
+    a               owl:Class ;
+    rdfs:label      "precursor mz" ;
+    rdfs:subClassOf PRIDE:0000263, MS:1000040 .
+
+<Librarymz>
+    a               owl:Class ;
+    rdfs:label      "library mz" ;
+    rdfs:subClassOf MS:1000040 .
+
+<ClassyFire>
+    a               owl:Class ;
+    rdfs:label      "ClassyFire Classifier tool" ;
+    rdfs:subClassOf MS:1000531 .
+
+<NPC>
+    a               owl:Class ;
+    rdfs:label      "NPC tool" ;
+    rdfs:comment    "Natural Product Classifier tool" ;
+    rdfs:subClassOf MS:1000531 .
+
+<annotationParameter>
+    a               owl:Class ;
+    rdfs:label      "Annotation parameter" ;
+    rdfs:subClassOf MS:1002658 .
+
+<CorrelationGroup>
+    a               owl:Class ;
+    rdfs:label      "Correlation group" ;
+    rdfs:comment    "A group of features that are believed to share a common molecule or molecular relationship." ;
+    rdfs:subClassOf MS:1002895 .
+
+<moleculeClass>
+    a               owl:Class ;
+    rdfs:label      "Small molecule class" ;
+    rdfs:subClassOf MS:1002895 .
+
+<MQScore>
+    a               owl:Class ;
+    rdfs:label      "MQScore" ;
+    rdfs:comment    "MQScore (modified cosine score)" ;
+    rdfs:subClassOf MS:1001080 .
+
+<SpectralHitCount>
+    a               owl:Class ;
+    rdfs:label      "Spectral library search hit count" ;
+    rdfs:subClassOf AFO:0000984, AFO:0001954 .
+
+<SampleSource>
+    a               owl:Class ;
+    rdfs:label      "Sample source of compound" ;
+    rdfs:subClassOf MS:1000457 .
+
+<PI>
+    a               owl:Class ;
+    rdfs:label      "PI" ;
+    rdfs:comment    "Principal Investigator" ;
+    rdfs:subClassOf MS:1001271 .
+
+<DataCollector>
+    a               owl:Class ;
+    rdfs:label      "Data Collector" ;
+    rdfs:subClassOf MS:1001271 .
+
+<Analog_compound>
+    a               owl:Class ;
+    rdfs:label      "Analog compound" ;
+    rdfs:subClassOf MS:1003262 .
+
+<ComputationalSearch>
+    a               owl:Class ;
+    rdfs:label      "Computational search" ;
+    rdfs:subClassOf MS:1001080 .
+
+<Analogue_search>
+    a               owl:Class ;
+    rdfs:label      "Analogue search" ;
+    rdfs:subClassOf MS:1001080 .
+
+<MS2QueryModelPrediction>
+    a               owl:Class ;
+    rdfs:label      "MS2Query model prediction" ;
+    rdfs:subClassOf <Analogue_search> .
+
+<QqQ>
+    a               owl:Class ;
+    rdfs:label      "QqQ" ;
+    rdfs:comment    "Triple Quadrupole Mass Spectrometer" ;
+    rdfs:subClassOf MS:1000031 .
+
+<CompoundName>
+    a               owl:Class ;
+    rdfs:label      "Compound name" ;
+    rdfs:subClassOf MS:1003078 .
+
+<FormulaRank>
+    a               owl:Class ;
+    rdfs:label      "Formula Rank" ;
+    rdfs:subClassOf MS:1000926 .
+
+<StructureRank>
+    a               owl:Class ;
+    rdfs:label      "Structure Rank" ;
+    rdfs:subClassOf MS:1000926 .
+
+<ConfidenceScoreExact>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Confidence Score Exact" ;
+    rdfs:comment    "A confidence measure representing the likelihood of an exact match between the predicted molecular structure and the experimental data." .
+
+<ConfidenceScoreApproximate>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Confidence Score Approximate" ;
+    rdfs:comment    "A confidence measure reflecting the likelihood of an approximate match, allowing for minor structural variations, such as stereochemistry differences." .
+
+<CSI_FingerIDScore>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "CSI:FingerID Score" ;
+    rdfs:comment    "A score from the CSI:FingerID algorithm, measuring the similarity between experimental fragmentation data and chemical fingerprints to predict molecular structures." .
+
+<ZodiacScore>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Zodiac Score" ;
+    rdfs:comment    "A confidence measure from the Zodiac algorithm that evaluates the probability of a molecular formula being correct based on isotope patterns and fragmentation consistency." .
+
+<SiriusScore>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Sirius Score" ;
+    rdfs:comment    "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." .
+
+<SiriusScore>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Sirius Score" ;
+    rdfs:comment    "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." .
+
+<TreeScore>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ; # Subclass of a general MS score class
+    rdfs:label      "Tree Score" ;
+    rdfs:comment    "A score representing the quality of the fragmentation tree generated during mass spectrometry analysis." .
+
+<ExplainedIntensity>
+    a               owl:Class ;
+    rdfs:subClassOf MS:1002888 ;
+    rdfs:label      "Explained Intensity" ;
+    rdfs:comment    "The percentage of the total intensity in the mass spectrum that is accounted for by the predicted fragmentation tree or molecular structure." .
+
+<MedianMassErrorFragmentPeaks>
+    rdf:type        owl:Class ;
+    rdfs:subClassOf MS:1001221 ; # Subclass of a general MS score class
+    rdfs:label      "Median Mass Error of Fragment Peaks (ppm)" ;
+    rdfs:comment    "Represents the median mass error (in parts per million, ppm) observed for the fragment peaks in a mass spectrum." .
+
+### MedianAbsoluteMassErrorFragmentPeaks Class
+<MedianAbsoluteMassErrorFragmentPeaks>
+    rdf:type        owl:Class ;
+    rdfs:subClassOf MS:1001221 ;
+    rdfs:label      "Median Absolute Mass Error of Fragment Peaks (ppm)" ;
+    rdfs:comment    "Represents the median absolute mass error (in parts per million, ppm) observed for the fragment peaks, giving a measure of the average deviation without considering the direction of the error." .
+
+### MassErrorPrecursor Class
+<MassErrorPrecursor>
+    rdf:type        owl:Class ;
+    rdfs:subClassOf MS:1001221 ;
+    rdfs:label      "Mass Error of Precursor (ppm)" ;
+    rdfs:comment    "Represents the mass error (in parts per million, ppm) associated with the precursor ion in a mass spectrometry experiment." .
+
+<ClassProbability>
+    a               owl:Class ;
+    rdfs:label      "Classification probability" ;
+    rdfs:subClassOf MS:1002888 .
+
+<StructureIdentified>
+    a               owl:Class ;
+    rdfs:label      "Identified structure result" ;
+    rdfs:subClassOf MS:1002694 .
+
+<FormulaIdentified>
+    a               owl:Class ;
+    rdfs:label      "Identified formula result" ;
+    rdfs:subClassOf MS:1002694 .

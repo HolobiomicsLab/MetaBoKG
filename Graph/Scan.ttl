@@ -3,6 +3,7 @@
 @prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
 @prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix featData:   <http://metaboKG.com/data/feature/> .
 @prefix molData:    <http://metaboKG.com/data/molecule/> .
 @prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
@@ -16,25 +17,27 @@
 @prefix SIO:        <http://semanticscience.org/resource/SIO_>.
 @prefix prov:       <http://www.w3.org/ns/prov#> .
 
-<Mass_spectrometer>
-    a                      MS:1000463 ;
+<Mass_spectrometer_1>
+    a                      prov:Agent, MS:1000463 ;
     rdfs:label             "Mass spectrometer 1" ;
     prop:chromatography    MSIO:0000148 ;
     prop:ionization_source MS:1000073 ;
     prop:mass_analyser     MS:1000484 ;
     prop:detector          MS:1000112 .
 
+
 <scan_1_1_1>
     a                       MS:1000441 ;
     rdfs:label              "scan 1" ;
     prop:scanID             107 ;
-    prop:has_combination    MS:1000795 ;
+    prop:was_associated_with_ms <Mass_spectrometer_1> ;
+    prop:used_sample sampleData:Assay_1;
+    prop:has_polarity            MS:1000129 ;
     prop:has_start_time     <start_time_1_1_1> ;
     prop:has_filter         <filter_string_1_1_1> ;
     prop:has_preset_config  <preset_config_1_1_1> ;
     prop:has_injection_time <injec_time_1_1_1> ;
-    prop:has_window         <scan_window_1_1_1_1> ;
-    prop:has_ms_attributed  <Mass_spectrometer> .
+    prop:has_window         <scan_window_1_1_1_1> .
 
 <start_time_1_1_1>
     a          MS:1000016 ;
@@ -72,16 +75,49 @@
     rdfs:label "scan window upper limit scan 1" ;
     prov:value 1500.0 .
 
+<activation_1>
+    a                            prov:Activity, MS:1000422 ;
+    rdfs:label                   "beam-type collision-induced dissociation 1" ;
+    prop:was_associated_with_ms <Mass_spectrometer_1> ;
+    prop:was_informed_by_scan <scan_1_1_1> ;
+    prop:used_iso_target <target_mz_1> ;
+    prop:used_iso_lower  <lower_offset_1> ;
+    prop:used_iso_upper  <upper_offset_1> .
+
+<target_mz_1>
+    a          prov:Entity, MS:1000827 ;
+    rdfs:label "isolation window target m/z from precursor 1" ;
+    prov:value 307.132171630859 .
+
+<lower_offset_1>
+    a          prov:Entity,MS:1000828 ;
+    rdfs:label "isolation window lower offset from precursor 1" ;
+    prov:value 0.5 .
+
+<upper_offset_1>
+    a          prov:Entity,MS:1000829 ;
+    rdfs:label "isolation window upper offset from precursor 1" ;
+    prov:value 0.5 .
+
+    
+<collision_energy_1>
+    a          prop:Entity, MS:1000045 ;
+    rdfs:label "collision energy ion 1";
+    prop: was_generated_by_activation <activation_1> ;
+    prov:value 30.0 .
+
 <scan_1_2_1>
     a                       MS:1000441 ;
     rdfs:label              "scan 2" ;
     prop:scanIndex          107 ;
+    prop:has_polarity            MS:1000129 ;
+    prop:was_associated_with_ms <Mass_spectrometer_1> ;
+    prop:was_informed_by_activation <activation_1> ;
     prop:has_start_time     <start_time_1_2_1> ;
     prop:has_filter         <filter_string_1_2_1> ;
     prop:has_preset_config  <preset_config_1_2_1> ;
     prop:has_injection_time <injec_time_1_2_1> ;
-    prop:has_window         <scan_window_1_1_2_1> ;
-    prop:ms_associated      <Mass_spectrometer> .
+    prop:has_window         <scan_window_1_1_2_1> .
 
 <start_time_1_2_1>
     a          MS:1000016 ;

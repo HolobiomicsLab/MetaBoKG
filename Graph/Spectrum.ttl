@@ -33,8 +33,11 @@
     rdfs:label                   "mass spectrum 1.1" ;
     prop:specID                  0 ;
     prop:USI                     <USI_1_1> ;
+    prop:was_generated_by_scan  scanData:scan_1_1_1;
+    prop:was_attributed_to_ms       scanData:Mass_spectrometer_1 ;
+    prop:was_derived_from_sample     sampleData:Assay_1 ;
     prop:has_ms_level            <ms_level_1> ;
-    prop:has_polarity            MS:1000129 ;
+    prop:has_combination    MS:1000795 ;
     prop:has_representation      MS:1000127 ;
     prop:has_base_peak_mz        <base_peak_mz_1_1> ;
     prop:has_base_peak_intensity <base_peak_intensity_1_1> ;
@@ -42,9 +45,6 @@
     prop:has_lowest_mz           <lowest_observed_mz_1_1> ;
     prop:has_highest_mz          <highest_observed_mz_1_1> ;
     prop:has_annotation          annData:Annotation_1 ; # TODO question
-    prop:has_associated_scan     scanData:scan_1_1_1 ;
-    prop:has_ms_attributed       scanData:Mass_spectrometer ;
-    prop:derived_from_sample     sampleData:Assay_1 ;
     prop:has_spectrum_location   sourceData:20230711_mzML_file .
 
 <USI_1_1>
@@ -78,24 +78,26 @@
     prov:value 1011.025939941406 .
 
 <mass_spectrum_1_2>
-    a                            MS:1000580 ;
+    a                            prov:Entity, MS:1000580 ;
     rdfs:label                   "mass spectrum 1.2" ;
     prop:scanIndex 9;
+    prop:was_generated_by_scan  scanData:scan_1_1_1;
+    prop:was_attributed_to_ms       scanData:Mass_spectrometer_1 ;
+    prop:was_derived_from_sample     sampleData:Assay_1 ;
+    prop:was_derived_from_MS1     <mass_spectrum_1_1> ;
+    prop:was_generated_by_scan     <scan_1_2_1> ;
     prop:has_ms_level            <ms_level_2> ;
-    prop:has_polarity            MS:1000129 ;
     prop:has_representation      MS:1000127 ;
     prop:has_base_peak_mz        <base_peak_mz_1_2> ;
     prop:has_base_peak_intensity <base_peak_intensity_1_2> ;
     prop:has_TIC                 <total_ion_current_1_2> ;
     prop:has_lowest_mz           <lowest_observed_mz_1_2> ;
     prop:has_highest_mz          <highest_observed_mz_1_2> ;
-    prop:has_associated_scan     <scan_1_2_1> ;
-    prop:has_ms_attributed       scanData:Mass_spectrometer ;
-    prop:derived_from_sample     sampleData:Assay_1 ;
     prop:has_spectrum_location   sourceData:20230711_mzML_file ;
-    prop:monoisotopic_mz         <monoisotopic_mz_1> ;
-    prop:has_precursor_iso       <precursor_iso_window_1> ;
-    prop:has_selected_ion        <selected_ion_1> .
+    prop:has_monoisotopic_mz         <monoisotopic_mz_1> ;
+    prop:has_selected_ion_mz       <selected_ion_mz_1> ;
+    prop:has_selected_charge_state  <select_charge_state_1> ;
+    prop:has_selected_peak_intensity <select_peak_intensity_1> .
 
 <base_peak_mz_1_2>
     a          MS:1000504 ;
@@ -122,71 +124,33 @@
     rdfs:label "lowest observed 1.1" ;
     prov:value 211.94059753418 .
 
-<monoisotopic_peak_picking_1>
-    a                          MS:1000035 ;
-    rdfs:label                 "Thermo/Xcalibur peak picking" ;
-    prop:peak_picking_software MS:1000532 ;
-    prop:peak_picking_spectrum <mass_spectrum_1_1> .
-
 <monoisotopic_mz_1>
-    a                      MS:1003208 ;
+    a                      prov:Entity, MS:1003208 ;
     rdfs:label             "monoisotopic m/z 1" ;
-    prop:from_peak_picking <monoisotopic_peak_picking_1> ;
+    prop:was_attributed_to_software <ProteoWizard_software_1> ;
+    prop:was_derived_from_selected_ion <selected_ion_mz_1> ;
     prov:value             307.132157639467 .
 
-<precursor_iso_window_1>
-    a                   MS:1000792 ;
-    rdfs:label          "precursor isolation window attributes 1" ;
-    prop:has_iso_target <target_mz_1> ;
-    prop:has_iso_lower  <lower_offset_1> ;
-    prop:has_iso_upper  <upper_offset_1> .
-
-<target_mz_1>
-    a          MS:1000827 ;
-    rdfs:label "isolation window target m/z from precursor 1" ;
-    prov:value 307.132171630859 .
-
-<lower_offset_1>
-    a          MS:1000828 ;
-    rdfs:label "isolation window lower offset from precursor 1" ;
-    prov:value 0.5 .
-
-<upper_offset_1>
-    a          MS:1000829 ;
-    rdfs:label "isolation window upper offset from precursor 1" ;
-    prov:value 0.5 .
-
-<activation_1>
-    a                            MS:1000422 ;
-    rdfs:label                   "activation method 1" ;
-    prop:collision_energy        <collision_energy_1> ;
-    prop:precursor_ion_attribute <precursor_iso_window_1> ;
-    prop:frag_associated_with    scanData:Mass_spectrometer .
-
-<collision_energy_1>
-    a          MS:1000045 ;
-    rdfs:label "collision energy ion 1" ;
-    prov:value 30.0 .
-
-<selected_ion_1>
-    a                            MS:1000455 ;
+<selected_ion_activity_1>
+    a                            prov:Activity, MS:1000455 ;
     rdfs:label                   "selected ion 1" ;
-    prop:form_activation         <activation_1> ;
-    prop:selected_mz             <selected_ion_mz_1> ;
-    prop:selected_charge_state   <select_charge_state_1> ;
-    prop:selected_peak_intensity <select_peak_intensity_1> .
+    prop:used_spectrum         <mass_spectrum_1_1>;
+    prop:was_associated_with_software <ProteoWizard_software_1>.
 
 <selected_ion_mz_1>
-    a          MS:1000744 ;
+    a          prov:Entity,MS:1000744 ;
     rdfs:label "selected ion m/z 1" ;
-    prov:value 307.132157639467 .
+    prov:value 307.132157639467 ;
+    prov:was_generated_by_selected_ion <selected_ion_activity_1> .
 
 <select_charge_state_1>
-    a          MS:1000041 ;
+    a          prov:Entity,MS:1000041 ;
     rdfs:label "charge state ion 1" ;
-    prov:value 1 .
+    prov:value 1 ;
+    prov:was_generated_by_selected_ion <selected_ion_activity_1> .
 
 <select_peak_intensity_1>
-    a          MS:1000042 ;
+    a          prov:Entity,MS:1000042 ;
     rdfs:label "peak intensity ion 1" ;
-    prov:value 9.116382001953e05 .
+    prov:value 9.116382001953e05 ;
+    prov:was_generated_by_selected_ion <selected_ion_activity_1> .

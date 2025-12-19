@@ -1,0 +1,47 @@
+<Software_1>
+    a          prov:Activity, MS:1000532 ;
+    rdfs:label "Xcalibur software activity" ;
+    prop:sotware_used_spectrum specData:mass_spectrum_1_1 .
+
+<retention_time_alignment_process>
+    a                           MS:1000745 ;
+    rdfs:label                  'retention time alignment process' ;
+    prop:software_associated    <Software_1> ;
+    prop:alignment_process_data specData:mass_spectrum_1_1 .
+
+<retention_time_median_process>
+    a                                MS:1002883 ;
+    rdfs:label                       'retention time median process' ;
+    prop:rt_median_process_data_from <retention_time_alignment_process> .
+
+<mz_median_process>
+    a                           MS:1002883 ;
+    rdfs:label                  'm/z median process' ;
+    prop:software_associated    <Software_1> ;
+    prop:mz_median_process_data specData:mass_spectrum_1_1 .
+
+<FT00019_1>
+    a                                   prov:Entity, MS:1001828 ;
+    rdfs:label                          "FT00019 feature from MS1" ;
+    prop:has_ms_level                   specData:ms_level_1 ;
+    prop:retention_time             <RT_med_FT00019>, <RT_start_FT00019>, <RT_end_FT00019>;
+    prop:mz_med                         <MZ_med_FT00019> ;
+    prop:feature_generated_by <Software_1> .
+
+<RT_med_FT00019>
+    a                               MS:1000894 ;
+    rdfs:label                      "retention time median FT00019 1" ;
+    prop:retention_time_median_from <retention_time_median_process> ;
+    prov:value                      46.9390472970523 .
+
+<RT_start_FT00019>
+    a                               MS:1000894 ;
+    rdfs:label                      "retention time median FT00019 1" ;
+    prop:retention_time_median_from <retention_time_median_process> ;
+    prov:value                      46.9390472970523 .
+
+<RT_end_FT00019>
+    a                               MS:1000894 ;
+    rdfs:label                      "retention time median FT00019 1" ;
+    prop:retention_time_median_from <retention_time_median_process> ;
+    prov:value                      46.9390472970523 .

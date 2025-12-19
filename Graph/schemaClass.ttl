@@ -1,268 +1,416 @@
-@base <http://metaboKG.com/schema/class/>.
-@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
-@prefix prov:      <http://www.w3.org/ns/prov#> .
-@prefix owl:       <http://www.w3.org/2002/07/owl#> .
-@prefix MS:        <http://purl.obolibrary.org/obo/MS_>.
-@prefix OBI:       <http://purl.obolibrary.org/obo/OBI_>.
-@prefix SIO:       <http://semanticscience.org/resource/SIO_>.
-@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>.
-@prefix EMI:       <https://purl.org/emi#>.
-@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
-@prefix npc:       <https://purl.org/npc#> .
-@prefix AFO:       <http://purl.allotrope.org/ontologies/result#AFR_>.
-@prefix PRIDE:     <http://purl.obolibrary.org/obo/PRIDE_>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#AFR_> .
+@prefix EMI: <https://purl.org/emi#> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix npc: <https://purl.org/npc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix PRIDE: <http://purl.obolibrary.org/obo/PRIDE_> .
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@base <http://www.w3.org/2002/07/owl#> .
 
-<H-HCOO_ion>
-    a               owl:Class ;
-    rdfs:label      "M-HCOO ion" ;
-    rdfs:subClassOf MS:1002807 .
+[ rdf:type owl:Ontology
+ ] .
 
-<Annotation_list>
-    a               owl:Class ;
-    rdfs:label      "Annotation list" ;
-    rdfs:subClassOf MS:1002438 .
+#################################################################
+#    Classes
+#################################################################
 
-<Annotation>
-    a               owl:Class ;
-    rdfs:label      "Annotation" ;
-    rdfs:subClassOf MS:1001405 .
+###  http://metaboKG.com/schema/class/Analog_compound
+<http://metaboKG.com/schema/class/Analog_compound> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1003262> ;
+                                                   rdfs:label "Analog compound" .
 
-<MS2Query>
-    a               owl:Class ;
-    rdfs:label      "MS2Query" ;
-    rdfs:subClassOf MS:1001456 .
 
-<canopus>
-    a               owl:Class ;
-    rdfs:label      "canopus" ;
-    rdfs:subClassOf MS:1001456 .
+###  http://metaboKG.com/schema/class/Analogue_search
+<http://metaboKG.com/schema/class/Analogue_search> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001080> ;
+                                                   rdfs:label "Analogue search" .
 
-<GNPS>
-    a               owl:Class ;
-    rdfs:label      "GNPS" ;
-    rdfs:subClassOf MS:1001456, MS:1001457 .
 
-<matchms>
-    a               owl:Class ;
-    rdfs:label      "matchms" ;
-    rdfs:subClassOf MS:1001457 .
+###  http://metaboKG.com/schema/class/Annotation
+<http://metaboKG.com/schema/class/Annotation> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001405> ;
+                                              rdfs:label "Annotation" .
 
-<sirius>
-    a               owl:Class ;
-    rdfs:label      "sirius" ;
-    rdfs:subClassOf MS:1001457 .
 
-<mzmine>
-    a               owl:Class ;
-    rdfs:label      "mzmine" ;
-    rdfs:subClassOf MS:1001457 .
+###  http://metaboKG.com/schema/class/Annotation_list
+<http://metaboKG.com/schema/class/Annotation_list> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002438> ;
+                                                   rdfs:label "Annotation list" .
 
-<LibraryQuality>
-    a               owl:Class ;
-    rdfs:label      "Library Quality" ;
-    rdfs:subClassOf MS:1003171 .
 
-<BronzeQuality>
-    a               owl:Class ;
-    rdfs:label      "Bronze library quality" ;
-    rdfs:subClassOf <LibraryQuality> .
+###  http://metaboKG.com/schema/class/BronzeQuality
+<http://metaboKG.com/schema/class/BronzeQuality> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://metaboKG.com/schema/class/LibraryQuality> ;
+                                                 rdfs:label "Bronze library quality" .
 
-<GoldQuality>
-    a               owl:Class ;
-    rdfs:label      "Gold library quality" ;
-    rdfs:subClassOf <LibraryQuality> .
 
-<precursor_ion_formula>
-    a               owl:Class ;
-    rdfs:label      "precursor ion molecular formula" ;
-    rdfs:subClassOf PRIDE:0000263, MS:1000866 .
+###  http://metaboKG.com/schema/class/CSI_FingerIDScore
+<http://metaboKG.com/schema/class/CSI_FingerIDScore> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                                     rdfs:comment "A score from the CSI:FingerID algorithm, measuring the similarity between experimental fragmentation data and chemical fingerprints to predict molecular structures." ;
+                                                     rdfs:label "CSI:FingerID Score" .
 
-<precursor_mz>
-    a               owl:Class ;
-    rdfs:label      "precursor mz" ;
-    rdfs:subClassOf PRIDE:0000263, MS:1000040 .
 
-<Librarymz>
-    a               owl:Class ;
-    rdfs:label      "library mz" ;
-    rdfs:subClassOf MS:1000040 .
+###  http://metaboKG.com/schema/class/ClassProbability
+<http://metaboKG.com/schema/class/ClassProbability> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                                    rdfs:label "Classification probability" .
 
-<ClassyFire>
-    a               owl:Class ;
-    rdfs:label      "ClassyFire Classifier tool" ;
-    rdfs:subClassOf MS:1000531 .
 
-<NPC>
-    a               owl:Class ;
-    rdfs:label      "NPC tool" ;
-    rdfs:comment    "Natural Product Classifier tool" ;
-    rdfs:subClassOf MS:1000531 .
+###  http://metaboKG.com/schema/class/ClassyFire
+<http://metaboKG.com/schema/class/ClassyFire> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000531> ;
+                                              rdfs:label "ClassyFire Classifier tool" .
 
-<annotationParameter>
-    a               owl:Class ;
-    rdfs:label      "Annotation parameter" ;
-    rdfs:subClassOf MS:1002658 .
 
-<CorrelationGroup>
-    a               owl:Class ;
-    rdfs:label      "Correlation group" ;
-    rdfs:comment    "A group of features that are believed to share a common molecule or molecular relationship." ;
-    rdfs:subClassOf MS:1002895 .
+###  http://metaboKG.com/schema/class/CompoundName
+<http://metaboKG.com/schema/class/CompoundName> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1003078> ;
+                                                rdfs:label "Compound name" .
 
-<moleculeClass>
-    a               owl:Class ;
-    rdfs:label      "Small molecule class" ;
-    rdfs:subClassOf MS:1002895 .
 
-<MQScore>
-    a               owl:Class ;
-    rdfs:label      "MQScore" ;
-    rdfs:comment    "MQScore (modified cosine score)" ;
-    rdfs:subClassOf MS:1001080 .
+###  http://metaboKG.com/schema/class/ComputationalSearch
+<http://metaboKG.com/schema/class/ComputationalSearch> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001080> ;
+                                                       rdfs:label "Computational search" .
 
-<SpectralHitCount>
-    a               owl:Class ;
-    rdfs:label      "Spectral library search hit count" ;
-    rdfs:subClassOf AFO:0000984, AFO:0001954 .
 
-<SampleSource>
-    a               owl:Class ;
-    rdfs:label      "Sample source of compound" ;
-    rdfs:subClassOf MS:1000457 .
+###  http://metaboKG.com/schema/class/ConfidenceScoreApproximate
+<http://metaboKG.com/schema/class/ConfidenceScoreApproximate> rdf:type owl:Class ;
+                                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                                              rdfs:comment "A confidence measure reflecting the likelihood of an approximate match, allowing for minor structural variations, such as stereochemistry differences." ;
+                                                              rdfs:label "Confidence Score Approximate" .
 
-<PI>
-    a               owl:Class ;
-    rdfs:label      "PI" ;
-    rdfs:comment    "Principal Investigator" ;
-    rdfs:subClassOf MS:1001271 .
 
-<DataCollector>
-    a               owl:Class ;
-    rdfs:label      "Data Collector" ;
-    rdfs:subClassOf MS:1001271 .
+###  http://metaboKG.com/schema/class/ConfidenceScoreExact
+<http://metaboKG.com/schema/class/ConfidenceScoreExact> rdf:type owl:Class ;
+                                                        rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                                        rdfs:comment "A confidence measure representing the likelihood of an exact match between the predicted molecular structure and the experimental data." ;
+                                                        rdfs:label "Confidence Score Exact" .
 
-<Analog_compound>
-    a               owl:Class ;
-    rdfs:label      "Analog compound" ;
-    rdfs:subClassOf MS:1003262 .
 
-<ComputationalSearch>
-    a               owl:Class ;
-    rdfs:label      "Computational search" ;
-    rdfs:subClassOf MS:1001080 .
+###  http://metaboKG.com/schema/class/CorrelationGroup
+<http://metaboKG.com/schema/class/CorrelationGroup> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002895> ;
+                                                    rdfs:comment "A group of features that are believed to share a common molecule or molecular relationship." ;
+                                                    rdfs:label "Correlation group" .
 
-<Analogue_search>
-    a               owl:Class ;
-    rdfs:label      "Analogue search" ;
-    rdfs:subClassOf MS:1001080 .
 
-<MS2QueryModelPrediction>
-    a               owl:Class ;
-    rdfs:label      "MS2Query model prediction" ;
-    rdfs:subClassOf <Analogue_search> .
+###  http://metaboKG.com/schema/class/DataCollector
+<http://metaboKG.com/schema/class/DataCollector> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001271> ;
+                                                 rdfs:label "Data Collector" .
 
-<QqQ>
-    a               owl:Class ;
-    rdfs:label      "QqQ" ;
-    rdfs:comment    "Triple Quadrupole Mass Spectrometer" ;
-    rdfs:subClassOf MS:1000031 .
 
-<CompoundName>
-    a               owl:Class ;
-    rdfs:label      "Compound name" ;
-    rdfs:subClassOf MS:1003078 .
+###  http://metaboKG.com/schema/class/ExplainedIntensity
+<http://metaboKG.com/schema/class/ExplainedIntensity> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                                      rdfs:comment "The percentage of the total intensity in the mass spectrum that is accounted for by the predicted fragmentation tree or molecular structure." ;
+                                                      rdfs:label "Explained Intensity" .
 
-<FormulaRank>
-    a               owl:Class ;
-    rdfs:label      "Formula Rank" ;
-    rdfs:subClassOf MS:1000926 .
 
-<StructureRank>
-    a               owl:Class ;
-    rdfs:label      "Structure Rank" ;
-    rdfs:subClassOf MS:1000926 .
+###  http://metaboKG.com/schema/class/FormulaIdentified
+<http://metaboKG.com/schema/class/FormulaIdentified> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002694> ;
+                                                     rdfs:label "Identified formula result" .
 
-<ConfidenceScoreExact>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Confidence Score Exact" ;
-    rdfs:comment    "A confidence measure representing the likelihood of an exact match between the predicted molecular structure and the experimental data." .
 
-<ConfidenceScoreApproximate>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Confidence Score Approximate" ;
-    rdfs:comment    "A confidence measure reflecting the likelihood of an approximate match, allowing for minor structural variations, such as stereochemistry differences." .
+###  http://metaboKG.com/schema/class/FormulaRank
+<http://metaboKG.com/schema/class/FormulaRank> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000926> ;
+                                               rdfs:label "Formula Rank" .
 
-<CSI_FingerIDScore>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "CSI:FingerID Score" ;
-    rdfs:comment    "A score from the CSI:FingerID algorithm, measuring the similarity between experimental fragmentation data and chemical fingerprints to predict molecular structures." .
 
-<ZodiacScore>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Zodiac Score" ;
-    rdfs:comment    "A confidence measure from the Zodiac algorithm that evaluates the probability of a molecular formula being correct based on isotope patterns and fragmentation consistency." .
+###  http://metaboKG.com/schema/class/GNPS
+<http://metaboKG.com/schema/class/GNPS> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001456> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1001457> ;
+                                        rdfs:label "GNPS" .
 
-<SiriusScore>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Sirius Score" ;
-    rdfs:comment    "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." .
 
-<SiriusScore>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Sirius Score" ;
-    rdfs:comment    "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." .
+###  http://metaboKG.com/schema/class/GoldQuality
+<http://metaboKG.com/schema/class/GoldQuality> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://metaboKG.com/schema/class/LibraryQuality> ;
+                                               rdfs:label "Gold library quality" .
 
-<TreeScore>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ; # Subclass of a general MS score class
-    rdfs:label      "Tree Score" ;
-    rdfs:comment    "A score representing the quality of the fragmentation tree generated during mass spectrometry analysis." .
 
-<ExplainedIntensity>
-    a               owl:Class ;
-    rdfs:subClassOf MS:1002888 ;
-    rdfs:label      "Explained Intensity" ;
-    rdfs:comment    "The percentage of the total intensity in the mass spectrum that is accounted for by the predicted fragmentation tree or molecular structure." .
+###  http://metaboKG.com/schema/class/H-HCOO_ion
+<http://metaboKG.com/schema/class/H-HCOO_ion> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002807> ;
+                                              rdfs:label "M-HCOO ion" .
 
-<MedianMassErrorFragmentPeaks>
-    rdf:type        owl:Class ;
-    rdfs:subClassOf MS:1001221 ; # Subclass of a general MS score class
-    rdfs:label      "Median Mass Error of Fragment Peaks (ppm)" ;
-    rdfs:comment    "Represents the median mass error (in parts per million, ppm) observed for the fragment peaks in a mass spectrum." .
 
-### MedianAbsoluteMassErrorFragmentPeaks Class
-<MedianAbsoluteMassErrorFragmentPeaks>
-    rdf:type        owl:Class ;
-    rdfs:subClassOf MS:1001221 ;
-    rdfs:label      "Median Absolute Mass Error of Fragment Peaks (ppm)" ;
-    rdfs:comment    "Represents the median absolute mass error (in parts per million, ppm) observed for the fragment peaks, giving a measure of the average deviation without considering the direction of the error." .
+###  http://metaboKG.com/schema/class/LibraryQuality
+<http://metaboKG.com/schema/class/LibraryQuality> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1003171> ;
+                                                  rdfs:label "Library Quality" .
 
-### MassErrorPrecursor Class
-<MassErrorPrecursor>
-    rdf:type        owl:Class ;
-    rdfs:subClassOf MS:1001221 ;
-    rdfs:label      "Mass Error of Precursor (ppm)" ;
-    rdfs:comment    "Represents the mass error (in parts per million, ppm) associated with the precursor ion in a mass spectrometry experiment." .
 
-<ClassProbability>
-    a               owl:Class ;
-    rdfs:label      "Classification probability" ;
-    rdfs:subClassOf MS:1002888 .
+###  http://metaboKG.com/schema/class/Librarymz
+<http://metaboKG.com/schema/class/Librarymz> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000040> ;
+                                             rdfs:label "library mz" .
 
-<StructureIdentified>
-    a               owl:Class ;
-    rdfs:label      "Identified structure result" ;
-    rdfs:subClassOf MS:1002694 .
 
-<FormulaIdentified>
-    a               owl:Class ;
-    rdfs:label      "Identified formula result" ;
-    rdfs:subClassOf MS:1002694 .
+###  http://metaboKG.com/schema/class/MQScore
+<http://metaboKG.com/schema/class/MQScore> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001080> ;
+                                           rdfs:comment "MQScore (modified cosine score)" ;
+                                           rdfs:label "MQScore" .
+
+
+###  http://metaboKG.com/schema/class/MS2Query
+<http://metaboKG.com/schema/class/MS2Query> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001456> ;
+                                            rdfs:label "MS2Query" .
+
+
+###  http://metaboKG.com/schema/class/MS2QueryModelPrediction
+<http://metaboKG.com/schema/class/MS2QueryModelPrediction> rdf:type owl:Class ;
+                                                           rdfs:subClassOf <http://metaboKG.com/schema/class/Analogue_search> ;
+                                                           rdfs:label "MS2Query model prediction" .
+
+
+###  http://metaboKG.com/schema/class/MassErrorPrecursor
+<http://metaboKG.com/schema/class/MassErrorPrecursor> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001221> ;
+                                                      rdfs:comment "Represents the mass error (in parts per million, ppm) associated with the precursor ion in a mass spectrometry experiment." ;
+                                                      rdfs:label "Mass Error of Precursor (ppm)" .
+
+
+###  http://metaboKG.com/schema/class/MedianAbsoluteMassErrorFragmentPeaks
+<http://metaboKG.com/schema/class/MedianAbsoluteMassErrorFragmentPeaks> rdf:type owl:Class ;
+                                                                        rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001221> ;
+                                                                        rdfs:comment "Represents the median absolute mass error (in parts per million, ppm) observed for the fragment peaks, giving a measure of the average deviation without considering the direction of the error." ;
+                                                                        rdfs:label "Median Absolute Mass Error of Fragment Peaks (ppm)" .
+
+
+###  http://metaboKG.com/schema/class/MedianMassErrorFragmentPeaks
+<http://metaboKG.com/schema/class/MedianMassErrorFragmentPeaks> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001221> ;
+                                                                rdfs:comment "Represents the median mass error (in parts per million, ppm) observed for the fragment peaks in a mass spectrum." ;
+                                                                rdfs:label "Median Mass Error of Fragment Peaks (ppm)" .
+
+
+###  http://metaboKG.com/schema/class/NPC
+<http://metaboKG.com/schema/class/NPC> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000531> ;
+                                       rdfs:comment "Natural Product Classifier tool" ;
+                                       rdfs:label "NPC tool" .
+
+
+###  http://metaboKG.com/schema/class/PI
+<http://metaboKG.com/schema/class/PI> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001271> ;
+                                      rdfs:comment "Principal Investigator" ;
+                                      rdfs:label "PI" .
+
+
+###  http://metaboKG.com/schema/class/QqQ
+<http://metaboKG.com/schema/class/QqQ> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000031> ;
+                                       rdfs:comment "Triple Quadrupole Mass Spectrometer" ;
+                                       rdfs:label "QqQ" .
+
+
+###  http://metaboKG.com/schema/class/SampleSource
+<http://metaboKG.com/schema/class/SampleSource> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000457> ;
+                                                rdfs:label "Sample source of compound" .
+
+
+###  http://metaboKG.com/schema/class/SiriusScore
+<http://metaboKG.com/schema/class/SiriusScore> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                               rdfs:comment "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." ;
+                                               rdfs:label "Sirius Score" .
+
+
+###  http://metaboKG.com/schema/class/SpectralHitCount
+<http://metaboKG.com/schema/class/SpectralHitCount> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://purl.allotrope.org/ontologies/result#AFR_0000984> ,
+                                                                    <http://purl.allotrope.org/ontologies/result#AFR_0001954> ;
+                                                    rdfs:label "Spectral library search hit count" .
+
+
+###  http://metaboKG.com/schema/class/StructureIdentified
+<http://metaboKG.com/schema/class/StructureIdentified> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002694> ;
+                                                       rdfs:label "Identified structure result" .
+
+
+###  http://metaboKG.com/schema/class/StructureRank
+<http://metaboKG.com/schema/class/StructureRank> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000926> ;
+                                                 rdfs:label "Structure Rank" .
+
+
+###  http://metaboKG.com/schema/class/TreeScore
+<http://metaboKG.com/schema/class/TreeScore> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                             rdfs:comment "A score representing the quality of the fragmentation tree generated during mass spectrometry analysis." ;
+                                             rdfs:label "Tree Score" .
+
+
+###  http://metaboKG.com/schema/class/ZodiacScore
+<http://metaboKG.com/schema/class/ZodiacScore> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002888> ;
+                                               rdfs:comment "A confidence measure from the Zodiac algorithm that evaluates the probability of a molecular formula being correct based on isotope patterns and fragmentation consistency." ;
+                                               rdfs:label "Zodiac Score" .
+
+
+###  http://metaboKG.com/schema/class/annotationParameter
+<http://metaboKG.com/schema/class/annotationParameter> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002658> ;
+                                                       rdfs:label "Annotation parameter" .
+
+
+###  http://metaboKG.com/schema/class/canopus
+<http://metaboKG.com/schema/class/canopus> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001456> ;
+                                           rdfs:label "canopus" .
+
+
+###  http://metaboKG.com/schema/class/matchms
+<http://metaboKG.com/schema/class/matchms> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001457> ;
+                                           rdfs:label "matchms" .
+
+
+###  http://metaboKG.com/schema/class/moleculeClass
+<http://metaboKG.com/schema/class/moleculeClass> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1002895> ;
+                                                 rdfs:label "Small molecule class" .
+
+
+###  http://metaboKG.com/schema/class/mzmine
+<http://metaboKG.com/schema/class/mzmine> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001457> ;
+                                          rdfs:label "mzmine" .
+
+
+###  http://metaboKG.com/schema/class/precursor_ion_formula
+<http://metaboKG.com/schema/class/precursor_ion_formula> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                                         <http://purl.obolibrary.org/obo/PRIDE_0000263> ;
+                                                         rdfs:label "precursor ion molecular formula" .
+
+
+###  http://metaboKG.com/schema/class/precursor_mz
+<http://metaboKG.com/schema/class/precursor_mz> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1000040> ,
+                                                                <http://purl.obolibrary.org/obo/PRIDE_0000263> ;
+                                                rdfs:label "precursor mz" .
+
+
+###  http://metaboKG.com/schema/class/sirius
+<http://metaboKG.com/schema/class/sirius> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://purl.obolibrary.org/obo/MS_1001457> ;
+                                          rdfs:label "sirius" .
+
+
+###  http://purl.allotrope.org/ontologies/result#AFR_0000984
+<http://purl.allotrope.org/ontologies/result#AFR_0000984> rdf:type owl:Class .
+
+
+###  http://purl.allotrope.org/ontologies/result#AFR_0001954
+<http://purl.allotrope.org/ontologies/result#AFR_0001954> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000031
+<http://purl.obolibrary.org/obo/MS_1000031> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000040
+<http://purl.obolibrary.org/obo/MS_1000040> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000457
+<http://purl.obolibrary.org/obo/MS_1000457> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000531
+<http://purl.obolibrary.org/obo/MS_1000531> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000866
+<http://purl.obolibrary.org/obo/MS_1000866> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000926
+<http://purl.obolibrary.org/obo/MS_1000926> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001080
+<http://purl.obolibrary.org/obo/MS_1001080> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001221
+<http://purl.obolibrary.org/obo/MS_1001221> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001271
+<http://purl.obolibrary.org/obo/MS_1001271> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001405
+<http://purl.obolibrary.org/obo/MS_1001405> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001456
+<http://purl.obolibrary.org/obo/MS_1001456> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001457
+<http://purl.obolibrary.org/obo/MS_1001457> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002438
+<http://purl.obolibrary.org/obo/MS_1002438> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002658
+<http://purl.obolibrary.org/obo/MS_1002658> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002694
+<http://purl.obolibrary.org/obo/MS_1002694> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002807
+<http://purl.obolibrary.org/obo/MS_1002807> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002888
+<http://purl.obolibrary.org/obo/MS_1002888> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002895
+<http://purl.obolibrary.org/obo/MS_1002895> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003078
+<http://purl.obolibrary.org/obo/MS_1003078> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003171
+<http://purl.obolibrary.org/obo/MS_1003171> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003262
+<http://purl.obolibrary.org/obo/MS_1003262> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/PRIDE_0000263
+<http://purl.obolibrary.org/obo/PRIDE_0000263> rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,46 @@
+@base <http://metaboKG.com/data/scan/> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix featData:   <http://metaboKG.com/data/feature/> .
+@prefix molData:    <http://metaboKG.com/data/molecule/> .
+@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix prop:       <http://metaboKG.com/schema/property/> .
+@prefix class:      <http://metaboKG.com/schema/class/> .
+@prefix NCBITaxon:  <http://purl.obolibrary.org/obo/NCBITaxon_>.
+@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
+@prefix BTO:        <http://purl.obolibrary.org/obo/BTO_>.
+@prefix CL:         <http://purl.obolibrary.org/obo/CL_>.
+@prefix MSIO:       <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix SIO:        <http://semanticscience.org/resource/SIO_>.
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+
+<ProteoWizard_software_1>
+    a          prov:SoftwareAgent, MS:1000615 ;
+    rdfs:label "ProteoWizard software agent" ;    prop:sotware_used_data <raw_1_1> .
+
+<raw_1_1>   a                    prov:Entity,  MS:1003083 ;
+    rdfs:label                 "raw data file 1.1" ;
+    prop:file_name            "20230711.raw" ;
+    prop:file_format          MS:1000563 ;
+    prop:was_attributed_to_software <ProteoWizard_software_1> ;
+    prop:has_file_location    sourceData:raw_file_1_1 .
+
+<Conversion_to_mzml_1>
+    a          prov:Activity, MS:1000544 ;
+    rdfs:label "Conversion to mzML" ;
+    prop:used_raw_file   <raw_1_1> ;
+    prop:was_associated_with_software <ProteoWizard_software_1> .
+
+<Thermo_Xcalibur_peak_picking_1>
+    a          prov:Activity, MS:1000035 ;
+    rdfs:label "Thermo/Xcalibur peak picking" ;
+    prov:was_informed_by_conversion <Conversion_to_mzml_1>.
+
+<20230711_mzML_file>
+    a           prov:Entity,MS:1003084 ;
+    rdfs:label  "20230711_HR_MRIOMB320_C18_pos_SOLVMIX1_Sample_SAMEA7920356_R04_R1.mzML" ;
+    prop:format MS:1000584 ;
+    prop:was_generated_by_peak_picking <Thermo_Xcalibur_peak_picking_1> ;
+    prop:has_file_location  <file:///C:/Users/philipo/Downloads/20230711.mzML> .

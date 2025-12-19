@@ -1,0 +1,1222 @@
+@base <http://metaboKG.com/schema/property/>.
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix MS:        <http://purl.obolibrary.org/obo/MS_>.
+@prefix OBI:       <http://purl.obolibrary.org/obo/OBI_>.
+@prefix SIO:       <http://semanticscience.org/resource/SIO_>.
+@prefix BTO:       <http://purl.obolibrary.org/obo/BTO_>.
+@prefix CL:        <http://purl.obolibrary.org/obo/CL_>.
+@prefix MSIO:      <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>.
+@prefix GENE:      <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix class:     <http://metaboKG.com/schema/class/> .
+@prefix EMI:       <https://purl.org/emi#>.
+@prefix CHEMINF:   <http://semanticscience.org/resource/CHEMINF_>.
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#>.
+
+
+SIO:000300
+    owl:equivalentProperty prov:value .
+
+
+### FIXED: SOURCE ###
+
+<format>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has file format" ;
+    rdfs:domain MS:1000577 ;
+    rdfs:range  MS:1000560 .
+
+<data_source>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has data source" ;
+    rdfs:domain MS:1000577 ;
+    rdfs:range  MS:1000577 .
+
+### FIXED: SAMPLE ###
+
+<name>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has name" ;
+    rdfs:domain        MS:1001271 ;
+    rdfs:range         MS:1000586 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<mail>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has mail" ;
+    rdfs:domain        MS:1001271 ;
+    rdfs:range         MS:1000589 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<tissue>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has tissue" ;
+    rdfs:domain MS:1000457 ;
+    rdfs:range  BTO:0000000 .
+
+<cell_type>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has cell type" ;
+    rdfs:domain MS:1000457 ;
+    rdfs:range  CL:0000000 .
+
+<species>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has species" ;
+    rdfs:domain MS:1000457 ;
+    rdfs:range  NCBITaxon:131567 .
+
+<solvent>
+    a           owl:ObjectProperty ;
+    rdfs:label  "use solvent" ;
+    rdfs:domain MS:1000457 ;
+    rdfs:range  xsd:string .
+
+<sample_creator>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "sample creator" ;
+    rdfs:domain        MS:1000457 ;
+    rdfs:range         MS:1001271 ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+
+<use_sample>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "use sample" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         MS:1000457 ;
+    rdfs:subPropertyOf prov:used .
+
+<assay_creator>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "assay creator" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         MS:1001271 ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+<assay_date>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "assay date" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         xsd:dateTime ;
+    rdfs:subPropertyOf prov:startedAtTime .
+
+<mass_spectrometer>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "mass spectrometer used" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         MS:1000463 ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+<assay_source>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "assay source file" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf prov:atLocation .
+
+<metadata_source>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "metadata source file" ;
+    rdfs:domain        MS:1002110 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf prov:atLocation .
+
+<has_assay>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has assay" ;
+    rdfs:domain        MS:1001807 ;
+    rdfs:range         MS:1002110 ;
+    rdfs:subPropertyOf prov:wasInformedBy .
+
+#<has_variable>
+#    a           owl:ObjectProperty ;
+#    rdfs:label  "The variable used in the study" ;
+#    rdfs:domain MS:1001807 ;
+#    rdfs:range  MS:1000801 .
+
+<has_average_function>
+    a           owl:ObjectProperty ;
+    rdfs:label  "The average function used in the study" ;
+    rdfs:domain MS:1001807 ;
+    rdfs:range  MS:1002882 .
+
+<has_variation_function>
+    a           owl:ObjectProperty ;
+    rdfs:label  "The variation function used in the study" ;
+    rdfs:domain MS:1001807 ;
+    rdfs:range  MS:1002884 .
+
+
+### FIXED: SCAN ###
+
+
+<instrument>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "The instrument used" ;
+    rdfs:domain        MS:1000463 ;
+    rdfs:subPropertyOf prov:hadDelegate .
+
+<chromatography>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Chromatography" ;
+    rdfs:range         OBI:0600014 ;
+    rdfs:subPropertyOf <instrument> .
+
+<ionization_source>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "use source" ;
+    rdfs:range         MS:1000008 ;
+    rdfs:subPropertyOf <instrument> .
+
+<mass_analyser>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "use mass analyser" ;
+    rdfs:range         MS:1000443 ;
+    rdfs:subPropertyOf <instrument> .
+
+<detector>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "use detector" ;
+    rdfs:range         MS:1000453 ;
+    rdfs:subPropertyOf <instrument> .
+
+#<software>
+#    a                  owl:ObjectProperty ;
+#    rdfs:label         "use software" ;
+#    rdfs:domain        MS:1000463, MS:1000452 ;
+#    rdfs:range         MS:1000531 ;
+#    rdfs:subPropertyOf prov:actedOnBehalfOf .
+
+<scanID>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has scan index" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         xsd:integer ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_combination>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has spectra combination" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000570 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_start_time>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has scan start time" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000016 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_filter>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has string filter" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000512 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_preset_config>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has preset scan configuration" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000616 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_injection_time>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has injection time" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000927 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_window>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has scan window" ;
+    rdfs:domain        MS:1000441 ;
+    rdfs:range         MS:1000549 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ms_attributed>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "mass spectrometer attributed" ;
+    rdfs:domain        MS:1000294, MS:1000441 ;
+    rdfs:range         MS:1000463 ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+<window_lower_limit>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has window lower limit" ;
+    rdfs:domain        MS:1000549 ;
+    rdfs:range         MS:1000501 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<window_upper_limit>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has window upper limit" ;
+    rdfs:domain        MS:1000549 ;
+    rdfs:range         MS:1000500 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+### FIXED: SPECTRUM ###
+
+<specID>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "spectrum identifier" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         xsd:integer ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<USI>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "spectrum universal spectrum identifier" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1003063 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ms_level>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has ms level" ;
+    rdfs:domain        MS:1000294, MS:1001828 ;
+    rdfs:range         MS:1000511 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_polarity>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has polarity scan" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000465 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_representation>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has spectrum representation" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000525 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_base_peak_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "spectrum base peak m/z" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000504 ;
+    rdfs:subPropertyOf SIO:000369 .
+
+<has_base_peak_intensity>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "spectrum base peak intensity" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000505 ;
+    rdfs:subPropertyOf SIO:000369 .
+
+<has_TIC>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "total ion current" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000285 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_lowest_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "lowest observed m/z" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000528 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_highest_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "highest observed m/z" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000527 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_associated_scan>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "associated scan" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000441 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<derived_from_sample>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "derived from sample" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1002110 ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+<has_spectrum_location>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "spectrum location" ;
+    rdfs:domain        MS:1000294 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf prov:atLocation .
+
+<monoisotopic_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "monoisotopic mz" ;
+    rdfs:domain        MS:1000580 ;
+    rdfs:range         MS:1003208 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_precursor_iso>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "precursor isolation window" ;
+    rdfs:domain        MS:1000580 ;
+    rdfs:range         MS:1000792 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_selected_ion>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "selected ion" ;
+    rdfs:domain        MS:1000580 ;
+    rdfs:range         MS:1000455 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<peak_picking_software>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "peak picking software used" ;
+    rdfs:domain        MS:1000035 ;
+    rdfs:range         MS:1000531 ;
+    rdfs:subPropertyOf <software> .
+
+<peak_picking_spectrum>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "peak picking spectrum used" ;
+    rdfs:domain        MS:1000035 ;
+    rdfs:range         MS:1000579 ;
+    rdfs:subPropertyOf prov:used .
+
+<from_peak_picking>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "from peak picking" ;
+    rdfs:domain        MS:1003208 ;
+    rdfs:range         MS:1000035 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<has_iso_target>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has isolation window target m/z" ;
+    rdfs:domain        MS:1000792 ;
+    rdfs:range         MS:1000827 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_iso_lower>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has isolation window lower offset" ;
+    rdfs:domain        MS:1000792 ;
+    rdfs:range         MS:1000828 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_iso_upper>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has isolation window upper offset" ;
+    rdfs:domain        MS:1000792 ;
+    rdfs:range         MS:1000829 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<collision_energy>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has collision energy" ;
+    rdfs:domain        MS:1000044 ;
+    rdfs:range         MS:1000045 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<precursor_ion_attribute>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "precursor ion attribute used" ;
+    rdfs:domain        MS:1000044 ;
+    rdfs:range         MS:1000792 ;
+    rdfs:subPropertyOf prov:used .
+
+<frag_associated_with>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "fragmentation associated with" ;
+    rdfs:domain        MS:1000044 ;
+    rdfs:range         MS:1000463 ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+<form_activation>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "selected ion generated by fragmentation" ;
+    rdfs:domain        MS:1000455 ;
+    rdfs:range         MS:1000044 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<selected_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "selected ion m/z" ;
+    rdfs:domain        MS:1000455 ;
+    rdfs:range         MS:1000744 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<selected_charge_state>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "selected charge state" ;
+    rdfs:domain        MS:1000455 ;
+    rdfs:range         MS:1000041 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<selected_peak_intensity>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "selected peak intensity" ;
+    rdfs:domain        MS:1000455 ;
+    rdfs:range         MS:1000042 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+
+### FIXED: Features ###
+
+<software_associated>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "software associated" ;
+    rdfs:domain        MS:1000452 ;
+    rdfs:range         MS:1000531 ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+<sotware_used_spectrum>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "software used spectrum" ;
+    rdfs:domain        MS:1000452 ;
+    rdfs:range         MS:1000579 ;
+    rdfs:subPropertyOf prov:used .
+
+#<has_spectrum_input>
+#    a                  owl:ObjectProperty ;
+#    rdfs:label         "has spectrum input input" ;
+#    rdfs:domain        MS:1000452 ;
+#    rdfs:range         MS:1000294 ;
+#    rdfs:subPropertyOf prov:w .
+
+<alignment_process_data>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Alignment process data from" ;
+    rdfs:domain        MS:1000745 ;
+    rdfs:range         MS:1000579 ;
+    rdfs:subPropertyOf prov:used .
+
+<rt_median_process_data_from>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "retention time median process data from" ;
+    rdfs:domain        MS:1002883 ;
+    rdfs:range         MS:1000452 ;
+    rdfs:subPropertyOf prov:wasInformedBy .
+
+<mz_median_process_data>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "m/z median process data" ;
+    rdfs:domain        MS:1002883 ;
+    rdfs:range         MS:1000579 ;
+    rdfs:subPropertyOf prov:used .
+
+<retention_time>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "retention time" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000894 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<featID>
+    a               owl:ObjectProperty ;
+    rdfs:label      "feature id" ;
+    rdfs:domain     MS:1001828 ;
+    rdfs:range      xsd:integer ;
+    rdfs:subClassOf GENE:id .
+
+<retention_time_med>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "retention time median" ;
+    rdfs:subPropertyOf <retention_time> .
+
+<mz_med>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "m/z median" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000040 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<nb_peaks>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "number of peaks" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1003059 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<feature_intensity>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "feature intensity peak" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000042 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_annotation>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has annotation" ;
+    rdfs:domain        MS:1001828, MS:1000580 ;
+    rdfs:range         class:Annotation_list ;
+    rdfs:subPropertyOf SIO:000008 .
+
+#<adduct_ion_annotate>
+#    a                  owl:ObjectProperty ;
+#    rdfs:label         "adduct ion annotate" ;
+#    rdfs:domain        MS:1001828 ;
+#    rdfs:range         MS:1000353 ;
+#    rdfs:subPropertyOf SIO:000332 .
+
+<correlation_group>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "MS1 feature correlation group" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         class:correlation_group ;
+    rdfs:subPropertyOf SIO:000332 .
+
+<feature_attributed_to_software>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Feature attributed to software" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000531 ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+<feature_location>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Feature location" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf prov:atLocation .
+
+<feature_from>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Feature from" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1002883 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<retention_time_median_from>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Retention time median from" ;
+    rdfs:domain        MS:1000894 ;
+    rdfs:range         MS:1002883 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<mz_median_from>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "M/z median from" ;
+    rdfs:domain        MS:1000040 ;
+    rdfs:range         MS:1002883 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<peak_intensity_location>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Peak intensity location" ;
+    rdfs:domain        MS:1000042 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf prov:atLocation .
+
+<MS1_feature>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "MS1 feature link to MS2 feature" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1001828 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<MS2_spectrum>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "feature's MS2 spectrum" ;
+    rdfs:domain        MS:1001828 ;
+    rdfs:range         MS:1000580 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<filtering_based_on>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Filtering based on" ;
+    rdfs:domain        MS:1001486 ;
+    rdfs:range         MS:1003058 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<feature_used>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Features used" ;
+    rdfs:domain        MS:1001486 ;
+    rdfs:range         MS:1001828 ;
+    rdfs:subPropertyOf prov:used .
+
+<feature_filtered_by>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "Features filtering by" ;
+    rdfs:domain        MS:1001825 ;
+    rdfs:range         MS:1001486 ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+<feature_filtered>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "features filtered" ;
+    rdfs:domain        MS:1001825 ;
+    rdfs:range         MS:1001828 ;
+    rdfs:subPropertyOf prov:hadMember .
+
+### FIXED: ANNOTATION ###
+
+<analysis_run>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "analysis run" ;
+    rdfs:domain        class:Annotation_list ;
+    rdfs:range         MS:1001456 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_compound_name>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has compound name" ;
+    rdfs:domain        class:Annotation_list, MS:1003262, class:Analog_compound, class:StructureIdentified ;
+    rdfs:range         class:CompoundName ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_smiles>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has SMILES" ;
+    rdfs:domain        class:Annotation_list, class:Analog_compound, class:StructureIdentified ;
+    rdfs:range         MS:1000868 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_molecular_formula>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has molecular formula" ;
+    rdfs:domain        class:Annotation_list, MS:1003262, class:StructureIdentified, class:FormulaIdentified ;
+    rdfs:range         MS:1000866 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_InChI>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has InChI" ;
+    rdfs:domain        class:Annotation_list, MS:1003262, class:StructureIdentified ;
+    rdfs:range         MS:1003403 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_InChIKey>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has InChIKey" ;
+    rdfs:domain        class:Annotation_list, MS:1003262 ;
+    rdfs:range         MS:1002894 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_InChIKey_planar>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has InChIKey planar" ;
+    rdfs:domain        class:Annotation_list, MS:1003262, class:Analog_compound, class:StructureIdentified ;
+    rdfs:range         EMI:InChIKey2D ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<adduct_ion>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has adduct ion" ;
+    rdfs:domain        class:Annotation_list, MS:1003262, class:StructureIdentified, class:FormulaIdentified,
+                       class:GNPS ;
+    rdfs:range         MS:1000353 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_molecule_class>
+    a           owl:ObjectProperty ;
+    rdfs:label  "has molecule rank" ;
+    rdfs:domain class:Annotation_list, MS:1003262, class:Analog_compound, class:StructureIdentified,
+                class:FormulaIdentified ;
+    rdfs:range  class:moleculeClass .
+
+<has_kingdom>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has kingdom" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_pathway>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has pathway" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_superclass>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has superclass" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_class>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has class" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_most_specific_class>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has most specific class" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_level_5>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has level 5" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_subclass>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has subclass" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<has_direct_parent>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has direct parent" ;
+    rdfs:subPropertyOf <has_molecule_class> .
+
+<method_type>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "method type" ;
+    rdfs:domain        MS:1001456 ;
+    rdfs:range         MS:1001080 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<pipeline_software>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "pipeline software" ;
+    rdfs:domain        MS:1001456 ;
+    rdfs:range         MS:1001457 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_input>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has input" ;
+    rdfs:domain        MS:1001456 ;
+    rdfs:range         MS:1001249 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_search_statistic>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has search statistic" ;
+    rdfs:domain        class:GNPS ;
+    rdfs:range         MS:1001184 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<similar_spectrum>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "similar spectrum" ;
+    rdfs:domain        class:GNPS ;
+    rdfs:range         MS:1003262 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_scan_input>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "scan input" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1000580 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_spec_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has spectrum m/z" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1000744 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_charge>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has charge" ;
+    rdfs:domain        MS:1001249, MS:1003262 ;
+    rdfs:range         MS:1000041 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_MQScore>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has MQScore" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:MQScore ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_TIC_query>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has TIC query" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1000285 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_RT_query>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has RT query" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1000040 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_mz_error>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has m/z error" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1001227 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_shared_peak>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has shared peak" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1003306 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_mass_diff>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has mass difference" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1001976 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_number_hits>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has number hits" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:SpectralHitCount ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ion_source>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has ion source" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1000458 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_instrument>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has instrument" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1000451 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_source_compound>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has source compound" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:SampleSource ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_Pi>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has PI" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:PI ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_data_collector>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has data collector" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:DataCollector ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_precursor_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has precursor mz" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:precursor_mz ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_exact_mass>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has exact mass" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1000224 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_cas_number>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has CAS number" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1002434 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_Pubmed_ID>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has PubMed ID" ;
+    rdfs:domain        MS:1003262, class:StructureIdentified ;
+    rdfs:range         MS:1000879 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_library_class>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has library class" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1003187 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ion_mode>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has ion mode" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1000465 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_spectrum_file>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has spectrum file" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         MS:1000577 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has m/z" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:Librarymz ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_library_quality>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has library quality" ;
+    rdfs:domain        MS:1003262 ;
+    rdfs:range         class:LibraryQuality ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<adduct_ion_form>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "adduct ion formula" ;
+    rdfs:domain        MS:1000353 ;
+    rdfs:range         MS:1002813 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ion_mass>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has ion mass" ;
+    rdfs:domain        MS:1000353 ;
+    rdfs:range         MS:1003243 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_search_statistic_structure>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has search statistic structure" ;
+    rdfs:domain        class:MS2Query, class:canopus ;
+    rdfs:range         MS:1001184 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<analog_compound>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "analog compound" ;
+    rdfs:domain        class:MS2Query ;
+    rdfs:range         class:Analog_compound ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_MS2_feature>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has MS2 feature" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1001828 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_feature_mz>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has feature m/z" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1000040 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_feature_rt>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has feature retention time" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1000894 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_ms2query_model_prediction>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has ms2 query model prediction" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:MS2QueryModelPrediction ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_precursor_mz_difference>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has precursor mz difference" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1001975 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_precursor_mz_analog>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has precursor mz analog" ;
+    rdfs:domain        class:Analog_compound ;
+    rdfs:range         class:precursor_mz ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_search_statistic_formula>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has search statistic formula" ;
+    rdfs:domain        class:canopus ;
+    rdfs:range         MS:1001184 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_structure_identified>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has structure identified" ;
+    rdfs:domain        class:canopus ;
+    rdfs:range         class:StructureIdentified ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_formula_identified>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has formula identified" ;
+    rdfs:domain        class:canopus ;
+    rdfs:range         class:FormulaIdentified ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_formula_rank>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has formula rank" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1000926 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_Sirius_score>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has Sirius score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:SiriusScore ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_tree_score>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has tree score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:TreeScore ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_isotope_score>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has isotope score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1002891 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_number_of_explained_peak>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has number of explained peaks" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1001121 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_explained_intensity>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has explained intensity" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:ExplainedIntensity ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_median_mass_error>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has median mass error" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:MedianMassErrorFragmentPeaks ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_median_absolute_mass_error>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has median absolute mass error" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:MedianAbsoluteMassErrorFragmentPeaks ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_mass_error_precursor>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has mass error precursor" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:MassErrorPrecursor ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_structure_perl_Id_rank>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has structure perl ID rank" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         MS:1000926 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_confidence_score_exact>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has exact confidence score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:ConfidenceScoreExact ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_confidence_score_approximate>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has approximate confidence score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:ConfidenceScoreApproximate ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_CSI_FingerID_score>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has CSI:FingerID score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:CSI_FingerIDScore ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_Zodiac_score>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has Zodiac score" ;
+    rdfs:domain        MS:1001184 ;
+    rdfs:range         class:ZodiacScore ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_precursor_formula>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has precursor formula" ;
+    rdfs:domain        class:StructureIdentified, class:FormulaIdentified ;
+    rdfs:range         class:precursor_ion_formula ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_xlogp>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "xlogp" ;
+    rdfs:domain        class:StructureIdentified ;
+    rdfs:range         CHEMINF:000186 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_link>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has link" ;
+    rdfs:domain        class:StructureIdentified ;
+    rdfs:range         MS:1000878 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<refers_to_molecule>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "refers to molecule" ;
+    rdfs:domain        class:moleculeClass ;
+    rdfs:range         skos:Concept ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_probability>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has probability taxonomy" ;
+    rdfs:domain        class:moleculeClass ;
+    rdfs:range         class:ClassProbability ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_MS1_feature>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has MS1 feature" ;
+    rdfs:domain        MS:1001249 ;
+    rdfs:range         MS:1001828 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<neutral_mass>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has theoretical neutral mass" ;
+    rdfs:domain        MS:1000353 ;
+    rdfs:range         MS:1001117 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<has_annotation_network>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has annotation network" ;
+    rdfs:domain        MS:1000353 ;
+    rdfs:range         MSIO:0000058 ;
+    rdfs:subPropertyOf SIO:000008 .
+
+<network_id>
+    a                  owl:ObjectProperty ;
+    rdfs:label         "has network id" ;
+    rdfs:domain        MSIO:0000058 ;
+    rdfs:range         xsd:integer ;
+    rdfs:subPropertyOf SIO:000008 .
+
+
+### FIXED: END ###

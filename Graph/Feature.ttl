@@ -17,8 +17,9 @@
 @prefix prov:       <http://www.w3.org/ns/prov#> .
 
 <Software_1>
-    a          MS:1000532 ;
-    rdfs:label "Xcalibur data software 1" .
+    a          MS:1000532, prov:Activity ;
+    rdfs:label "Xcalibur software activity" ;
+    prop:sotware_used_spectrum specData:mass_spectrum_1_1 .
 
 <retention_time_alignment_process>
     a                           MS:1000745 ;
@@ -48,7 +49,7 @@
     prop:feature_intensity              <peak_intensity_1> ;
     prop:has_annotation                 annData:Annotation_1 ;
     prop:correlation_group              <group_11> ;
-    prop:feature_attributed_to_software <Software_1> ;
+    prop:feature_generated_by <Software_1> ;
     prop:feature_location               sourceData:feature_table_file .
 
 <RT_med_FT00019>
