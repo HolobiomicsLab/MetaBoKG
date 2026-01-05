@@ -1,0 +1,178 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix EMI: <https://purl.org/emi#> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix featData: <http://metaboKG.com/data/feature/> .
+@prefix npc: <https://purl.org/npc#> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<GNPS_search_1> a MS:1001031;
+    rdfs:label "GNPS search type annotation 1" ;
+    prov:value "Library Search" .
+
+<MQScore_GNPS_1> a class:MQScore, MS:1002888 ;
+    rdfs:label "MQScore annotation 1" ;
+    prov:value 0.998956 .
+
+<mass_diff_GNPS_1> a MS:1001976 ;
+    rdfs:label "Mass differance annotation 1" ;
+    prov:value 0.000106812 .
+
+<mz_error_GNPS_1> a MS:1001975 ;
+    rdfs:label "M/z error ppm annotation 1" ;
+    prov:value 0.586615 .
+
+<shared_peak_GNPS_1> a  MS:1003306 ;
+    rdfs:label "Shared peak annotation 1" ;
+    prov:value 7 .
+
+<GNPS_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "GNPS result 1" ;
+    prop:was_generated_by sourceData:GNPS_library_search_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 ;
+    prop:identified_molecule <compound_GNPS_1>;
+    prop:has_MQScore <MQScore_GNPS_1> ;
+    prop:has_mass_diff <mass_diff_GNPS_1> ;
+    prop:has_mz_error <mz_error_GNPS_1> ;
+    prop:has_shared_peak <shared_peak_GNPS_1> ;
+    prop:has_number_hits <number_hits_GNPS_1> ;
+    prop:has_similar_spectrum <similar_spectrum_GNPS_1>.
+
+<compound_GNPS_1> a MS:1002037 ;
+    rdfs:label "compound name GNPS 1" ;
+    prov:value "Arginine" ;
+    prop:has_InChI <InChI_GNPS_1> ;
+    prop:has_InChIKey <InChIKey_GNPS_1> .
+
+<InChI_GNPS_1> a  MS:1003403 ;
+    rdfs:label "InChI GNPS 1" ;
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<InChIKey_GNPS_1> a MS:1002894 ;
+    rdfs:label "InChIKey GNPS 1" ;
+    prov:value "ODKSFYDXXFIFQN-BYPYZUCNSA-N" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<spectrum_ID_GNPS_1> a MS:1001532 ;
+    rdfs:label "SpectrumID GNPS 1" ;
+    prov:value "CCMSLIB00003137613" .
+
+<library_name_GNPS_1> a MS:1003188 ;
+    rdfs:label "Library name GNPS 1" ;
+    prov:value "GNPS-NIST14-MATCHES.mgf" .
+
+<similar_spectrum_GNPS_1> a MS:1003262 ;
+    rdfs:label "Similar spectrum GNPS 1" ;
+    prop:has_spectrum_id <spectrum_ID_GNPS_1> ;
+    prop:has_library_name <library_name_GNPS_1> .
+
+<matchms_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "Matchms result 1" ;
+    prop:was_generated_by sourceData:matchms_ms2query_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:identified_molecule <compound_matchms_1>;
+    prop:has_ms2query_model_prediction <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_precursor_mz_difference <precursor_mz_difference_MS2Query_1> .
+
+<precursor_mz_MS2Query_1> a MS:1002234 ;
+    rdfs:label "Precursor m/z MS2Query 1" ;
+    prov:value 120.0805 .
+
+<Smiles_MS2Query_1> a MS:1000868 ;
+    rdfs:label "Smiles MS2Query 1" ;
+    prov:value "C1CC2=CC=CC=C2N1" .
+
+<compound_matchms_1> a MS:1002037 ;
+    rdfs:label "compound name matchms 1" ;
+    prov:value "Indoline" ;
+    prop:has_InChI <InChI_matchms_1> ;
+    prop:has_InChIKey <InChIKey_matchms_1> ;
+    prop:has_class CHEMONTID:C0000264,
+        npc:AMINOACIDS ;
+    prop:has_compound_name <compound_name_MS2Query_1> ;
+    prop:has_direct_parent CHEMONTID:C0000013 ;
+    prop:has_kingdom CHEMONTID:C0000000 ;
+    prop:has_pathway npc:AMINO_ACIDS_AND_PEPTIDES ;
+    prop:has_precursor_mz_analog <precursor_mz_MS2Query_1> ;
+    prop:has_smiles <Smiles_MS2Query_1> ;
+    prop:has_subclass CHEMONTID:C0000265 ;
+    prop:has_superclass CHEMONTID:C0000000,
+        npc:SMALL_PEPTIDES .
+
+<InChI_matchms_1> a  MS:1003403 ;
+    rdfs:label "InChI GNPS 1" ;
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<InChIKey_matchms_1> a MS:1002894 ;
+    rdfs:label "InChIKey matchms 1" ;
+    prov:value "LPAGFVYQRIESJQ" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<Class_CF_structure_Canopus_1> a MS:1002895;
+    prop:has_probability 0.942 ;
+    prop:refers_to_molecule CHEMONTID:0004830 .
+
+<Class_NPC_structure_Canopus_1> a MS:1002895 ;
+    prop:has_probability 0.991 ;
+    prop:refers_to_molecule npc:DIPEPTIDES .
+
+<Level5_CF_structure_Canopus_1> a MS:1002895 ;
+    prop:has_probability 0.942 ;
+    prop:refers_to_molecule CHEMONTID:0004830 .
+
+<molecular_formula_identified_Canopus_1> a MS:1000866 ;
+    rdfs:label "Molecular formula Canopus 1" ;
+    prov:value "C9H18N2O4" .
+
+<Most_specific_class_CF_structure_Canopus_1> a MS:1002895;
+    prop:has_probability 0.942;
+    prop:refers_to_molecule CHEMONTID:0004830 .
+
+<Pathway_NPC_identified_Canopus_1> a MS:1002895 ;
+    prop:has_probability 1 ;
+    prop:refers_to_molecule npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<Subclass_CF_structure_Canopus_1> a MS:1002895;
+    prop:has_probability 0.942 ;
+    prop:refers_to_molecule CHEMONTID:0004830 .
+
+<SuperClass_CF_structure_Canopus_1> a MS:1002895;
+    prop:has_probability 0.942 ;
+    prop:refers_to_molecule CHEMONTID:0004830 .
+
+<Superclass_NPC_structure_Canopus_1> a MS:1002895;
+    prop:has_probability 0.942  ;
+    prop:refers_to_molecule npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<formula_identified_Canopus_1> a class:FormulaIdentified ;
+    rdfs:label "Formula identified Canopus 1" ;
+    prop:adduct_ion <Adduct_ion_structure_identified_1> ;
+    prop:has_class <Class_CF_structure_Canopus_1>,
+        <Class_NPC_structure_Canopus_1> ;
+    prop:has_level_5 <Level5_CF_structure_Canopus_1> ;
+    prop:has_molecular_formula <molecular_formula_identified_Canopus_1> ;
+    prop:has_most_specific_class <Most_specific_class_CF_structure_Canopus_1> ;
+    prop:has_pathway <Pathway_NPC_identified_Canopus_1> ;
+    prop:has_precursor_formula <precursor_formula_identified_Canopus_1> ;
+    prop:has_subclass <Subclass_CF_structure_Canopus_1> ;
+    prop:has_superclass <SuperClass_CF_structure_Canopus_1>,
+        <Superclass_NPC_structure_Canopus_1> .
+
+<Canopus_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "Canopus result 1" ;
+    prop:has_formula_identified <formula_identified_Canopus_1> ;
+    prop:has_input <Canopus_input_1> ;
+    prop:has_search_statistic_formula <search_statistic_formula_Canopus_1> ;
+    prop:has_search_statistic_structure <search_statistic_structure_Canopus_1> ;
+    prop:has_structure_identified <structure_identified_Canopus_1> ;
+    prop:method_type class:ComputationalSearch ;
+    prop:pipeline_software class:sirius .

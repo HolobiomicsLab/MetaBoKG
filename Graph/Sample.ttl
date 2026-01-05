@@ -1,89 +1,69 @@
 @base <http://metaboKG.com/data/sample/> .
-@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
-@prefix scanData:   <http://metaboKG.com/data/scan/> .
-@prefix featData:   <http://metaboKG.com/data/feature/> .
-@prefix molData:    <http://metaboKG.com/data/molecule/> .
-@prefix specData:   <http://metaboKG.com/data/spectrum/> .
-@prefix prop:       <http://metaboKG.com/schema/property/> .
-@prefix class:      <http://metaboKG.com/schema/class/> .
-@prefix NCBITaxon:  <http://purl.obolibrary.org/obo/NCBITaxon_>.
-@prefix MS:         <http://purl.obolibrary.org/obo/MS_>.
-@prefix BTO:        <http://purl.obolibrary.org/obo/BTO_>.
-@prefix CL:         <http://purl.obolibrary.org/obo/CL_>.
-@prefix MSIO:       <http://purl.obolibrary.org/obo/MSIO_>.
-@prefix SIO:        <http://semanticscience.org/resource/SIO_>.
-@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix BTO: <http://purl.obolibrary.org/obo/BTO_> .
+@prefix CL: <http://purl.obolibrary.org/obo/CL_> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scanData: <http://metaboKG.com/data/scan/> .
 @prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<Researcher_1>
-    a          MS:1001271 ;
-    rdfs:label "Researcher 1" ;
-    prop:name  <Name_1> ;
-    prop:mail  <Email_1> .
+<Sample_1> a MS:1000457 ;
+    prop:cell_type CL:0000182 ;
+    prop:sample_creator <Researcher_1> ;
+    prop:solvent "MeOH" ;
+    prop:species NCBITaxon:10090 ;
+    prop:tissue BTO:0000759 .
 
-<Name_1>
-    a          MS:1000586 ;
+<Name_1> a MS:1000586 ;
     rdfs:label "Researcher name" ;
     prov:value "François Dupont" .
 
-<Email_1>
-    a          MS:1000589 ;
+<Email_1> a MS:1000589 ;
     rdfs:label "Researcher mail" ;
     prov:value "francois.dupont@gmail.com" .
 
-<Sample_1>
-    a                   MS:1000457 ; # sample
-    prop:tissue         BTO:0000759 ;
-    prop:cell_type      CL:0000182 ; # hepatocyte
-    prop:species        NCBITaxon:10090 ;
-    prop:solvent        "MeOH" ;
-    prop:sample_creator <Researcher_1> .
+<Researcher_1> a MS:1001271 ;
+    rdfs:label "Researcher 1" ;
+    prop:mail <Email_1> ;
+    prop:name <Name_1> .
 
-<Assay_1>
-    a                      MS:1002110 ;
-    rdfs:label             "Assay 1" ;
-    prop:use_sample        <Sample_1> ;
-    prop:assay_creator     <Researcher_1> ;
-    prop:assay_date        "2023-07-11T15:26:53"^^xsd:dateTime ;
+<Techinical_rep_R1> a MS:1001808 ;
+    rdfs:label "Technical replication R1" ;
+    prop:has_assay <Assay_1> ;
+    prop:has_average_function MS:1002962 ;
+    prop:has_variation_function MS:1002963 .
+
+<Techinical_rep_R2> a MS:1001808 ;
+    rdfs:label "Technical replication R2" ;
+    prop:has_assay <Assay_2> ;
+    prop:has_average_function MS:1002962 ;
+    prop:has_variation_function MS:1002963 .
+
+<Biological_rep> a MS:1001809 ;
+    rdfs:label "Biological replication R01" ;
+    prop:has_assay <Assay_1>,
+        <Assay_2> ;
+    prop:has_average_function MS:1002962 ;
+    prop:has_variation_function MS:1002963 .
+
+<Assay_1> a MS:1002110 ;
+    rdfs:label "Assay 1" ;
+    prop:assay_creator <Researcher_1> ;
+    prop:assay_date "2023-07-11T15:26:53"^^xsd:dateTime ;
+    prop:assay_source sourceData:20230711_mzML_file ;
     prop:mass_spectrometer scanData:Mass_spectrometer ;
-    prop:assay_source      sourceData:20230711_mzML_file ;
-    prop:metadata_source   sourceData:Metadata_final_1 .
+    prop:metadata_source sourceData:Metadata_final_1 ;
+    prop:use_sample <Sample_1> .
 
-<Assay_2>
-    a                      MS:1002110 ;
-    rdfs:label             "Assay 2" ;
-    prop:use_sample        <Sample_1> ;
-    prop:assay_creator     <Researcher_1> ;
-    prop:assay_date        "2023-07-11T00:00:00"^^xsd:dateTime ;
+<Assay_2> a MS:1002110 ;
+    rdfs:label "Assay 2" ;
+    prop:assay_creator <Researcher_1> ;
+    prop:assay_date "2023-07-11T00:00:00"^^xsd:dateTime ;
+    prop:assay_source sourceData:20230711_mzML_file ;
     prop:mass_spectrometer scanData:Mass_spectrometer ;
-    prop:assay_source      sourceData:20230711_mzML_file ;
-    prop:metadata_source   sourceData:Metadata_final_1 .
+    prop:metadata_source sourceData:Metadata_final_1 ;
+    prop:use_sample <Sample_1> .
 
-<Biological_rep>
-    a                           MS:1001809 ;
-    rdfs:label                  "Biological replication R01" ;
-    prop:has_assay              <Assay_1>, <Assay_2> ;
-#    prop:has_variable           molData:abundance_molecule_1_1, molData:abundance_molecule_2_1,
-#                                molData:abundance_molecule_3_1_1 ;
-    prop:has_average_function   MS:1002962 ;
-    prop:has_variation_function MS:1002963 .
-
-<Techinical_rep_R1>
-    a                           MS:1001808 ;
-    rdfs:label                  "Technical replication R1" ;
-    prop:has_assay              <Assay_1> ;
-#    prop:has_variable           molData:abundance_molecule_1_2, molData:abundance_molecule_2_2,
-#                                molData:abundance_molecule_3_2_2 ;
-    prop:has_average_function   MS:1002962 ;
-    prop:has_variation_function MS:1002963 .
-
-<Techinical_rep_R2>
-    a                           MS:1001808 ;
-    rdfs:label                  "Technical replication R2" ;
-    prop:has_assay              <Assay_2> ;
-#    prop:has_variable           molData:abundance_molecule_1_2, molData:abundance_molecule_2_2,
-#                                molData:abundance_molecule_3_2_2 ;
-    prop:has_average_function   MS:1002962 ;
-    prop:has_variation_function MS:1002963 .
