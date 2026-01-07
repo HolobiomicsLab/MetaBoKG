@@ -88,6 +88,16 @@
     rdfs:label "matchms software" ;
     prop:sotware_used_data <ms2spectra_all_for_Sirius_file> .
 
+<sirius_software_1> a MS:1001456,
+        prov:SoftwareAgent ;
+    rdfs:label "Sirius software" ;
+    prop:sotware_used_data <ms2spectra_all_for_Sirius_file> .
+
+<sirius_canopus_1> a MS:1001080, prov:Activity; #TODO change to proper class
+    rdfs:label "Sirius canopus classification 1" ;
+    prop:used_spectrum_file <ms2spectra_all_for_Sirius_file> ;
+    prop:was_associated_with_software <sirius_software_1> .
+
 <raw_1_1> a MS:1003083,
         prov:Entity ;
     rdfs:label "raw data file 1.1" ;

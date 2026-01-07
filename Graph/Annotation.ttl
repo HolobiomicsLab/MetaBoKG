@@ -1,6 +1,4 @@
 @base <http://metaboKG.com/data/annotation/> .
-@prefix CHEMINF: <http://semanticscience.org/resource/CHEMINF_> .
-@prefix CHEMONTID: <http://purl.obolibrary.org/obo/CHEMONTID_> .
 @prefix EMI: <https://purl.org/emi#> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
@@ -15,331 +13,399 @@
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<Adduct_ion_structure_Canopus_1> a class:Annotation,
-        MS:1000353 ;
-    rdfs:label "adduct ion Canopus 1" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_ion_mass <ion_mass_structure_Canopus_1> .
+<GNPS_search_1> a MS:1001031;
+    rdfs:label "GNPS search type annotation 1" ;
+    prov:value "Library Search" .
 
-<Adduct_ion_structure_GNPS_1> a class:Annotation,
-        MS:1000353 ;
-    rdfs:label "adduct ion GNPS 1" ;
-    prop:adduct_ion_form MS:1002821 .
+<MQScore_GNPS_1> a MS:1003304 ;
+    rdfs:label "MQScore annotation 1" ;
+    prov:value 0.998956 .
 
-<Adduct_ion_structure_identified_1> a class:Annotation,
-        MS:1000353 ;
-    rdfs:label "adduct ion Canopus 1" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_ion_mass <ion_mass_identified_Canopus_1> .
-
-<Class_CF_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_Class_CF_structure_canopus_1> ;
-    prop:refers_to_molecule CHEMONTID:0004830 .
-
-<Class_NPC_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_class_NPC_structure_canopus_1> ;
-    prop:refers_to_molecule npc:DIPEPTIDES .
-
-<InChIKey_GNPS_1> a class:Annotation,
-        MS:1002894 ;
-    rdfs:label "InChIKey GNPS 1" ;
-    prov:value "ODKSFYDXXFIFQN-BYPYZUCNSA-N" .
-
-<InChIKey_planar_GNPS_1> a class:Annotation,
-        EMI:InChIKey2D ;
-    rdfs:label "InChIKey planar GNPS 1" ;
-    prov:value "ODKSFYDXXFIFQN" .
-
-<InChIKey_planar_MS2Query_1> a class:Annotation,
-        EMI:InChIKey2D ;
-    rdfs:label "InChIKey planar MS2Query 1" ;
-    prov:value "ODKSFYDXXFIFQN" .
-
-<InChIKey_planar_structure_Canopus_1> a class:Annotation,
-        EMI:InChIKey2D ;
-    rdfs:label "InChIKey planar Canopus 1" ;
-    prov:value "ODKSFYDXXFIFQN" .
-
-<InChI_GNPS_1> a class:Annotation,
-        MS:1003403 ;
-    rdfs:label "InChI GNPS 1" ;
-    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" .
-
-<InChI_structure_Canopus_1> a class:Annotation,
-        MS:1003403 ;
-    rdfs:label "InChI Canopus 1" ;
-    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" .
-
-<Level5_CF_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_Level5_CF_structure_canopus_1> ;
-    prop:refers_to_molecule CHEMONTID:0004830 .
-
-<Most_specific_class_CF_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_Most_specific_class_CF_structure_canopus_1> ;
-    prop:refers_to_molecule CHEMONTID:0004830 .
-
-<Pathway_NPC_identified_Canopus_1> a class:Annotation,
-        MS:1002895 ;
-    prop:has_probability <probability_pathway_NPC_identified_canopus_1> ;
-    prop:refers_to_molecule npc:AMINO_ACIDS_AND_PEPTIDES .
-
-<Pathway_NPC_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_pathway_NPC_structure_canopus_1> ;
-    prop:refers_to_molecule npc:AMINO_ACIDS_AND_PEPTIDES .
-
-<Smiles_GNPS_1> a class:Annotation,
-        MS:1000868 ;
-    rdfs:label "Smiles GNPS 1" ;
-    prov:value "C1CC2=CC=CC=C2N1" .
-
-<Smiles_MS2Query_1> a class:Annotation,
-        MS:1000868 ;
-    rdfs:label "Smiles MS2Query 1" ;
-    prov:value "C1CC2=CC=CC=C2N1" .
-
-<Smiles_structure_Canopus_1> a class:Annotation,
-        MS:1000868 ;
-    rdfs:label "Smiles Canopus 1" ;
-    prov:value "C1CC2=CC=CC=C2N1" .
-
-<Subclass_CF_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_Subclass_CF_structure_canopus_1> ;
-    prop:refers_to_molecule CHEMONTID:0004830 .
-
-<SuperClass_CF_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_SuperClass_CF_structure_canopus_1> ;
-    prop:refers_to_molecule CHEMONTID:0004830 .
-
-<Superclass_NPC_structure_Canopus_1> a class:Annotation,
-        class:moleculeClass ;
-    prop:has_probability <probability_superclass_NPC_structure_canopus_1> ;
-    prop:refers_to_molecule npc:AMINO_ACIDS_AND_PEPTIDES .
-
-<compound_name_GNPS_1> a class:Annotation,
-        class:CompoundName ;
-    rdfs:label "compound name 1 GNPS 1" ;
-    prov:value "Spectral Match to L-Tyrosine from NIST14" .
-
-<compound_name_MS2Query_1> a class:Annotation,
-        class:CompoundName ;
-    rdfs:label "compound name 1 MS2Query 1" ;
-    prov:value "Indolin" .
-
-<compound_name_structure_Canopus_1> a class:Annotation,
-        class:CompoundName ;
-    rdfs:label "compound name 1 Canopus 1" ;
-    prov:value "Spectral Match to L-Tyrosine from NIST14" .
-
-<mass_diff_GNPS_1> a class:Annotation,
-        MS:1001976 ;
-    rdfs:label "Mass differance annotation 1" ;
+<mass_diff_GNPS_1> a MS:1001976 ;
+    rdfs:label "Mass differance gnps 1" ;
     prov:value 0.000106812 .
 
-<molecular_formula_GNPS_1> a class:Annotation,
-        MS:1000866 ;
-    rdfs:label "Molecular formula GNPS 1" ;
-    prov:value "C6H14N4O2" .
+<mz_error_GNPS_1> a MS:4000072 ;
+    rdfs:label "M/z error ppm gnps 1" ;
+    prov:value 0.586615 .
 
-<molecular_formula_identified_Canopus_1> a class:Annotation,
-        MS:1000866 ;
-    rdfs:label "Molecular formula Canopus 1" ;
-    prov:value "C9H18N2O4" .
-
-<molecular_formula_structure_Canopus_1> a class:Annotation,
-        MS:1000866 ;
-    rdfs:label "Molecular formula Canopus 1" ;
-    prov:value "C9H18N2O4" .
-
-<shared_peak_GNPS_1> a class:Annotation,
-        MS:1003306 ;
+<shared_peak_GNPS_1> a  MS:1003306 ;
     rdfs:label "Shared peak annotation 1" ;
     prov:value 7 .
 
-CHEMONTID:C0000000 a class:Annotation .
+<GNPS_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "GNPS result 1" ;
+    prop:was_generated_by sourceData:GNPS_library_search_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:identified_molecule <compound_GNPS_1>;
+    prop:has_MQScore <MQScore_GNPS_1> ;
+    prop:has_mass_diff <mass_diff_GNPS_1> ;
+    prop:has_mz_error <mz_error_GNPS_1> ;
+    prop:has_shared_peak <shared_peak_GNPS_1> ;
+    prop:has_number_hits <number_hits_GNPS_1> ;
+    prop:has_similar_spectrum <similar_spectrum_GNPS_1>.
 
-CHEMONTID:C0000013 a class:Annotation .
+<compound_name_GNPS_1> a MS:1001468 ;
+    rdfs:label "compound name 1 GNPS 1" ;
+    prov:value "Spectral Match to L-Tyrosine from NIST14" .
 
-CHEMONTID:C0000264 a class:Annotation .
+<molecular_formula_GNPS_1> a MS:1000866 ;
+    rdfs:label "Molecular formula GNPS 1" ;
+    prov:value "C6H14N4O2" .
 
-CHEMONTID:C0000265 a class:Annotation .
-
-npc:AMINOACIDS a class:Annotation .
-
-npc:AMINO_ACIDS_AND_PEPTIDES a class:Annotation .
-
-npc:SMALL_PEPTIDES a class:Annotation .
-
-<Annotation_1> a class:Annotation_list ;
-    rdfs:label "Annotation 1" ;
-    prop:adduct_ion <Adduct_ion_structure_GNPS_1> ;
-    prop:analysis_run <Canopus_1>,
-        <GNPS_1>,
-        <MS2Query_1>,
-        <mzmine_GNPS_1> ;
+<compound_GNPS_1> a MS:1002037 ;
+    rdfs:label "compound name GNPS 1" ;
+    # prov:value "Arginine" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:was_derived_from_spectrum featData:FT00019_1 ;
+    prop:was_generated_by sourceData:GNPS_library_search_1 ;
     prop:has_InChI <InChI_GNPS_1> ;
     prop:has_InChIKey <InChIKey_GNPS_1> ;
-    prop:has_InChIKey_planar <InChIKey_planar_GNPS_1> ;
-    prop:has_class <Class_CF_structure_Canopus_1>,
-        <Class_NPC_structure_Canopus_1> ;
-    prop:has_compound_name <compound_name_GNPS_1> ;
-    prop:has_level_5 <Level5_CF_structure_Canopus_1> ;
-    prop:has_molecular_formula <molecular_formula_GNPS_1> ;
-    prop:has_most_specific_class <Most_specific_class_CF_structure_Canopus_1> ;
-    prop:has_pathway <Pathway_NPC_structure_Canopus_1> ;
+    prop:has_class <Class_CF_GNPS_1>,
+        <Class_NPC_GNPS_1> ;
+    prop:has_pathway <Pathway_NPC_GNPS_1> ;
+    prop:has_subclass <Subclass_CF_GNPS_1> ;
+    prop:has_superclass <SuperClass_CF_GNPS_1>,
+        <Superclass_NPC_GNPS_1> ;
+    prop:adduct_ion <Adduct_ion_GNPS_1> ;
+    prop:has_exact_mass <exact_mass_GNPS_1> ;
     prop:has_smiles <Smiles_GNPS_1> ;
-    prop:has_subclass <Subclass_CF_structure_Canopus_1> ;
-    prop:has_superclass <SuperClass_CF_structure_Canopus_1>,
-        <Superclass_NPC_structure_Canopus_1> .
+    prop:has_molecular_formula <molecular_formula_GNPS_1> ;
+    prop:has_compound_name <compound_name_GNPS_1> ;
+    prop:has_precursor_mz featData:MZ_FT00019_1 ;
+    prop:has_charge specData:select_charge_state_1 .
+
+<Class_CF_GNPS_1> a MS:1001089;
+    prop:has_probability <MQScore_GNPS_1> ;
+    prop:has_class CHEMONTID:0000265 .
+
+<Class_NPC_GNPS_1> a MS:1001089 ;
+    prop:has_probability <MQScore_GNPS_1> ;
+    prop:has_class npc:AMINOACIDS .
+
+<Pathway_NPC_GNPS_1> a MS:1001089 ;
+    prop:has_probability <MQScore_GNPS_1> ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<Subclass_CF_GNPS_1> a MS:1001089;
+    prop:has_probability <MQScore_GNPS_1> ;
+    prop:has_class CHEMONTID:0000013 .
+
+<SuperClass_CF_GNPS_1> a MS:1001089;
+    prop:has_probability <MQScore_GNPS_1> ;
+    prop:has_class CHEMONTID:0000264 .
+
+<Superclass_NPC_GNPS_1> a MS:1001089;
+    prop:has_probability <MQScore_GNPS_1>  ;
+    prop:has_class npc:SMALL_PEPTIDES .
+
+<InChI_GNPS_1> a  MS:1003403 ;
+    rdfs:label "InChI GNPS 1" ;
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<InChIKey_GNPS_1> a MS:1002894 ;
+    rdfs:label "InChIKey GNPS 1" ;
+    prov:value "ODKSFYDXXFIFQN-BYPYZUCNSA-N" ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_1 .
+
+<spectrum_ID_GNPS_1> a MS:1001532 ;
+    rdfs:label "SpectrumID GNPS 1" ;
+    prov:value "CCMSLIB00003137613" .
+
+<library_name_GNPS_1> a MS:1003188 ;
+    rdfs:label "Library name GNPS 1" ;
+    prov:value "GNPS-NIST14-MATCHES.mgf" .
+
+<similar_spectrum_GNPS_1> a MS:1003262 ;
+    rdfs:label "Similar spectrum GNPS 1" ;
+    prop:has_spectrum_id <spectrum_ID_GNPS_1> ;
+    prop:has_library_name <library_name_GNPS_1> .
+
+<matchms_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "Matchms result 1" ;
+    prop:was_generated_by sourceData:matchms_ms2query_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:identified_molecule <compound_matchms_1>;
+    prop:has_ms2query_model_prediction <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_precursor_mz_difference <precursor_mz_difference_MS2Query_1> .
+
+<precursor_mz_difference_MS2Query_1> a MS:1001975 ;
+    rdfs:label "precursor mz difference annotation 1" ;
+    prov:value 0.0005 .
+
+<Smiles_MS2Query_1> a MS:1000868 ;
+    rdfs:label "Smiles MS2Query 1" ;
+    prov:value "C1CC2=CC=CC=C2N1" .
+
+<compound_name_MS2Query_1> a MS:1001468 ;
+    rdfs:label "compound name 1 MS2Query 1" ;
+    prov:value "Indolin" .
+
+<compound_matchms_1> a MS:1002037 ;
+    rdfs:label "compound name matchms 1" ;
+    #prov:value "Indoline" ;
+    prop:has_InChI <InChI_matchms_1> ;
+    prop:has_InChIKey <InChIKey_matchms_1> ;
+    prop:has_class <Class_CF_MS2Query_1>,
+        <Class_NPC_MS2Query_1> ;
+    prop:has_compound_name <compound_name_MS2Query_1> ;
+    prop:has_direct_parent CHEMONTID:C0000013 ;
+    prop:has_kingdom CHEMONTID:C0000000 ;
+    prop:has_pathway <Pathway_NPC_MS2Query_1> ;
+    prop:has_precursor_mz_analog <precursor_mz_MS2Query_1> ;
+    prop:has_smiles <Smiles_MS2Query_1> ;
+    prop:has_subclass <Subclass_CF_MS2Query_1> ;
+    prop:has_superclass <SuperClass_CF_MS2Query_1>,
+        <Superclass_NPC_MS2Query_1> ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:was_derived_from_spectrum featData:FT00019_1 .
+
+<Class_CF_MS2Query_1> a MS:1001089;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class CHEMONTID:C0000264 .
+
+<Class_NPC_MS2Query_1> a MS:1001089 ;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class npc:AMINOACIDS .
+
+<Pathway_NPC_MS2Query_1> a MS:1001089 ;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<Subclass_CF_MS2Query_1> a MS:1001089;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class CHEMONTID:C0000265 .
+
+<SuperClass_CF_MS2Query_1> a MS:1001089;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class CHEMONTID:C0000000 .
+
+<Superclass_NPC_MS2Query_1> a MS:1001089;
+    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    prop:has_class npc:SMALL_PEPTIDES .
+
+<InChI_matchms_1> a  MS:1003403 ;
+    rdfs:label "InChI GNPS 1" ;
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1".
+
+<InChIKey_matchms_1> a MS:1002894 ;
+    rdfs:label "InChIKey matchms 1" ;
+    prov:value "LPAGFVYQRIESJQ".
+
+<Class_CF_formula_Canopus_1> a MS:1001089;
+    prop:has_probability <probability_Class_CF_formula_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<Class_NPC_formula_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_class_NPC_formula_canopus_1> ;
+    prop:has_class npc:DIPEPTIDES .
+
+<Level5_CF_formula_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Level5_CF_formula_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<molecular_formula_identified_Canopus_1> a MS:1000866 ;
+    rdfs:label "Molecular formula Canopus 1" ;
+    prov:value "C9H18N2O4" .
+
+<Most_specific_class_CF_formula_Canopus_1> a MS:1001089;
+    prop:has_probability <probability_Most_specific_class_CF_formula_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<Pathway_NPC_identified_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_pathway_NPC_formula_canopus_1> ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<Subclass_CF_formula_Canopus_1> a MS:1001089;
+    prop:has_probability <probability_Subclass_CF_formula_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<SuperClass_CF_formula_Canopus_1> a MS:1001089;
+    prop:has_probability <probability_SuperClass_CF_formula_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<Superclass_NPC_formula_Canopus_1> a MS:1001089;
+    prop:has_probability <probability_superclass_NPC_formula_canopus_1>  ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
+
+<formula_rank_Canopus_1> a MS:1000926 ;
+    rdfs:label "formula rank Canopus 1" ;
+    prov:value 1 .
+
+<Tree_Score_formula_Canopus_1> a class:TreeScore ;
+    rdfs:label "Tree score formula Canopus 1" ;
+    prov:value 33.507 .
+
+<Isotope_Score_formula_Canopus_1> a class:IsotopeScore ;
+    rdfs:label "Tree score formula Canopus 1" ;
+    prov:value 33.507 .
+
+<formula_rank_formula_Canopus_1> a MS:1000926 ;
+    rdfs:label "formula rank formula Canopus 1" ;
+    prov:value 1 .
+
+<Mass_Error_Precursor_formula_Canopus_1> a MS:4000072;
+    rdfs:label "Mass Error of Precursor (ppm) for Canopus 1" ;
+    prov:value 0.235 .
+
+<Median_Absolute_Mass_Error_formula_Canopus_1> a MS:1001227, MS:1002883, MS:1001138;
+    rdfs:label "Median Absolute Mass Error of Fragment Peaks (ppm) for Canopus 1" ;
+    prov:value 4.264 .
+
+<Median_Mass_Error_formula_Canopus_1> a MS:1001227, MS:1002883 ;
+    rdfs:label "Median Mass Error of Fragment Peaks (ppm) for Canopus 1" ;
+    prov:value 4.264 .
+
+<Num_Explained_Peaks_formula_Canopus_1> a MS:1003306 ;
+    rdfs:label "Number of explained peaks formula Canopus 1" ;
+    prov:value 8 .
+
+<explained_intensity_formula_Canopus_1> a class:ExplainedIntensity ;
+    rdfs:label "Explained Intensity formula Canopus 1" ;
+    prov:value 0.997 .
+
+<canopus_formula_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "Canopus result 1" ;
+    prop:was_generated_by sourceData:sirius_canopus_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:was_derived_from_spectrum featData:FT00019_1 ;
+    prop:identified_molecule <compound_formula_canopus_1>;
+    prop:has_formula_rank <formula_rank_formula_Canopus_1> ;
+    prop:has_isotope_score <Isotope_Score_formula_Canopus_1> ;
+    prop:has_mass_error_precursor <Mass_Error_Precursor_formula_Canopus_1> ;
+    prop:has_median_absolute_mass_error <Median_Absolute_Mass_Error_formula_Canopus_1> ;
+    prop:has_median_mass_error <Median_Mass_Error_formula_Canopus_1> ;
+    prop:has_number_of_explained_peak <Num_Explained_Peaks_formula_Canopus_1> ;
+    prop:has_explained_intensity <explained_intensity_formula_Canopus_1> ;
+    prop:has_tree_score <Tree_Score_formula_Canopus_1> ;
+    prop:has_probability_class <probability_Class_CF_formula_canopus_1>,
+        <probability_class_NPC_formula_canopus_1>,
+        <probability_Level5_CF_formula_canopus_1>,
+        <probability_Most_specific_class_CF_formula_canopus_1>,
+        <probability_pathway_NPC_formula_canopus_1>,
+        <probability_Subclass_CF_formula_canopus_1>,
+        <probability_SuperClass_CF_formula_canopus_1>,
+        <probability_superclass_NPC_formula_canopus_1> .
+
+<ion_mass_identified_Canopus_1> a MS:1003243 ;
+    rdfs:label "Ion mass Canopus 1." ;
+    prov:value 219.134 .
+
+<ion_molecular_formula_Canopus_1> a MS:1000866 , MS:1002234;
+    rdfs:label "Molecular formula Canopus 1" ;
+    prov:value "C9H19N2O4+" .
+
+<Adduct_ion_formula_canopus_1> a MS:1000353 ;
+    rdfs:label "adduct ion Canopus 1" ;
+    prop:adduct_ion_form MS:1002821 ;
+    prop:has_ion_mass <ion_mass_identified_Canopus_1> ;
+    prop:has_ion_formula <ion_molecular_formula_Canopus_1> .
+
+<compound_formula_canopus_1> a MS:1002037 ;
+    rdfs:label "Formula identified Canopus 1" ;
+    prop:adduct_ion <Adduct_ion_formula_canopus_1> ;
+    prop:has_class <Class_CF_formula_Canopus_1>,
+        <Class_NPC_formula_Canopus_1> ;
+    prop:has_level_5 <Level5_CF_formula_Canopus_1> ;
+    prop:has_molecular_formula <molecular_formula_identified_Canopus_1> ;
+    prop:has_most_specific_class <Most_specific_class_CF_formula_Canopus_1> ;
+    prop:has_pathway <Pathway_NPC_identified_Canopus_1> ;
+    prop:has_precursor_formula <precursor_formula_identified_Canopus_1> ;
+    prop:has_subclass <Subclass_CF_formula_Canopus_1> ;
+    prop:has_superclass <SuperClass_CF_formula_Canopus_1>,<Superclass_NPC_formula_Canopus_1> .
 
 <CSI_FingerID_Score_Canopus_1> a class:CSI_FingerIDScore ;
     rdfs:label "CSI:FingerIDScore Canopus 1" ;
     prov:value 0.7394089377656918 .
 
-<probability_Class_CF_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "probability Class Canopus 1" ;
-    prov:value 0.942 .
-
-<probability_Level5_CF_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "probability Level5 Canopus 1" ;
-    prov:value 0.942 .
-
-<probability_Most_specific_class_CF_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "probability Most specific class Canopus 1" ;
-    prov:value 0.942 .
-
-<probability_Subclass_CF_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "probability Subclass Canopus 1" ;
-    prov:value 0.942 .
-
-<probability_SuperClass_CF_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "probability SuperClass Canopus 1" ;
-    prov:value 0.942 .
-
-<probability_class_NPC_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "Class probability class Canopus 1" ;
-    prov:value 0.991 .
-
-<probability_pathway_NPC_identified_canopus_1> a class:ClassProbability ;
-    rdfs:label "Class probability Pathway Canopus 1" ;
-    prov:value 1 .
-
-<probability_pathway_NPC_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "Class probability Pathway Canopus 1" ;
-    prov:value 1 .
-
-<probability_superclass_NPC_structure_canopus_1> a class:ClassProbability ;
-    rdfs:label "Class probability superclass Canopus 1" ;
-    prov:value 1 .
-
-<confidence_score_approximate_Canopus_1> a class:ConfidenceScoreApproximate ;
-    rdfs:label "confidence score approximate Canopus 1" ;
-    prov:value 0.7394089377656918 .
-
-<confidence_score_exact_Canopus_1> a class:ConfidenceScoreExact ;
-    rdfs:label "confidence score exact Canopus 1" ;
-    prov:value 0.7394089377656918 .
-
-<data_collector_GNPS_1> a class:DataCollector ;
-    rdfs:label "Data collector GNPS 1" ;
-    prop:name <data_collector_name_1> .
-
-<Explained_intensity_formula_Canopus_1> a class:ExplainedIntensity ;
-    rdfs:label "Explained intensity formula Canopus 1" ;
-    prov:value 0.997 .
-
-<formula_identified_Canopus_1> a class:FormulaIdentified ;
-    rdfs:label "Formula identified Canopus 1" ;
-    prop:adduct_ion <Adduct_ion_structure_identified_1> ;
-    prop:has_class <Class_CF_structure_Canopus_1>,
-        <Class_NPC_structure_Canopus_1> ;
-    prop:has_level_5 <Level5_CF_structure_Canopus_1> ;
-    prop:has_molecular_formula <molecular_formula_identified_Canopus_1> ;
-    prop:has_most_specific_class <Most_specific_class_CF_structure_Canopus_1> ;
-    prop:has_pathway <Pathway_NPC_identified_Canopus_1> ;
-    prop:has_precursor_formula <precursor_formula_identified_Canopus_1> ;
-    prop:has_subclass <Subclass_CF_structure_Canopus_1> ;
-    prop:has_superclass <SuperClass_CF_structure_Canopus_1>,
-        <Superclass_NPC_structure_Canopus_1> .
-
-<GNPS_1> a class:GNPS ;
-    rdfs:label "GNPS run for annotation 1" ;
-    prop:has_input <GNPS_input_1> ;
-    prop:has_search_statistic <search_GNPS_1> ;
-    prop:method_type MS:1001031 ;
-    prop:pipeline_software class:GNPS ;
-    prop:similar_spectrum <similar_spectrum_GNPS_1> .
-
-<mzmine_GNPS_1> a class:GNPS ;
-    rdfs:label "GNPS/mzmine run for annotation 1" ;
-    prop:adduct_ion <adduit_GNPS_1> ;
-    prop:has_input <mzmine_GNPS_input_1> ;
-    prop:method_type class:ComputationalSearch ;
-    prop:pipeline_software class:mzmine .
-
-<Library_mz_GNPS_1> a class:Librarymz ;
-    rdfs:label "Library m/z GNPS 1" ;
-    prov:value 182.081 .
-
-<MQScore_GNPS_1> a class:MQScore ;
-    rdfs:label "MQScore annotation 1" ;
-    prov:value 0.998956 .
-
-<MS2Query_1> a class:MS2Query ;
-    rdfs:label "MS2Query run for annotation 1" ;
-    prop:analog_compound <analog_compound_MS2Query_1> ;
-    prop:has_input <MS2Query_input_1> ;
-    prop:has_search_statistic_structure <search_statistic_structure_MS2Query_1> ;
-    prop:method_type MS:1001031 ;
-    prop:pipeline_software class:matchms .
-
-<ms2query_model_prediction_MS2Query_1> a class:MS2QueryModelPrediction ;
-    rdfs:label "ms2 query model prediction matchms annotation 1" ;
-    prov:value 0.8050 .
-
-<Mass_Error_Precursor_formula_Canopus_1> a class:MassErrorPrecursor ;
-    rdfs:label "Mass Error of Precursor (ppm) for Canopus 1" ;
-    prov:value 0.235 .
-
-<Median_Absolute_Mass_Error_formula_Canopus_1> a class:MedianAbsoluteMassErrorFragmentPeaks ;
-    rdfs:label "Median Absolute Mass Error of Fragment Peaks (ppm) for Canopus 1" ;
-    prov:value 4.264 .
-
-<Median_Mass_Error_formula_Canopus_1> a class:MedianMassErrorFragmentPeaks ;
-    rdfs:label "Median Mass Error of Fragment Peaks (ppm) for Canopus 1" ;
-    prov:value 4.264 .
-
-<PI_GNPS_1> a class:PI ;
-    rdfs:label "PI 1 GNPS 1" ;
-    prop:name <PI_name_1> .
-
-<source_compound_GNPS_1> a class:SampleSource ;
-    rdfs:label "sample source of compound GNPS 1" ;
-    prov:value "Isolated" .
-
 <Sirius_Score_Canopus_1> a class:SiriusScore ;
     rdfs:label "Sirius score Canopus 1" ;
     prov:value 38.171 .
 
-<Sirius_Score_formula_Canopus_1> a class:SiriusScore ;
-    rdfs:label "Sirius score formula Canopus 1" ;
-    prov:value 38.171 .
+<Zodiac_Score_Canopus_1> a class:ZodiacScore ;
+    rdfs:label "Zodiac score Canopus 1" ;
+    prov:value 0.7394089377656918 .
 
-<number_hits_GNPS_1> a class:SpectralHitCount ;
-    rdfs:label "Number hits GNPS 1" ;
+<confidence_score_approximate_Canopus_1> a MS:1002888 ;
+    rdfs:label "confidence score approximate Canopus 1" ;
+    prov:value 0.7394089377656918 .
+
+<confidence_score_exact_Canopus_1> a MS:1002888 ;
+    rdfs:label "confidence score exact Canopus 1" ;
+    prov:value 0.7394089377656918 .
+
+<formula_rank_structure_Canopus_1> a MS:1000926 ;
+    rdfs:label "formula rank Canopus 1" ;
     prov:value 1 .
 
-<structure_identified_Canopus_1> a class:StructureIdentified ;
-    rdfs:label "Structure identified Canopus 1" ;
+<structure_rank_Canopus_1> a MS:1000926 ;
+    rdfs:label "structure rank Canopus 1" ;
+    prov:value 1 .
+
+<canopus_structure_result_1> a MS:1001405, prov:Collection; # spectrum identification result details
+    rdfs:label "Canopus result 1" ;
+    prop:was_generated_by sourceData:sirius_canopus_1 ;
+    prop:was_derived_from_spectrum specData:mass_spectrum_1_2 ;
+    prop:was_derived_from_spectrum featData:FT00019_1 ;
+    prop:identified_molecule <compound_structure_canopus_1>;
+    prop:has_CSI_FingerID_score <CSI_FingerID_Score_Canopus_1> ;
+    prop:has_Sirius_score <Sirius_Score_Canopus_1> ;
+    prop:has_Zodiac_score <Zodiac_Score_Canopus_1> ;
+    prop:has_confidence_score_approximate <confidence_score_approximate_Canopus_1> ;
+    prop:has_confidence_score_exact <confidence_score_exact_Canopus_1> ;
+    prop:has_formula_rank <formula_rank_structure_Canopus_1> ;
+    prop:has_structure_perl_Id_rank <structure_rank_Canopus_1> ;
+    prop:has_probability_class <probability_Class_CF_structure_canopus_1>,
+        <probability_class_NPC_structure_canopus_1>,
+        <probability_Level5_CF_structure_canopus_1>,
+        <probability_Most_specific_class_CF_structure_canopus_1>,
+        <probability_pathway_NPC_structure_canopus_1>,
+        <probability_Subclass_CF_structure_canopus_1>,
+        <probability_SuperClass_CF_structure_canopus_1>,
+        <probability_superclass_NPC_structure_canopus_1> .
+
+<Adduct_ion_structure_Canopus_1> a MS:1000353 ;
+    rdfs:label "adduct ion Canopus 1" ;
+    prop:adduct_ion_form MS:1002821 ;
+    prop:has_ion_mass <ion_mass_structure_Canopus_1> ;
+ prop:has_ion_formula <ion_molecular_formula_structure_Canopus_1> .
+
+<ion_molecular_formula_structure_Canopus_1> a MS:1000866 , MS:1002234;
+    rdfs:label "Molecular formula Canopus 1" ;
+    prov:value "C9H19N2O4+" .
+
+<InChI_structure_Canopus_1> a MS:1003403 ;
+    rdfs:label "InChI Canopus 1" ;
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" .
+
+<InChIKey_planar_structure_Canopus_1> a EMI:InChIKey2D ;
+    rdfs:label "InChIKey planar Canopus 1" ;
+    prov:value "ODKSFYDXXFIFQN" .
+
+<PubMedID_structure_Canopus_1_1> a MS:1000879 ;
+    rdfs:label "PubMed ID Canopus 1.1" ;
+    prov:value 4046492 .
+
+
+<Class_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Class_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
+
+<probability_Class_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability Class Canopus 1" ;
+    prov:value 0.942 .
+
+<smiles_structure_canopus_1> a MS:1000868 ;
+    rdfs:label "Smiles MS2Query 1" ;
+    prov:value "C1CC2=CC=CC=C2N1" .
+
+<compound_structure_canopus_1> a MS:1002037 ;
+    rdfs:label "Formula identified Canopus 1" ;
     prop:adduct_ion <Adduct_ion_structure_Canopus_1> ;
     prop:has_InChI <InChI_structure_Canopus_1> ;
     prop:has_InChIKey_planar <InChIKey_planar_structure_Canopus_1> ;
+    prop:has_smiles <smiles_structure_canopus_1> ;
     prop:has_Pubmed_ID <PubMedID_structure_Canopus_1_1>,
         <PubMedID_structure_Canopus_1_2> ;
     prop:has_class <Class_CF_structure_Canopus_1>,
@@ -355,245 +421,92 @@ npc:SMALL_PEPTIDES a class:Annotation .
     prop:has_subclass <Subclass_CF_structure_Canopus_1> ;
     prop:has_superclass <SuperClass_CF_structure_Canopus_1>,
         <Superclass_NPC_structure_Canopus_1> ;
-    prop:has_xlogp <xlogp_structure_Canopus_1> .
+    prop:has_xlogp <xlogp_structure_Canopus_1> .  
 
-<Tree_Score_formula_Canopus_1> a class:TreeScore ;
-    rdfs:label "Tree score formula Canopus 1" ;
-    prov:value 33.507 .
+<Class_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Class_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
 
-<Zodiac_Score_Canopus_1> a class:ZodiacScore ;
-    rdfs:label "Zodiac score Canopus 1" ;
-    prov:value 0.7394089377656918 .
+<Class_NPC_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_class_NPC_structure_canopus_1> ;
+    prop:has_class npc:DIPEPTIDES .
 
-<search_GNPS_1> a class:annotationParameter ;
-    rdfs:label "annotation parameters GNPS 1" ;
-    prop:has_MQScore <MQScore_GNPS_1> ;
-    prop:has_RT_query featData:RT_FT00019_2_2 ;
-    prop:has_TIC_query specData:total_ion_current_1_2 ;
-    prop:has_mass_diff <mass_diff_GNPS_1> ;
-    prop:has_mz_error <mz_error_GNPS_1> ;
-    prop:has_shared_peak <shared_peak_GNPS_1> .
+<compound_name_structure_Canopus_1> a MS:1001468 ;
+    rdfs:label "compound name 1 Canopus 1" ;
+    prov:value "Val-Thr" .
 
-<search_statistic_formula_Canopus_1> a class:annotationParameter ;
-    rdfs:label "search statistic formula details Canopus 1" ;
-    prop:has_Sirius_score <Sirius_Score_formula_Canopus_1> ;
-    prop:has_explained_intensity <Explained_intensity_formula_Canopus_1> ;
-    prop:has_formula_rank <formula_rank_formula_Canopus_1> ;
-    prop:has_isotope_score <Tree_Score_formula_Canopus_1> ;
-    prop:has_mass_error_precursor <Mass_Error_Precursor_formula_Canopus_1> ;
-    prop:has_median_absolute_mass_error <Median_Absolute_Mass_Error_formula_Canopus_1> ;
-    prop:has_median_mass_error <Median_Mass_Error_formula_Canopus_1> ;
-    prop:has_number_of_explained_peak <Num_Explained_Peaks_formula_Canopus_1> ;
-    prop:has_tree_score <Tree_Score_formula_Canopus_1> .
-
-<search_statistic_structure_Canopus_1> a class:annotationParameter ;
-    rdfs:label "annotation parameter structure details Canopus 1" ;
-    prop:has_CSI_FingerID_score <CSI_FingerID_Score_Canopus_1> ;
-    prop:has_Sirius_score <Sirius_Score_Canopus_1> ;
-    prop:has_Zodiac_score <Zodiac_Score_Canopus_1> ;
-    prop:has_confidence_score_approximate <confidence_score_approximate_Canopus_1> ;
-    prop:has_confidence_score_exact <confidence_score_exact_Canopus_1> ;
-    prop:has_formula_rank <formula_rank_Canopus_1> ;
-    prop:has_structure_perl_Id_rank <structure_rank_Canopus_1> .
-
-<search_statistic_structure_MS2Query_1> a class:annotationParameter ;
-    rdfs:label "annotation parameter structure MS2Query 1" ;
-    prop:has_ms2query_model_prediction <ms2query_model_prediction_MS2Query_1> ;
-    prop:has_precursor_mz_difference <precursor_mz_difference_MS2Query_1> .
-
-<Canopus_1> a class:canopus ;
-    rdfs:label "Canopus run for annotation 1" ;
-    prop:has_formula_identified <formula_identified_Canopus_1> ;
-    prop:has_input <Canopus_input_1> ;
-    prop:has_search_statistic_formula <search_statistic_formula_Canopus_1> ;
-    prop:has_search_statistic_structure <search_statistic_structure_Canopus_1> ;
-    prop:has_structure_identified <structure_identified_Canopus_1> ;
-    prop:method_type class:ComputationalSearch ;
-    prop:pipeline_software class:sirius .
-
-<precursor_formula_identified_Canopus_1> a class:precursor_ion_formula ;
-    rdfs:label "precursor molecular formula Canopus 1" ;
-    prov:value "C10H15N2O2+" .
-
-<precursor_formula_structure_Canopus_1> a class:precursor_ion_formula ;
-    rdfs:label "precursor molecular formula Canopus 1" ;
-    prov:value "C10H15N2O2+" .
-
-<precursor_mz_GNPS_1> a class:precursor_mz ;
-    rdfs:label "Precursor m/z GNPS 1" ;
-    prov:value 182.081 .
-
-<precursor_mz_MS2Query_1> a class:precursor_mz ;
-    rdfs:label "Precursor m/z MS2Query 1" ;
-    prov:value 120.0805 .
-
-<network_4> a MSIO:0000058 ;
-    rdfs:label "annotation network 4" ;
-    prop:network_id 4 .
-
-<charge_state_GNPS_1> a MS:1000041 ;
-    rdfs:label "charge GNPS 1" ;
-    prov:value 1 .
-
-<exact_mass_GNPS_1> a MS:1000224 ;
-    rdfs:label "Exact mass GNPS 1" ;
-    prov:value 174.112 .
-
-<adduit_GNPS_1> a MS:1000353 ;
-    rdfs:label "adduct ion 1" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_annotation_network <network_4> ;
-    prop:neutral_mass <theoretical_neutral_mass_1> .
-
-<adduit_GNPS_2> a MS:1000353 ;
-    rdfs:label "adduit ion 2" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_annotation_network <network_4> .
-
-<PI_name_1> a MS:1000586 ;
-    rdfs:label "Researcher name GNPS 1" ;
-    prov:value "Joshua Wollam" .
-
-<data_collector_name_1> a MS:1000586 ;
-    rdfs:label "Researcher name GNPS 1" ;
-    prov:value "fevargas" .
+<Level5_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Level5_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
 
 <link_structure_Canopus_1> a MS:1000878 ;
     rdfs:label "Links Canopus 1" ;
     prov:value "COCONUT:(CNP0292075);PUBCHEMANNOTATIONBIO;HMDB:(HMDB0029137);CHEBI:(90330 177280);SUPERNATURAL:(SN0116579);PUBCHEM:(4046492 9815826 124306824 124422925 156908028 92259306 92259307 104965309 61156961 79012809);FooDB:(FDB112138)" .
 
-<PubMedID_GNPS_1> a MS:1000879 ;
-    rdfs:label "PubMed ID GNPS 1" ;
-    prov:value 11487 .
+<molecular_formula_structure_Canopus_1> a MS:1000866 ;
+    rdfs:label "Molecular formula Canopus 1" ;
+    prov:value "C9H18N2O4" .
 
-<PubMedID_structure_Canopus_1_1> a MS:1000879 ;
-    rdfs:label "PubMed ID Canopus 1.1" ;
-    prov:value 4046492 .
+<Most_specific_class_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Most_specific_class_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
 
-<PubMedID_structure_Canopus_1_2> a MS:1000879 ;
-    rdfs:label "PubMed ID Canopus 1.2" ;
-    prov:value 9815826 .
+<Pathway_NPC_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_pathway_NPC_structure_canopus_1> ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
 
-<formula_rank_Canopus_1> a MS:1000926 ;
-    rdfs:label "formula rank Canopus 1" ;
-    prov:value 1 .
+<precursor_formula_structure_Canopus_1> a class:precursor_ion_formula ;
+    rdfs:label "precursor molecular formula Canopus 1" ;
+    prov:value "C10H15N2O2+" .
 
-<formula_rank_formula_Canopus_1> a MS:1000926 ;
-    rdfs:label "formula rank formula Canopus 1" ;
-    prov:value 1 .
+<Smiles_structure_Canopus_1> a MS:1000868 ;
+    rdfs:label "Smiles Canopus 1" ;
+    prov:value "C1CC2=CC=CC=C2N1" .
 
-<structure_rank_Canopus_1> a MS:1000926 ;
-    rdfs:label "structure rank Canopus 1" ;
-    prov:value 1 .
+<Subclass_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_Subclass_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
 
-<theoretical_neutral_mass_1> a MS:1001117 ;
-    rdfs:label "theoretical neutral mass adduct ion 1" ;
-    SIO:000300 701.535941072 .
+<SuperClass_CF_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_SuperClass_CF_structure_canopus_1> ;
+    prop:has_class CHEMONTID:0004830 .
 
-<Num_Explained_Peaks_formula_Canopus_1> a MS:1001121 ;
-    rdfs:label "Number of explained peaks formula Canopus 1" ;
-    prov:value 8 .
-
-<mz_error_GNPS_1> a MS:1001227 ;
-    rdfs:label "M/z error ppm annotation 1" ;
-    prov:value 0.586615 .
-
-<Canopus_input_1> a MS:1001249 ;
-    rdfs:label "MS2Query input 1" ;
-    prop:has_MS2_feature featData:FT00019_2_1 ;
-    prop:has_feature_mz featData:MZ_med_FT00019 ;
-    prop:has_feature_rt featData:RT_med_FT00019 .
-
-<GNPS_input_1> a MS:1001249 ;
-    rdfs:label "GNPS input 1" ;
-    prop:has_charge specData:charge_state_1 ;
-    prop:has_scan_input specData:mass_spectrum_1_2 ;
-    prop:has_spec_mz specData:selected_ion_mz_1 .
-
-<MS2Query_input_1> a MS:1001249 ;
-    rdfs:label "MS2Query input 1" ;
-    prop:has_MS2_feature featData:FT00019_2_1 ;
-    prop:has_feature_mz featData:MZ_med_FT00019 ;
-    prop:has_feature_rt featData:RT_med_FT00019 .
-
-<mzmine_GNPS_input_1> a MS:1001249 ;
-    rdfs:label "mzmine GNPS input 1" ;
-    prop:has_MS1_feature featData:FT00019_1 ;
-    prop:has_feature_mz featData:MZ_med_FT00019 ;
-    prop:has_feature_rt featData:RT_med_FT00019 .
-
-<precursor_mz_difference_MS2Query_1> a MS:1001975 ;
-    rdfs:label "precursor mz difference annotation 1" ;
-    prov:value 0.0005 .
-
-<cas_number_GNPS_1> a MS:1002434 ;
-    rdfs:label "Cas number GNPS 1" ;
-    prov:value 60184 .
-
-<Isotope_Score_formula_Canopus_1> a MS:1002891 ;
-    rdfs:label "Isotope score formula Canopus 1" ;
-    prov:value 4.664 .
-
-<analog_compound_MS2Query_1> a MS:1003035 ;
-    rdfs:label "analog compound MS2Query 1" ;
-    prop:has_InChIKey_planar <InChIKey_planar_MS2Query_1> ;
-    prop:has_class CHEMONTID:C0000264,
-        npc:AMINOACIDS ;
-    prop:has_compound_name <compound_name_MS2Query_1> ;
-    prop:has_direct_parent CHEMONTID:C0000013 ;
-    prop:has_kingdom CHEMONTID:C0000000 ;
-    prop:has_pathway npc:AMINO_ACIDS_AND_PEPTIDES ;
-    prop:has_precursor_mz_analog <precursor_mz_MS2Query_1> ;
-    prop:has_smiles <Smiles_MS2Query_1> ;
-    prop:has_subclass CHEMONTID:C0000265 ;
-    prop:has_superclass CHEMONTID:C0000000,
-        npc:SMALL_PEPTIDES .
-
-<Library_class_GNPS_1> a MS:1003187 ;
-    rdfs:label "Library class GNPS 1" ;
-    prov:value 3 .
-
-<ion_mass_identified_Canopus_1> a MS:1003243 ;
-    rdfs:label "Ion mass Canopus 1." ;
-    prov:value 219.134 .
-
-<ion_mass_structure_Canopus_1> a MS:1003243 ;
-    rdfs:label "Ion mass Canopus 1." ;
-    prov:value 219.134 .
-
-<similar_spectrum_GNPS_1> a MS:1003262 ;
-    rdfs:label "similar library spectrum GNPS 1" ;
-    prop:adduct_ion <Adduct_ion_structure_GNPS_1> ;
-    prop:has_InChI <InChI_GNPS_1> ;
-    prop:has_InChIKey <InChIKey_GNPS_1> ;
-    prop:has_InChIKey_planar <InChIKey_planar_GNPS_1> ;
-    prop:has_Pi <PI_GNPS_1> ;
-    prop:has_Pubmed_ID <PubMedID_GNPS_1> ;
-    prop:has_cas_number <cas_number_GNPS_1> ;
-    prop:has_charge <charge_state_GNPS_1> ;
-    prop:has_class CHEMONTID:0000265,
-        npc:AMINOACIDS ;
-    prop:has_compound_name <compound_name_GNPS_1> ;
-    prop:has_data_collector <data_collector_GNPS_1> ;
-    prop:has_exact_mass <exact_mass_GNPS_1> ;
-    prop:has_instrument MS:1000081 ;
-    prop:has_ion_mode MS:1000130 ;
-    prop:has_ion_source MS:1000073 ;
-    prop:has_library_class <Library_class_GNPS_1> ;
-    prop:has_library_quality class:BronzeQuality ;
-    prop:has_molecular_formula <molecular_formula_GNPS_1> ;
-    prop:has_mz <Library_mz_GNPS_1> ;
-    prop:has_number_hits <number_hits_GNPS_1> ;
-    prop:has_pathway npc:AMINO_ACIDS_AND_PEPTIDES ;
-    prop:has_precursor_mz <precursor_mz_GNPS_1> ;
-    prop:has_smiles <Smiles_GNPS_1> ;
-    prop:has_source_compound <source_compound_GNPS_1> ;
-    prop:has_spectrum_file sourceData:GNPS-NIST14-MATCHES_file ;
-    prop:has_subclass CHEMONTID:0000013 ;
-    prop:has_superclass CHEMONTID:0000264,
-        npc:SMALL_PEPTIDES .
+<Superclass_NPC_structure_Canopus_1> a MS:1001089 ;
+    prop:has_probability <probability_superclass_NPC_structure_canopus_1> ;
+    prop:has_class npc:AMINO_ACIDS_AND_PEPTIDES .
 
 <xlogp_structure_Canopus_1> a CHEMINF:000186 ;
     rdfs:label "xlogp Canopus 1" ;
     prov:value -0.997 .
 
+<probability_Class_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability Class Canopus 1" ;
+    prov:value 0.942 .
+
+<probability_Level5_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability Level5 Canopus 1" ;
+    prov:value 0.942 .
+
+<probability_Most_specific_class_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability Most specific class Canopus 1" ;
+    prov:value 0.942 .
+
+<probability_Subclass_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability Subclass Canopus 1" ;
+    prov:value 0.942 .
+
+<probability_SuperClass_CF_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "probability SuperClass Canopus 1" ;
+    prov:value 0.942 .
+
+<probability_class_NPC_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "Class probability class Canopus 1" ;
+    prov:value 0.991 .
+
+<probability_pathway_NPC_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "Class probability Pathway Canopus 1" ;
+    prov:value 1 .
+
+<probability_superclass_NPC_structure_canopus_1> a MS:1002888 ;
+    rdfs:label "Class probability superclass Canopus 1" ;
+    prov:value 1 .

@@ -111,9 +111,9 @@
     prop:scanIndex 9 ;
     prop:was_attributed_to_ms scanData:Mass_spectrometer_1 ;
     prop:was_derived_from_MS1 <mass_spectrum_1_1> ;
+    prop:was_derived_fromFeature featData:FT00019_1 ;
     prop:was_derived_from_sample sampleData:Assay_1 ;
-    prop:was_generated_by_scan scanData:scan_1_1_1,
-        <scan_1_2_1> .
+    prop:was_generated_by_scan scanData:scan_1_2_1 .
 
 <selected_ion_mz_1> a MS:1000744,
         prov:Entity ;

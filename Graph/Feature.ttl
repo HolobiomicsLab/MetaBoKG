@@ -6,7 +6,7 @@
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema1: <http://schema.org/> .
+@prefix schema: <http://schema.org/> .
 @prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -25,26 +25,15 @@
     prop:feature_location sourceData:feature_table_file ;
     prop:has_annotation annData:Annotation_1 ;
     prop:has_ms_level specData:ms_level_1 ;
-    prop:mz <MZ_FT00019> ;
+    prop:mz <MZ_FT00019_1> ;
     prop:nb_peaks <nb_peaks_FT00019> ;
     prop:retention_time <RT_FT00019> .
 
-<FT00019_2_1> a class:Feature,
-        prov:Entity ;
-    rdfs:label "FT00019 1 feature from MS2" ;
-    prop:MS1_feature <FT00019_1> ;
-    prop:MS2_spectrum specData:mass_spectrum_1_2 ;
-    prop:feature_generated_by sourceData:XCMS_preprocessing_1 ;
-    prop:feature_location sourceData:ms2spectra_all_for_Sirius_file ;
-    prop:has_charge <charge_state_1> ;
-    prop:has_ms_level specData:ms_level_2 ;
-    prop:retention_time <RT_FT00019_2_1> .
-
-<MZ_FT00019> a MSIO:0000187 ;
+<MZ_FT00019_1> a MSIO:0000187 ;
     rdfs:label "mass to charge ratio" ;
-    schema1:maxValue 51.26548 ;
-    schema1:median 51.1329650878906 ;
-    schema1:minValue 50.90095 .
+    schema:maxValue 51.26548 ;
+    schema:median 51.1329650878906 ;
+    schema:minValue 50.90095 .
 
 <charge_state_1> a MS:1000041 ;
     rdfs:label "charge 1 MS2" ;
@@ -52,9 +41,9 @@
 
 <RT_FT00019> a MS:1000894 ;
     rdfs:label "retention time" ;
-    schema1:maxValue 51.26548 ;
-    schema1:median 51.1329650878906 ;
-    schema1:minValue 50.90095 .
+    schema:maxValue 51.26548 ;
+    schema:median 51.1329650878906 ;
+    schema:minValue 50.90095 .
 
 <RT_FT00019_2_1> a MS:1000894 ;
     rdfs:label "RT FT00019 1 MS2" ;
