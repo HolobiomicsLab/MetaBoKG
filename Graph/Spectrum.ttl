@@ -1,6 +1,7 @@
 @base <http://metaboKG.com/data/spectrum/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix annData: <http://metaboKG.com/data/annotation/> .
+@prefix featData: <http://metaboKG.com/data/feature/> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -110,8 +111,8 @@
     prop:has_spectrum_location sourceData:20230711_mzML_file ;
     prop:scanIndex 9 ;
     prop:was_attributed_to_ms scanData:Mass_spectrometer_1 ;
-    prop:was_derived_from_MS1 <mass_spectrum_1_1> ;
     prop:was_derived_fromFeature featData:FT00019_1 ;
+    prop:was_derived_from_MS1 <mass_spectrum_1_1> ;
     prop:was_derived_from_sample sampleData:Assay_1 ;
     prop:was_generated_by_scan scanData:scan_1_2_1 .
 

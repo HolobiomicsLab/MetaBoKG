@@ -47,41 +47,28 @@
     rdfs:label "ProteoWizard software agent" ;
     prop:sotware_used_data <raw_1_1> .
 
-<XCMS_software_1> a MS:1001582,
-        prov:SoftwareAgent ;
-    rdfs:label "XCMS software" ;
-    prop:sotware_used_data <20230711_mzML_file> .
-
-<GNPS_result_file> a MS:1003084;
-    rdfs:label "GNPS result file" ;
-    prop:format MS:1000914 ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/2_GNPS_output_files/gnps_results_file.tsv> ;
-    prop:was_derived_from <20230711_mzML_file> ;
-    prop:was_generated_by_process <GNPS_library_search_1> .
-
 <GNPS_library_search_1> a MS:1001031,
         prov:Activity ;
     rdfs:label "GNPS library search" ;
     prop:used_mzML_file <20230711_mzML_file> ;
     prop:was_associated_with_software <GNPS_software_1> .
 
-<GNPS_software_1> a MS:1001456,
-        prov:SoftwareAgent ;
-    rdfs:label "GNPS software" ;
-    prop:sotware_used_data <20230711_mzML_file> .
-
-<matchms_result_file> a MS:1003084;
-    rdfs:label "matchms result file" ;
-    prop:format MS:1000914 ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/matchms/ms2query_results.csv> ;
-    prop:was_derived_from <ms2spectra_all_for_Sirius_file> ;
-    prop:was_generated_by_process <matchms_ms2query_1> .
-
 <matchms_ms2query_1> a MS:1001031,
         prov:Activity ;
     rdfs:label "matchms MS2Query search" ;
     prop:used_file <ms2spectra_all_for_Sirius_file> ;
     prop:was_associated_with_software <matchms_software_1> .
+
+<sirius_canopus_1> a MS:1001080,
+        prov:Activity ;
+    rdfs:label "Sirius canopus classification 1" ;
+    prop:used_spectrum_file <ms2spectra_all_for_Sirius_file> ;
+    prop:was_associated_with_software <sirius_software_1> .
+
+<GNPS_software_1> a MS:1001456,
+        prov:SoftwareAgent ;
+    rdfs:label "GNPS software" ;
+    prop:sotware_used_data <20230711_mzML_file> .
 
 <matchms_software_1> a MS:1001456,
         prov:SoftwareAgent ;
@@ -93,10 +80,10 @@
     rdfs:label "Sirius software" ;
     prop:sotware_used_data <ms2spectra_all_for_Sirius_file> .
 
-<sirius_canopus_1> a MS:1001080, prov:Activity; #TODO change to proper class
-    rdfs:label "Sirius canopus classification 1" ;
-    prop:used_spectrum_file <ms2spectra_all_for_Sirius_file> ;
-    prop:was_associated_with_software <sirius_software_1> .
+<XCMS_software_1> a MS:1001582,
+        prov:SoftwareAgent ;
+    rdfs:label "XCMS software" ;
+    prop:sotware_used_data <20230711_mzML_file> .
 
 <raw_1_1> a MS:1003083,
         prov:Entity ;
@@ -113,4 +100,18 @@
     prop:has_file_location <file:///C:/Users/philipo/Downloads/20230711.mzML> ;
     prop:was_derived_from <raw_1_1> ;
     prop:was_generated_by_peak_picking <Thermo_Xcalibur_peak_picking_1> .
+
+<GNPS_result_file> a MS:1003084 ;
+    rdfs:label "GNPS result file" ;
+    prop:format MS:1000914 ;
+    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/2_GNPS_output_files/gnps_results_file.tsv> ;
+    prop:was_derived_from <20230711_mzML_file> ;
+    prop:was_generated_by_process <GNPS_library_search_1> .
+
+<matchms_result_file> a MS:1003084 ;
+    rdfs:label "matchms result file" ;
+    prop:format MS:1000914 ;
+    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/matchms/ms2query_results.csv> ;
+    prop:was_derived_from <ms2spectra_all_for_Sirius_file> ;
+    prop:was_generated_by_process <matchms_ms2query_1> .
 
