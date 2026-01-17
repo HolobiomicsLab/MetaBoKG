@@ -6,6 +6,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <filter_string_1_2_1> a MS:1000016 ;
@@ -38,11 +39,12 @@
 <scan_1_1_1> a MS:1000441 ;
     rdfs:label "scan 1" ;
     oboInOwl:id 107 ;
-    prov:used sampleData:Assay_1,
-        <filter_string_1_1_1>,
+    prov:used <filter_string_1_1_1>,
         <preset_config_1_1_1>,
         <scan_window_1_1_1_1> ;
-    prov:wasAssociatedWith <Mass_spectrometer_1> .
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:wasDerivedFrom sourceData:20230711_mzML_file ;
+    prov:wasInformedBy sampleData:run_1 .
 
 <scan_1_2_1> a MS:1000441 ;
     rdfs:label "scan 2" ;
@@ -50,8 +52,10 @@
     prov:used <filter_string_1_2_1>,
         <preset_config_1_2_1>,
         <scan_window_1_1_2_1> ;
-    prov:wasAttributedTo <Mass_spectrometer_1> ;
-    prov:wasInformedBy <activation_1> .
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:wasDerivedFrom sourceData:20230711_mzML_file ;
+    prov:wasInformedBy <activation_1>,
+        <scan_1_1_1> .
 
 <Mass_spectrometer_1> a MS:1000463,
         prov:Agent ;

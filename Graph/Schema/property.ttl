@@ -11,16 +11,19 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:nfee7fec03cfa4361835a4a64d27b6258b1 a owl:Class ;
+_:n5cb39a0432f14e9799fc4e8931bbd77fb1 a owl:Class ;
     owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
 
-_:nfee7fec03cfa4361835a4a64d27b6258b4 a owl:Class ;
+_:n5cb39a0432f14e9799fc4e8931bbd77fb4 a owl:Class ;
     owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
+
+_:n5cb39a0432f14e9799fc4e8931bbd77fb7 a owl:Class ;
+    owl:unionOf ( MS:1003262 MS:1000579 ) .
 
 <has_usi> a owl:DatatypeProperty ;
     rdfs:label "has USI" ;
     rdfs:comment "A property linking a mass spectrum to its Universal Spectrum Identifier (USI)." ;
-    rdfs:domain MS:1003262 ;
+    rdfs:domain _:n5cb39a0432f14e9799fc4e8931bbd77fb7 ;
     rdfs:range rdfs:Literal ;
     skos:exactMatch emi:hasUSI .
 
@@ -36,6 +39,12 @@ _:nfee7fec03cfa4361835a4a64d27b6258b4 a owl:Class ;
     rdfs:comment "A property linking an entity to its associated molecular annotation." ;
     skos:exactMatch emi:hasAnnotation .
 
+<has_average_function> a owl:ObjectProperty ;
+    rdfs:label "has average function" ;
+    rdfs:comment "Relates a data entity or process to the mathematical function used to calculate its central tendency (e.g., arithmetic mean)." ;
+    rdfs:domain MS:1001807 ;
+    rdfs:range MS:1002882 .
+
 <has_classficication_level> a owl:ObjectProperty ;
     rdfs:label "has classification level" ;
     rdfs:comment "A property linking a chemical taxon annotation to its associated classification level in a taxonomy." ;
@@ -45,14 +54,14 @@ _:nfee7fec03cfa4361835a4a64d27b6258b4 a owl:Class ;
 <has_formula> a owl:ObjectProperty ;
     rdfs:label "has molecular formula" ;
     rdfs:comment "A property linking a molecular annotation or a molecule to its associated chemical formula." ;
-    rdfs:domain _:nfee7fec03cfa4361835a4a64d27b6258b1 ;
+    rdfs:domain _:n5cb39a0432f14e9799fc4e8931bbd77fb1 ;
     rdfs:range MS:1000866 ;
     owl:equivalentProperty NCIT:P350 .
 
 <has_mass> a owl:ObjectProperty ;
     rdfs:label "has mass" ;
     rdfs:comment "A property linking a molecular annotation or a molecule to its associated mass value." ;
-    rdfs:domain _:nfee7fec03cfa4361835a4a64d27b6258b4 ;
+    rdfs:domain _:n5cb39a0432f14e9799fc4e8931bbd77fb4 ;
     rdfs:range xsd:float ;
     skos:exactMatch emi:hasMass .
 
@@ -78,6 +87,12 @@ _:nfee7fec03cfa4361835a4a64d27b6258b4 a owl:Class ;
     skos:closeMatch emi:hasSMILES,
         emi:inChIKey,
         emi:inChIKey2D .
+
+<has_variation_function> a owl:ObjectProperty ;
+    rdfs:label "has variation function" ;
+    rdfs:comment "Relates a data entity or process to the mathematical function used to calculate its statistical dispersion (e.g., standard deviation)." ;
+    rdfs:domain MS:1001807 ;
+    rdfs:range MS:1002884 .
 
 <has_xlogp> a owl:ObjectProperty ;
     rdfs:label "has xlogp" ;

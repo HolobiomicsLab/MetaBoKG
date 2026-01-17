@@ -7,7 +7,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sampleData: <http://metaboKG.com/data/sample/> .
 @prefix scanData: <http://metaboKG.com/data/scan/> .
-@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <select_charge_state_1> a MS:1000041,
@@ -78,7 +78,6 @@
 
 <mass_spectrum_1_1> a MS:1000579 ;
     rdfs:label "mass spectrum 1.1" ;
-    prop:USI <USI_1_1> ;
     prop:has_TIC <total_ion_current_1_1> ;
     prop:has_base_peak_intensity <base_peak_intensity_1_1> ;
     prop:has_base_peak_mz <base_peak_mz_1_1> ;
@@ -90,6 +89,7 @@
     prop:has_polarity MS:1000129 ;
     prop:has_representation MS:1000127 ;
     prop:has_start_time scanData:start_time_1_1_1 ;
+    prop:has_usi <USI_1_1> ;
     oboInOwl:id 0 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
     prov:wasDerivedFrom sampleData:Assay_1,

@@ -5,12 +5,12 @@
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
-@prefix npc: <https://purl.org/npc#> .
+@prefix npc: <https://w3id.org/emi/npc#> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -354,8 +354,7 @@
 
 <InChI_GNPS_1> a MS:1003403 ;
     rdfs:label "InChI GNPS 1" ;
-    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" ;
-    prov:wasDerivedFrom specData:mass_spectrum_1_1 .
+    prov:value "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1" .
 
 <InChI_matchms_1> a MS:1003403 ;
     rdfs:label "InChI GNPS 1" ;

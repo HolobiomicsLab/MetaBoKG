@@ -1,13 +1,14 @@
 @base <http://metaboKG.com/data/feature/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
-@prefix annData: <http://metaboKG.com/data/annotation/> .
+@prefix SIO: <http://semanticscience.org/resource/> .
 @prefix class: <http://metaboKG.com/schema/class/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema1: <http://schema.org/> .
-@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix schemaorg: <http://schema.org/> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -18,22 +19,20 @@
 <FT00019_1> a class:Feature,
         prov:Entity ;
     rdfs:label "FT00019 feature from MS1" ;
-    prop:correlation_group <group_11> ;
-    prop:featID 1 ;
-    prop:feature_generated_by sourceData:XCMS_preprocessing_1 ;
-    prop:feature_intensity <feat_intensity_1> ;
-    prop:feature_location sourceData:feature_table_file ;
-    prop:has_annotation annData:Annotation_1 ;
-    prop:has_ms_level specData:ms_level_1 ;
-    prop:mz <MZ_FT00019_1> ;
-    prop:nb_peaks <nb_peaks_FT00019> ;
-    prop:retention_time <RT_FT00019> .
+    SIO:000008 <MZ_FT00019_1>,
+        <RT_FT00019>,
+        <feat_intensity_1>,
+        specData:ms_level_1 ;
+    SIO:001403 <group_11> ;
+    oboInOwl:id 1 ;
+    prov:wasDerivedFrom <nb_peaks_FT00019> ;
+    prov:wasGeneratedBy sourceData:XCMS_preprocessing_1 .
 
 <MZ_FT00019_1> a MSIO:0000187 ;
     rdfs:label "mass to charge ratio" ;
-    schema1:maxValue 51.26548 ;
-    schema1:median 51.1329650878906 ;
-    schema1:minValue 50.90095 .
+    schemaorg:maxValue 51.26548 ;
+    schemaorg:median 51.1329650878906 ;
+    schemaorg:minValue 50.90095 .
 
 <charge_state_1> a MS:1000041 ;
     rdfs:label "charge 1 MS2" ;
@@ -41,9 +40,9 @@
 
 <RT_FT00019> a MS:1000894 ;
     rdfs:label "retention time" ;
-    schema1:maxValue 51.26548 ;
-    schema1:median 51.1329650878906 ;
-    schema1:minValue 50.90095 .
+    schemaorg:maxValue 51.26548 ;
+    schemaorg:median 51.1329650878906 ;
+    schemaorg:minValue 50.90095 .
 
 <RT_FT00019_2_1> a MS:1000894 ;
     rdfs:label "RT FT00019 1 MS2" ;
@@ -65,8 +64,8 @@
 <feat_intensity_1> a MS:1001840,
         prov:Entity ;
     rdfs:label "feature intensity 1 from file 20230711" ;
-    prop:peak_intensity_location sourceData:20230711_mzML_file ;
-    prov:value 137243.507238295 .
+    prov:value 137243.507238295 ;
+    prov:wasDerivedFrom sourceData:20230711_mzML_file .
 
 <nb_peaks_FT00019> a MS:1003059 ;
     rdfs:label "number of peaks" ;
