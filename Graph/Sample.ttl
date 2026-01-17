@@ -1,69 +1,56 @@
 @base <http://metaboKG.com/data/sample/> .
 @prefix BTO: <http://purl.obolibrary.org/obo/BTO_> .
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CL: <http://purl.obolibrary.org/obo/CL_> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix scanData: <http://metaboKG.com/data/scan/> .
-@prefix sourceData: <http://metaboKG.com/data/sourceFile/> .
+@prefix schemaorg: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<run_solvent_1> a CHEBI:46787 ;
+    rdfs:label "run solvent 1" ;
+    prov:value CHEBI:17790 .
 
 <Sample_1> a MS:1000457 ;
     prop:cell_type CL:0000182 ;
-    prop:sample_creator <Researcher_1> ;
-    prop:solvent "MeOH" ;
+    prop:sample_type class:Blank ;
     prop:species NCBITaxon:10090 ;
-    prop:tissue BTO:0000759 .
+    prop:tissue BTO:0000759 ;
+    prov:wasAttributedTo <Researcher_1> .
 
-<Name_1> a MS:1000586 ;
-    rdfs:label "Researcher name" ;
-    prov:value "François Dupont" .
-
-<Email_1> a MS:1000589 ;
-    rdfs:label "Researcher mail" ;
-    prov:value "francois.dupont@gmail.com" .
+<run_batch_1> a MS:1000610 ;
+    rdfs:label "Sample batch 1" ;
+    prov:value "MRIOMB320" .
 
 <Researcher_1> a MS:1001271 ;
     rdfs:label "Researcher 1" ;
-    prop:mail <Email_1> ;
-    prop:name <Name_1> .
+    schemaorg:email "francois.dupont@gmail.com" ;
+    schemaorg:name "François Dupont" .
 
 <Techinical_rep_R1> a MS:1001808 ;
     rdfs:label "Technical replication R1" ;
-    prop:has_assay <Assay_1> ;
     prop:has_average_function MS:1002962 ;
     prop:has_variation_function MS:1002963 .
 
-<Techinical_rep_R2> a MS:1001808 ;
-    rdfs:label "Technical replication R2" ;
-    prop:has_assay <Assay_2> ;
-    prop:has_average_function MS:1002962 ;
-    prop:has_variation_function MS:1002963 .
-
-<Biological_rep> a MS:1001809 ;
+<Biological_rep_R01> a MS:1001809 ;
     rdfs:label "Biological replication R01" ;
-    prop:has_assay <Assay_1>,
-        <Assay_2> ;
     prop:has_average_function MS:1002962 ;
     prop:has_variation_function MS:1002963 .
 
-<Assay_1> a MS:1002110 ;
-    rdfs:label "Assay 1" ;
-    prop:assay_creator <Researcher_1> ;
-    prop:assay_date "2023-07-11T15:26:53"^^xsd:dateTime ;
-    prop:assay_source sourceData:20230711_mzML_file ;
-    prop:mass_spectrometer scanData:Mass_spectrometer ;
-    prop:metadata_source sourceData:Metadata_final_1 ;
-    prop:use_sample <Sample_1> .
-
-<Assay_2> a MS:1002110 ;
-    rdfs:label "Assay 2" ;
-    prop:assay_creator <Researcher_1> ;
-    prop:assay_date "2023-07-11T00:00:00"^^xsd:dateTime ;
-    prop:assay_source sourceData:20230711_mzML_file ;
-    prop:mass_spectrometer scanData:Mass_spectrometer ;
-    prop:metadata_source sourceData:Metadata_final_1 ;
-    prop:use_sample <Sample_1> .
+<run_1> a MS:1003213,
+        prov:Activity ;
+    rdfs:label "LC-MS/MS Acquisition Run" ;
+    prop:has_batch <run_batch_1> ;
+    prop:has_biological_replicate <Biological_rep_R01> ;
+    prop:has_technical_replicate <Techinical_rep_R1> ;
+    prop:ionisation MS:1000077 ;
+    oboInOwl:id 21 ;
+    prov:startedAtTime "2023-07-11T15:26:53"^^xsd:dateTime ;
+    prov:used <run_solvent_1> ;
+    prov:wasAttributedTo <Researcher_1> .
 

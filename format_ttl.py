@@ -19,23 +19,16 @@ from otsrdflib import OrderedTurtleSerializer
 def format_ttl_file(path):
     g = Graph()
     
-    
     g.parse(path, format="turtle")
     serializer = OrderedTurtleSerializer(g)
-    # Determine document base based on file location
-    rel = os.path.relpath(path, start=os.getcwd())
-    if rel.startswith("Graph" + os.sep + "Schema"):
+    if path.startswith("Graph" + os.sep + "Schema"):
         #base = "http://metaboKG.com/schema/"
-        base = f"http://metaboKG.com/schema/{rel.split(os.sep)[-1][0:-4].lower()}/"
-    elif rel.startswith("Graph" + os.sep):
-        base = f"http://metaboKG.com/data/{rel.split(os.sep)[-1][0:-4].lower()}/"
+        base = f"http://metaboKG.com/schema/{path.split(os.sep)[-1][0:-4].lower()}/"
+    elif path.startswith("Graph" + os.sep):
+        base = f"http://metaboKG.com/data/{path.split(os.sep)[-1][0:-4].lower()}/"
     else:
-        base = None
-    """formatted = g.serialize(format="turtle", base=base)
-    if isinstance(formatted, bytes):
-        formatted = formatted.decode("utf-8")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(formatted)"""
+        return
+
     with open(path, 'wb') as fp:
         serializer.serialize(fp, base=base)
 
@@ -44,8 +37,11 @@ def scan_and_format(directory):
         for file in files:
             if file.lower().endswith(".ttl"):
                 path = os.path.join(root, file)
-                print(f"Formatting {path}")
+                if 'old' in path or not path.startswith("Graph" + os.sep):
+                    print(f"Skipping old file {path}")
+                    continue
                 try:
+                    print(f"Formatting {path}")
                     format_ttl_file(path)
                 except Exception as e:
                     print(f"Error formatting {path}: {e}")

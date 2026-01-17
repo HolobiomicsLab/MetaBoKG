@@ -1,210 +1,123 @@
 @base <http://metaboKG.com/schema/class/> .
-@prefix AFO: <http://purl.allotrope.org/ontologies/result#AFR_> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
-@prefix PRIDE: <http://purl.obolibrary.org/obo/PRIDE_> .
+@prefix emi: <https://w3id.org/emi#> .
+@prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<Analog_compound> a owl:Class ;
-    rdfs:label "Analog compound" ;
-    rdfs:subClassOf MS:1003262 .
+<Blank> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "Blank" ;
+    rdfs:comment "A sample type representing a blank sample, used as a control in experiments." .
 
-<Analogue_search> a owl:Class ;
-    rdfs:label "Analogue search" ;
-    rdfs:subClassOf MS:1001080 .
+<QC> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "QC" ;
+    rdfs:comment "A QC sample type representing a quality control sample used in experiments." .
 
-<Annotation> a owl:Class ;
-    rdfs:label "Annotation" ;
-    rdfs:subClassOf MS:1001405 .
+<Sample> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "Sample" ;
+    rdfs:comment "The actual experimental material" .
 
-<Annotation_list> a owl:Class ;
-    rdfs:label "Annotation list" ;
-    rdfs:subClassOf MS:1002438 .
-
-<BronzeQuality> a owl:Class ;
-    rdfs:label "Bronze library quality" ;
-    rdfs:subClassOf <LibraryQuality> .
-
-<CSI_FingerIDScore> a owl:Class ;
+<CSI_FingerID_score> a owl:Class ;
     rdfs:label "CSI:FingerID Score" ;
-    rdfs:comment "A score from the CSI:FingerID algorithm, measuring the similarity between experimental fragmentation data and chemical fingerprints to predict molecular structures." ;
+    rdfs:comment "A class representing the confidence score assigned by the CSI:FingerID tool for molecular structure prediction." ;
     rdfs:subClassOf MS:1002888 .
 
-<ClassProbability> a owl:Class ;
-    rdfs:label "Classification probability" ;
+<Canopus_score> a owl:Class ;
+    rdfs:label "Canopus score" ;
+    rdfs:comment "A class representing the confidence score assigned by the Canopus tool for chemical classification." ;
     rdfs:subClassOf MS:1002888 .
 
-<ClassyFire> a owl:Class ;
-    rdfs:label "ClassyFire Classifier tool" ;
-    rdfs:subClassOf MS:1000531 .
+<ChemicalTaxonAnnotation> a owl:Class ;
+    rdfs:label "Chemical Taxon Annotation" ;
+    rdfs:comment "A class representing the classification of chemical entities into taxonomic categories based on their structural or spectral characteristics." ;
+    rdfs:subClassOf <SpectrumAnnotation> ;
+    skos:exactMatch emi:ChemicalTaxonAnnotation .
 
-<CompoundName> a owl:Class ;
-    rdfs:label "Compound name" ;
-    rdfs:subClassOf MS:1003078 .
-
-<ComputationalSearch> a owl:Class ;
-    rdfs:label "Computational search" ;
-    rdfs:subClassOf MS:1001080 .
-
-<ConfidenceScoreApproximate> a owl:Class ;
+<Confidence_score_approximate> a owl:Class ;
     rdfs:label "Confidence Score Approximate" ;
-    rdfs:comment "A confidence measure reflecting the likelihood of an approximate match, allowing for minor structural variations, such as stereochemistry differences." ;
+    rdfs:comment "A class representing the approximate confidence score for molecular annotations." ;
     rdfs:subClassOf MS:1002888 .
 
-<ConfidenceScoreExact> a owl:Class ;
+<Confidence_score_exact> a owl:Class ;
     rdfs:label "Confidence Score Exact" ;
-    rdfs:comment "A confidence measure representing the likelihood of an exact match between the predicted molecular structure and the experimental data." ;
-    rdfs:subClassOf MS:1002888 .
+    rdfs:comment "A class representing the exact confidence score for molecular annotations." ;
+    rdfs:subClassOf MS:1002888 ;
+    skos:closeMatch <Confidence_score_approximate> .
 
-<CorrelationGroup> a owl:Class ;
-    rdfs:label "Correlation group" ;
-    rdfs:comment "A group of features that are believed to share a common molecule or molecular relationship." ;
-    rdfs:subClassOf MS:1002895 .
-
-<DataCollector> a owl:Class ;
-    rdfs:label "Data Collector" ;
-    rdfs:subClassOf MS:1001271 .
-
-<ExplainedIntensity> a owl:Class ;
-    rdfs:label "Explained Intensity" ;
-    rdfs:comment "The percentage of the total intensity in the mass spectrum that is accounted for by the predicted fragmentation tree or molecular structure." ;
-    rdfs:subClassOf MS:1002888 .
-
-<FormulaIdentified> a owl:Class ;
-    rdfs:label "Identified formula result" ;
-    rdfs:subClassOf MS:1002694 .
-
-<FormulaRank> a owl:Class ;
-    rdfs:label "Formula Rank" ;
-    rdfs:subClassOf MS:1000926 .
-
-<GNPS> a owl:Class ;
-    rdfs:label "GNPS" ;
-    rdfs:subClassOf MS:1001456,
-        MS:1001457 .
-
-<GoldQuality> a owl:Class ;
-    rdfs:label "Gold library quality" ;
-    rdfs:subClassOf <LibraryQuality> .
-
-<H-HCOO_ion> a owl:Class ;
-    rdfs:label "M-HCOO ion" ;
-    rdfs:subClassOf MS:1002807 .
-
-<LibraryQuality> a owl:Class ;
-    rdfs:label "Library Quality" ;
-    rdfs:subClassOf MS:1003171 .
-
-<Librarymz> a owl:Class ;
-    rdfs:label "library mz" ;
-    rdfs:subClassOf MS:1000040 .
+<InChIKey2D> a owl:Class ;
+    rdfs:label "InChIKey 2D" ;
+    rdfs:comment "A class representing the 2D InChIKey structure of a chemical compound." ;
+    skos:exactMatch emi:inChIKey2D .
 
 <MQScore> a owl:Class ;
-    rdfs:label "MQScore" ;
-    rdfs:comment "MQScore (modified cosine score)" ;
-    rdfs:subClassOf MS:1001080 .
+    rdfs:label "MQ Score" ;
+    rdfs:comment "A class representing the Metabolomics Quality Score (MQScore) used to evaluate the quality of molecular annotations." ;
+    rdfs:subClassOf MS:1002888 ;
+    owl:equivalentClass MS:1003304 .
 
-<MS2Query> a owl:Class ;
-    rdfs:label "MS2Query" ;
-    rdfs:subClassOf MS:1001456 .
+<MS2Query_score> a owl:Class ;
+    rdfs:label "MS2Query Score" ;
+    rdfs:comment "A class representing the score assigned by the MS2Query tool for molecular annotation based on MS/MS data." ;
+    rdfs:subClassOf MS:1002888 .
 
-<MS2QueryModelPrediction> a owl:Class ;
-    rdfs:label "MS2Query model prediction" ;
-    rdfs:subClassOf <Analogue_search> .
+<MolecularAnnotation> a owl:Class ;
+    rdfs:label "Molecular Annotation" ;
+    rdfs:comment "A class representing the annotation of molecular entities based on spectral data." ;
+    rdfs:subClassOf <SpectrumAnnotation> ;
+    skos:closeMatch emi:StructuralAnnotation .
 
-<MassErrorPrecursor> a owl:Class ;
-    rdfs:label "Mass Error of Precursor (ppm)" ;
-    rdfs:comment "Represents the mass error (in parts per million, ppm) associated with the precursor ion in a mass spectrometry experiment." ;
-    rdfs:subClassOf MS:1001221 .
-
-<MedianAbsoluteMassErrorFragmentPeaks> a owl:Class ;
-    rdfs:label "Median Absolute Mass Error of Fragment Peaks (ppm)" ;
-    rdfs:comment "Represents the median absolute mass error (in parts per million, ppm) observed for the fragment peaks, giving a measure of the average deviation without considering the direction of the error." ;
-    rdfs:subClassOf MS:1001221 .
-
-<MedianMassErrorFragmentPeaks> a owl:Class ;
-    rdfs:label "Median Mass Error of Fragment Peaks (ppm)" ;
-    rdfs:comment "Represents the median mass error (in parts per million, ppm) observed for the fragment peaks in a mass spectrum." ;
-    rdfs:subClassOf MS:1001221 .
-
-<NPC> a owl:Class ;
-    rdfs:label "NPC tool" ;
-    rdfs:comment "Natural Product Classifier tool" ;
-    rdfs:subClassOf MS:1000531 .
-
-<PI> a owl:Class ;
-    rdfs:label "PI" ;
-    rdfs:comment "Principal Investigator" ;
-    rdfs:subClassOf MS:1001271 .
-
-<QqQ> a owl:Class ;
-    rdfs:label "QqQ" ;
-    rdfs:comment "Triple Quadrupole Mass Spectrometer" ;
-    rdfs:subClassOf MS:1000031 .
-
-<SampleSource> a owl:Class ;
-    rdfs:label "Sample source of compound" ;
-    rdfs:subClassOf MS:1000457 .
-
-<SiriusScore> a owl:Class ;
+<Sirius_score> a owl:Class ;
     rdfs:label "Sirius Score" ;
-    rdfs:comment "A confidence measure from Sirius that assesses how well the predicted fragmentation tree matches the experimental MS/MS data for a given molecular formula." ;
+    rdfs:comment "A class representing the confidence score assigned by the SIRIUS tool for molecular formula and structure prediction." ;
     rdfs:subClassOf MS:1002888 .
 
-<SpectralHitCount> a owl:Class ;
-    rdfs:label "Spectral library search hit count" ;
-    rdfs:subClassOf AFO:0000984,
-        AFO:0001954 .
+<SpectrumAnnotation> a owl:Class ;
+    rdfs:label "Spectrum Annotation" ;
+    rdfs:comment "A class representing the annotation of spectra based on various criteria." ;
+    skos:exactMatch emi:SpectrumAnnotation .
 
-<StructureIdentified> a owl:Class ;
-    rdfs:label "Identified structure result" ;
-    rdfs:subClassOf MS:1002694 .
-
-<StructureRank> a owl:Class ;
-    rdfs:label "Structure Rank" ;
-    rdfs:subClassOf MS:1000926 .
-
-<TreeScore> a owl:Class ;
+<Tree_score> a owl:Class ;
     rdfs:label "Tree Score" ;
-    rdfs:comment "A score representing the quality of the fragmentation tree generated during mass spectrometry analysis." ;
+    rdfs:comment "A class representing the tree score used in molecular structure elucidation." ;
     rdfs:subClassOf MS:1002888 .
 
-<ZodiacScore> a owl:Class ;
+<Zodiac_score> a owl:Class ;
     rdfs:label "Zodiac Score" ;
-    rdfs:comment "A confidence measure from the Zodiac algorithm that evaluates the probability of a molecular formula being correct based on isotope patterns and fragmentation consistency." ;
+    rdfs:comment "A class representing the Zodiac score used in molecular annotation." ;
     rdfs:subClassOf MS:1002888 .
 
-<annotationParameter> a owl:Class ;
-    rdfs:label "Annotation parameter" ;
-    rdfs:subClassOf MS:1002658 .
+<CF_Level6> rdfs:label "Classyfire Level 6" ;
+    rdfs:comment "The ChemOnt molecular framework describing the core scaffold underlying the compound's structure." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Level5> .
 
-<canopus> a owl:Class ;
-    rdfs:label "canopus" ;
-    rdfs:subClassOf MS:1001456 .
+<CF_Class> rdfs:label "Classyfire Class" ;
+    rdfs:comment "A mid-level structural category within ChemOnt, providing finer grouping under a superclass based on shared scaffolds or features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Superclass> ;
+    skos:closeMatch npc:Class .
 
-<matchms> a owl:Class ;
-    rdfs:label "matchms" ;
-    rdfs:subClassOf MS:1001457 .
+<CF_Kingdom> rdfs:label "Classyfire Kingdom" ;
+    rdfs:comment "The top-level structural category in the ChemOnt taxonomy that broadly partitions all chemical entities." ;
+    rdfs:subClassOf skos:Concept .
 
-<moleculeClass> a owl:Class ;
-    rdfs:label "Small molecule class" ;
-    rdfs:subClassOf MS:1002895 .
+<CF_Level5> rdfs:label "Classyfire Level 5" ;
+    rdfs:comment "The direct ChemOnt parent concept for a compound, representing its immediate hierarchical placement." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Subclass> .
 
-<mzmine> a owl:Class ;
-    rdfs:label "mzmine" ;
-    rdfs:subClassOf MS:1001457 .
+<CF_Subclass> rdfs:label "Classyfire Subclass" ;
+    rdfs:comment "A more specific ChemOnt category nested under a class, grouping compounds with closely related structural motifs." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Class> .
 
-<precursor_ion_formula> a owl:Class ;
-    rdfs:label "precursor ion molecular formula" ;
-    rdfs:subClassOf MS:1000866,
-        PRIDE:0000263 .
-
-<precursor_mz> a owl:Class ;
-    rdfs:label "precursor mz" ;
-    rdfs:subClassOf MS:1000040,
-        PRIDE:0000263 .
-
-<sirius> a owl:Class ;
-    rdfs:label "sirius" ;
-    rdfs:subClassOf MS:1001457 .
+<CF_Superclass> rdfs:label "Classyfire Superclass" ;
+    rdfs:comment "A high-level structural category within the ChemOnt taxonomy. It represents a broad grouping of chemical compounds based on shared structural features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Kingdom> ;
+    skos:closeMatch npc:Superclass .
 

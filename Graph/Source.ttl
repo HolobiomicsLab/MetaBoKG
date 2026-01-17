@@ -1,5 +1,6 @@
 @base <http://metaboKG.com/data/source/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,111 +8,129 @@
 <Thermo_Xcalibur_peak_picking_1> a MS:1000035,
         prov:Activity ;
     rdfs:label "Thermo/Xcalibur peak picking" ;
-    prop:was_informed_by_conversion <Conversion_to_mzml_1> .
+    prov:wasInformedBy <Conversion_to_mzml_1> .
 
 <XCMS_preprocessing_1> a MS:1000452,
         prov:Activity ;
     rdfs:label "XCMS preprocessing" ;
-    prop:used_mzML_file <20230711_mzML_file> ;
-    prop:was_associated_with_software <XCMS_software_1> .
+    prov:used <20230711_mzML_file> ;
+    prov:wasAssociatedWith <XCMS_software_1> .
 
 <Conversion_to_mzml_1> a MS:1000544,
         prov:Activity ;
     rdfs:label "Conversion to mzML" ;
-    prop:used_raw_file <raw_1_1> ;
-    prop:was_associated_with_software <ProteoWizard_software_1> .
+    prov:used <raw_1_1> ;
+    prov:wasAssociatedWith <ProteoWizard_software_1> .
 
 <Metadata_final_1> a MS:1000577 ;
     rdfs:label "metadata_final_withDDA_injection_number.txt" ;
-    prop:format MS:1001369 ;
+    dcterms:format MS:1001369 ;
     prov:value <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/metadata_final_withDDA_injection_number.txt> .
 
 <feature_table_file> a MS:1000577,
         prov:Entity ;
     rdfs:label "feature_table.txt" ;
-    prop:format MS:1001369 ;
-    prop:has_file_location <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/feature_table.txt> ;
-    prop:was_derived_from <20230711_mzML_file> ;
-    prop:was_generated_by_process <XCMS_preprocessing_1> .
+    dcterms:format MS:1001369 ;
+    prov:atLocation <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/feature_table.txt> ;
+    prov:wasDerivedFrom <20230711_mzML_file> ;
+    prov:wasGeneratedBy <XCMS_preprocessing_1> .
 
 <ms2spectra_all_for_Sirius_file> a MS:1000577,
         prov:Entity ;
     rdfs:label "ms2spectra_all_for_Sirius.mgf" ;
-    prop:format MS:1001062 ;
-    prop:has_file_location <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> ;
-    prop:was_derived_from <20230711_mzML_file> ;
-    prop:was_generated_by_process <XCMS_preprocessing_1> .
+    dcterms:format MS:1001062 ;
+    prov:atLocation <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> ;
+    prov:wasDerivedFrom <20230711_mzML_file> ;
+    prov:wasGeneratedBy <XCMS_preprocessing_1> .
 
 <ProteoWizard_software_1> a MS:1000615,
         prov:SoftwareAgent ;
     rdfs:label "ProteoWizard software agent" ;
-    prop:sotware_used_data <raw_1_1> .
+    prov:used <raw_1_1> .
 
 <GNPS_library_search_1> a MS:1001031,
         prov:Activity ;
     rdfs:label "GNPS library search" ;
     prop:used_mzML_file <20230711_mzML_file> ;
-    prop:was_associated_with_software <GNPS_software_1> .
+    prov:wasAssociatedWith <GNPS_software_1> .
 
 <matchms_ms2query_1> a MS:1001031,
         prov:Activity ;
     rdfs:label "matchms MS2Query search" ;
-    prop:used_file <ms2spectra_all_for_Sirius_file> ;
-    prop:was_associated_with_software <matchms_software_1> .
+    prov:used <ms2spectra_all_for_Sirius_file> ;
+    prov:wasAssociatedWith <matchms_software_1> .
 
-<sirius_canopus_1> a MS:1001080,
+<canopus_class_prediction> a MS:1001080,
         prov:Activity ;
-    rdfs:label "Sirius canopus classification 1" ;
-    prop:used_spectrum_file <ms2spectra_all_for_Sirius_file> ;
-    prop:was_associated_with_software <sirius_software_1> .
+    rdfs:label "Canopus compound class prediction" ;
+    rdfs:seeAlso "https://doi.org/10.1038/s41587-020-0740-8" ;
+    prov:used <ms2spectra_all_for_Sirius_file> ;
+    prov:wasAssociatedWith <sirius_software_1> .
+
+<sirius_csi_fingerID_structure_prediction> a MS:1001080,
+        prov:Activity ;
+    rdfs:label "Sirius CSI:FingerID structure prediction" ;
+    rdfs:seeAlso "https://doi.org/10.1073/pnas.1509788112",
+        "https://doi.org/10.1093/bioinformatics/btu275" ;
+    prov:used <ms2spectra_all_for_Sirius_file> ;
+    prov:wasAssociatedWith <sirius_software_1> .
+
+<sirius_zodiac_molecular_annotation> a MS:1001080,
+        prov:Activity ;
+    rdfs:label "Sirius Zodiac molecular annotation" ;
+    rdfs:seeAlso "https://doi.org/10.1038/s41592-019-0344-8",
+        "https://doi.org/10.1038/s42256-020-00234-6" ;
+    prov:used <ms2spectra_all_for_Sirius_file> ;
+    prov:wasAssociatedWith <sirius_software_1> .
 
 <GNPS_software_1> a MS:1001456,
         prov:SoftwareAgent ;
     rdfs:label "GNPS software" ;
-    prop:sotware_used_data <20230711_mzML_file> .
+    prov:used <20230711_mzML_file> .
 
 <matchms_software_1> a MS:1001456,
         prov:SoftwareAgent ;
     rdfs:label "matchms software" ;
-    prop:sotware_used_data <ms2spectra_all_for_Sirius_file> .
+    prov:used <ms2spectra_all_for_Sirius_file> .
 
 <sirius_software_1> a MS:1001456,
         prov:SoftwareAgent ;
     rdfs:label "Sirius software" ;
-    prop:sotware_used_data <ms2spectra_all_for_Sirius_file> .
+    prov:used <ms2spectra_all_for_Sirius_file> .
 
 <XCMS_software_1> a MS:1001582,
         prov:SoftwareAgent ;
     rdfs:label "XCMS software" ;
-    prop:sotware_used_data <20230711_mzML_file> .
+    prov:used <20230711_mzML_file> .
 
 <raw_1_1> a MS:1003083,
         prov:Entity ;
     rdfs:label "raw data file 1.1" ;
     prop:file_format MS:1000563 ;
     prop:file_name "20230711.raw" ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/raw_1_1> ;
-    prop:was_attributed_to_software <ProteoWizard_software_1> .
+    prov:atLocation <file:///C:/Users/philipo/Downloads/raw_1_1> ;
+    prov:wasAttributedTo <ProteoWizard_software_1> ;
+    prov:wasGeneratedBy <MS_run_1> .
 
 <20230711_mzML_file> a MS:1003084,
         prov:Entity ;
     rdfs:label "20230711_HR_MRIOMB320_C18_pos_SOLVMIX1_Sample_SAMEA7920356_R04_R1.mzML" ;
-    prop:format MS:1000584 ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/20230711.mzML> ;
-    prop:was_derived_from <raw_1_1> ;
-    prop:was_generated_by_peak_picking <Thermo_Xcalibur_peak_picking_1> .
+    dcterms:format MS:1000584 ;
+    prov:atLocation <file:///C:/Users/philipo/Downloads/20230711.mzML> ;
+    prov:wasDerivedFrom <raw_1_1> ;
+    prov:wasGeneratedBy <Thermo_Xcalibur_peak_picking_1> .
 
 <GNPS_result_file> a MS:1003084 ;
     rdfs:label "GNPS result file" ;
-    prop:format MS:1000914 ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/2_GNPS_output_files/gnps_results_file.tsv> ;
-    prop:was_derived_from <20230711_mzML_file> ;
-    prop:was_generated_by_process <GNPS_library_search_1> .
+    dcterms:format MS:1000914 ;
+    prov:atLocation <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/2_GNPS_output_files/gnps_results_file.tsv> ;
+    prov:wasDerivedFrom <20230711_mzML_file> ;
+    prov:wasGeneratedBy <GNPS_library_search_1> .
 
 <matchms_result_file> a MS:1003084 ;
     rdfs:label "matchms result file" ;
-    prop:format MS:1000914 ;
-    prop:has_file_location <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/matchms/ms2query_results.csv> ;
-    prop:was_derived_from <ms2spectra_all_for_Sirius_file> ;
-    prop:was_generated_by_process <matchms_ms2query_1> .
+    dcterms:format MS:1000914 ;
+    prov:atLocation <file:///C:/Users/philipo/Downloads/ICN/MetaBoKG/matchms/ms2query_results.csv> ;
+    prov:wasDerivedFrom <ms2spectra_all_for_Sirius_file> ;
+    prov:wasGeneratedBy <matchms_ms2query_1> .
 

@@ -1,6 +1,7 @@
 @base <http://metaboKG.com/data/scan/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -28,43 +29,38 @@
 <activation_1> a MS:1000422,
         prov:Activity ;
     rdfs:label "beam-type collision-induced dissociation 1" ;
-    prop:used_iso_lower <lower_offset_1> ;
-    prop:used_iso_target <target_mz_1> ;
-    prop:used_iso_upper <upper_offset_1> ;
-    prop:was_associated_with_ms <Mass_spectrometer_1> ;
-    prop:was_informed_by_scan <scan_1_1_1> .
+    prov:used <lower_offset_1>,
+        <target_mz_1>,
+        <upper_offset_1> ;
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:wasInformedBy <scan_1_1_1> .
 
 <scan_1_1_1> a MS:1000441 ;
     rdfs:label "scan 1" ;
-    prop:has_filter <filter_string_1_1_1> ;
-    prop:has_injection_time <injec_time_1_1_1> ;
-    prop:has_polarity MS:1000129 ;
-    prop:has_preset_config <preset_config_1_1_1> ;
-    prop:has_start_time <start_time_1_1_1> ;
-    prop:has_window <scan_window_1_1_1_1> ;
-    prop:scanID 107 ;
-    prop:used_sample sampleData:Assay_1 ;
-    prop:was_associated_with_ms <Mass_spectrometer_1> .
+    oboInOwl:id 107 ;
+    prov:used sampleData:Assay_1,
+        <filter_string_1_1_1>,
+        <preset_config_1_1_1>,
+        <scan_window_1_1_1_1> ;
+    prov:wasAssociatedWith <Mass_spectrometer_1> .
 
 <scan_1_2_1> a MS:1000441 ;
     rdfs:label "scan 2" ;
-    prop:has_filter <filter_string_1_2_1> ;
-    prop:has_injection_time <injec_time_1_2_1> ;
-    prop:has_polarity MS:1000129 ;
-    prop:has_preset_config <preset_config_1_2_1> ;
-    prop:has_start_time <start_time_1_2_1> ;
-    prop:has_window <scan_window_1_1_2_1> ;
-    prop:scanIndex 107 ;
-    prop:was_associated_with_ms <Mass_spectrometer_1> ;
-    prop:was_informed_by_activation <activation_1> .
+    oboInOwl:id 107 ;
+    prov:used <filter_string_1_2_1>,
+        <preset_config_1_2_1>,
+        <scan_window_1_1_2_1> ;
+    prov:wasAttributedTo <Mass_spectrometer_1> ;
+    prov:wasInformedBy <activation_1> .
 
 <Mass_spectrometer_1> a MS:1000463,
         prov:Agent ;
     rdfs:label "Mass spectrometer 1" ;
-    prop:chromatography MSIO:0000148 ;
-    prop:detector MS:1000112 ;
-    prop:ionization_source MS:1000073 ;
-    prop:mass_analyser MS:1000484 .
+    prop:has_chromatography MSIO:0000148 ;
+    prop:has_detector MS:1000112 ;
+    prop:has_ionization_source MS:1000073 ;
+    prop:has_mass_analyser MS:1000484 ;
+    prov:actedOnBehalfOf <Researcher_1> .
 
 <window_upper_limit_mz_1_1_1_1> a MS:1000500 ;
     rdfs:label "scan window upper limit scan 1" ;
@@ -88,13 +84,13 @@
 
 <scan_window_1_1_1_1> a MS:1000549 ;
     rdfs:label "scan window" ;
-    prop:window_lower_limit <window_lower_limit_mz_1_1_1_1> ;
-    prop:window_upper_limit <window_upper_limit_mz_1_1_1_1> .
+    prop:used <window_lower_limit_mz_1_1_1_1>,
+        <window_upper_limit_mz_1_1_1_1> .
 
 <scan_window_1_1_2_1> a MS:1000549 ;
     rdfs:label "scan window from scan 2" ;
-    prop:window_lower_limit <window_lower_limit_mz_1_1_2_1> ;
-    prop:window_upper_limit <window_upper_limit_mz_1_1_2_1> .
+    prov:used <window_lower_limit_mz_1_1_2_1>,
+        <window_upper_limit_mz_1_1_2_1> .
 
 <preset_config_1_1_1> a MS:1000616 ;
     rdfs:label "scan 1 preset scan configuration" ;
