@@ -4,7 +4,6 @@
 @prefix SIO: <http://semanticscience.org/resource/> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
-@prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schemaorg: <http://schema.org/> .
@@ -47,19 +46,6 @@
 <RT_FT00019_2_1> a MS:1000894 ;
     rdfs:label "RT FT00019 1 MS2" ;
     prov:value 51.26548 .
-
-<TIC_Data_Filtering> a MS:1001486 ;
-    rdfs:label "TIC based filtering" ;
-    prop:feature_used <FT00019_1>,
-        <FT00019_2_1>,
-        <FT00019_2_2> ;
-    prop:filtering_based_on MS:1000285 .
-
-<most_intense_MS2_spectra> a MS:1001825 ;
-    rdfs:label "list of most intense MS2 feature based on TIC" ;
-    prop:feature_filtered <FT00019_1>,
-        <FT00019_2_1> ;
-    prop:feature_filtered_by <TIC_Data_Filtering> .
 
 <feat_intensity_1> a MS:1001840,
         prov:Entity ;

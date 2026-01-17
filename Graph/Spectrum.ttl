@@ -1,5 +1,6 @@
 @base <http://metaboKG.com/data/spectrum/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix featData: <http://metaboKG.com/data/feature/> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
@@ -78,18 +79,16 @@
 
 <mass_spectrum_1_1> a MS:1000579 ;
     rdfs:label "mass spectrum 1.1" ;
-    prop:has_TIC <total_ion_current_1_1> ;
-    prop:has_base_peak_intensity <base_peak_intensity_1_1> ;
-    prop:has_base_peak_mz <base_peak_mz_1_1> ;
-    prop:has_combination MS:1000795 ;
-    prop:has_highest_mz <highest_observed_mz_1_1> ;
-    prop:has_injection_time scanData:injec_time_1_1_1 ;
-    prop:has_lowest_mz <lowest_observed_mz_1_1> ;
-    prop:has_ms_level <ms_level_1> ;
-    prop:has_polarity MS:1000129 ;
-    prop:has_representation MS:1000127 ;
-    prop:has_start_time scanData:start_time_1_1_1 ;
     prop:has_usi <USI_1_1> ;
+    SIO:000008 <ms_level_1>,
+        <total_ion_current_1_1>,
+        MS:1000127,
+        MS:1000129,
+        MS:1000795 ;
+    SIO:000223 <base_peak_intensity_1_1>,
+        <base_peak_mz_1_1>,
+        <highest_observed_mz_1_1>,
+        <lowest_observed_mz_1_1> ;
     oboInOwl:id 0 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
     prov:wasDerivedFrom sampleData:Assay_1,
@@ -99,20 +98,18 @@
 <mass_spectrum_1_2> a MS:1000580,
         prov:Entity ;
     rdfs:label "mass spectrum 1.2" ;
-    prop:has_TIC <total_ion_current_1_2> ;
-    prop:has_base_peak_intensity <base_peak_intensity_1_2> ;
-    prop:has_base_peak_mz <base_peak_mz_1_2> ;
-    prop:has_highest_mz <highest_observed_mz_1_2> ;
-    prop:has_injection_time scanData:injec_time_1_2_1 ;
-    prop:has_lowest_mz <lowest_observed_mz_1_2> ;
-    prop:has_monoisotopic_mz <monoisotopic_mz_1> ;
-    prop:has_ms_level <ms_level_2> ;
-    prop:has_polarity MS:1000129 ;
-    prop:has_representation MS:1000127 ;
-    prop:has_selected_charge_state <select_charge_state_1> ;
-    prop:has_selected_ion_mz <selected_ion_mz_1> ;
-    prop:has_selected_peak_intensity <select_peak_intensity_1> ;
-    prop:has_start_time scanData:start_time_1_2_1 ;
+    SIO:000008 <ms_level_2>,
+        <total_ion_current_1_2>,
+        MS:1000127,
+        MS:1000129 ;
+    SIO:000223 <base_peak_intensity_1_2>,
+        <base_peak_mz_1_2>,
+        <highest_observed_mz_1_2>,
+        <lowest_observed_mz_1_2>,
+        <monoisotopic_mz_1>,
+        <select_charge_state_1>,
+        <select_peak_intensity_1>,
+        <selected_ion_mz_1> ;
     oboInOwl:id 9 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
     prov:wasDerivedFrom featData:FT00019_1,
@@ -136,5 +133,5 @@
     rdfs:label "monoisotopic m/z 1" ;
     prov:value 307.132157639467 ;
     prov:wasDerivedFrom <selected_ion_mz_1> ;
-    prov:wasGeneratedBy <ProteoWizard_software_1> .
+    prov:wasGeneratedBy scanData:Mass_spectrometer_1 .
 
