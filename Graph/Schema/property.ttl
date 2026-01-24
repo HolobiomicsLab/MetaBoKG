@@ -11,19 +11,19 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:n298476adbc4543388a4fe8844eccb5f5b1 a owl:Class ;
+_:nd9ffddd6a07141698bfd7c1dd7775235b1 a owl:Class ;
     owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
 
-_:n298476adbc4543388a4fe8844eccb5f5b4 a owl:Class ;
+_:nd9ffddd6a07141698bfd7c1dd7775235b4 a owl:Class ;
     owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
 
-_:n298476adbc4543388a4fe8844eccb5f5b7 a owl:Class ;
+_:nd9ffddd6a07141698bfd7c1dd7775235b7 a owl:Class ;
     owl:unionOf ( MS:1003262 MS:1000579 ) .
 
 <has_usi> a owl:DatatypeProperty ;
     rdfs:label "has USI" ;
     rdfs:comment "A property linking a mass spectrum to its Universal Spectrum Identifier (USI)." ;
-    rdfs:domain _:n298476adbc4543388a4fe8844eccb5f5b7 ;
+    rdfs:domain _:nd9ffddd6a07141698bfd7c1dd7775235b7 ;
     rdfs:range rdfs:Literal ;
     skos:exactMatch emi:hasUSI .
 
@@ -54,14 +54,14 @@ _:n298476adbc4543388a4fe8844eccb5f5b7 a owl:Class ;
 <has_formula> a owl:ObjectProperty ;
     rdfs:label "has molecular formula" ;
     rdfs:comment "A property linking a molecular annotation or a molecule to its associated chemical formula." ;
-    rdfs:domain _:n298476adbc4543388a4fe8844eccb5f5b1 ;
+    rdfs:domain _:nd9ffddd6a07141698bfd7c1dd7775235b1 ;
     rdfs:range MS:1000866 ;
     owl:equivalentProperty NCIT:P350 .
 
 <has_mass> a owl:ObjectProperty ;
     rdfs:label "has mass" ;
     rdfs:comment "A property linking a molecular annotation or a molecule to its associated mass value." ;
-    rdfs:domain _:n298476adbc4543388a4fe8844eccb5f5b4 ;
+    rdfs:domain _:nd9ffddd6a07141698bfd7c1dd7775235b4 ;
     rdfs:range xsd:float ;
     skos:exactMatch emi:hasMass .
 

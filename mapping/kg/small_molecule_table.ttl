@@ -1,0 +1,1061 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<sml_1> a class:MolecularAnnotation ;
+    rdfs:label "Glycolate | Glycolic acid" ;
+    prop:has_adduct <adduct_1> ;
+    prop:has_formula <formula_1> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_1" .
+
+<sml_10> a class:MolecularAnnotation ;
+    rdfs:label "Ketovaline | Alpha-ketoisovaleric acid" ;
+    prop:has_adduct <adduct_10> ;
+    prop:has_formula <formula_10> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_10" .
+
+<sml_100> a class:MolecularAnnotation ;
+    rdfs:label "Progesterone | Progesterone" ;
+    prop:has_adduct <adduct_100> ;
+    prop:has_formula <formula_100> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_100" .
+
+<sml_101> a class:MolecularAnnotation ;
+    rdfs:label "Leukotriene A4 | Leukotriene A4" ;
+    prop:has_adduct <adduct_101> ;
+    prop:has_formula <formula_101> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_101" .
+
+<sml_102> a class:MolecularAnnotation ;
+    rdfs:label "5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 5,6-Epoxy-8,11,14-eicosatrienoic acid | 8,9-Epoxyeicosatrienoic acid | 15(S)-HETE | 14,15-Epoxy-5,8,11-eicosatrienoic acid | 11,12-Epoxyeicosatrienoic acid | 20-Hydroxyeicosatetraenoic acid | 5-HETE | 19(S)-HETE" ;
+    prop:has_adduct <adduct_102> ;
+    prop:has_formula <formula_102> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_102" .
+
+<sml_103> a class:MolecularAnnotation ;
+    rdfs:label "UMP | UMP | Uridine 5''-monophosphate | Pseudouridine 5''-phosphate" ;
+    prop:has_adduct <adduct_103> ;
+    prop:has_formula <formula_103> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_103" .
+
+<sml_104> a class:MolecularAnnotation ;
+    rdfs:label "C22:6 | Docosahexaenoic acid" ;
+    prop:has_adduct <adduct_104> ;
+    prop:has_formula <formula_104> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_104" .
+
+<sml_105> a class:MolecularAnnotation ;
+    rdfs:label "Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | Leukotriene B4 | 5(S)-Hydroperoxyeicosatetraenoic acid | 12(S)-HPETE | 15(S)-HPETE | 12(R)-HPETE | 11H-14,15-EETA | 8(S)-HPETE | 15H-11,12-EETA | 12(S)-Leukotriene B4 | 5-HPETE" ;
+    prop:has_adduct <adduct_105> ;
+    prop:has_formula <formula_105> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_105" .
+
+<sml_106> a class:MolecularAnnotation ;
+    rdfs:label "Disaccharide | Disaccharide | Disaccharide | Disaccharide | Disaccharide | Disaccharide | Disaccharide | Disaccharide | Melibiose | D-Maltose | Alpha-Lactose | Sucrose | Trehalose | Isomaltose | Galactinol | Epimelibiose" ;
+    prop:has_adduct <adduct_106> ;
+    prop:has_formula <formula_106> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_106" .
+
+<sml_107> a class:MolecularAnnotation ;
+    rdfs:label "AMP | AMP | Adenosine monophosphate | 2''-Deoxyguanosine 5''-monophosphate" ;
+    prop:has_adduct <adduct_107> ;
+    prop:has_formula <formula_107> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_107" .
+
+<sml_108> a class:MolecularAnnotation ;
+    rdfs:label "PGH3 | PGH3" ;
+    prop:has_adduct <adduct_108> ;
+    prop:has_formula <formula_108> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_108" .
+
+<sml_109> a class:MolecularAnnotation ;
+    rdfs:label "Tetrahydrocorticosterone | Tetrahydrocorticosterone" ;
+    prop:has_adduct <adduct_109> ;
+    prop:has_formula <formula_109> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_109" .
+
+<sml_11> a class:MolecularAnnotation ;
+    rdfs:label "Aspartate semialdehyde | L-2-Amino-3-oxobutanoic acid" ;
+    prop:has_adduct <adduct_11> ;
+    prop:has_formula <formula_11> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_11" .
+
+<sml_110> a class:MolecularAnnotation ;
+    rdfs:label "GMP | GMP | Guanosine monophosphate | Cyclic pyranopterin monophosphate" ;
+    prop:has_adduct <adduct_110> ;
+    prop:has_formula <formula_110> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_110" .
+
+<sml_111> a class:MolecularAnnotation ;
+    rdfs:label "Prostaglandin G2 | Prostaglandin G2" ;
+    prop:has_adduct <adduct_111> ;
+    prop:has_formula <formula_111> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_111" .
+
+<sml_112> a class:MolecularAnnotation ;
+    rdfs:label "14-hydroxy-E4-neuroprostane | 14-hydroxy-E4-neuroprostane | 17-hydroxy-E4-neuroprostane | 20-hydroxy-E4-neuroprostane | 4-hydroxy-D4-neuroprostane | 7-hydroxy-D4-neuroprostane" ;
+    prop:has_adduct <adduct_112> ;
+    prop:has_formula <formula_112> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_112" .
+
+<sml_113> a class:MolecularAnnotation ;
+    rdfs:label "CDP | CDP" ;
+    prop:has_adduct <adduct_113> ;
+    prop:has_formula <formula_113> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_113" .
+
+<sml_114> a class:MolecularAnnotation ;
+    rdfs:label "UDP | Uridine 5''-diphosphate" ;
+    prop:has_adduct <adduct_114> ;
+    prop:has_formula <formula_114> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_114" .
+
+<sml_115> a class:MolecularAnnotation ;
+    rdfs:label "LPA(0:0/16:0) | LPA(0:0/16:0) | LPA(16:0/0:0)" ;
+    prop:has_adduct <adduct_115> ;
+    prop:has_formula <formula_115> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_115" .
+
+<sml_116> a class:MolecularAnnotation ;
+    rdfs:label "4,4-Dimethylcholesta-8,14,24-trienol | 4,4-Dimethylcholesta-8,14,24-trienol | 4,4-Dimethylcholesta-8,14,24-trienol | 4,4-Dimethylcholesta-8,14,24-trienol | 5-Dehydroavenasterol | Delta 8,14 -Sterol" ;
+    prop:has_adduct <adduct_116> ;
+    prop:has_formula <formula_116> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_116" .
+
+<sml_117> a class:MolecularAnnotation ;
+    rdfs:label "Calcitriol | Calcitriol | Calcitriol | Calcitriol | Calcitriol | Calcitriol | Calcitriol | 3 beta-Hydroxy-5-cholestenoate | 7 alpha,24-Dihydroxy-4-cholesten-3-one | 7 alpha,26-Dihydroxy-4-cholesten-3-one | 7alpha,25-Dihydroxy-4-cholesten-3-one | Secalciferol | 7alpha,24-dihydroxycholest-4-en-3-one" ;
+    prop:has_adduct <adduct_117> ;
+    prop:has_formula <formula_117> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_117" .
+
+<sml_118> a class:MolecularAnnotation ;
+    rdfs:label "7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,25-Dihydroxycholesterol | 7-a,27-Dihydroxycholesterol | 20a,22b-Dihydroxycholesterol | 17a,20a-Dihydroxycholesterol | 7a,12a-Dihydroxy-5b-cholestan-3-one | 3a,7a-Dihydroxy-5b-cholestan-26-al | (24S)-7alpha,24-Dihydroxycholesterol" ;
+    prop:has_adduct <adduct_118> ;
+    prop:has_formula <formula_118> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_118" .
+
+<sml_119> a class:MolecularAnnotation ;
+    rdfs:label "ADP | ADP | ADP | Adenosine 3'',5''-diphosphate | dGDP | ADP" ;
+    prop:has_adduct <adduct_119> ;
+    prop:has_formula <formula_119> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_119" .
+
+<sml_12> a class:MolecularAnnotation ;
+    rdfs:label "Valine; Betaine | Valine; Betaine | Betaine | L-Valine" ;
+    prop:has_adduct <adduct_12> ;
+    prop:has_formula <formula_12> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_12" .
+
+<sml_120> a class:MolecularAnnotation ;
+    rdfs:label "Cholesteryl acetate | Cholesteryl acetate" ;
+    prop:has_adduct <adduct_120> ;
+    prop:has_formula <formula_120> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_120" .
+
+<sml_121> a class:MolecularAnnotation ;
+    rdfs:label "3a,7a,12a-Trihydroxy-5b-cholestan-26-al | 3a,7a,12a-Trihydroxy-5b-cholestan-26-al" ;
+    prop:has_adduct <adduct_121> ;
+    prop:has_formula <formula_121> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_121" .
+
+<sml_122> a class:MolecularAnnotation ;
+    rdfs:label "LPA(0:0/18:0) | LPA(0:0/18:0) | LPA(18:0/0:0)" ;
+    prop:has_adduct <adduct_122> ;
+    prop:has_formula <formula_122> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_122" .
+
+<sml_123> a class:MolecularAnnotation ;
+    rdfs:label "GDP | Guanosine diphosphate" ;
+    prop:has_adduct <adduct_123> ;
+    prop:has_formula <formula_123> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_123" .
+
+<sml_124> a class:MolecularAnnotation ;
+    rdfs:label "Estrone glucuronide | Estrone glucuronide" ;
+    prop:has_adduct <adduct_124> ;
+    prop:has_formula <formula_124> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_124" .
+
+<sml_125> a class:MolecularAnnotation ;
+    rdfs:label "3a,7a,12a-Trihydroxy-5b-cholestanoic acid | 3a,7a,12a-Trihydroxy-5b-cholestanoic acid" ;
+    prop:has_adduct <adduct_125> ;
+    prop:has_formula <formula_125> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_125" .
+
+<sml_126> a class:MolecularAnnotation ;
+    rdfs:label "Cholesterol sulfate | Cholesterol sulfate" ;
+    prop:has_adduct <adduct_126> ;
+    prop:has_formula <formula_126> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_126" .
+
+<sml_127> a class:MolecularAnnotation ;
+    rdfs:label "LysoPC(15:0) | LysoPC(15:0)" ;
+    prop:has_adduct <adduct_127> ;
+    prop:has_formula <formula_127> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_127" .
+
+<sml_128> a class:MolecularAnnotation ;
+    rdfs:label "CTP | Cytidine triphosphate" ;
+    prop:has_adduct <adduct_128> ;
+    prop:has_formula <formula_128> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_128" .
+
+<sml_129> a class:MolecularAnnotation ;
+    rdfs:label "UTP | Uridine triphosphate" ;
+    prop:has_adduct <adduct_129> ;
+    prop:has_formula <formula_129> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_129" .
+
+<sml_13> a class:MolecularAnnotation ;
+    rdfs:label "Succinate | Succinate | Methylmalonic acid | Succinic acid" ;
+    prop:has_adduct <adduct_13> ;
+    prop:has_formula <formula_13> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_13" .
+
+<sml_130> a class:MolecularAnnotation ;
+    rdfs:label "dATP | Deoxyadenosine triphosphate" ;
+    prop:has_adduct <adduct_130> ;
+    prop:has_formula <formula_130> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_130" .
+
+<sml_131> a class:MolecularAnnotation ;
+    rdfs:label "ATP | ATP | Adenosine triphosphate | dGTP" ;
+    prop:has_adduct <adduct_131> ;
+    prop:has_formula <formula_131> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_131" .
+
+<sml_132> a class:MolecularAnnotation ;
+    rdfs:label "LysoPC(17:0) | LysoPC(17:0)" ;
+    prop:has_adduct <adduct_132> ;
+    prop:has_formula <formula_132> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_132" .
+
+<sml_133> a class:MolecularAnnotation ;
+    rdfs:label "GTP | Guanosine triphosphate" ;
+    prop:has_adduct <adduct_133> ;
+    prop:has_formula <formula_133> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_133" .
+
+<sml_134> a class:MolecularAnnotation ;
+    rdfs:label "C16 Cer | Ceramide (d18:1/16:0)" ;
+    prop:has_adduct <adduct_134> ;
+    prop:has_formula <formula_134> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_134" .
+
+<sml_135> a class:MolecularAnnotation ;
+    rdfs:label "C18 Cer | Ceramide (d18:1/18:0)" ;
+    prop:has_adduct <adduct_135> ;
+    prop:has_formula <formula_135> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_135" .
+
+<sml_136> a class:MolecularAnnotation ;
+    rdfs:label "Uridine diphosphate glucuronic acid | Uridine diphosphate glucuronic acid" ;
+    prop:has_adduct <adduct_136> ;
+    prop:has_formula <formula_136> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_136" .
+
+<sml_137> a class:MolecularAnnotation ;
+    rdfs:label "UDP-acetyl-hexosamine | UDP-acetyl-hexosamine | Uridine diphosphate-N-acetylglucosamine | Uridine diphosphate-N-acetylgalactosamine | GDP-hexose | Guanosine diphosphate mannose" ;
+    prop:has_adduct <adduct_137> ;
+    prop:has_formula <formula_137> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_137" .
+
+<sml_138> a class:MolecularAnnotation ;
+    rdfs:label "Oxidized glutathione | Oxidized glutathione" ;
+    prop:has_adduct <adduct_138> ;
+    prop:has_formula <formula_138> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_138" .
+
+<sml_139> a class:MolecularAnnotation ;
+    rdfs:label "PE(14:1(9Z)/P-16:0) | PE(14:1(9Z)/P-16:0)" ;
+    prop:has_adduct <adduct_139> ;
+    prop:has_formula <formula_139> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_139" .
+
+<sml_14> a class:MolecularAnnotation ;
+    rdfs:label "Threonine | L-Threonine" ;
+    prop:has_adduct <adduct_14> ;
+    prop:has_formula <formula_14> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_14" .
+
+<sml_140> a class:MolecularAnnotation ;
+    rdfs:label "C24:1 Cer | Cer(d18:1/24:1(15Z))" ;
+    prop:has_adduct <adduct_140> ;
+    prop:has_formula <formula_140> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_140" .
+
+<sml_141> a class:MolecularAnnotation ;
+    rdfs:label "PA(16:0/16:0) | PA(16:0/16:0)" ;
+    prop:has_adduct <adduct_141> ;
+    prop:has_formula <formula_141> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_141" .
+
+<sml_142> a class:MolecularAnnotation ;
+    rdfs:label "PA(16:0/18:2(9Z,12Z)) | PA(16:0/18:2(9Z,12Z))" ;
+    prop:has_adduct <adduct_142> ;
+    prop:has_formula <formula_142> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_142" .
+
+<sml_143> a class:MolecularAnnotation ;
+    rdfs:label "PA(16:0/18:1(11Z)) | PA(16:0/18:1(11Z)) | PA(16:0/18:1(9Z))" ;
+    prop:has_adduct <adduct_143> ;
+    prop:has_formula <formula_143> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_143" .
+
+<sml_144> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:1(9Z)/P-16:0) | PC(14:1(9Z)/P-16:0) | PC(14:1(9Z)/P-16:0) | PE(15:0/P-18:1(11Z)) | PE(15:0/P-18:1(9Z))" ;
+    prop:has_adduct <adduct_144> ;
+    prop:has_formula <formula_144> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_144" .
+
+<sml_145> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:1(9Z)/15:0) | PC(14:1(9Z)/15:0) | PC(14:1(9Z)/15:0) | PC(15:0/14:1(9Z)) | PE(14:0/18:1(11Z)) | PE(14:0/18:1(9Z)) | PE(14:1(9Z)/18:0) | PE(16:0/16:1(9Z)) | PE(16:1(9Z)/16:0) | PE(18:0/14:1(9Z)) | PE(18:1(11Z)/14:0) | PE(18:1(9Z)/14:0)" ;
+    prop:has_adduct <adduct_145> ;
+    prop:has_formula <formula_145> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_145" .
+
+<sml_146> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:0/15:0) | PC(14:0/15:0) | PC(14:0/15:0) | PC(15:0/14:0) | PE(14:0/18:0) | PE(16:0/16:0) | PE(18:0/14:0)" ;
+    prop:has_adduct <adduct_146> ;
+    prop:has_formula <formula_146> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_146" .
+
+<sml_147> a class:MolecularAnnotation ;
+    rdfs:label "PE(16:1(9Z)/P-18:1(11Z)) | PE(16:1(9Z)/P-18:1(11Z)) | PE(16:1(9Z)/P-18:1(9Z)) | PE(18:2(9Z,12Z)/P-16:0)" ;
+    prop:has_adduct <adduct_147> ;
+    prop:has_formula <formula_147> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_147" .
+
+<sml_148> a class:MolecularAnnotation ;
+    rdfs:label "Glucosylceramide (d18:1/16:0) | Glucosylceramide (d18:1/16:0) | Glucosylceramide (d18:1/16:0) | Galactosylceramide (d18:1/16:0)" ;
+    prop:has_adduct <adduct_148> ;
+    prop:has_formula <formula_148> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_148" .
+
+<sml_149> a class:MolecularAnnotation ;
+    rdfs:label "PA(18:0/18:2(9Z,12Z)) | PA(18:0/18:2(9Z,12Z)) | PA(18:1(11Z)/18:1(11Z)) | PA(18:1(11Z)/18:1(9Z)) | PA(18:1(9Z)/18:1(11Z)) | PA(18:1(9Z)/18:1(9Z))" ;
+    prop:has_adduct <adduct_149> ;
+    prop:has_formula <formula_149> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_149" .
+
+<sml_15> a class:MolecularAnnotation ;
+    rdfs:label "3-(Methylthio)propionic acid | 3-Methylthiopropionic acid" ;
+    prop:has_adduct <adduct_15> ;
+    prop:has_formula <formula_15> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_15" .
+
+<sml_150> a class:MolecularAnnotation ;
+    rdfs:label "PE(16:0/P-18:1(11Z)) | PE(16:0/P-18:1(11Z)) | PE(16:0/P-18:1(9Z)) | PE(16:1(9Z)/P-18:0) | PE(18:1(11Z)/P-16:0) | PE(18:1(9Z)/P-16:0)" ;
+    prop:has_adduct <adduct_150> ;
+    prop:has_formula <formula_150> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_150" .
+
+<sml_151> a class:MolecularAnnotation ;
+    rdfs:label "PE(14:0/20:3(5Z,8Z,11Z)) | PE(14:0/20:3(5Z,8Z,11Z)) | PE(14:0/20:3(8Z,11Z,14Z)) | PE(14:1(9Z)/20:2(11Z,14Z)) | PE(16:0/18:3(6Z,9Z,12Z)) | PE(16:0/18:3(9Z,12Z,15Z)) | PE(16:1(9Z)/18:2(9Z,12Z)) | PE(18:2(9Z,12Z)/16:1(9Z)) | PE(18:3(6Z,9Z,12Z)/16:0) | PE(18:3(9Z,12Z,15Z)/16:0) | PE(20:2(11Z,14Z)/14:1(9Z)) | PE(20:3(5Z,8Z,11Z)/14:0) | PE(20:3(8Z,11Z,14Z)/14:0)" ;
+    prop:has_adduct <adduct_151> ;
+    prop:has_formula <formula_151> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_151" .
+
+<sml_152> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:1(9Z)/P-18:1(11Z)) | PC(14:1(9Z)/P-18:1(11Z)) | PC(14:1(9Z)/P-18:1(9Z))" ;
+    prop:has_adduct <adduct_152> ;
+    prop:has_formula <formula_152> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_152" .
+
+<sml_153> a class:MolecularAnnotation ;
+    rdfs:label "PE(14:0/20:2(11Z,14Z)) | PE(14:0/20:2(11Z,14Z)) | PE(14:1(9Z)/20:1(11Z)) | PE(16:0/18:2(9Z,12Z)) | PE(16:1(9Z)/18:1(11Z)) | PE(16:1(9Z)/18:1(9Z)) | PE(18:1(11Z)/16:1(9Z)) | PE(18:1(9Z)/16:1(9Z)) | PE(18:2(9Z,12Z)/16:0) | PE(20:1(11Z)/14:1(9Z)) | PE(20:2(11Z,14Z)/14:0)" ;
+    prop:has_adduct <adduct_153> ;
+    prop:has_formula <formula_153> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_153" .
+
+<sml_154> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/16:1(9Z)) | PC(15:0/16:1(9Z)) | PC(15:0/16:1(9Z)) | PC(16:1(9Z)/15:0) | PE(14:0/20:1(11Z)) | PE(14:1(9Z)/20:0) | PE(16:0/18:1(11Z)) | PE(16:0/18:1(9Z)) | PE(16:1(9Z)/18:0) | PE(18:0/16:1(9Z)) | PE(18:1(11Z)/16:0) | PE(18:1(9Z)/16:0) | PE(20:0/14:1(9Z)) | PE(20:1(11Z)/14:0)" ;
+    prop:has_adduct <adduct_154> ;
+    prop:has_formula <formula_154> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_154" .
+
+<sml_155> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/16:0) | PC(15:0/16:0) | PC(15:0/16:0) | PC(16:0/15:0) | PE(14:0/20:0) | PE(16:0/18:0) | PE(18:0/16:0) | PE(20:0/14:0)" ;
+    prop:has_adduct <adduct_155> ;
+    prop:has_formula <formula_155> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_155" .
+
+<sml_156> a class:MolecularAnnotation ;
+    rdfs:label "PE(18:3(6Z,9Z,12Z)/P-18:1(11Z)) | PE(18:3(6Z,9Z,12Z)/P-18:1(11Z)) | PE(18:3(6Z,9Z,12Z)/P-18:1(9Z)) | PE(18:3(9Z,12Z,15Z)/P-18:1(11Z)) | PE(18:3(9Z,12Z,15Z)/P-18:1(9Z)) | PE(18:4(6Z,9Z,12Z,15Z)/P-18:0) | PE(20:4(5Z,8Z,11Z,14Z)/P-16:0) | PE(20:4(8Z,11Z,14Z,17Z)/P-16:0)" ;
+    prop:has_adduct <adduct_156> ;
+    prop:has_formula <formula_156> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_156" .
+
+<sml_157> a class:MolecularAnnotation ;
+    rdfs:label "PE(18:1(11Z)/P-18:1(11Z)) | PE(18:1(11Z)/P-18:1(11Z)) | PE(18:1(11Z)/P-18:1(9Z)) | PE(18:1(9Z)/P-18:1(11Z)) | PE(18:1(9Z)/P-18:1(9Z)) | PE(18:2(9Z,12Z)/P-18:0) | PE(20:2(11Z,14Z)/P-16:0)" ;
+    prop:has_adduct <adduct_157> ;
+    prop:has_formula <formula_157> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_157" .
+
+<sml_158> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:0/18:1(11Z)) | PC(14:0/18:1(11Z)) | PC(14:0/18:1(11Z)) | PC(14:0/18:1(9Z)) | PC(14:1(9Z)/18:0) | PC(16:0/16:1(9Z)) | PC(16:1(9Z)/16:0) | PC(18:0/14:1(9Z)) | PC(18:1(11Z)/14:0) | PC(18:1(9Z)/14:0) | PE(15:0/20:1(11Z)) | PE(20:1(11Z)/15:0)" ;
+    prop:has_adduct <adduct_158> ;
+    prop:has_formula <formula_158> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_158" .
+
+<sml_159> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/18:4(6Z,9Z,12Z,15Z)) | PC(15:0/18:4(6Z,9Z,12Z,15Z)) | PC(15:0/18:4(6Z,9Z,12Z,15Z)) | PC(18:4(6Z,9Z,12Z,15Z)/15:0) | PE(14:0/22:4(7Z,10Z,13Z,16Z)) | PE(16:0/20:4(5Z,8Z,11Z,14Z)) | PE(16:0/20:4(8Z,11Z,14Z,17Z)) | PE(16:1(9Z)/20:3(5Z,8Z,11Z)) | PE(18:0/18:4(6Z,9Z,12Z,15Z)) | PE(18:1(11Z)/18:3(6Z,9Z,12Z)) | PE(18:1(11Z)/18:3(9Z,12Z,15Z)) | PE(18:1(9Z)/18:3(6Z,9Z,12Z)) | PE(18:1(9Z)/18:3(9Z,12Z,15Z)) | PE(18:2(9Z,12Z)/18:2(9Z,12Z)) | PE(18:3(6Z,9Z,12Z)/18:1(11Z)) | PE(18:3(6Z,9Z,12Z)/18:1(9Z)) | PE(18:3(9Z,12Z,15Z)/18:1(11Z)) | PE(18:3(9Z,12Z,15Z)/18:1(9Z)) | PE(18:4(6Z,9Z,12Z,15Z)/18:0) | PE(20:3(5Z,8Z,11Z)/16:1(9Z)) | PE(20:3(8Z,11Z,14Z)/16:1(9Z)) | PE(20:4(5Z,8Z,11Z,14Z)/16:0) | PE(20:4(8Z,11Z,14Z,17Z)/16:0) | PE(22:4(7Z,10Z,13Z,16Z)/14:0)" ;
+    prop:has_adduct <adduct_159> ;
+    prop:has_formula <formula_159> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_159" .
+
+<sml_16> a class:MolecularAnnotation ;
+    rdfs:label "Purine | Purine" ;
+    prop:has_adduct <adduct_16> ;
+    prop:has_formula <formula_16> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_16" .
+
+<sml_160> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/18:3(6Z,9Z,12Z)) | PC(15:0/18:3(6Z,9Z,12Z)) | PC(15:0/18:3(6Z,9Z,12Z)) | PC(15:0/18:3(9Z,12Z,15Z)) | PC(18:3(6Z,9Z,12Z)/15:0) | PC(18:3(9Z,12Z,15Z)/15:0) | PE(14:1(9Z)/22:2(13Z,16Z)) | PE(16:0/20:3(5Z,8Z,11Z)) | PE(16:0/20:3(8Z,11Z,14Z)) | PE(16:1(9Z)/20:2(11Z,14Z)) | PE(18:0/18:3(6Z,9Z,12Z)) | PE(18:0/18:3(9Z,12Z,15Z)) | PE(18:1(11Z)/18:2(9Z,12Z)) | PE(18:1(9Z)/18:2(9Z,12Z)) | PE(18:2(9Z,12Z)/18:1(11Z)) | PE(18:2(9Z,12Z)/18:1(9Z)) | PE(18:3(6Z,9Z,12Z)/18:0) | PE(18:3(9Z,12Z,15Z)/18:0) | PE(20:2(11Z,14Z)/16:1(9Z)) | PE(20:3(5Z,8Z,11Z)/16:0) | PE(20:3(8Z,11Z,14Z)/16:0) | PE(22:2(13Z,16Z)/14:1(9Z)) | PC(15:0/16:0) | PC(15:0/16:0) | PC(15:0/16:0) | PC(16:0/15:0) | PE(14:0/20:0) | PE(16:0/18:0) | PE(18:0/16:0) | PE(20:0/14:0)" ;
+    prop:has_adduct <adduct_160> ;
+    prop:has_formula <formula_160> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_160" .
+
+<sml_161> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/18:2(9Z,12Z)) | PC(15:0/18:2(9Z,12Z)) | PC(15:0/18:2(9Z,12Z)) | PC(18:2(9Z,12Z)/15:0) | PE(14:0/22:2(13Z,16Z)) | PE(14:1(9Z)/22:1(13Z)) | PE(16:0/20:2(11Z,14Z)) | PE(16:1(9Z)/20:1(11Z)) | PE(18:0/18:2(9Z,12Z)) | PE(18:1(11Z)/18:1(11Z)) | PE(18:1(11Z)/18:1(9Z)) | PE(18:1(9Z)/18:1(11Z)) | PE(18:1(9Z)/18:1(9Z)) | PE(18:2(9Z,12Z)/18:0) | PE(20:1(11Z)/16:1(9Z)) | PE(20:2(11Z,14Z)/16:0) | PE(22:1(13Z)/14:1(9Z)) | PE(22:2(13Z,16Z)/14:0)" ;
+    prop:has_adduct <adduct_161> ;
+    prop:has_formula <formula_161> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_161" .
+
+<sml_162> a class:MolecularAnnotation ;
+    rdfs:label "PE(O-16:1(1Z)/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PE(O-16:1(1Z)/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/P-18:1(11Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/P-18:1(9Z)) | PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/P-16:0)" ;
+    prop:has_adduct <adduct_162> ;
+    prop:has_formula <formula_162> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_162" .
+
+<sml_163> a class:MolecularAnnotation ;
+    rdfs:label "PE(20:4(5Z,8Z,11Z,14Z)/P-18:1(11Z)) | PE(20:4(5Z,8Z,11Z,14Z)/P-18:1(11Z)) | PE(20:4(5Z,8Z,11Z,14Z)/P-18:1(9Z)) | PE(20:4(8Z,11Z,14Z,17Z)/P-18:1(11Z)) | PE(20:4(8Z,11Z,14Z,17Z)/P-18:1(9Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/P-18:0) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/P-16:0) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/P-16:0) | PE(18:1(11Z)/P-18:1(11Z)) | PE(18:1(11Z)/P-18:1(11Z)) | PE(18:1(11Z)/P-18:1(9Z)) | PE(18:1(9Z)/P-18:1(11Z)) | PE(18:1(9Z)/P-18:1(9Z)) | PE(18:2(9Z,12Z)/P-18:0) | PE(20:2(11Z,14Z)/P-16:0)" ;
+    prop:has_adduct <adduct_163> ;
+    prop:has_formula <formula_163> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_163" .
+
+<sml_164> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/P-18:1(11Z)) | PC(15:0/P-18:1(11Z)) | PC(15:0/P-18:1(11Z)) | PC(15:0/P-18:1(9Z)) | PE(18:0/P-18:1(11Z)) | PE(18:0/P-18:1(9Z)) | PE(18:1(11Z)/P-18:0) | PE(18:1(9Z)/P-18:0) | PE(20:1(11Z)/P-16:0) | PE(O-18:1(1Z)/20:4(5Z,8Z,11Z,14Z)) | PE(O-18:1(1Z)/20:4(5Z,8Z,11Z,14Z)) | PE(20:3(5Z,8Z,11Z)/P-18:1(11Z)) | PE(20:3(5Z,8Z,11Z)/P-18:1(9Z)) | PE(20:3(8Z,11Z,14Z)/P-18:1(11Z)) | PE(20:3(8Z,11Z,14Z)/P-18:1(9Z)) | PE(20:4(5Z,8Z,11Z,14Z)/P-18:0) | PE(20:4(8Z,11Z,14Z,17Z)/P-18:0) | PE(22:4(7Z,10Z,13Z,16Z)/P-16:0)" ;
+    prop:has_adduct <adduct_164> ;
+    prop:has_formula <formula_164> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_164" .
+
+<sml_165> a class:MolecularAnnotation ;
+    rdfs:label "PE(16:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PE(16:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PE(16:1(9Z)/22:5(4Z,7Z,10Z,13Z,16Z)) | PE(16:1(9Z)/22:5(7Z,10Z,13Z,16Z,19Z)) | PE(18:1(11Z)/20:5(5Z,8Z,11Z,14Z,17Z)) | PE(18:1(9Z)/20:5(5Z,8Z,11Z,14Z,17Z)) | PE(18:2(9Z,12Z)/20:4(5Z,8Z,11Z,14Z)) | PE(18:2(9Z,12Z)/20:4(8Z,11Z,14Z,17Z)) | PE(18:3(6Z,9Z,12Z)/20:3(5Z,8Z,11Z)) | PE(18:3(6Z,9Z,12Z)/20:3(8Z,11Z,14Z)) | PE(18:3(9Z,12Z,15Z)/20:3(5Z,8Z,11Z)) | PE(18:3(9Z,12Z,15Z)/20:3(8Z,11Z,14Z)) | PE(18:4(6Z,9Z,12Z,15Z)/20:2(11Z,14Z)) | PE(20:2(11Z,14Z)/18:4(6Z,9Z,12Z,15Z)) | PE(20:3(5Z,8Z,11Z)/18:3(6Z,9Z,12Z)) | PE(20:3(5Z,8Z,11Z)/18:3(9Z,12Z,15Z)) | PE(20:3(8Z,11Z,14Z)/18:3(6Z,9Z,12Z)) | PE(20:3(8Z,11Z,14Z)/18:3(9Z,12Z,15Z)) | PE(20:4(5Z,8Z,11Z,14Z)/18:2(9Z,12Z)) | PE(20:4(8Z,11Z,14Z,17Z)/18:2(9Z,12Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/18:1(11Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/18:1(9Z)) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/16:1(9Z)) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/16:1(9Z)) | PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/16:0)" ;
+    prop:has_adduct <adduct_165> ;
+    prop:has_formula <formula_165> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_165" .
+
+<sml_166> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/20:5(5Z,8Z,11Z,14Z,17Z)) | PC(15:0/20:5(5Z,8Z,11Z,14Z,17Z)) | PC(15:0/20:5(5Z,8Z,11Z,14Z,17Z)) | PC(20:5(5Z,8Z,11Z,14Z,17Z)/15:0) | PE(16:0/22:5(4Z,7Z,10Z,13Z,16Z)) | PE(16:0/22:5(7Z,10Z,13Z,16Z,19Z)) | PE(16:1(9Z)/22:4(7Z,10Z,13Z,16Z)) | PE(18:0/20:5(5Z,8Z,11Z,14Z,17Z)) | PE(18:1(11Z)/20:4(5Z,8Z,11Z,14Z)) | PE(18:1(11Z)/20:4(8Z,11Z,14Z,17Z)) | PE(18:1(9Z)/20:4(5Z,8Z,11Z,14Z)) | PE(18:1(9Z)/20:4(8Z,11Z,14Z,17Z)) | PE(18:2(9Z,12Z)/20:3(5Z,8Z,11Z)) | PE(18:2(9Z,12Z)/20:3(8Z,11Z,14Z)) | PE(18:3(6Z,9Z,12Z)/20:2(11Z,14Z)) | PE(18:3(9Z,12Z,15Z)/20:2(11Z,14Z)) | PE(18:4(6Z,9Z,12Z,15Z)/20:1(11Z)) | PE(20:1(11Z)/18:4(6Z,9Z,12Z,15Z)) | PE(20:2(11Z,14Z)/18:3(6Z,9Z,12Z)) | PE(20:2(11Z,14Z)/18:3(9Z,12Z,15Z)) | PE(20:3(5Z,8Z,11Z)/18:2(9Z,12Z)) | PE(20:3(8Z,11Z,14Z)/18:2(9Z,12Z)) | PE(20:4(5Z,8Z,11Z,14Z)/18:1(11Z)) | PE(20:4(5Z,8Z,11Z,14Z)/18:1(9Z)) | PE(20:4(8Z,11Z,14Z,17Z)/18:1(11Z)) | PE(20:4(8Z,11Z,14Z,17Z)/18:1(9Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/18:0) | PE(22:4(7Z,10Z,13Z,16Z)/16:1(9Z)) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/16:0) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/16:0) | PC(15:0/18:2(9Z,12Z)) | PC(15:0/18:2(9Z,12Z)) | PC(15:0/18:2(9Z,12Z)) | PC(18:2(9Z,12Z)/15:0) | PE(14:0/22:2(13Z,16Z)) | PE(14:1(9Z)/22:1(13Z)) | PE(16:0/20:2(11Z,14Z)) | PE(16:1(9Z)/20:1(11Z)) | PE(18:0/18:2(9Z,12Z)) | PE(18:1(11Z)/18:1(11Z)) | PE(18:1(11Z)/18:1(9Z)) | PE(18:1(9Z)/18:1(11Z)) | PE(18:1(9Z)/18:1(9Z)) | PE(18:2(9Z,12Z)/18:0) | PE(20:1(11Z)/16:1(9Z)) | PE(20:2(11Z,14Z)/16:0) | PE(22:1(13Z)/14:1(9Z)) | PE(22:2(13Z,16Z)/14:0)" ;
+    prop:has_adduct <adduct_166> ;
+    prop:has_formula <formula_166> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_166" .
+
+<sml_167> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/20:4(5Z,8Z,11Z,14Z)) | PC(15:0/20:4(5Z,8Z,11Z,14Z)) | PC(15:0/20:4(5Z,8Z,11Z,14Z)) | PC(15:0/20:4(8Z,11Z,14Z,17Z)) | PC(20:4(5Z,8Z,11Z,14Z)/15:0) | PC(20:4(8Z,11Z,14Z,17Z)/15:0) | PE(16:0/22:4(7Z,10Z,13Z,16Z)) | PE(16:1(9Z)/20:3(8Z,11Z,14Z)) | PE(18:0/20:4(5Z,8Z,11Z,14Z)) | PE(18:0/20:4(8Z,11Z,14Z,17Z)) | PE(18:1(11Z)/20:3(5Z,8Z,11Z)) | PE(18:1(11Z)/20:3(8Z,11Z,14Z)) | PE(18:1(9Z)/20:3(5Z,8Z,11Z)) | PE(18:1(9Z)/20:3(8Z,11Z,14Z)) | PE(18:2(9Z,12Z)/20:2(11Z,14Z)) | PE(18:3(6Z,9Z,12Z)/20:1(11Z)) | PE(18:3(9Z,12Z,15Z)/20:1(11Z)) | PE(18:4(6Z,9Z,12Z,15Z)/20:0) | PE(20:0/18:4(6Z,9Z,12Z,15Z)) | PE(20:1(11Z)/18:3(6Z,9Z,12Z)) | PE(20:1(11Z)/18:3(9Z,12Z,15Z)) | PE(20:2(11Z,14Z)/18:2(9Z,12Z)) | PE(20:3(5Z,8Z,11Z)/18:1(11Z)) | PE(20:3(5Z,8Z,11Z)/18:1(9Z)) | PE(20:3(8Z,11Z,14Z)/18:1(11Z)) | PE(20:3(8Z,11Z,14Z)/18:1(9Z)) | PE(20:4(5Z,8Z,11Z,14Z)/18:0) | PE(20:4(8Z,11Z,14Z,17Z)/18:0) | PE(22:4(7Z,10Z,13Z,16Z)/16:0)" ;
+    prop:has_adduct <adduct_167> ;
+    prop:has_formula <formula_167> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_167" .
+
+<sml_168> a class:MolecularAnnotation ;
+    rdfs:label "PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/P-18:1(11Z)) | PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/P-18:1(11Z)) | PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/P-18:1(9Z)) | PE(O-18:1(1Z)/20:4(5Z,8Z,11Z,14Z)) | PE(O-18:1(1Z)/20:4(5Z,8Z,11Z,14Z)) | PE(20:3(5Z,8Z,11Z)/P-18:1(11Z)) | PE(20:3(5Z,8Z,11Z)/P-18:1(9Z)) | PE(20:3(8Z,11Z,14Z)/P-18:1(11Z)) | PE(20:3(8Z,11Z,14Z)/P-18:1(9Z)) | PE(20:4(5Z,8Z,11Z,14Z)/P-18:0) | PE(20:4(8Z,11Z,14Z,17Z)/P-18:0) | PE(22:4(7Z,10Z,13Z,16Z)/P-16:0)" ;
+    prop:has_adduct <adduct_168> ;
+    prop:has_formula <formula_168> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_168" .
+
+<sml_169> a class:MolecularAnnotation ;
+    rdfs:label "PE(22:4(7Z,10Z,13Z,16Z)/P-18:1(11Z)) | PE(22:4(7Z,10Z,13Z,16Z)/P-18:1(11Z)) | PE(22:4(7Z,10Z,13Z,16Z)/P-18:1(9Z)) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/P-18:0) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/P-18:0) | PE(20:1(11Z)/P-18:1(11Z)) | PE(20:1(11Z)/P-18:1(11Z)) | PE(20:1(11Z)/P-18:1(9Z)) | PE(20:2(11Z,14Z)/P-18:0) | PE(22:2(13Z,16Z)/P-16:0)" ;
+    prop:has_adduct <adduct_169> ;
+    prop:has_formula <formula_169> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_169" .
+
+<sml_17> a class:MolecularAnnotation ;
+    rdfs:label "Phenylacetaldehyde | Phenylacetaldehyde" ;
+    prop:has_adduct <adduct_17> ;
+    prop:has_formula <formula_17> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_17" .
+
+<sml_170> a class:MolecularAnnotation ;
+    rdfs:label "PE(22:4(7Z,10Z,13Z,16Z)/P-18:0) | PE(22:4(7Z,10Z,13Z,16Z)/P-18:0) | PE(20:0/P-18:1(11Z)) | PE(20:0/P-18:1(11Z)) | PE(20:0/P-18:1(9Z)) | PE(20:1(11Z)/P-18:0) | PE(22:1(13Z)/P-16:0)" ;
+    prop:has_adduct <adduct_170> ;
+    prop:has_formula <formula_170> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_170" .
+
+<sml_171> a class:MolecularAnnotation ;
+    rdfs:label "PC(14:0/22:4(7Z,10Z,13Z,16Z)) | PC(14:0/22:4(7Z,10Z,13Z,16Z)) | PC(16:0/20:4(5Z,8Z,11Z,14Z)) | PC(16:0/20:4(8Z,11Z,14Z,17Z)) | PC(16:1(9Z)/20:3(5Z,8Z,11Z)) | PC(16:1(9Z)/20:3(8Z,11Z,14Z)) | PC(18:0/18:4(6Z,9Z,12Z,15Z)) | PC(18:1(11Z)/18:3(6Z,9Z,12Z)) | PC(18:1(11Z)/18:3(9Z,12Z,15Z)) | PC(18:1(9Z)/18:3(6Z,9Z,12Z)) | PC(18:1(9Z)/18:3(9Z,12Z,15Z)) | PC(18:2(9Z,12Z)/18:2(9Z,12Z)) | PC(18:3(6Z,9Z,12Z)/18:1(11Z)) | PC(18:3(6Z,9Z,12Z)/18:1(9Z)) | PC(18:3(9Z,12Z,15Z)/18:1(11Z)) | PC(18:3(9Z,12Z,15Z)/18:1(9Z)) | PC(18:4(6Z,9Z,12Z,15Z)/18:0) | PC(20:3(5Z,8Z,11Z)/16:1(9Z)) | PC(20:3(8Z,11Z,14Z)/16:1(9Z)) | PC(20:4(5Z,8Z,11Z,14Z)/16:0) | PC(20:4(8Z,11Z,14Z,17Z)/16:0) | PC(22:4(7Z,10Z,13Z,16Z)/14:0)" ;
+    prop:has_adduct <adduct_171> ;
+    prop:has_formula <formula_171> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_171" .
+
+<sml_172> a class:MolecularAnnotation ;
+    rdfs:label "PC(15:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PC(15:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PC(15:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PC(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/15:0) | PE(18:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)) | PE(18:1(11Z)/22:5(4Z,7Z,10Z,13Z,16Z)) | PE(18:1(11Z)/22:5(7Z,10Z,13Z,16Z,19Z)) | PE(18:1(9Z)/22:5(4Z,7Z,10Z,13Z,16Z)) | PE(18:1(9Z)/22:5(7Z,10Z,13Z,16Z,19Z)) | PE(18:2(9Z,12Z)/22:4(7Z,10Z,13Z,16Z)) | PE(18:4(6Z,9Z,12Z,15Z)/22:2(13Z,16Z)) | PE(20:1(11Z)/20:5(5Z,8Z,11Z,14Z,17Z)) | PE(20:2(11Z,14Z)/20:4(5Z,8Z,11Z,14Z)) | PE(20:2(11Z,14Z)/20:4(8Z,11Z,14Z,17Z)) | PE(20:3(5Z,8Z,11Z)/20:3(5Z,8Z,11Z)) | PE(20:3(5Z,8Z,11Z)/20:3(8Z,11Z,14Z)) | PE(20:3(8Z,11Z,14Z)/20:3(5Z,8Z,11Z)) | PE(20:3(8Z,11Z,14Z)/20:3(8Z,11Z,14Z)) | PE(20:4(5Z,8Z,11Z,14Z)/20:2(11Z,14Z)) | PE(20:4(8Z,11Z,14Z,17Z)/20:2(11Z,14Z)) | PE(20:5(5Z,8Z,11Z,14Z,17Z)/20:1(11Z)) | PE(22:2(13Z,16Z)/18:4(6Z,9Z,12Z,15Z)) | PE(22:4(7Z,10Z,13Z,16Z)/18:2(9Z,12Z)) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/18:1(11Z)) | PE(22:5(4Z,7Z,10Z,13Z,16Z)/18:1(9Z)) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/18:1(11Z)) | PE(22:5(7Z,10Z,13Z,16Z,19Z)/18:1(9Z)) | PE(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/18:0)" ;
+    prop:has_adduct <adduct_172> ;
+    prop:has_formula <formula_172> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_172" .
+
+<sml_173> a class:MolecularAnnotation ;
+    rdfs:label "3-O-Sulfogalactosylceramide (d18:1/18:0) | 3-O-Sulfogalactosylceramide (d18:1/18:0)" ;
+    prop:has_adduct <adduct_173> ;
+    prop:has_formula <formula_173> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_173" .
+
+<sml_174> a class:MolecularAnnotation ;
+    rdfs:label "PS(18:0/20:4(8Z,11Z,14Z,17Z)) | PS(18:0/20:4(8Z,11Z,14Z,17Z)) | PS(18:0/18:1(9Z)) | PS(18:0/18:1(9Z))" ;
+    prop:has_adduct <adduct_174> ;
+    prop:has_formula <formula_174> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_174" .
+
+<sml_175> a class:MolecularAnnotation ;
+    rdfs:label "PC(22:0/P-18:1(11Z)) | PC(22:0/P-18:1(11Z)) | PC(22:0/P-18:1(9Z)) | PC(22:1(13Z)/P-18:0) | PC(24:1(15Z)/P-16:0)" ;
+    prop:has_adduct <adduct_175> ;
+    prop:has_formula <formula_175> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_175" .
+
+<sml_176> a class:MolecularAnnotation ;
+    rdfs:label "PC(24:1(15Z)/P-18:1(11Z)) | PC(24:1(15Z)/P-18:1(11Z)) | PC(24:1(15Z)/P-18:1(9Z))" ;
+    prop:has_adduct <adduct_176> ;
+    prop:has_formula <formula_176> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_176" .
+
+<sml_18> a class:MolecularAnnotation ;
+    rdfs:label "3-Mercaptolactate | 3-Mercaptolactic acid" ;
+    prop:has_adduct <adduct_18> ;
+    prop:has_formula <formula_18> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_18" .
+
+<sml_19> a class:MolecularAnnotation ;
+    rdfs:label "Benzoate | Benzoic acid | Oxobutanoic acid | Oxobutanoic acid | Oxobutanoic acid | Oxobutanoic acid | Oxobutanoic acid | 2-Ketobutyric acid | Acetoacetic acid | 2-Methyl-3-oxopropanoic acid | Succinic acid semialdehyde | (S)-Methylmalonic acid semialdehyde" ;
+    prop:has_adduct <adduct_19> ;
+    prop:has_formula <formula_19> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_19" .
+
+<sml_2> a class:MolecularAnnotation ;
+    rdfs:label "Lactate | Lactate | Lactate | Lactate | L-Lactic acid | Hydroxypropionic acid | D-Lactic acid | Dihydroxyacetone | L-Lactic acid" ;
+    prop:has_adduct <adduct_2> ;
+    prop:has_formula <formula_2> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_2" .
+
+<sml_20> a class:MolecularAnnotation ;
+    rdfs:label "Nicotinamide | Niacinamide" ;
+    prop:has_adduct <adduct_20> ;
+    prop:has_formula <formula_20> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_20" .
+
+<sml_21> a class:MolecularAnnotation ;
+    rdfs:label "Nicotinate | Nicotinate | Nicotinic acid | Isonicotinic acid" ;
+    prop:has_adduct <adduct_21> ;
+    prop:has_formula <formula_21> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_21" .
+
+<sml_22> a class:MolecularAnnotation ;
+    rdfs:label "Taurine | Taurine" ;
+    prop:has_adduct <adduct_22> ;
+    prop:has_formula <formula_22> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_22" .
+
+<sml_23> a class:MolecularAnnotation ;
+    rdfs:label "2-Aminoethylphosphonate | Ciliatine" ;
+    prop:has_adduct <adduct_23> ;
+    prop:has_formula <formula_23> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_23" .
+
+<sml_24> a class:MolecularAnnotation ;
+    rdfs:label "Thymine | Thymine | Thymine | Imidazoleacetic acid" ;
+    prop:has_adduct <adduct_24> ;
+    prop:has_formula <formula_24> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_24" .
+
+<sml_25> a class:MolecularAnnotation ;
+    rdfs:label "I(-) | I(-)" ;
+    prop:has_adduct <adduct_25> ;
+    prop:has_formula <formula_25> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_25" .
+
+<sml_26> a class:MolecularAnnotation ;
+    rdfs:label "Oxoproline | Oxoproline | Oxoproline | Oxoproline | Pyroglutamic acid | Pyrrolidonecarboxylic acid | Pyrroline hydroxycarboxylic acid | 1-Pyrroline-4-hydroxy-2-carboxylate | (3R,5S)-1-pyrroline-3-hydroxy-5-carboxylic Acid" ;
+    prop:has_adduct <adduct_26> ;
+    prop:has_formula <formula_26> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_26" .
+
+<sml_27> a class:MolecularAnnotation ;
+    rdfs:label "Itaconate | Itaconic acid" ;
+    prop:has_adduct <adduct_27> ;
+    prop:has_formula <formula_27> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_27" .
+
+<sml_28> a class:MolecularAnnotation ;
+    rdfs:label "4-Methyl-2-oxopentanoate | 4-Methyl-2-oxopentanoate | Ketoleucine | Adipate semialdehyde" ;
+    prop:has_adduct <adduct_28> ;
+    prop:has_formula <formula_28> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_28" .
+
+<sml_29> a class:MolecularAnnotation ;
+    rdfs:label "5-Aminolevulinic acid | 5-Aminolevulinic acid | 5-Aminolevulinic acid | 5-Aminolevulinic acid | 5-Aminolevulinic acid | 5-Aminolevulinic acid | 4-Hydroxyproline | 5-Aminolevulinic acid | L-Glutamic gamma-semialdehyde | 5-Amino-2-oxopentanoic acid | Trans-3-hydroxy-L-proline | cis-4-Hydroxy-D-proline" ;
+    prop:has_adduct <adduct_29> ;
+    prop:has_formula <formula_29> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_29" .
+
+<sml_3> a class:MolecularAnnotation ;
+    rdfs:label "Aminobutanoic acid (ABA) | Aminobutanoic acid (ABA) | Aminobutanoic acid (ABA) | Aminobutanoic acid (ABA) | Aminobutanoic acid (ABA) | Dimethylglycine | Gamma-Aminobutyric acid | L-Alpha-aminobutyric acid | (S)-b-aminoisobutyric acid | (R)-b-aminoisobutyric acid" ;
+    prop:has_adduct <adduct_3> ;
+    prop:has_formula <formula_3> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_3" .
+
+<sml_30> a class:MolecularAnnotation ;
+    rdfs:label "(Iso)Leucine | (Iso)Leucine | L-Isoleucine | L-Leucine" ;
+    prop:has_adduct <adduct_30> ;
+    prop:has_formula <formula_30> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_30" .
+
+<sml_31> a class:MolecularAnnotation ;
+    rdfs:label "D-2-Hydroxyisocaproate | 6-Hydroxyhexanoic acid" ;
+    prop:has_adduct <adduct_31> ;
+    prop:has_formula <formula_31> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_31" .
+
+<sml_32> a class:MolecularAnnotation ;
+    rdfs:label "Ornithine | Ornithine | Ornithine | D-Ornithine" ;
+    prop:has_adduct <adduct_32> ;
+    prop:has_formula <formula_32> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_32" .
+
+<sml_33> a class:MolecularAnnotation ;
+    rdfs:label "Aspartate | Aspartate | L-Aspartic acid | D-Aspartic acid" ;
+    prop:has_adduct <adduct_33> ;
+    prop:has_formula <formula_33> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_33" .
+
+<sml_34> a class:MolecularAnnotation ;
+    rdfs:label "Malate | L-Malic acid" ;
+    prop:has_adduct <adduct_34> ;
+    prop:has_formula <formula_34> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_34" .
+
+<sml_35> a class:MolecularAnnotation ;
+    rdfs:label "Deoxyribose | Deoxyribose" ;
+    prop:has_adduct <adduct_35> ;
+    prop:has_formula <formula_35> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_35" .
+
+<sml_36> a class:MolecularAnnotation ;
+    rdfs:label "Adenine | Adenine" ;
+    prop:has_adduct <adduct_36> ;
+    prop:has_formula <formula_36> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_36" .
+
+<sml_37> a class:MolecularAnnotation ;
+    rdfs:label "Phenyl acetate | Phenyl acetate | Phenylacetic acid | 4-Hydroxyphenylacetaldehyde | Ketovaline | Alpha-ketoisovaleric acid" ;
+    prop:has_adduct <adduct_37> ;
+    prop:has_formula <formula_37> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_37" .
+
+<sml_38> a class:MolecularAnnotation ;
+    rdfs:label "Anthranilate | 2-Aminobenzoic acid | Aspartate semialdehyde | L-2-Amino-3-oxobutanoic acid" ;
+    prop:has_adduct <adduct_38> ;
+    prop:has_formula <formula_38> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_38" .
+
+<sml_39> a class:MolecularAnnotation ;
+    rdfs:label "Carbamoyl phosphate | Carbamoyl phosphate" ;
+    prop:has_adduct <adduct_39> ;
+    prop:has_formula <formula_39> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_39" .
+
+<sml_4> a class:MolecularAnnotation ;
+    rdfs:label "Serine | Serine | L-Serine | D-Serine" ;
+    prop:has_adduct <adduct_4> ;
+    prop:has_formula <formula_4> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_4" .
+
+<sml_40> a class:MolecularAnnotation ;
+    rdfs:label "Octanoic acid | Octanoic acid | Caprylic acid | Valproic acid" ;
+    prop:has_adduct <adduct_40> ;
+    prop:has_formula <formula_40> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_40" .
+
+<sml_41> a class:MolecularAnnotation ;
+    rdfs:label "Glutamine | Glutamine | L-Glutamine | D-Glutamine" ;
+    prop:has_adduct <adduct_41> ;
+    prop:has_formula <formula_41> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_41" .
+
+<sml_42> a class:MolecularAnnotation ;
+    rdfs:label "Lysine | L-Lysine" ;
+    prop:has_adduct <adduct_42> ;
+    prop:has_formula <formula_42> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_42" .
+
+<sml_43> a class:MolecularAnnotation ;
+    rdfs:label "Indole-5,6-quinone | Indole-5,6-quinone" ;
+    prop:has_adduct <adduct_43> ;
+    prop:has_formula <formula_43> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_43" .
+
+<sml_44> a class:MolecularAnnotation ;
+    rdfs:label "Glutamate | Glutamate | Glutamate | L-Glutamic acid | D-Glutamic acid | L-4-Hydroxyglutamate semialdehyde" ;
+    prop:has_adduct <adduct_44> ;
+    prop:has_formula <formula_44> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_44" .
+
+<sml_45> a class:MolecularAnnotation ;
+    rdfs:label "Hydroxyglutarate | Hydroxyglutarate | D-Xylono-1,5-lactone | 2-Hydroxyglutarate" ;
+    prop:has_adduct <adduct_45> ;
+    prop:has_formula <formula_45> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_45" .
+
+<sml_46> a class:MolecularAnnotation ;
+    rdfs:label "Mevalonate | Mevalonic acid | (R)-mevalonate" ;
+    prop:has_adduct <adduct_46> ;
+    prop:has_formula <formula_46> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_46" .
+
+<sml_47> a class:MolecularAnnotation ;
+    rdfs:label "Methionine | L-Methionine" ;
+    prop:has_adduct <adduct_47> ;
+    prop:has_formula <formula_47> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_47" .
+
+<sml_48> a class:MolecularAnnotation ;
+    rdfs:label "4-Coumaryl alcohol | 4-Coumaryl alcohol" ;
+    prop:has_adduct <adduct_48> ;
+    prop:has_formula <formula_48> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_48" .
+
+<sml_49> a class:MolecularAnnotation ;
+    rdfs:label "Xanthine | Xanthine" ;
+    prop:has_adduct <adduct_49> ;
+    prop:has_formula <formula_49> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_49" .
+
+<sml_5> a class:MolecularAnnotation ;
+    rdfs:label "Catechol | Hydroquinone" ;
+    prop:has_adduct <adduct_5> ;
+    prop:has_formula <formula_5> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_5" .
+
+<sml_50> a class:MolecularAnnotation ;
+    rdfs:label "3-Hydroxyanthranilic acid | 3-Hydroxyanthranilic acid | Aspartate | Aspartate | L-Aspartic acid | D-Aspartic acid" ;
+    prop:has_adduct <adduct_50> ;
+    prop:has_formula <formula_50> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_50" .
+
+<sml_51> a class:MolecularAnnotation ;
+    rdfs:label "Gentisic acid | Gentisic acid | Malate | L-Malic acid" ;
+    prop:has_adduct <adduct_51> ;
+    prop:has_formula <formula_51> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_51" .
+
+<sml_52> a class:MolecularAnnotation ;
+    rdfs:label "Histidine | L-Histidine" ;
+    prop:has_adduct <adduct_52> ;
+    prop:has_formula <formula_52> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_52" .
+
+<sml_53> a class:MolecularAnnotation ;
+    rdfs:label "Orotate | Orotic acid" ;
+    prop:has_adduct <adduct_53> ;
+    prop:has_formula <formula_53> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_53" .
+
+<sml_54> a class:MolecularAnnotation ;
+    rdfs:label "4-Imidazolone-5-propionic acid | 4-Imidazolone-5-propionic acid" ;
+    prop:has_adduct <adduct_54> ;
+    prop:has_formula <formula_54> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_54" .
+
+<sml_55> a class:MolecularAnnotation ;
+    rdfs:label "Oxoadipate | Oxoadipic acid" ;
+    prop:has_adduct <adduct_55> ;
+    prop:has_formula <formula_55> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_55" .
+
+<sml_56> a class:MolecularAnnotation ;
+    rdfs:label "Propylhydroxypentanoic acid | Propylhydroxypentanoic acid | Propylhydroxypentanoic acid | 5-Hydroxyvalproic acid | 3-Hydroxyvalproic acid | 4-Hydroxyvalproic acid" ;
+    prop:has_adduct <adduct_56> ;
+    prop:has_formula <formula_56> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_56" .
+
+<sml_57> a class:MolecularAnnotation ;
+    rdfs:label "Aminoadipate | Aminoadipic acid" ;
+    prop:has_adduct <adduct_57> ;
+    prop:has_formula <formula_57> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_57" .
+
+<sml_58> a class:MolecularAnnotation ;
+    rdfs:label "Hydroxyoxoglutarate | Hydroxyoxoglutarate | 4-Hydroxy-2-oxoglutaric acid | D-4-Hydroxy-2-oxoglutarate" ;
+    prop:has_adduct <adduct_58> ;
+    prop:has_formula <formula_58> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_58" .
+
+<sml_59> a class:MolecularAnnotation ;
+    rdfs:label "Deoxyhexose | L-Fucose" ;
+    prop:has_adduct <adduct_59> ;
+    prop:has_formula <formula_59> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_59" .
+
+<sml_6> a class:MolecularAnnotation ;
+    rdfs:label "N-Acetylimidazole | Imidazole-4-acetaldehyde" ;
+    prop:has_adduct <adduct_6> ;
+    prop:has_formula <formula_6> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_6" .
+
+<sml_60> a class:MolecularAnnotation ;
+    rdfs:label "Formylanthranilic acid | Formylanthranilic acid" ;
+    prop:has_adduct <adduct_60> ;
+    prop:has_formula <formula_60> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_60" .
+
+<sml_61> a class:MolecularAnnotation ;
+    rdfs:label "Phenylalanine | L-Phenylalanine" ;
+    prop:has_adduct <adduct_61> ;
+    prop:has_formula <formula_61> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_61" .
+
+<sml_62> a class:MolecularAnnotation ;
+    rdfs:label "Homovanillin | Homovanillin" ;
+    prop:has_adduct <adduct_62> ;
+    prop:has_formula <formula_62> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_62" .
+
+<sml_63> a class:MolecularAnnotation ;
+    rdfs:label "Urate | Uric acid" ;
+    prop:has_adduct <adduct_63> ;
+    prop:has_formula <formula_63> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_63" .
+
+<sml_64> a class:MolecularAnnotation ;
+    rdfs:label "Homogentisate | Homogentisate | Homogentisate | Homogentisic acid | 3,4-Dihydroxybenzeneacetic acid | 3,4-Dihydroxymandelaldehyde | Hydroxyglutarate | Hydroxyglutarate | D-Xylono-1,5-lactone | 2-Hydroxyglutarate" ;
+    prop:has_adduct <adduct_64> ;
+    prop:has_formula <formula_64> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_64" .
+
+<sml_65> a class:MolecularAnnotation ;
+    rdfs:label "Decanoic acid (FA10:0) | Capric acid" ;
+    prop:has_adduct <adduct_65> ;
+    prop:has_formula <formula_65> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_65" .
+
+<sml_66> a class:MolecularAnnotation ;
+    rdfs:label "Acetylornithine | N-Acetylornithine" ;
+    prop:has_adduct <adduct_66> ;
+    prop:has_formula <formula_66> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_66" .
+
+<sml_67> a class:MolecularAnnotation ;
+    rdfs:label "Acetyl-Asp | Acetyl-Asp | N-Acetyl-L-aspartic acid | N-Formyl-L-glutamic acid" ;
+    prop:has_adduct <adduct_67> ;
+    prop:has_formula <formula_67> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_67" .
+
+<sml_68> a class:MolecularAnnotation ;
+    rdfs:label "Glucono-lactone | Glucono-lactone | Gluconolactone | L-Gulonolactone" ;
+    prop:has_adduct <adduct_68> ;
+    prop:has_formula <formula_68> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_68" .
+
+<sml_69> a class:MolecularAnnotation ;
+    rdfs:label "Hexose | Hexose | Hexose | Hexose | Hexose | Hexose | Hexose | D-Glucose | D-Galactose | D-Mannose | myo-Inositol | Beta-D-Glucose | D-Fructose | Alpha-D-Glucose | Theophylline | Theophylline | Paraxanthine | Theobromine" ;
+    prop:has_adduct <adduct_69> ;
+    prop:has_formula <formula_69> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_69" .
+
+<sml_7> a class:MolecularAnnotation ;
+    rdfs:label "Uracil | Uracil" ;
+    prop:has_adduct <adduct_7> ;
+    prop:has_formula <formula_7> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_7" .
+
+<sml_70> a class:MolecularAnnotation ;
+    rdfs:label "3-Phosphonooxypyruvate | Phosphohydroxypyruvic acid" ;
+    prop:has_adduct <adduct_70> ;
+    prop:has_formula <formula_70> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_70" .
+
+<sml_71> a class:MolecularAnnotation ;
+    rdfs:label "3,4-Dihydroxymandelate | 3,4-Dihydroxymandelic acid" ;
+    prop:has_adduct <adduct_71> ;
+    prop:has_formula <formula_71> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_71" .
+
+<sml_72> a class:MolecularAnnotation ;
+    rdfs:label "Acetyl-Glu | N-Acetylglutamic acid" ;
+    prop:has_adduct <adduct_72> ;
+    prop:has_formula <formula_72> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_72" .
+
+<sml_73> a class:MolecularAnnotation ;
+    rdfs:label "(Iso)Citrate | (Iso)Citrate | Citric acid | Isocitric acid" ;
+    prop:has_adduct <adduct_73> ;
+    prop:has_formula <formula_73> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_73" .
+
+<sml_74> a class:MolecularAnnotation ;
+    rdfs:label "Methyl-Tyr | 2-Phenyl-1,3-propanediol monocarbamate" ;
+    prop:has_adduct <adduct_74> ;
+    prop:has_formula <formula_74> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_74" .
+
+<sml_75> a class:MolecularAnnotation ;
+    rdfs:label "Hexonic acid | Hexonic acid | Gluconic acid | Gulonic acid" ;
+    prop:has_adduct <adduct_75> ;
+    prop:has_formula <formula_75> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_75" .
+
+<sml_76> a class:MolecularAnnotation ;
+    rdfs:label "Dodecanoic acid (FA12:0) | Dodecanoic acid" ;
+    prop:has_adduct <adduct_76> ;
+    prop:has_formula <formula_76> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_76" .
+
+<sml_77> a class:MolecularAnnotation ;
+    rdfs:label "Sinapyl alcohol | Sinapyl alcohol | 2-Hydroxyiminostilbene | 2-Hydroxyiminostilbene" ;
+    prop:has_adduct <adduct_77> ;
+    prop:has_formula <formula_77> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_77" .
+
+<sml_78> a class:MolecularAnnotation ;
+    rdfs:label "Glycerylphosphorylethanolamine | Glycerylphosphorylethanolamine" ;
+    prop:has_adduct <adduct_78> ;
+    prop:has_formula <formula_78> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_78" .
+
+<sml_79> a class:MolecularAnnotation ;
+    rdfs:label "Pantothenic acid | Pantothenic acid | (R)-pantothenic Acid" ;
+    prop:has_adduct <adduct_79> ;
+    prop:has_formula <formula_79> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_79" .
+
+<sml_8> a class:MolecularAnnotation ;
+    rdfs:label "Proline | Proline | Proline | L-Proline | D-Proline | Acetamidopropanal" ;
+    prop:has_adduct <adduct_8> ;
+    prop:has_formula <formula_8> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_8" .
+
+<sml_80> a class:MolecularAnnotation ;
+    rdfs:label "N-Acetylgalactosamine | N-Acetylgalactosamine | N-Acetylgalactosamine | N-Acetylgalactosamine | N-Acetyl-D-glucosamine | N-Acetylmannosamine" ;
+    prop:has_adduct <adduct_80> ;
+    prop:has_formula <formula_80> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_80" .
+
+<sml_81> a class:MolecularAnnotation ;
+    rdfs:label "C14:0 | Myristic acid" ;
+    prop:has_adduct <adduct_81> ;
+    prop:has_formula <formula_81> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_81" .
+
+<sml_82> a class:MolecularAnnotation ;
+    rdfs:label "Felbamate | Felbamate | gamma-Glutamylalanine | gamma-Glutamylalanine | gamma-Glutamylalanine | gamma-Glutamylalanine" ;
+    prop:has_adduct <adduct_82> ;
+    prop:has_formula <formula_82> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_82" .
+
+<sml_83> a class:MolecularAnnotation ;
+    rdfs:label "Cytidine | Cytidine | Cytidine | gamma-Glutamyl-beta-cyanoalanine" ;
+    prop:has_adduct <adduct_83> ;
+    prop:has_formula <formula_83> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_83" .
+
+<sml_84> a class:MolecularAnnotation ;
+    rdfs:label "Uridine | Uridine | Uridine | Pseudouridine" ;
+    prop:has_adduct <adduct_84> ;
+    prop:has_formula <formula_84> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_84" .
+
+<sml_85> a class:MolecularAnnotation ;
+    rdfs:label "Linamarin | Linamarin" ;
+    prop:has_adduct <adduct_85> ;
+    prop:has_formula <formula_85> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_85" .
+
+<sml_86> a class:MolecularAnnotation ;
+    rdfs:label "Palmitoleic acid | Palmitoleic acid" ;
+    prop:has_adduct <adduct_86> ;
+    prop:has_formula <formula_86> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_86" .
+
+<sml_87> a class:MolecularAnnotation ;
+    rdfs:label "Inosine | Inosine" ;
+    prop:has_adduct <adduct_87> ;
+    prop:has_formula <formula_87> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_87" .
+
+<sml_88> a class:MolecularAnnotation ;
+    rdfs:label "Alpha-Linolenic acid | Alpha-Linolenic acid | Alpha-Linolenic acid | Gamma-Linolenic acid" ;
+    prop:has_adduct <adduct_88> ;
+    prop:has_formula <formula_88> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_88" .
+
+<sml_89> a class:MolecularAnnotation ;
+    rdfs:label "C18:2 | Linoleic acid" ;
+    prop:has_adduct <adduct_89> ;
+    prop:has_formula <formula_89> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_89" .
+
+<sml_9> a class:MolecularAnnotation ;
+    rdfs:label "Fumarate | Fumaric acid" ;
+    prop:has_adduct <adduct_9> ;
+    prop:has_formula <formula_9> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_9" .
+
+<sml_90> a class:MolecularAnnotation ;
+    rdfs:label "Vitamin A | Vitamin A | Vitamin A | Vitamin A | 11-cis-Retinol | 9-cis-Retinol" ;
+    prop:has_adduct <adduct_90> ;
+    prop:has_formula <formula_90> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_90" .
+
+<sml_91> a class:MolecularAnnotation ;
+    rdfs:label "9,10-Epoxyoctadecenoic acid | 9,10-Epoxyoctadecenoic acid | 9,10-Epoxyoctadecenoic acid | 12,13-EpOME" ;
+    prop:has_adduct <adduct_91> ;
+    prop:has_formula <formula_91> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_91" .
+
+<sml_92> a class:MolecularAnnotation ;
+    rdfs:label "All-trans-retinoic acid | All-trans-retinoic acid | All-trans-retinoic acid | 9-cis-Retinoic acid | 9,13-cis-Retinoate" ;
+    prop:has_adduct <adduct_92> ;
+    prop:has_formula <formula_92> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_92" .
+
+<sml_93> a class:MolecularAnnotation ;
+    rdfs:label "Eicosapentaenoic acid | Eicosapentaenoic acid | Eicosapentaenoic acid | Retinyl ester" ;
+    prop:has_adduct <adduct_93> ;
+    prop:has_formula <formula_93> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_93" .
+
+<sml_94> a class:MolecularAnnotation ;
+    rdfs:label "Arachidonic acid | Arachidonic acid" ;
+    prop:has_adduct <adduct_94> ;
+    prop:has_formula <formula_94> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_94" .
+
+<sml_95> a class:MolecularAnnotation ;
+    rdfs:label "8,11,14-Eicosatrienoic acid | 8,11,14-Eicosatrienoic acid" ;
+    prop:has_adduct <adduct_95> ;
+    prop:has_formula <formula_95> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_95" .
+
+<sml_96> a class:MolecularAnnotation ;
+    rdfs:label "dCMP | dCMP" ;
+    prop:has_adduct <adduct_96> ;
+    prop:has_formula <formula_96> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_96" .
+
+<sml_97> a class:MolecularAnnotation ;
+    rdfs:label "Glutathione | Glutathione" ;
+    prop:has_adduct <adduct_97> ;
+    prop:has_formula <formula_97> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_97" .
+
+<sml_98> a class:MolecularAnnotation ;
+    rdfs:label "dUMP | dUMP" ;
+    prop:has_adduct <adduct_98> ;
+    prop:has_formula <formula_98> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_98" .
+
+<sml_99> a class:MolecularAnnotation ;
+    rdfs:label "Arachidic acid | Arachidic acid" ;
+    prop:has_adduct <adduct_99> ;
+    prop:has_formula <formula_99> ;
+    prop:has_score "http://metaboKG.com/data/annotation/reliability_99" .
+

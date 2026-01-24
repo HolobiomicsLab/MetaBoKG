@@ -48,6 +48,14 @@
     rdfs:subClassOf MS:1002888 ;
     skos:closeMatch <Confidence_score_approximate> .
 
+<CorrelationGroup> a owl:Class ;
+    rdfs:label "Correlation Group" ;
+    rdfs:comment "A class representing a group of features that are correlated based on their intensity profiles across samples." .
+
+<Feature> a owl:Class ;
+    rdfs:label "Feature" ;
+    rdfs:comment "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity." .
+
 <InChIKey2D> a owl:Class ;
     rdfs:label "InChIKey 2D" ;
     rdfs:comment "A class representing the 2D InChIKey structure of a chemical compound." ;

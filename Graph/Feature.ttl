@@ -1,7 +1,7 @@
 @base <http://metaboKG.com/data/feature/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
-@prefix SIO: <http://semanticscience.org/resource/> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .

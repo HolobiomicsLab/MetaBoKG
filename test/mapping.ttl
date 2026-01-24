@@ -1,0 +1,204 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix ex: <http://example.org/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+
+<#DCAT_source>
+        rml:Source, dcat:Distribution;
+        dcat:accessURL "20230717_ACT010_ORGms2_POS_1-D,5_01_38505.d.xml".
+
+<#MzXMLMapping>
+    a rr:TriplesMap;
+
+    rml:logicalSource [
+        # The direct download link from UCSD Massive
+        #rml:source "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000095044%2Fraw%2FDDA%2F20230717_ACT010_ORGms2_POS_1-D%2C5_01_38505.d.mzXML&forceDownload=true" ;
+        rml:source "20230717_ACT010_ORGms2_POS_1-D,5_01_38505.d.xml";
+        #rml:source <#DCAT_source> ;
+        rml:referenceFormulation ql:XPath ;
+        # The iterator depends on the XML structure (mzXML usually uses 'scan')
+        rml:iterator "/mzXML/msRun/*:scan"
+    ];
+
+rr:subjectMap [
+        rr:template "http://example.org/scan/{@num}" ;
+        rr:class ex:MassSpecScan
+    ];
+
+    rr:predicateObjectMap [
+        rr:predicate ex:retentionTime ;
+        rr:objectMap [
+            rml:reference "@retentionTime" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:msLevel ;
+        rr:objectMap [
+            rml:reference "@msLevel" ;
+            rr:datatype xsd:integer
+        ]
+    ] .
+
+# MzTab mapping for small molecule data
+<#MzTabMapping>
+    a rr:TriplesMap;
+
+    rml:logicalSource [
+        rml:source "skin2 DATA.mzTab";
+        rml:referenceFormulation ql:CSV ;
+        rml:iterator "SML[*]" ;
+        rml:delimiter "\t" ;
+        rml:header "true" ;
+        rml:skipLines "1" ; # Skip the SMH header line
+    ];
+
+    rr:subjectMap [
+        rr:template "http://metaboKG.com/data/annotation/mztab_sml_{SML_ID}" ;
+        rr:class class:MolecularAnnotation ;
+        rdfs:label "mzTab annotation {SML_ID}" ;
+    ];
+
+    # Chemical formula
+    rr:predicateObjectMap [
+        rr:predicate prop:has_formula ;
+        rr:objectMap [
+            rr:template "http://metaboKG.com/data/annotation/formula_{SML_ID}" ;
+            rr:class MS:1000866 ;
+            rdfs:label "Molecular formula {SML_ID}" ;
+            prov:value "{chemical_formula}" ;
+        ]
+    ];
+
+    # Adduct ion
+    rr:predicateObjectMap [
+        rr:predicate prop:has_adduct ;
+        rr:objectMap [
+            rr:template "http://metaboKG.com/data/annotation/adduct_{SML_ID}" ;
+            rr:class MS:1000353 ;
+            rdfs:label "adduct ion {SML_ID}" ;
+            prov:value "{adduct_ions}" ;
+        ]
+    ];
+
+    # Database identifier (URI)
+    rr:predicateObjectMap [
+        rr:predicate oboInOwl:hasDbXref ;
+        rr:objectMap [
+            rml:reference "uri" ;
+        ]
+    ];
+
+    # Reliability score
+    rr:predicateObjectMap [
+        rr:predicate prop:has_score ;
+        rr:objectMap [
+            rr:template "http://metaboKG.com/data/annotation/reliability_{SML_ID}" ;
+            rr:class MS:1002888 ;
+            rdfs:label "reliability score {SML_ID}" ;
+            prov:value "{reliability}" ;
+            rr:datatype xsd:integer ;
+        ]
+    ];
+
+    # Best ID confidence value
+    rr:predicateObjectMap [
+        rr:predicate prop:has_score ;
+        rr:objectMap [
+            rr:template "http://metaboKG.com/data/annotation/confidence_{SML_ID}" ;
+            rr:class MS:1002888 ;
+            rdfs:label "confidence score {SML_ID}" ;
+            prov:value "{best_id_confidence_value}" ;
+            rr:datatype xsd:float ;
+        ]
+    ];
+
+    # Theoretical neutral mass
+    rr:predicateObjectMap [
+        rr:predicate prop:has_mass ;
+        rr:objectMap [
+            rml:reference "theoretical_neutral_mass" ;
+            rr:datatype xsd:float ;
+        ]
+    ];
+
+    # Chemical name as label
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [
+            rml:reference "chemical_name" ;
+        ]
+    ];
+
+    # SMILES structure if present
+    rr:predicateObjectMap [
+        rr:predicate prop:has_structure ;
+        rr:objectMap [
+            rr:parentTriplesMap <#SmilesMapping> ;
+            rr:joinCondition [
+                rr:child "SML_ID" ;
+                rr:parent "SML_ID" ;
+            ]
+        ]
+    ] .
+
+# Additional mapping for SMILES structures
+<#SmilesMapping>
+    a rr:TriplesMap;
+
+    rml:logicalSource [
+        rml:source "skin2 DATA.mzTab";
+        rml:referenceFormulation ql:CSV ;
+        rml:iterator "SML[*]" ;
+        rml:delimiter "\t" ;
+        rml:header "true" ;
+        rml:skipLines "1" ;
+    ];
+
+    rr:subjectMap [
+        rr:template "http://metaboKG.com/data/annotation/smiles_{SML_ID}" ;
+        rr:class MS:1000868 ;
+        rdfs:label "SMILES {SML_ID}" ;
+        prov:value "{smiles}" ;
+    ] .
+
+# Mapping for abundance values per assay
+<#AbundanceMapping>
+    a rr:TriplesMap;
+
+    rml:logicalSource [
+        rml:source "skin2 DATA.mzTab";
+        rml:referenceFormulation ql:CSV ;
+        rml:iterator "SML[*]" ;
+        rml:delimiter "\t" ;
+        rml:header "true" ;
+        rml:skipLines "1" ;
+    ];
+
+    rr:subjectMap [
+        rr:template "http://metaboKG.com/data/annotation/abundance_{SML_ID}_assay{assay_num}" ;
+        rr:class MS:1001805 ; # abundance measurement
+        rdfs:label "abundance {SML_ID} assay {assay_num}" ;
+    ];
+
+    rr:predicateObjectMap [
+        rr:predicate prov:value ;
+        rr:objectMap [
+            rml:reference "abundance_assay[{assay_num}]" ;
+            rr:datatype xsd:float ;
+        ]
+    ] .
+
+# Note: The assay_num would need to be generated via a separate iterator over columns.
+# This is a simplified mapping; a more complex approach would be needed for multiple assays.
