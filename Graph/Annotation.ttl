@@ -114,23 +114,6 @@
     rdfs:label "ms2query model prediction MS2Query 1" ;
     prov:value 0.85 .
 
-<GNPS_result_1> a class:MolecularAnnotation,
-        prov:Collection ;
-    rdfs:label "GNPS result 1" ;
-    prov:had_member <Adduct_ion_GNPS_1>,
-        <InChIKey_GNPS_1>,
-        <InChI_GNPS_1>,
-        <MQScore_GNPS_1>,
-        <Smiles_GNPS_1>,
-        <mass_diff_GNPS_1>,
-        <molecular_annotation_GNPS_1>,
-        <molecular_formula_GNPS_1>,
-        <mz_error_GNPS_1>,
-        <shared_peak_GNPS_1>,
-        <similar_spectrum_GNPS_1> ;
-    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
-    prov:wasGeneratedBy sourceData:GNPS_library_search_1 .
-
 <molecular_annotation_GNPS_1> a class:MolecularAnnotation ;
     rdfs:label "molecular annotation GNPS 1" ;
     prop:has_adduct <Adduct_ion_GNPS_1> ;
@@ -241,6 +224,23 @@
         MS:1002883 ;
     rdfs:label "Median Mass Error of Fragment Peaks (ppm) for sirius 1" ;
     prov:value 4.264 .
+
+<GNPS_result_1> a MS:1001405,
+        prov:Collection ;
+    rdfs:label "GNPS result 1" ;
+    prov:had_member <Adduct_ion_GNPS_1>,
+        <InChIKey_GNPS_1>,
+        <InChI_GNPS_1>,
+        <MQScore_GNPS_1>,
+        <Smiles_GNPS_1>,
+        <mass_diff_GNPS_1>,
+        <molecular_annotation_GNPS_1>,
+        <molecular_formula_GNPS_1>,
+        <mz_error_GNPS_1>,
+        <shared_peak_GNPS_1>,
+        <similar_spectrum_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
+    prov:wasGeneratedBy sourceData:GNPS_library_search_1 .
 
 <canopus_formula_result_1> a MS:1001405,
         prov:Collection ;

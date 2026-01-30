@@ -8,63 +8,88 @@ import os
 MS = "http://purl.obolibrary.org/obo/MS_"
 PROP = "http://metaboKG.com/schema/property/"
 
-LOGS_LEVEL = "WARNING"
+LOGS_LEVEL = "DEBUG"
 
-def mzTab_to_csv(mztab_file):
-# Parse the mzTab file
 
+def build_kg_uri_link_df(df: pd.DataFrame, value_col: str) -> pd.DataFrame:
+    """Create a dataframe linking kg_uri to exploded values from `value_col`."""
+    out = df[["data_id","SML_ID", value_col]].copy()
+
+    if value_col != 'adduct_ions':
+        out[value_col] = out[value_col].astype(str).str.split('|')
+
+    out[value_col]= out[value_col].apply(lambda x: list({i.strip() for i in x if i is not None and i.strip() != 'null'}))
+    out = out.explode(value_col)
+
+    out = out.dropna()
+    out = out.drop_duplicates()
+    return out
+
+def mzTab_to_csv(mztab_file, id: str):
+    """Parse an mzTab file and return joined DataFrames.
+
+    Adds a kg_uri column to each mzTab dataframe (small molecule, feature, evidence)
+    composed of the corresponding ID (SML_ID / SMF_ID / SME_ID) suffixed with
+    the provided unique string `st` and prefixed by the annotation base URI.
+    """
     print(f"Parsing mzTab file: {mztab_file}")
     mztab_df = mztab.MzTab(mztab_file)
+
+    # base for kg URIs
+    #kg_base = "http://metaboKG.com/data/annotation/"
 
     # Extract tables
     small_molecule_table: pd.DataFrame = mztab_df.small_molecule_table # type: ignore
     small_molecule_feature_table: pd.DataFrame = mztab_df.small_molecule_feature_table # type: ignore
     small_molecule_evidence_table: pd.DataFrame = mztab_df.small_molecule_evidence_table # type: ignore
 
-    data_dict = {
-        "small_molecule_table": small_molecule_table,
-        "small_molecule_feature_table": small_molecule_feature_table,
-        "small_molecule_evidence_table": small_molecule_evidence_table
-    }
+    small_molecule_table.to_csv(f'mapping/csv_output/{id}/small_molecule_table.csv', index=False)
+    small_molecule_feature_table.to_csv(f'mapping/csv_output/{id}/small_molecule_feature_table.csv', index=False)
+    small_molecule_evidence_table.to_csv(f'mapping/csv_output/{id}/small_molecule_evidence_table.csv', index=False)
 
+    # Add KG URI columns to each dataframe when the corresponding ID column exists
+    if small_molecule_table is not None and 'SML_ID' in small_molecule_table.columns:
+        small_molecule_table['data_id'] = id
 
-    return data_dict
+        link_columns = [
+            'database_identifier',
+            'chemical_formula',
+            'smiles',
+            'inchi',
+            'chemical_name',
+            'theoretical_neutral_mass',
+            'reliability',
+            'uri',
+            'adduct_ions'
+        ]
 
-    print("Small molecule table shape:", small_molecule_table.shape)
-    print("Small molecule feature table shape:", small_molecule_feature_table.shape)
-    print("Small molecule evidence table shape:", small_molecule_evidence_table.shape)
+        small_molecule_links: dict[str, pd.DataFrame] = {}
+        for col in link_columns:
+            small_molecule_links[col] = build_kg_uri_link_df(small_molecule_table, col)
 
-    # Save as CSV files
-    output_dir = 'mapping/csv_output'
-    os.makedirs(output_dir, exist_ok=True)
+    if small_molecule_feature_table is not None:
+        small_molecule_feature_table['data_id'] = id
 
-    small_molecule_csv = os.path.join(output_dir, 'small_molecule.csv')
-    small_molecule_feature_csv = os.path.join(output_dir, 'small_molecule_feature.csv')
-    small_molecule_evidence_csv = os.path.join(output_dir, 'small_molecule_evidence.csv')
+        small_molecule_table['SMF_ID_REFS'] = small_molecule_table['SMF_ID_REFS'].astype(str).str.split('|')
+        out = small_molecule_table[['SML_ID','SMF_ID_REFS']].explode('SMF_ID_REFS')
+        out['SMF_ID_REFS'] = out['SMF_ID_REFS'].astype(int)
 
-    small_molecule_table.to_csv(small_molecule_csv, index=False)
-    small_molecule_feature_table.to_csv(small_molecule_feature_csv, index=False)
-    small_molecule_evidence_table.to_csv(small_molecule_evidence_csv, index=False)
+        joined_df = pd.merge(
+            out,
+            small_molecule_feature_table,
+            left_on='SMF_ID_REFS',
+            right_on='SMF_ID',
+            how='left',
+            suffixes=('_SML', '_SMF')
+        )
 
-    print(f"Saved CSV files to {output_dir}")
+        
+    if small_molecule_evidence_table is not None:
+        pass
 
-    return small_molecule_csv, small_molecule_feature_csv, small_molecule_evidence_csv
+    return {"joined_table": joined_df, **{f"small_molecule_{k}": v for k, v in small_molecule_links.items()}}
 
-def mapping_create_and_run(var:str, df: pd.DataFrame):
-    #csv_file_name = os.path.basename(csv_file).split('.')[0]
-
-    """with open('mapping/template/mapping_template.ttl', 'r') as f:
-        mapping_template = f.read()
-
-    mapping_template = mapping_template.replace("CSV_FILE_PLACEHOLDER", csv_file)
-
-    with open(f'mapping/tmp/{csv_file_name}.ttl', 'w') as f:
-        f.write(mapping_template)"""
-
-    # print("Created mapping_small_molecule.ttl")
-
-    print("Running morph-KGC...")
-
+def mapping_create_and_run(var:str, dfs: dict[str,pd.DataFrame]):
     config = f"""
     [CONFIGURATION]
     # INPUT
@@ -78,11 +103,16 @@ def mapping_create_and_run(var:str, df: pd.DataFrame):
     mappings: mapping/template/mapping_template.ttl
     """
 
-    os.makedirs('kg', exist_ok=True)
+    kg_path = f"kg/{var}.ttl"
+    if os.path.exists(kg_path):
+        os.remove(kg_path)
+    else:
+        os.makedirs('kg', exist_ok=True)
 
     try:
-        morph_kg = morph_kgc.materialize(config, {var:df})
-        kg_path = f"kg/{var}.ttl"
+        print("Running morph-KGC...")
+        morph_kg = morph_kgc.materialize(config, dfs)
+        
         base = "http://metaboKG.com/data/annotation/"
 
         morph_kg.bind("MS", MS)
@@ -100,9 +130,29 @@ def mapping_create_and_run(var:str, df: pd.DataFrame):
 
 
 if __name__ == "__main__":
-    mztab_file = 'massive-ftp.ucsd.edu/MSV000097301/ccms_result/skin2 DATA.mzTab'
-    mzTab_dfs = mzTab_to_csv(mztab_file)
+    materialization = True
+    id = "MSV000097301"
+    mztab_file = f'massive-ftp.ucsd.edu/v09/{id}/ccms_result/skin2 DATA.mzTab'
+    #mztab_file = f'massive-ftp.ucsd.edu/v07/{id}/ccms_result/Neg_Guduchi.mzTab'
+    mzTab_dfs = mzTab_to_csv(mztab_file, id)
+    
+    # Save joined DataFrame to CSV for inspection
+    folder_path = f'mapping/csv_output/{id}'
+    os.makedirs(folder_path, exist_ok=True)
     for var, mzTab_df in mzTab_dfs.items():
-        mapping_create_and_run(var, mzTab_df)
-        break
+        csv_path = f"{folder_path}/{var}.csv"
+        mzTab_df.to_csv(csv_path, index=False)
+        print(f"Saved {var} to {csv_path}")
+
+    sub_mztab = { k:mzTab_dfs[k] for k in [
+        'small_molecule_chemical_formula',
+        'small_molecule_adduct_ions',
+        'small_molecule_smiles',
+        'small_molecule_inchi',
+        'small_molecule_chemical_name',
+        'small_molecule_database_identifier',
+        'small_molecule_uri'
+    ]}
+    if materialization:
+        mapping_create_and_run(var, sub_mztab)
         

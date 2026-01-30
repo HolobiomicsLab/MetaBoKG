@@ -37,7 +37,7 @@ def scan_and_format(directory):
         for file in files:
             if file.lower().endswith(".ttl"):
                 path = os.path.join(root, file)
-                if 'old' in path or not path.startswith("Graph" + os.sep):
+                if 'old' in path:
                     print(f"Skipping old file {path}")
                     continue
                 try:
