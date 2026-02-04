@@ -1,9 +1,9 @@
-@base <http://metaboKG.com/data/annotation/> .
 @prefix BAO: <http://www.bioassayontology.org/bao#> .
 @prefix CHEMONTID: <https://purl.org/classyfire#> .
 @prefix EMI: <https://purl.org/emi#> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix npc: <https://w3id.org/emi/npc#> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
@@ -13,7 +13,6 @@
 @prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
 <CSI_FingerID_Score_sirius_1> a class:CSI_FingerID_score ;
     rdfs:label "CSI:FingerIDScore Canopus 1" ;
     prov:value 0.7394089377656918 .
@@ -31,59 +30,59 @@
     prov:value 1 .
 
 <Class_CF_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level class:CF_Class ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 class:CF_Class ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith CHEMONTID:0000265 .
 
 <Class_CF_formula_Canopus_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level class:CF_Class ;
-    prop:has_probability <probability_Class_CF_formula_canopus_1> ;
+    SIO:000628 class:CF_Class ;
+    SIO:000772 <probability_Class_CF_formula_canopus_1> ;
     EMI:isClassifiedWith CHEMONTID:0004830 .
 
 <Class_NPC_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level npc:Class ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 npc:Class ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith npc:AMINOACIDS .
 
 <Pathway_NPC_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level npc:Pathway ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 npc:Pathway ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith npc:AMINO_ACIDS_AND_PEPTIDES .
 
 <Pathway_NPC_formula_Canopus_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level npc:Pathway ;
-    prop:has_probability <probability_pathway_NPC_formula_canopus_1> ;
+    SIO:000628 npc:Pathway ;
+    SIO:000772 <probability_pathway_NPC_formula_canopus_1> ;
     EMI:isClassifiedWith npc:AMINO_ACIDS_AND_PEPTIDES .
 
 <Subclass_CF_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level class:CF_Subclass ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 class:CF_Subclass ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith CHEMONTID:0000013 .
 
 <SuperClass_CF_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level class:CF_Superclass ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 class:CF_Superclass ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith CHEMONTID:0000264 .
 
 <SuperClass_CF_MS2Query_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level class:CF_Superclass ;
-    prop:has_probability <ms2query_model_prediction_MS2Query_1> ;
+    SIO:000628 class:CF_Superclass ;
+    SIO:000772 <ms2query_model_prediction_MS2Query_1> ;
     EMI:isClassifiedWith CHEMONTID:C0000000 .
 
 <Superclass_NPC_GNPS_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level npc:Superclass ;
-    prop:has_probability <MQScore_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000628 npc:Superclass ;
+    SIO:000772 <MQScore_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     EMI:isClassifiedWith npc:SMALL_PEPTIDES .
 
 <Superclass_NPC_formula_Canopus_1> a class:ChemicalTaxonAnnotation ;
-    prop:has_classficication_level npc:Superclass ;
-    prop:has_probability <probability_superclass_NPC_formula_canopus_1> ;
+    SIO:000628 npc:Superclass ;
+    SIO:000772 <probability_superclass_NPC_formula_canopus_1> ;
     EMI:isClassifiedWith npc:AMINO_ACIDS_AND_PEPTIDES .
 
 <confidence_score_approximate_sirius_1> a class:Confidence_score_approximate ;
@@ -116,40 +115,37 @@
 
 <molecular_annotation_GNPS_1> a class:MolecularAnnotation ;
     rdfs:label "molecular annotation GNPS 1" ;
-    prop:has_adduct <Adduct_ion_GNPS_1> ;
-    prop:has_formula <molecular_formula_GNPS_1> ;
-    prop:has_structure <InChIKey_GNPS_1>,
+    SIO:000255 <Adduct_ion_GNPS_1>, <molecular_formula_GNPS_1>, <InChIKey_GNPS_1>,
         <InChI_GNPS_1>,
-        <Smiles_GNPS_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+        <Smiles_GNPS_1> ,<Theorical_Neutral_Mass_GNPS_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     oboInOwl:hasDbXref "PUBMED:11487" ;
     prov:wasGeneratedBy sourceData:GNPS_library_search_1 .
 
+<Theorical_Neutral_Mass_GNPS_1> a MS:1001117;
+    rdfs:label "theorical neutral mass GNPS 1";
+    prov:value 1234.5.
+
 <molecular_annotation_MS2query_1> a class:MolecularAnnotation ;
     rdfs:label "Molecular annotation MS2Query structure 1" ;
-    prop:has_score <ms2query_model_prediction_MS2Query_1> ;
-    prop:has_structure <InChIKey_matchms_1>,
+    SIO:000772 <ms2query_model_prediction_MS2Query_1> ;
+    SIO:000255 <InChIKey_matchms_1>,
         <InChI_matchms_1>,
         <Smiles_MS2Query_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 .
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 .
 
 <molecular_annotation_sirius_1> a class:MolecularAnnotation ;
     rdfs:label "Molecular annotation SIRIUS 1" ;
-    prop:has_adduct <adduct_ion_formula_sirius_1> ;
-    prop:has_formula <molecular_formula_sirius_1> ;
-    prop:has_score <Sirius_Score_sirius_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 .
+    SIO:000255 <adduct_ion_formula_sirius_1> ,<molecular_formula_sirius_1> ;
+    SIO:000772 <Sirius_Score_sirius_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 .
 
 <molecular_annotation_sirius_structure_1> a class:MolecularAnnotation ;
     rdfs:label "Molecular annotation sirius CSI:FingerID structure 1" ;
-    prop:has_adduct <adduct_ion_structure_sirius_1> ;
-    prop:has_formula <molecular_formula_sirius_1> ;
-    prop:has_score <CSI_FingerID_Score_sirius_1> ;
-    prop:has_structure <InChIKey_planar_structure_sirius_1>,
-        <InChI_structure_sirius_1>,
-        <Smiles_structure_sirius_1> ;
-    prop:has_xlogp <xlogp_structure_sirius_1> ;
-    prop:is_annotation_of specData:mass_spectrum_1_2 ;
+    SIO:000255 <adduct_ion_structure_sirius_1> ,<molecular_formula_sirius_1> ,<InChI_structure_sirius_1>,
+        <Smiles_structure_sirius_1>, <InChIKey_planar_structure_sirius_1>,<xlogp_structure_sirius_1>  ;
+    SIO:000772 <CSI_FingerID_Score_sirius_1> ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_2 ;
     oboInOwl:hasDbXref "PUBCHEM:11487" .
 
 <Sirius_Score_sirius_1> a class:Sirius_score ;
@@ -169,18 +165,16 @@
     prov:value 0.7394089377656918 .
 
 <adduct_ion_formula_sirius_1> a MS:1000353 ;
-    rdfs:label "Molecular formula sirius 1",
-        "adduct ion SIRIUS 1" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_formula <adduct_ion_formula_sirius_1> ;
-    prop:has_mass <adduct_ion_mass_sirius_1> ;
+    rdfs:label "adduct ion SIRIUS formula 1" ;
+    SIO:000008 <adduct_ion_mass_sirius_1>, MS:1002821, <adduct_ion_molecular_formula_formula_sirius_1> .
+
+<adduct_ion_molecular_formula_formula_sirius_1> a MS:1000866 ;
+    rdfs:label "Molecular formula Sirius 1" ;
     prov:value "C9H19N2O4+" .
 
 <adduct_ion_structure_sirius_1> a MS:1000353 ;
-    rdfs:label "adduct ion sirius 1" ;
-    prop:adduct_ion_form MS:1002821 ;
-    prop:has_formula <molecular_formula_structure_sirius_1> ;
-    prop:has_mass <adduct_ion_mass_sirius_structure_1> .
+    rdfs:label "adduct ion sirius structure 1" ;
+    SIO:000008 MS:1002821 ,<molecular_formula_structure_sirius_1> , <adduct_ion_mass_sirius_structure_1> .
 
 <molecular_formula_GNPS_1> a MS:1000866 ;
     rdfs:label "Molecular formula GNPS 1" ;
@@ -342,7 +336,7 @@
 
 <similar_spectrum_GNPS_1> a MS:1003262 ;
     rdfs:label "Similar spectrum GNPS 1" ;
-    prop:has_usi "mzspec:GNPS:GNPS-NIST14-MATCHES:accession:CCMSLIB00003138270" .
+    SIO:000673 "mzspec:GNPS:GNPS-NIST14-MATCHES:accession:CCMSLIB00003138270" .
 
 <Num_Explained_Peaks_formula_sirius_1> a MS:1003306 ;
     rdfs:label "Number of explained peaks formula sirius 1" ;

@@ -1,0 +1,211 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix ql: <http://semweb.mmlab.be/ns/ql#>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix prop: <http://metaboKG.com/schema/property/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix idlab: <http://example.com/idlab/function/>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+
+#################################################################
+# Molecule Annotation
+################################################################# 
+<#MoleculeAnnotation> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
+
+#################################################################
+# Chemical Formula Annotation
+################################################################# 
+
+<#Chemical_Formula_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_chemical_formula";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Chemical_Formula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Chemical_Formula_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#Chemical_Formula_URI>;
+    rml:class MS:1000866;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ 
+      rml:template "Chemical Formula {SML_ID}"; 
+      rml:datatype xsd:string 
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "chemical_formula" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_formula;
+    rml:objectMap <#MoleculeAnnotation>
+  ].
+
+
+<#Chemical_Formula_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_{data_id}_{SML_ID}_{chemical_formula}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+#################################################################
+# SMILES Annotation
+################################################################# 
+<#Smiles_logical_source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_smiles";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#SMILES_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Smiles_logical_source>;
+  rml:subjectMap [
+    rml:functionExecution  <#SMILES_URI>;
+    rml:class MS:1000868;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ 
+      rml:template "SMILES {SML_ID}"; 
+      rml:datatype xsd:string 
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "smiles" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_structure;
+    rml:objectMap <#MoleculeAnnotation>
+  ].
+
+<#SMILES_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_{data_id}_{SML_ID}_{smiles}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+#################################################################
+# InchI Annotation
+#################################################################
+<#InChI_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_inchi";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#InChI_Value_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#InChI_LogicalSource>;
+  rml:subjectMap [
+    rml:functionExecution <#Inchi_URI>;
+    rml:class MS:1003403;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ 
+      rml:template "Inchi {SML_ID}"; 
+      rml:datatype xsd:string 
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "inchi" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_structure;
+    rml:objectMap <#MoleculeAnnotation>
+  ].
+
+<#Inchi_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_{data_id}_{SML_ID}_{inchi}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+#################################################################
+# Database_identifier
+#################################################################
+<#MolecularAnnotation_DbXref_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MolecularAnnotation_DbXref_LogicalSource>;
+  rml:subjectMap <#MoleculeAnnotation>;
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [ rml:reference "database_identifier" ];
+  ].
+
+<#MolecularAnnotation_DbXref_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_database_identifier";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
+# URI
+#################################################################
+
+<#Small_Molecule_URI_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_uri";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Small_Molecule_URI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_URI_LogicalSource>;
+  rml:subjectMap <#MoleculeAnnotation>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:seeAlso;
+    rml:objectMap [ rml:reference "uri" ];
+  ].
+
+#################################################################
+# URI
+#################################################################
+
+<#Theorical_Neutral_Mass_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_theoretical_neutral_mass";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#InChI_Value_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Theorical_Neutral_Mass_LogicalSource>;
+  rml:subjectMap [
+    rml:functionExecution <#Theorical_Neutral_Mass_URI>;
+    rml:class MS:1003403;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ 
+      rml:template "Theorical neutral mass {SML_ID}"; 
+      rml:datatype xsd:string 
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "theorical_Neutral_Mass" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_mass;
+    rml:objectMap <#MoleculeAnnotation>
+  ].
+
+<#Theorical_Neutral_Mass_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/theorical_neutral_mass_{data_id}_{SML_ID}_{theoretical_neutral_mass}" ];
+    rml:parameter grel:valueParameter;
+  ].
