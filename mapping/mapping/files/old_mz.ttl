@@ -1,0 +1,108 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix prop: <http://metaboKG.com/schema/property/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+
+<#MoleculeAnnotation> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
+
+<#Feature_Entity> rml:class class:Feature;
+  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{SMF_ID}".
+
+<#MoleculeEvidence> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_evidence_{data_id}_{SME_ID}".
+
+#################################################################
+# References (SML -> SMF -> SME)
+#################################################################
+
+<#References_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "references";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Annotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#References_Source>;
+  rml:subjectMap <#MoleculeAnnotation>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Molecule annotation {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [ rml:reference "SML_ID" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{SMF_ID_REFS}";
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:template "http://metaboKG.com/data/annotation/molecule_evidence_{data_id}_{SME_ID_REFS}";
+    ];
+  ].
+
+#################################################################
+# Small Molecule Feature (SMF)
+#################################################################
+
+<#Small_Molecule_Feature_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_feature";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Small_Molecule_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#Feature_Entity>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [ rml:reference "SMF_ID" ];
+  ].
+
+#################################################################
+# Small Molecule Evidence (SME)
+#################################################################
+
+<#Small_Molecule_Evidence_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_evidence";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Small_Molecule_Evidence_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Evidence_Source>;
+  rml:subjectMap <#MoleculeEvidence>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Molecule evidence {SME_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [ rml:reference "SME_ID" ];
+  ].

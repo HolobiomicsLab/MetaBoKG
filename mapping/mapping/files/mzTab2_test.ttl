@@ -1,0 +1,87 @@
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix func: <http://metaboKG.com/schema/function/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+
+<#MoleculeAnnotation> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
+
+<#Feature_Entity> rml:class class:Feature;
+  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{SMF_ID}".
+
+<#Spectrum_Entity> rml:class MS:1000579; # mass spectrum
+  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SME_ID}_{ms_run}_{scan_number}".
+
+
+#################################################################
+# References (SML -> SMF -> SME)
+#################################################################
+
+<#References_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "references";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Annotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#References_Source>;
+  rml:subjectMap <#MoleculeAnnotation>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Molecule annotation {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:objectMap <#Small_Molecule_Feature_Mapping> ;
+  ].
+
+#################################################################
+# Small Molecule Feature (SMF)
+#################################################################
+
+<#Small_Molecule_Feature_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_feature";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Small_Molecule_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#Feature_Entity>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#SMF_Adduct_Mapping>, <#SMF_Isotopomer_Mapping>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#SMF_Charge_Mapping>, <#SMF_RT_Start_Mapping>, <#SMF_RT_End_Mapping>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000223;
+    rml:objectMap <#SMF_Exp_MZ_Mapping>,<#SMF_RT_Apex_Mapping>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom; 
+    rml:objectMap <#Spectrum_Mapping> ;
+  ].

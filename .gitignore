@@ -7,3 +7,5 @@ Ontology
 mapping/old
 mapping/massive-ftp.ucsd.edu
 test/rml_fno
+test/multiple_source
+test

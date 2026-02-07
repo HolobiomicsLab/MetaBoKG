@@ -1,0 +1,328 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix prop: <http://metaboKG.com/schema/property/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+
+#################################################################
+# MAF (LC-MS)
+#################################################################
+
+<#MoleculeAnnotation_MAF> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_maf_{data_id}_{database_identifier}".
+
+<#MAF_DbXref_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_database_identifier";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_DbXref_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_DbXref_LogicalSource>;
+  rml:subjectMap <#MoleculeAnnotation_MAF>;
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [ rml:reference "database_identifier" ];
+  ].
+
+<#MAF_Chemical_Formula_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_chemical_formula";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Chemical_Formula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Chemical_Formula_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Chemical_Formula_URI>;
+    rml:class MS:1000866;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Chemical Formula MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "chemical_formula" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_formula;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Chemical_Formula_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_maf_{data_id}_{database_identifier}_{chemical_formula}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_SMILES_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_smiles";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_SMILES_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_SMILES_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_SMILES_URI>;
+    rml:class MS:1000868;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "SMILES MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "smiles" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_structure;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_SMILES_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_maf_{data_id}_{database_identifier}_{smiles}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_InChI_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_inchi";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_InChI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_InChI_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_InChI_URI>;
+    rml:class MS:1003403;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "InChI MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "inchi" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_structure;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_InChI_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_maf_{data_id}_{database_identifier}_{inchi}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_Chemical_Name_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_metabolite_identification";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Chemical_Name_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Chemical_Name_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Chemical_Name_URI>;
+    rml:class class:ChemicalName;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Chemical name MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "metabolite_identification" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_name;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Chemical_Name_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_name_maf_{data_id}_{database_identifier}_{metabolite_identification}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_URI_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_uri";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_URI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_URI_LogicalSource>;
+  rml:subjectMap <#MoleculeAnnotation_MAF>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:seeAlso;
+    rml:objectMap [ rml:reference "uri" ];
+  ].
+
+<#MAF_Charge_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_charge";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Charge_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Charge_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Charge_URI>;
+    rml:class class:ChargeState;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Charge state MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "charge" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_charge;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Charge_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_maf_{data_id}_{database_identifier}_{charge}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_Mass_To_Charge_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_mass_to_charge";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Mass_To_Charge_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Mass_To_Charge_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Mass_To_Charge_URI>;
+    rml:class class:ExperimentalMassToCharge;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Experimental m/z MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "mass_to_charge" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_mass_to_charge;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Mass_To_Charge_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_maf_{data_id}_{database_identifier}_{mass_to_charge}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_Retention_Time_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_retention_time";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Retention_Time_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Retention_Time_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Retention_Time_URI>;
+    rml:class class:RetentionTime;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "retention_time" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_retention_time;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Retention_Time_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_maf_{data_id}_{database_identifier}_{retention_time}" ];
+    rml:parameter grel:valueParameter;
+  ].
+
+<#MAF_Identification_Method_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "maf_search_engine";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#MAF_Identification_Method_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_Identification_Method_Source>;
+  rml:subjectMap [
+    rml:functionExecution <#MAF_Identification_Method_URI>;
+    rml:class class:IdentificationMethod;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Identification method MAF {database_identifier}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "search_engine" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:is_identification_method;
+    rml:objectMap <#MoleculeAnnotation_MAF>
+  ].
+
+<#MAF_Identification_Method_URI> rml:function func:encode_uri;
+  rml:input [
+    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/identification_method_maf_{data_id}_{database_identifier}_{search_engine}" ];
+    rml:parameter grel:valueParameter;
+  ].

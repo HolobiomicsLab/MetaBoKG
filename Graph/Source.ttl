@@ -51,7 +51,7 @@
 <GNPS_library_search_1> a MS:1001031,
         prov:Activity ;
     rdfs:label "GNPS library search" ;
-    prop:used_mzML_file <20230711_mzML_file> ;
+    prov:used <20230711_mzML_file> ;
     prov:wasAssociatedWith <GNPS_software_1> .
 
 <matchms_ms2query_1> a MS:1001031,

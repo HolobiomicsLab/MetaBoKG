@@ -129,3 +129,7 @@
     skos:broader <CF_Kingdom> ;
     skos:closeMatch npc:Superclass .
 
+<AdductIonMZ> a owl:Class ;
+    rdfs:label "Adduct Ion m/z" ;
+    rdfs:comment "A class representing the mass-to-charge ratio (m/z) of an adduct ion in mass spectrometry." ;
+    rdfs:subClassOf MS:1003056 .

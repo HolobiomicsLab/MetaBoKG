@@ -10,18 +10,20 @@
 @prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix specData: <http://metaboKG.com/data/spectrum/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
 
-<group_11> a class:CorrelationGroup ;
+<group_11> a class:CorrelationGroup ; # rdf:type
     rdfs:label "Correlation group 11" ;
     prov:value 11 .
 
 <FT00019_1> a class:Feature,
         prov:Entity ;
     rdfs:label "FT00019 feature from MS1" ;
-    SIO:000008 <MZ_FT00019_1>,
+    SIO:000223 <MZ_FT00019_1>,
         <RT_FT00019>,
         <feat_intensity_1>,
         specData:ms_level_1 ;
+    SIO:000008 <RT_FT00019_start>, <RT_FT00019_end>;
     SIO:001403 <group_11> ;
     oboInOwl:id 1 ;
     prov:wasDerivedFrom <nb_peaks_FT00019> ;
@@ -36,6 +38,18 @@
 <charge_state_1> a MS:1000041 ;
     rdfs:label "charge 1 MS2" ;
     prov:value 1 .
+
+<RT_FT00019> a MS:1000894 ;
+    rdfs:label "retention time" ;
+    prov:value 51.1329650878906 .
+
+<RT_FT00019_start> a MS:1000894, AFO:0001178;
+    rdfs:label "retention time peak start";
+    prov:value 50.90095 .
+
+<RT_FT00019_end> a MS:1000894, AFO:0001180;
+    rdfs:label "retention time peak end";
+    prov:value 51.26548 .
 
 <RT_FT00019> a MS:1000894 ;
     rdfs:label "retention time" ;
