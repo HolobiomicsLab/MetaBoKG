@@ -12,6 +12,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 @prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+@prefix feature: <http://metaboKG.com/data/feature/> .
 
 <#MoleculeAnnotation> rml:class class:MolecularAnnotation;
   rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
@@ -20,7 +21,7 @@
   rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{SMF_ID}".
 
 <#Spectrum_Entity> rml:class MS:1000579; # mass spectrum
-  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SME_ID}_{ms_run}_{scan_number}".
+  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SME_ID}_{ms_run}_{scan}".
 
 
 #################################################################
@@ -43,9 +44,6 @@
       rml:template "Molecule annotation {SML_ID}";
       rml:datatype xsd:string
     ];
-  ];
-  rml:predicateObjectMap [
-    rml:objectMap <#Small_Molecule_Feature_Mapping> ;
   ].
 
 #################################################################
@@ -71,17 +69,227 @@
   ];
   rml:predicateObjectMap [
     rml:predicate SIO:000255;
-    rml:objectMap <#SMF_Adduct_Mapping>, <#SMF_Isotopomer_Mapping>;
+    rml:objectMap <#SMF_Adduct_URI_2>, <#SMF_Isotopomer_URI_2>;
   ];
   rml:predicateObjectMap [
     rml:predicate SIO:000255;
-    rml:objectMap <#SMF_Charge_Mapping>, <#SMF_RT_Start_Mapping>, <#SMF_RT_End_Mapping>;
+    rml:objectMap <#SMF_Charge_URI_2>, <#SMF_RT_Start_URI_2>, <#SMF_RT_End_URI_2>;
   ];
   rml:predicateObjectMap [
     rml:predicate SIO:000223;
-    rml:objectMap <#SMF_Exp_MZ_Mapping>,<#SMF_RT_Apex_Mapping>;
+    rml:objectMap <#SMF_Exp_MZ_URI_2>, <#SMF_RT_Apex_URI_2>;
+  ].
+
+<#Spectrum_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#References_Source> ;
+  rml:subjectMap <#Spectrum_Entity>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Spectrum {ms_run} {scan}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#SMF_Adduct_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_Adduct_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature adduct ion {SMF_ID}";
+      rml:datatype xsd:string
+    ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prov:wasDerivedFrom; 
-    rml:objectMap <#Spectrum_Mapping> ;
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "adduct_ion" ];
   ].
+
+<#SMF_Adduct_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/adduct_ion_{data_id}_{SMF_ID}_{adduct_ion}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000353.
+
+<#SMF_Isotopomer_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_Isotopomer_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Isotopomer {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "isotopomer" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:isotopomer;
+    rml:objectMap <#Feature_Entity>
+  ].
+
+<#SMF_Isotopomer_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/isotopomer_{data_id}_{SMF_ID}_{isotopomer}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:002957.
+
+<#SMF_Exp_MZ_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_Exp_MZ_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature exp m/z {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ 
+        rml:reference "exp_mass_to_charge"; 
+        rml:datatype xsd:double
+     ];
+  ].
+
+<#SMF_Exp_MZ_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/exp_mass_to_charge_{data_id}_{SMF_ID}_{exp_mass_to_charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MSIO:0000187.
+
+<#SMF_Charge_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_Charge_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature charge {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ 
+        rml:reference "charge"; rml:datatype xsd:int 
+    ];
+  ].
+
+<#SMF_Charge_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_{data_id}_{SMF_ID}_{charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000041.
+
+<#SMF_RT_Apex_Source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "small_molecule_feature";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#SMF_RT_Apex_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_RT_Apex_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ 
+        rml:reference "retention_time_in_seconds";
+        rml:datatype xsd:double
+     ];
+  ].
+
+<#SMF_RT_Apex_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_{data_id}_{SMF_ID}_{retention_time_in_seconds}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000894.
+
+<#SMF_RT_Start_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_RT_Start_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time start {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "retention_time_in_seconds_start";
+    rml:datatype xsd:double ];
+  ].
+
+<#SMF_RT_Start_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_start_{data_id}_{SMF_ID}_{retention_time_in_seconds_start}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000894, AFO:0001178.
+
+<#SMF_RT_End_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Feature_Source>;
+  rml:subjectMap <#SMF_RT_End_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time end {SMF_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "retention_time_in_seconds_end" ; 
+    rml:datatype xsd:double ];
+  ].
+
+<#SMF_RT_End_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_end_{data_id}_{SMF_ID}_{retention_time_in_seconds_end}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000894, AFO:0001180.

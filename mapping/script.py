@@ -398,9 +398,11 @@ def mapping_create_and_run(name:str, template:str, dfs: dict[str,pd.DataFrame]):
         base = "http://metaboKG.com/data/annotation/"
 
         morph_kg.bind("MS", MS)
+        morph_kg.bind("SIO", "http://semanticscience.org/resource/SIO_")
         morph_kg.bind("prop", PROP)
         morph_kg.bind("specData", "http://metaboKG.com/data/spectrum/")
-        morph_kg.bind("sourceData", "http://metaboKG.com/data/sourceFile/")
+        morph_kg.bind("source", "http://metaboKG.com/data/source/")
+        morph_kg.bind("feature", "http://metaboKG.com/data/feature/")
         morph_kg.bind("scanData", "http://metaboKG.com/data/scan/")
         morph_kg.bind("class", "http://metaboKG.com/schema/class/")
         morph_kg.serialize(kg_path, format="turtle", base=base)

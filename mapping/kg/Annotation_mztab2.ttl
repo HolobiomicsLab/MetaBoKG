@@ -1,0 +1,1065 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix feature: <http://metaboKG.com/data/feature/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<molecule_annotation_MSV000097301_1022> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 1022" .
+
+<molecule_annotation_MSV000097301_469> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 469" .
+
+<molecule_annotation_MSV000097301_495> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 495" .
+
+<molecule_annotation_MSV000097301_528> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 528" .
+
+<molecule_annotation_MSV000097301_546> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 546" .
+
+<molecule_annotation_MSV000097301_598> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 598" .
+
+<molecule_annotation_MSV000097301_615> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 615" .
+
+<molecule_annotation_MSV000097301_643> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 643" .
+
+<molecule_annotation_MSV000097301_723> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 723" .
+
+<molecule_annotation_MSV000097301_735> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 735" .
+
+<molecule_annotation_MSV000097301_738> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 738" .
+
+<molecule_annotation_MSV000097301_767> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 767" .
+
+<molecule_annotation_MSV000097301_768> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 768" .
+
+<molecule_annotation_MSV000097301_793> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 793" .
+
+<molecule_annotation_MSV000097301_806> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 806" .
+
+<molecule_annotation_MSV000097301_905> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 905" .
+
+<molecule_annotation_MSV000097301_949> a class:MolecularAnnotation ;
+    rdfs:label "Molecule annotation 949" .
+
+feature:feature_MSV000097301_102 a class:Feature ;
+    rdfs:label "Feature 102" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_102_303.0674,
+        feature:retention_time_MSV000097301_102_717.05 ;
+    SIO:000255 feature:charge_MSV000097301_102_1,
+        feature:retention_time_end_MSV000097301_102_727.4,
+        feature:retention_time_start_MSV000097301_102_702.2 .
+
+feature:feature_MSV000097301_1067 a class:Feature ;
+    rdfs:label "Feature 1067" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_1067_203.052,
+        feature:retention_time_MSV000097301_1067_865.23 ;
+    SIO:000255 feature:charge_MSV000097301_1067_1,
+        feature:retention_time_end_MSV000097301_1067_871.52,
+        feature:retention_time_start_MSV000097301_1067_859.25 .
+
+feature:feature_MSV000097301_117 a class:Feature ;
+    rdfs:label "Feature 117" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_117_150.0578,
+        feature:retention_time_MSV000097301_117_513.76 ;
+    SIO:000255 feature:charge_MSV000097301_117_1,
+        feature:retention_time_end_MSV000097301_117_555.22,
+        feature:retention_time_start_MSV000097301_117_496.87 .
+
+feature:feature_MSV000097301_13 a class:Feature ;
+    rdfs:label "Feature 13" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_13_132.1014,
+        feature:retention_time_MSV000097301_13_483.77 ;
+    SIO:000255 feature:charge_MSV000097301_13_1,
+        feature:retention_time_end_MSV000097301_13_541.07,
+        feature:retention_time_start_MSV000097301_13_455.72 .
+
+feature:feature_MSV000097301_153 a class:Feature ;
+    rdfs:label "Feature 153" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_153_169.0349,
+        feature:retention_time_MSV000097301_153_653.98 ;
+    SIO:000255 feature:charge_MSV000097301_153_1,
+        feature:retention_time_end_MSV000097301_153_667.64,
+        feature:retention_time_start_MSV000097301_153_630.69 .
+
+feature:feature_MSV000097301_17 a class:Feature ;
+    rdfs:label "Feature 17" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_17_147.0758,
+        feature:retention_time_MSV000097301_17_735.86 ;
+    SIO:000255 feature:charge_MSV000097301_17_1,
+        feature:retention_time_end_MSV000097301_17_768.94,
+        feature:retention_time_start_MSV000097301_17_719.74 .
+
+feature:feature_MSV000097301_18 a class:Feature ;
+    rdfs:label "Feature 18" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_18_118.0857,
+        feature:retention_time_MSV000097301_18_584.32 ;
+    SIO:000255 feature:charge_MSV000097301_18_1,
+        feature:retention_time_end_MSV000097301_18_621.66,
+        feature:retention_time_start_MSV000097301_18_558.3 .
+
+feature:feature_MSV000097301_49 a class:Feature ;
+    rdfs:label "Feature 49" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_49_120.0649,
+        feature:retention_time_MSV000097301_49_704.42 ;
+    SIO:000255 feature:charge_MSV000097301_49_1,
+        feature:retention_time_end_MSV000097301_49_719.74,
+        feature:retention_time_start_MSV000097301_49_691.29 .
+
+feature:feature_MSV000097301_513 a class:Feature ;
+    rdfs:label "Feature 513" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_513_325.0424,
+        feature:retention_time_MSV000097301_513_768.94 ;
+    SIO:000255 feature:charge_MSV000097301_513_1,
+        feature:retention_time_end_MSV000097301_513_777.81,
+        feature:retention_time_start_MSV000097301_513_757.1 .
+
+feature:feature_MSV000097301_523 a class:Feature ;
+    rdfs:label "Feature 523" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_523_169.0943,
+        feature:retention_time_MSV000097301_523_1279.2 ;
+    SIO:000255 feature:adduct_ion_MSV000097301_523_%5BM%2BNa%5D%2B,
+        feature:charge_MSV000097301_523_1,
+        feature:retention_time_end_MSV000097301_523_1314.56,
+        feature:retention_time_start_MSV000097301_523_1261.83 .
+
+feature:feature_MSV000097301_566 a class:Feature ;
+    rdfs:label "Feature 566" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_566_444.0304,
+        feature:retention_time_MSV000097301_566_919.02 ;
+    SIO:000255 feature:charge_MSV000097301_566_1,
+        feature:retention_time_end_MSV000097301_566_930.76,
+        feature:retention_time_start_MSV000097301_566_910.32 .
+
+feature:feature_MSV000097301_6 a class:Feature ;
+    rdfs:label "Feature 6" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_6_114.0654,
+        feature:retention_time_MSV000097301_6_413.81 ;
+    SIO:000255 feature:adduct_ion_MSV000097301_6_%5BM%2BH%5D%2B,
+        feature:charge_MSV000097301_6_1,
+        feature:retention_time_end_MSV000097301_6_447.87,
+        feature:retention_time_start_MSV000097301_6_393.55 .
+
+feature:feature_MSV000097301_7 a class:Feature ;
+    rdfs:label "Feature 7" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_7_116.0699,
+        feature:retention_time_MSV000097301_7_607.75 ;
+    SIO:000255 feature:charge_MSV000097301_7_1,
+        feature:retention_time_end_MSV000097301_7_648.11,
+        feature:retention_time_start_MSV000097301_7_587.39 .
+
+feature:feature_MSV000097301_774 a class:Feature ;
+    rdfs:label "Feature 774" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_774_126.0217,
+        feature:retention_time_MSV000097301_774_714.99 ;
+    SIO:000255 feature:charge_MSV000097301_774_1,
+        feature:retention_time_end_MSV000097301_774_727.4,
+        feature:retention_time_start_MSV000097301_774_704.42 .
+
+feature:feature_MSV000097301_780 a class:Feature ;
+    rdfs:label "Feature 780" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_780_133.0602,
+        feature:retention_time_MSV000097301_780_733.64 ;
+    SIO:000255 feature:charge_MSV000097301_780_1,
+        feature:retention_time_end_MSV000097301_780_757.1,
+        feature:retention_time_start_MSV000097301_780_722.81 .
+
+feature:feature_MSV000097301_782 a class:Feature ;
+    rdfs:label "Feature 782" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_782_137.0452,
+        feature:retention_time_MSV000097301_782_440.1 ;
+    SIO:000255 feature:charge_MSV000097301_782_1,
+        feature:retention_time_end_MSV000097301_782_455.72,
+        feature:retention_time_start_MSV000097301_782_429.32 .
+
+feature:feature_MSV000097301_79 a class:Feature ;
+    rdfs:label "Feature 79" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_79_147.1122,
+        feature:retention_time_MSV000097301_79_1282.28 ;
+    SIO:000255 feature:adduct_ion_MSV000097301_79_%5BM%2BH%5D%2B,
+        feature:charge_MSV000097301_79_1,
+        feature:retention_time_end_MSV000097301_79_1327.7,
+        feature:retention_time_start_MSV000097301_79_1240.7 .
+
+feature:feature_MSV000097301_937 a class:Feature ;
+    rdfs:label "Feature 937" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_937_136.0475,
+        feature:retention_time_MSV000097301_937_413.81 ;
+    SIO:000255 feature:adduct_ion_MSV000097301_937_%5BM%2BNa%5D%2B,
+        feature:charge_MSV000097301_937_1,
+        feature:retention_time_end_MSV000097301_937_419.78,
+        feature:retention_time_start_MSV000097301_937_402.83 .
+
+feature:feature_MSV000097301_956 a class:Feature ;
+    rdfs:label "Feature 956" ;
+    SIO:000223 feature:exp_mass_to_charge_MSV000097301_956_173.0206,
+        feature:retention_time_MSV000097301_956_754.37 ;
+    SIO:000255 feature:charge_MSV000097301_956_1,
+        feature:retention_time_end_MSV000097301_956_760.07,
+        feature:retention_time_start_MSV000097301_956_751.31 .
+
+specData:spectrum_MSV000097301_10_2_502 a MS:1000579 ;
+    rdfs:label "Spectrum 2 502" .
+
+specData:spectrum_MSV000097301_11_1_498 a MS:1000579 ;
+    rdfs:label "Spectrum 1 498" .
+
+specData:spectrum_MSV000097301_11_2_504 a MS:1000579 ;
+    rdfs:label "Spectrum 2 504" .
+
+specData:spectrum_MSV000097301_11_3_502 a MS:1000579 ;
+    rdfs:label "Spectrum 3 502" .
+
+specData:spectrum_MSV000097301_11_5_482 a MS:1000579 ;
+    rdfs:label "Spectrum 5 482" .
+
+specData:spectrum_MSV000097301_11_6_480 a MS:1000579 ;
+    rdfs:label "Spectrum 6 480" .
+
+specData:spectrum_MSV000097301_12_1_515 a MS:1000579 ;
+    rdfs:label "Spectrum 1 515" .
+
+specData:spectrum_MSV000097301_12_2_513 a MS:1000579 ;
+    rdfs:label "Spectrum 2 513" .
+
+specData:spectrum_MSV000097301_12_3_513 a MS:1000579 ;
+    rdfs:label "Spectrum 3 513" .
+
+specData:spectrum_MSV000097301_12_4_501 a MS:1000579 ;
+    rdfs:label "Spectrum 4 501" .
+
+specData:spectrum_MSV000097301_12_5_497 a MS:1000579 ;
+    rdfs:label "Spectrum 5 497" .
+
+specData:spectrum_MSV000097301_12_6_497 a MS:1000579 ;
+    rdfs:label "Spectrum 6 497" .
+
+specData:spectrum_MSV000097301_13_1_512 a MS:1000579 ;
+    rdfs:label "Spectrum 1 512" .
+
+specData:spectrum_MSV000097301_13_2_514 a MS:1000579 ;
+    rdfs:label "Spectrum 2 514" .
+
+specData:spectrum_MSV000097301_13_3_514 a MS:1000579 ;
+    rdfs:label "Spectrum 3 514" .
+
+specData:spectrum_MSV000097301_13_4_498 a MS:1000579 ;
+    rdfs:label "Spectrum 4 498" .
+
+specData:spectrum_MSV000097301_13_4_514 a MS:1000579 ;
+    rdfs:label "Spectrum 4 514" .
+
+specData:spectrum_MSV000097301_13_5_494 a MS:1000579 ;
+    rdfs:label "Spectrum 5 494" .
+
+specData:spectrum_MSV000097301_13_6_492 a MS:1000579 ;
+    rdfs:label "Spectrum 6 492" .
+
+specData:spectrum_MSV000097301_13_6_510 a MS:1000579 ;
+    rdfs:label "Spectrum 6 510" .
+
+specData:spectrum_MSV000097301_14_1_531 a MS:1000579 ;
+    rdfs:label "Spectrum 1 531" .
+
+specData:spectrum_MSV000097301_14_2_529 a MS:1000579 ;
+    rdfs:label "Spectrum 2 529" .
+
+specData:spectrum_MSV000097301_14_3_529 a MS:1000579 ;
+    rdfs:label "Spectrum 3 529" .
+
+specData:spectrum_MSV000097301_14_4_515 a MS:1000579 ;
+    rdfs:label "Spectrum 4 515" .
+
+specData:spectrum_MSV000097301_14_5_511 a MS:1000579 ;
+    rdfs:label "Spectrum 5 511" .
+
+specData:spectrum_MSV000097301_14_6_511 a MS:1000579 ;
+    rdfs:label "Spectrum 6 511" .
+
+specData:spectrum_MSV000097301_15_1_540 a MS:1000579 ;
+    rdfs:label "Spectrum 1 540" .
+
+specData:spectrum_MSV000097301_15_2_538 a MS:1000579 ;
+    rdfs:label "Spectrum 2 538" .
+
+specData:spectrum_MSV000097301_15_3_542 a MS:1000579 ;
+    rdfs:label "Spectrum 3 542" .
+
+specData:spectrum_MSV000097301_16_1_607 a MS:1000579 ;
+    rdfs:label "Spectrum 1 607" .
+
+specData:spectrum_MSV000097301_16_2_605 a MS:1000579 ;
+    rdfs:label "Spectrum 2 605" .
+
+specData:spectrum_MSV000097301_16_3_607 a MS:1000579 ;
+    rdfs:label "Spectrum 3 607" .
+
+specData:spectrum_MSV000097301_16_4_589 a MS:1000579 ;
+    rdfs:label "Spectrum 4 589" .
+
+specData:spectrum_MSV000097301_16_5_585 a MS:1000579 ;
+    rdfs:label "Spectrum 5 585" .
+
+specData:spectrum_MSV000097301_16_6_585 a MS:1000579 ;
+    rdfs:label "Spectrum 6 585" .
+
+specData:spectrum_MSV000097301_17_3_644 a MS:1000579 ;
+    rdfs:label "Spectrum 3 644" .
+
+specData:spectrum_MSV000097301_18_1_856 a MS:1000579 ;
+    rdfs:label "Spectrum 1 856" .
+
+specData:spectrum_MSV000097301_18_1_872 a MS:1000579 ;
+    rdfs:label "Spectrum 1 872" .
+
+specData:spectrum_MSV000097301_18_1_886 a MS:1000579 ;
+    rdfs:label "Spectrum 1 886" .
+
+specData:spectrum_MSV000097301_18_2_856 a MS:1000579 ;
+    rdfs:label "Spectrum 2 856" .
+
+specData:spectrum_MSV000097301_18_2_872 a MS:1000579 ;
+    rdfs:label "Spectrum 2 872" .
+
+specData:spectrum_MSV000097301_18_2_888 a MS:1000579 ;
+    rdfs:label "Spectrum 2 888" .
+
+specData:spectrum_MSV000097301_18_3_862 a MS:1000579 ;
+    rdfs:label "Spectrum 3 862" .
+
+specData:spectrum_MSV000097301_18_3_876 a MS:1000579 ;
+    rdfs:label "Spectrum 3 876" .
+
+specData:spectrum_MSV000097301_18_3_890 a MS:1000579 ;
+    rdfs:label "Spectrum 3 890" .
+
+specData:spectrum_MSV000097301_18_4_836 a MS:1000579 ;
+    rdfs:label "Spectrum 4 836" .
+
+specData:spectrum_MSV000097301_18_4_850 a MS:1000579 ;
+    rdfs:label "Spectrum 4 850" .
+
+specData:spectrum_MSV000097301_18_4_864 a MS:1000579 ;
+    rdfs:label "Spectrum 4 864" .
+
+specData:spectrum_MSV000097301_18_5_836 a MS:1000579 ;
+    rdfs:label "Spectrum 5 836" .
+
+specData:spectrum_MSV000097301_18_5_850 a MS:1000579 ;
+    rdfs:label "Spectrum 5 850" .
+
+specData:spectrum_MSV000097301_18_5_864 a MS:1000579 ;
+    rdfs:label "Spectrum 5 864" .
+
+specData:spectrum_MSV000097301_18_6_834 a MS:1000579 ;
+    rdfs:label "Spectrum 6 834" .
+
+specData:spectrum_MSV000097301_18_6_848 a MS:1000579 ;
+    rdfs:label "Spectrum 6 848" .
+
+specData:spectrum_MSV000097301_18_6_862 a MS:1000579 ;
+    rdfs:label "Spectrum 6 862" .
+
+specData:spectrum_MSV000097301_19_1_882 a MS:1000579 ;
+    rdfs:label "Spectrum 1 882" .
+
+specData:spectrum_MSV000097301_19_2_870 a MS:1000579 ;
+    rdfs:label "Spectrum 2 870" .
+
+specData:spectrum_MSV000097301_19_3_872 a MS:1000579 ;
+    rdfs:label "Spectrum 3 872" .
+
+specData:spectrum_MSV000097301_19_4_846 a MS:1000579 ;
+    rdfs:label "Spectrum 4 846" .
+
+specData:spectrum_MSV000097301_19_5_846 a MS:1000579 ;
+    rdfs:label "Spectrum 5 846" .
+
+specData:spectrum_MSV000097301_19_6_854 a MS:1000579 ;
+    rdfs:label "Spectrum 6 854" .
+
+specData:spectrum_MSV000097301_1_1_274 a MS:1000579 ;
+    rdfs:label "Spectrum 1 274" .
+
+specData:spectrum_MSV000097301_1_1_290 a MS:1000579 ;
+    rdfs:label "Spectrum 1 290" .
+
+specData:spectrum_MSV000097301_1_2_274 a MS:1000579 ;
+    rdfs:label "Spectrum 2 274" .
+
+specData:spectrum_MSV000097301_1_2_290 a MS:1000579 ;
+    rdfs:label "Spectrum 2 290" .
+
+specData:spectrum_MSV000097301_1_3_270 a MS:1000579 ;
+    rdfs:label "Spectrum 3 270" .
+
+specData:spectrum_MSV000097301_1_3_288 a MS:1000579 ;
+    rdfs:label "Spectrum 3 288" .
+
+specData:spectrum_MSV000097301_1_4_268 a MS:1000579 ;
+    rdfs:label "Spectrum 4 268" .
+
+specData:spectrum_MSV000097301_1_4_284 a MS:1000579 ;
+    rdfs:label "Spectrum 4 284" .
+
+specData:spectrum_MSV000097301_1_5_266 a MS:1000579 ;
+    rdfs:label "Spectrum 5 266" .
+
+specData:spectrum_MSV000097301_1_5_282 a MS:1000579 ;
+    rdfs:label "Spectrum 5 282" .
+
+specData:spectrum_MSV000097301_1_6_266 a MS:1000579 ;
+    rdfs:label "Spectrum 6 266" .
+
+specData:spectrum_MSV000097301_1_6_282 a MS:1000579 ;
+    rdfs:label "Spectrum 6 282" .
+
+specData:spectrum_MSV000097301_2_1_281 a MS:1000579 ;
+    rdfs:label "Spectrum 1 281" .
+
+specData:spectrum_MSV000097301_2_2_277 a MS:1000579 ;
+    rdfs:label "Spectrum 2 277" .
+
+specData:spectrum_MSV000097301_2_3_279 a MS:1000579 ;
+    rdfs:label "Spectrum 3 279" .
+
+specData:spectrum_MSV000097301_2_4_273 a MS:1000579 ;
+    rdfs:label "Spectrum 4 273" .
+
+specData:spectrum_MSV000097301_2_5_271 a MS:1000579 ;
+    rdfs:label "Spectrum 5 271" .
+
+specData:spectrum_MSV000097301_2_6_271 a MS:1000579 ;
+    rdfs:label "Spectrum 6 271" .
+
+specData:spectrum_MSV000097301_3_1_301 a MS:1000579 ;
+    rdfs:label "Spectrum 1 301" .
+
+specData:spectrum_MSV000097301_3_2_297 a MS:1000579 ;
+    rdfs:label "Spectrum 2 297" .
+
+specData:spectrum_MSV000097301_3_3_299 a MS:1000579 ;
+    rdfs:label "Spectrum 3 299" .
+
+specData:spectrum_MSV000097301_3_4_291 a MS:1000579 ;
+    rdfs:label "Spectrum 4 291" .
+
+specData:spectrum_MSV000097301_3_5_289 a MS:1000579 ;
+    rdfs:label "Spectrum 5 289" .
+
+specData:spectrum_MSV000097301_3_6_289 a MS:1000579 ;
+    rdfs:label "Spectrum 6 289" .
+
+specData:spectrum_MSV000097301_4_1_326 a MS:1000579 ;
+    rdfs:label "Spectrum 1 326" .
+
+specData:spectrum_MSV000097301_4_1_342 a MS:1000579 ;
+    rdfs:label "Spectrum 1 342" .
+
+specData:spectrum_MSV000097301_4_1_362 a MS:1000579 ;
+    rdfs:label "Spectrum 1 362" .
+
+specData:spectrum_MSV000097301_4_2_324 a MS:1000579 ;
+    rdfs:label "Spectrum 2 324" .
+
+specData:spectrum_MSV000097301_4_2_342 a MS:1000579 ;
+    rdfs:label "Spectrum 2 342" .
+
+specData:spectrum_MSV000097301_4_2_360 a MS:1000579 ;
+    rdfs:label "Spectrum 2 360" .
+
+specData:spectrum_MSV000097301_4_3_324 a MS:1000579 ;
+    rdfs:label "Spectrum 3 324" .
+
+specData:spectrum_MSV000097301_4_3_340 a MS:1000579 ;
+    rdfs:label "Spectrum 3 340" .
+
+specData:spectrum_MSV000097301_4_3_360 a MS:1000579 ;
+    rdfs:label "Spectrum 3 360" .
+
+specData:spectrum_MSV000097301_4_4_320 a MS:1000579 ;
+    rdfs:label "Spectrum 4 320" .
+
+specData:spectrum_MSV000097301_4_4_342 a MS:1000579 ;
+    rdfs:label "Spectrum 4 342" .
+
+specData:spectrum_MSV000097301_4_5_312 a MS:1000579 ;
+    rdfs:label "Spectrum 5 312" .
+
+specData:spectrum_MSV000097301_4_5_328 a MS:1000579 ;
+    rdfs:label "Spectrum 5 328" .
+
+specData:spectrum_MSV000097301_4_5_344 a MS:1000579 ;
+    rdfs:label "Spectrum 5 344" .
+
+specData:spectrum_MSV000097301_4_6_314 a MS:1000579 ;
+    rdfs:label "Spectrum 6 314" .
+
+specData:spectrum_MSV000097301_4_6_330 a MS:1000579 ;
+    rdfs:label "Spectrum 6 330" .
+
+specData:spectrum_MSV000097301_4_6_346 a MS:1000579 ;
+    rdfs:label "Spectrum 6 346" .
+
+specData:spectrum_MSV000097301_5_1_354 a MS:1000579 ;
+    rdfs:label "Spectrum 1 354" .
+
+specData:spectrum_MSV000097301_5_2_352 a MS:1000579 ;
+    rdfs:label "Spectrum 2 352" .
+
+specData:spectrum_MSV000097301_5_3_352 a MS:1000579 ;
+    rdfs:label "Spectrum 3 352" .
+
+specData:spectrum_MSV000097301_5_4_346 a MS:1000579 ;
+    rdfs:label "Spectrum 4 346" .
+
+specData:spectrum_MSV000097301_5_5_340 a MS:1000579 ;
+    rdfs:label "Spectrum 5 340" .
+
+specData:spectrum_MSV000097301_5_6_344 a MS:1000579 ;
+    rdfs:label "Spectrum 6 344" .
+
+specData:spectrum_MSV000097301_6_1_400 a MS:1000579 ;
+    rdfs:label "Spectrum 1 400" .
+
+specData:spectrum_MSV000097301_6_2_400 a MS:1000579 ;
+    rdfs:label "Spectrum 2 400" .
+
+specData:spectrum_MSV000097301_6_3_400 a MS:1000579 ;
+    rdfs:label "Spectrum 3 400" .
+
+specData:spectrum_MSV000097301_6_4_394 a MS:1000579 ;
+    rdfs:label "Spectrum 4 394" .
+
+specData:spectrum_MSV000097301_6_5_386 a MS:1000579 ;
+    rdfs:label "Spectrum 5 386" .
+
+specData:spectrum_MSV000097301_6_6_386 a MS:1000579 ;
+    rdfs:label "Spectrum 6 386" .
+
+specData:spectrum_MSV000097301_7_1_416 a MS:1000579 ;
+    rdfs:label "Spectrum 1 416" .
+
+specData:spectrum_MSV000097301_7_1_432 a MS:1000579 ;
+    rdfs:label "Spectrum 1 432" .
+
+specData:spectrum_MSV000097301_7_1_448 a MS:1000579 ;
+    rdfs:label "Spectrum 1 448" .
+
+specData:spectrum_MSV000097301_7_2_416 a MS:1000579 ;
+    rdfs:label "Spectrum 2 416" .
+
+specData:spectrum_MSV000097301_7_2_432 a MS:1000579 ;
+    rdfs:label "Spectrum 2 432" .
+
+specData:spectrum_MSV000097301_7_3_416 a MS:1000579 ;
+    rdfs:label "Spectrum 3 416" .
+
+specData:spectrum_MSV000097301_7_3_432 a MS:1000579 ;
+    rdfs:label "Spectrum 3 432" .
+
+specData:spectrum_MSV000097301_7_4_406 a MS:1000579 ;
+    rdfs:label "Spectrum 4 406" .
+
+specData:spectrum_MSV000097301_7_4_422 a MS:1000579 ;
+    rdfs:label "Spectrum 4 422" .
+
+specData:spectrum_MSV000097301_7_5_402 a MS:1000579 ;
+    rdfs:label "Spectrum 5 402" .
+
+specData:spectrum_MSV000097301_7_5_418 a MS:1000579 ;
+    rdfs:label "Spectrum 5 418" .
+
+specData:spectrum_MSV000097301_7_6_402 a MS:1000579 ;
+    rdfs:label "Spectrum 6 402" .
+
+specData:spectrum_MSV000097301_7_6_418 a MS:1000579 ;
+    rdfs:label "Spectrum 6 418" .
+
+specData:spectrum_MSV000097301_8_1_456 a MS:1000579 ;
+    rdfs:label "Spectrum 1 456" .
+
+specData:spectrum_MSV000097301_8_2_456 a MS:1000579 ;
+    rdfs:label "Spectrum 2 456" .
+
+specData:spectrum_MSV000097301_8_3_458 a MS:1000579 ;
+    rdfs:label "Spectrum 3 458" .
+
+specData:spectrum_MSV000097301_8_4_436 a MS:1000579 ;
+    rdfs:label "Spectrum 4 436" .
+
+specData:spectrum_MSV000097301_8_5_430 a MS:1000579 ;
+    rdfs:label "Spectrum 5 430" .
+
+specData:spectrum_MSV000097301_8_6_432 a MS:1000579 ;
+    rdfs:label "Spectrum 6 432" .
+
+specData:spectrum_MSV000097301_9_1_491 a MS:1000579 ;
+    rdfs:label "Spectrum 1 491" .
+
+specData:spectrum_MSV000097301_9_2_489 a MS:1000579 ;
+    rdfs:label "Spectrum 2 489" .
+
+specData:spectrum_MSV000097301_9_3_489 a MS:1000579 ;
+    rdfs:label "Spectrum 3 489" .
+
+specData:spectrum_MSV000097301_9_4_477 a MS:1000579 ;
+    rdfs:label "Spectrum 4 477" .
+
+specData:spectrum_MSV000097301_9_5_475 a MS:1000579 ;
+    rdfs:label "Spectrum 5 475" .
+
+specData:spectrum_MSV000097301_9_6_473 a MS:1000579 ;
+    rdfs:label "Spectrum 6 473" .
+
+feature:adduct_ion_MSV000097301_523_%5BM%2BNa%5D%2B a MS:1000353 ;
+    rdfs:label "Feature adduct ion 523" ;
+    prov:value "[M+Na]+" .
+
+feature:adduct_ion_MSV000097301_6_%5BM%2BH%5D%2B a MS:1000353 ;
+    rdfs:label "Feature adduct ion 6" ;
+    prov:value "[M+H]+" .
+
+feature:adduct_ion_MSV000097301_79_%5BM%2BH%5D%2B a MS:1000353 ;
+    rdfs:label "Feature adduct ion 79" ;
+    prov:value "[M+H]+" .
+
+feature:adduct_ion_MSV000097301_937_%5BM%2BNa%5D%2B a MS:1000353 ;
+    rdfs:label "Feature adduct ion 937" ;
+    prov:value "[M+Na]+" .
+
+feature:charge_MSV000097301_102_1 a MS:1000041 ;
+    rdfs:label "Feature charge 102" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_1067_1 a MS:1000041 ;
+    rdfs:label "Feature charge 1067" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_117_1 a MS:1000041 ;
+    rdfs:label "Feature charge 117" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_13_1 a MS:1000041 ;
+    rdfs:label "Feature charge 13" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_153_1 a MS:1000041 ;
+    rdfs:label "Feature charge 153" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_17_1 a MS:1000041 ;
+    rdfs:label "Feature charge 17" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_18_1 a MS:1000041 ;
+    rdfs:label "Feature charge 18" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_49_1 a MS:1000041 ;
+    rdfs:label "Feature charge 49" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_513_1 a MS:1000041 ;
+    rdfs:label "Feature charge 513" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_523_1 a MS:1000041 ;
+    rdfs:label "Feature charge 523" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_566_1 a MS:1000041 ;
+    rdfs:label "Feature charge 566" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_6_1 a MS:1000041 ;
+    rdfs:label "Feature charge 6" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_774_1 a MS:1000041 ;
+    rdfs:label "Feature charge 774" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_780_1 a MS:1000041 ;
+    rdfs:label "Feature charge 780" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_782_1 a MS:1000041 ;
+    rdfs:label "Feature charge 782" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_79_1 a MS:1000041 ;
+    rdfs:label "Feature charge 79" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_7_1 a MS:1000041 ;
+    rdfs:label "Feature charge 7" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_937_1 a MS:1000041 ;
+    rdfs:label "Feature charge 937" ;
+    prov:value "1"^^xsd:int .
+
+feature:charge_MSV000097301_956_1 a MS:1000041 ;
+    rdfs:label "Feature charge 956" ;
+    prov:value "1"^^xsd:int .
+
+feature:exp_mass_to_charge_MSV000097301_102_303.0674 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 102" ;
+    prov:value 3.030674e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_1067_203.052 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 1067" ;
+    prov:value 2.03052e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_117_150.0578 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 117" ;
+    prov:value 1.500578e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_13_132.1014 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 13" ;
+    prov:value 1.321014e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_153_169.0349 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 153" ;
+    prov:value 1.690349e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_17_147.0758 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 17" ;
+    prov:value 1.470758e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_18_118.0857 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 18" ;
+    prov:value 1.180857e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_49_120.0649 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 49" ;
+    prov:value 1.200649e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_513_325.0424 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 513" ;
+    prov:value 3.250424e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_523_169.0943 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 523" ;
+    prov:value 1.690943e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_566_444.0304 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 566" ;
+    prov:value 4.440304e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_6_114.0654 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 6" ;
+    prov:value 1.140654e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_774_126.0217 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 774" ;
+    prov:value 1.260217e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_780_133.0602 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 780" ;
+    prov:value 1.330602e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_782_137.0452 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 782" ;
+    prov:value 1.370452e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_79_147.1122 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 79" ;
+    prov:value 1.471122e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_7_116.0699 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 7" ;
+    prov:value 1.160699e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_937_136.0475 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 937" ;
+    prov:value 1.360475e+02 .
+
+feature:exp_mass_to_charge_MSV000097301_956_173.0206 a <http://purl.obolibrary.org/obo/MSIO_0000187> ;
+    rdfs:label "Feature exp m/z 956" ;
+    prov:value 1.730206e+02 .
+
+feature:retention_time_MSV000097301_102_717.05 a MS:1000894 ;
+    rdfs:label "Retention time 102" ;
+    prov:value 7.1705e+02 .
+
+feature:retention_time_MSV000097301_1067_865.23 a MS:1000894 ;
+    rdfs:label "Retention time 1067" ;
+    prov:value 8.6523e+02 .
+
+feature:retention_time_MSV000097301_117_513.76 a MS:1000894 ;
+    rdfs:label "Retention time 117" ;
+    prov:value 5.1376e+02 .
+
+feature:retention_time_MSV000097301_13_483.77 a MS:1000894 ;
+    rdfs:label "Retention time 13" ;
+    prov:value 4.8377e+02 .
+
+feature:retention_time_MSV000097301_153_653.98 a MS:1000894 ;
+    rdfs:label "Retention time 153" ;
+    prov:value 6.5398e+02 .
+
+feature:retention_time_MSV000097301_17_735.86 a MS:1000894 ;
+    rdfs:label "Retention time 17" ;
+    prov:value 7.3586e+02 .
+
+feature:retention_time_MSV000097301_18_584.32 a MS:1000894 ;
+    rdfs:label "Retention time 18" ;
+    prov:value 5.8432e+02 .
+
+feature:retention_time_MSV000097301_49_704.42 a MS:1000894 ;
+    rdfs:label "Retention time 49" ;
+    prov:value 7.0442e+02 .
+
+feature:retention_time_MSV000097301_513_768.94 a MS:1000894 ;
+    rdfs:label "Retention time 513" ;
+    prov:value 7.6894e+02 .
+
+feature:retention_time_MSV000097301_523_1279.2 a MS:1000894 ;
+    rdfs:label "Retention time 523" ;
+    prov:value 1.2792e+03 .
+
+feature:retention_time_MSV000097301_566_919.02 a MS:1000894 ;
+    rdfs:label "Retention time 566" ;
+    prov:value 9.1902e+02 .
+
+feature:retention_time_MSV000097301_6_413.81 a MS:1000894 ;
+    rdfs:label "Retention time 6" ;
+    prov:value 4.1381e+02 .
+
+feature:retention_time_MSV000097301_774_714.99 a MS:1000894 ;
+    rdfs:label "Retention time 774" ;
+    prov:value 7.1499e+02 .
+
+feature:retention_time_MSV000097301_780_733.64 a MS:1000894 ;
+    rdfs:label "Retention time 780" ;
+    prov:value 7.3364e+02 .
+
+feature:retention_time_MSV000097301_782_440.1 a MS:1000894 ;
+    rdfs:label "Retention time 782" ;
+    prov:value 4.401e+02 .
+
+feature:retention_time_MSV000097301_79_1282.28 a MS:1000894 ;
+    rdfs:label "Retention time 79" ;
+    prov:value 1.28228e+03 .
+
+feature:retention_time_MSV000097301_7_607.75 a MS:1000894 ;
+    rdfs:label "Retention time 7" ;
+    prov:value 6.0775e+02 .
+
+feature:retention_time_MSV000097301_937_413.81 a MS:1000894 ;
+    rdfs:label "Retention time 937" ;
+    prov:value 4.1381e+02 .
+
+feature:retention_time_MSV000097301_956_754.37 a MS:1000894 ;
+    rdfs:label "Retention time 956" ;
+    prov:value 7.5437e+02 .
+
+feature:retention_time_end_MSV000097301_102_727.4 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 102" ;
+    prov:value 7.274e+02 .
+
+feature:retention_time_end_MSV000097301_1067_871.52 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 1067" ;
+    prov:value 8.7152e+02 .
+
+feature:retention_time_end_MSV000097301_117_555.22 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 117" ;
+    prov:value 5.5522e+02 .
+
+feature:retention_time_end_MSV000097301_13_541.07 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 13" ;
+    prov:value 5.4107e+02 .
+
+feature:retention_time_end_MSV000097301_153_667.64 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 153" ;
+    prov:value 6.6764e+02 .
+
+feature:retention_time_end_MSV000097301_17_768.94 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 17" ;
+    prov:value 7.6894e+02 .
+
+feature:retention_time_end_MSV000097301_18_621.66 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 18" ;
+    prov:value 6.2166e+02 .
+
+feature:retention_time_end_MSV000097301_49_719.74 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 49" ;
+    prov:value 7.1974e+02 .
+
+feature:retention_time_end_MSV000097301_513_777.81 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 513" ;
+    prov:value 7.7781e+02 .
+
+feature:retention_time_end_MSV000097301_523_1314.56 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 523" ;
+    prov:value 1.31456e+03 .
+
+feature:retention_time_end_MSV000097301_566_930.76 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 566" ;
+    prov:value 9.3076e+02 .
+
+feature:retention_time_end_MSV000097301_6_447.87 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 6" ;
+    prov:value 4.4787e+02 .
+
+feature:retention_time_end_MSV000097301_774_727.4 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 774" ;
+    prov:value 7.274e+02 .
+
+feature:retention_time_end_MSV000097301_780_757.1 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 780" ;
+    prov:value 7.571e+02 .
+
+feature:retention_time_end_MSV000097301_782_455.72 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 782" ;
+    prov:value 4.5572e+02 .
+
+feature:retention_time_end_MSV000097301_79_1327.7 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 79" ;
+    prov:value 1.3277e+03 .
+
+feature:retention_time_end_MSV000097301_7_648.11 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 7" ;
+    prov:value 6.4811e+02 .
+
+feature:retention_time_end_MSV000097301_937_419.78 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 937" ;
+    prov:value 4.1978e+02 .
+
+feature:retention_time_end_MSV000097301_956_760.07 a <http://purl.allotrope.org/ontologies/result#0001180>,
+        MS:1000894 ;
+    rdfs:label "Retention time end 956" ;
+    prov:value 7.6007e+02 .
+
+feature:retention_time_start_MSV000097301_102_702.2 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 102" ;
+    prov:value 7.022e+02 .
+
+feature:retention_time_start_MSV000097301_1067_859.25 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 1067" ;
+    prov:value 8.5925e+02 .
+
+feature:retention_time_start_MSV000097301_117_496.87 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 117" ;
+    prov:value 4.9687e+02 .
+
+feature:retention_time_start_MSV000097301_13_455.72 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 13" ;
+    prov:value 4.5572e+02 .
+
+feature:retention_time_start_MSV000097301_153_630.69 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 153" ;
+    prov:value 6.3069e+02 .
+
+feature:retention_time_start_MSV000097301_17_719.74 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 17" ;
+    prov:value 7.1974e+02 .
+
+feature:retention_time_start_MSV000097301_18_558.3 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 18" ;
+    prov:value 5.583e+02 .
+
+feature:retention_time_start_MSV000097301_49_691.29 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 49" ;
+    prov:value 6.9129e+02 .
+
+feature:retention_time_start_MSV000097301_513_757.1 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 513" ;
+    prov:value 7.571e+02 .
+
+feature:retention_time_start_MSV000097301_523_1261.83 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 523" ;
+    prov:value 1.26183e+03 .
+
+feature:retention_time_start_MSV000097301_566_910.32 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 566" ;
+    prov:value 9.1032e+02 .
+
+feature:retention_time_start_MSV000097301_6_393.55 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 6" ;
+    prov:value 3.9355e+02 .
+
+feature:retention_time_start_MSV000097301_774_704.42 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 774" ;
+    prov:value 7.0442e+02 .
+
+feature:retention_time_start_MSV000097301_780_722.81 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 780" ;
+    prov:value 7.2281e+02 .
+
+feature:retention_time_start_MSV000097301_782_429.32 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 782" ;
+    prov:value 4.2932e+02 .
+
+feature:retention_time_start_MSV000097301_79_1240.7 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 79" ;
+    prov:value 1.2407e+03 .
+
+feature:retention_time_start_MSV000097301_7_587.39 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 7" ;
+    prov:value 5.8739e+02 .
+
+feature:retention_time_start_MSV000097301_937_402.83 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 937" ;
+    prov:value 4.0283e+02 .
+
+feature:retention_time_start_MSV000097301_956_751.31 a <http://purl.allotrope.org/ontologies/result#0001178>,
+        MS:1000894 ;
+    rdfs:label "Retention time start 956" ;
+    prov:value 7.5131e+02 .
+

@@ -1,4 +1,4 @@
-from falcon.uri import encode
+from urllib.parse import quote
 
 @udf(
     fun_id="http://metaboKG.com/schema/function/encode_uri",
@@ -6,4 +6,5 @@ from falcon.uri import encode
 )
 def create_uri_with_value(uri:str):
     """Create URIs by appending URL-encoded values to base URL."""
-    return(encode(uri))
+    print(f"Encoding URI: {uri[7:]}")
+    return 'http://'+quote(uri[7:], encoding='utf-8')
