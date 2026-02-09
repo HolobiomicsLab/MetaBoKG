@@ -6,5 +6,5 @@ from urllib.parse import quote
 )
 def create_uri_with_value(uri:str):
     """Create URIs by appending URL-encoded values to base URL."""
-    print(f"Encoding URI: {uri[7:]}")
+    #print(f"Encoding URI: {uri[7:]}")
     return 'http://'+quote(uri[7:], encoding='utf-8')

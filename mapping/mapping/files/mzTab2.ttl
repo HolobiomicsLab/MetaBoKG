@@ -12,7 +12,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 @prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
-@prefix feature: <http://metaboKG.com/data/feature/> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 
 <#MoleculeAnnotation> rml:class class:MolecularAnnotation;
   rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
@@ -34,20 +34,6 @@
     sd:name "references";
   ];
   rml:referenceFormulation rml:DataFrame.
-
-<#Annotation_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#References_Source>;
-  rml:subjectMap <#MoleculeAnnotation>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:template "Molecule annotation {SML_ID}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:objectMap <#Small_Molecule_Feature_Mapping> ;
-  ].
 
 #################################################################
 # Small Molecule Feature (SMF)
@@ -83,8 +69,14 @@
     rml:objectMap <#SMF_Exp_MZ_URI_2>, <#SMF_RT_Apex_URI_2>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prov:wasDerivedFrom; 
-    rml:objectMap <#Spectrum_Mapping> ;
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#Spectrum_Mapping>;
+      rml:joinCondition [
+        rml:child "SMF_ID";
+        rml:parent "SMF_ID";
+      ];
+    ];
   ].
 
 <#SMF_Adduct_Mapping> a rml:TriplesMap;
@@ -185,7 +177,7 @@
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ 
-        rml:reference "charge"; rml:datatype xsd:int 
+        rml:reference "charge"; rml:datatype xsd:integer 
     ];
   ].
 
@@ -321,11 +313,17 @@
   ];
   rml:predicateObjectMap [
     rml:predicate SIO:000255;
-    rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Chemical_Name_Mapping>, <#SME_Derivatized_URI_2>, <#SME_Adduct_Mapping>, <#SME_Theoretical_neutral_mass_URI_2>;
+    rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Derivatized_URI_2>, <#AdductAnnotation_URI>, <#SME_Theoretical_neutral_mass_URI_2>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prov:wasDerivedFrom; 
-    rml:objectMap <#Small_Molecule_Feature_Mapping>;
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#Small_Molecule_Feature_Mapping>;
+      rml:joinCondition [
+        rml:child "SMF_ID_REFS";
+        rml:parent "SMF_ID";
+      ];
+    ];
   ].
 
 <#Spectrum_Mapping> a rml:TriplesMap;
@@ -354,27 +352,33 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:wasDerivedFrom;
-    rml:objectMap <#Small_Molecule_Feature_Mapping>;
+    rml:objectMap [
+      rml:parentTriplesMap <#Small_Molecule_Feature_Mapping>;
+      rml:joinCondition [
+        rml:child "SMF_ID_REFS";
+        rml:parent "SMF_ID";
+      ];
+    ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:wasGeneratedBy;
-    rml:objectMap <#Search_Mapping>;
+    rml:objectMap <#Search_Mapping_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate prov:had_member;
-    rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Chemical_Name_Mapping>, <#SME_Adduct_Form_URI_2>, <#SME_Charge_URI_2>, <#SME_Theoretical_MZ_URI_2>, <#SME_Rank_URI_2>, <#Reliability_URI_2> ;
+    rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Adduct_Form_URI_2>, <#SME_Charge_URI_2>, <#SME_Theoretical_MZ_URI_2>, <#SME_Rank_URI_2>, <#Reliability_URI_2> ;
   ].
+
+<#Search_Mapping_URI>  rml:class MS:1001080; #search type
+  rml:template "http://metaboKG.com/data/source/search_{data_id}_{identification_method}".
 
 <#Search_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
-  rml:subjectMap [
-    rml:class MS:1001080; #search type
-  rml:template "http://metaboKG.com/data/source/search_{data_id}_{identification_method}"
-  ];
+  rml:subjectMap <#Search_Mapping_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Search {identification_method} {SME_ID}";
+      rml:template "Search {identification_method}";
       rml:datatype xsd:string
     ];
   ].
@@ -382,25 +386,6 @@
 <#SME_Chemical_Formula_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
   rml:subjectMap <#SME_Chemical_Formula_URI_2> ;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:template "SME chemical formula {SME_ID}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "chemical_formula" ];
-  ].
-  
-
-<#SME_Chemical_Formula_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Small_Molecule_Evidence_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#SME_Chemical_Formula_URI>;
-    rml:class MS:1000866 ; # chemical formula
-  ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
@@ -476,15 +461,8 @@
     ];
     rml:class MS:1003403.
 
-<#SME_Derivatized_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "small_molecule_evidence";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
 <#SME_Derivatized_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#SME_Derivatized_Source>;
+  rml:logicalSource <#Small_Molecule_Evidence_Source>;
   rml:subjectMap <#SME_Derivatized_URI_2> ;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -509,12 +487,12 @@
     ];
     rml:class MSIO:0000111.
 
-<#AdductAnnotation> rml:class MS:1000353;
+<#AdductAnnotation_URI> rml:class MS:1000353;
   rml:template "http://metaboKG.com/data/annotation/adduct_annotation_{data_id}_{SME_ID}".
 
 <#SME_Adduct_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
-  rml:subjectMap <#AdductAnnotation>; 
+  rml:subjectMap <#AdductAnnotation_URI>; 
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
@@ -594,7 +572,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "charge" ];
+    rml:objectMap [ 
+      rml:reference "charge";
+      rml:datatype xsd:integer 
+    ];
   ].
 
 <#SME_Charge_URI_2>
@@ -606,7 +587,7 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class class:ChargeState.
+    rml:class MS:1000041.
 
 <#SME_Theoretical_MZ_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
@@ -620,7 +601,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "theoretical_mass_to_charge" ];
+    rml:objectMap [ 
+      rml:reference "theoretical_mass_to_charge"; 
+      rml:datatype xsd:double
+    ];
   ].
 
 <#SME_Theoretical_MZ_URI_2>
@@ -646,7 +630,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "theoretical_neutral_mass" ];
+    rml:objectMap [ 
+      rml:reference "theoretical_neutral_mass";
+      rml:datatype xsd:double
+      ];
   ].
 
 <#SME_Theoretical_neutral_mass_URI_2>
@@ -698,7 +685,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "reliability" ];
+    rml:objectMap [ 
+      rml:reference "reliability";
+      rml:datatype xsd:integer
+    ];
   ].
 
 <#Reliability_URI_2>
@@ -710,4 +700,4 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class class:Reliability.
+    rml:class NCIT:C73622.

@@ -399,6 +399,11 @@ def mapping_create_and_run(name:str, template:str, dfs: dict[str,pd.DataFrame]):
 
         morph_kg.bind("MS", MS)
         morph_kg.bind("SIO", "http://semanticscience.org/resource/SIO_")
+        morph_kg.bind("oboInOwl", "http://www.geneontology.org/formats/oboInOwl#")
+        morph_kg.bind("prov", "http://www.w3.org/ns/prov#")
+        morph_kg.bind("MSIO", "http://purl.obolibrary.org/obo/MSIO_")
+        morph_kg.bind("AFO", "http://purl.allotrope.org/ontologies/result#")
+        morph_kg.bind("NCIT", "http://purl.obolibrary.org/obo/NCIT_")
         morph_kg.bind("prop", PROP)
         morph_kg.bind("specData", "http://metaboKG.com/data/spectrum/")
         morph_kg.bind("source", "http://metaboKG.com/data/source/")
@@ -420,7 +425,7 @@ if __name__ == "__main__":
     #id = "MSV000096283"
     mztab_file = f'data/mz2.mztab'
     kg_name = 'Annotation_mztab2.ttl'
-    template = 'mzTab2_test.ttl'
+    template = 'mzTab2.ttl'
     #mztab_file = f'massive-ftp.ucsd.edu/v07/{id}/ccms_result/Neg_Guduchi.mzTab'
     #id = "MSV000092317"
     #mztab_file = f"/home/matthieu/Documents/ICN/MetaBoKG/mapping/massive-ftp.ucsd.edu/v06/{id}/ccms_result/R vs S PA_neg.mzTab"
