@@ -1,0 +1,139 @@
+data_id,SML_ID,SMF_ID_REFS,SMF_ID,SME_ID_REFS,SME_ID,spectra_ref,ms_run,scan
+MTBLS263,469,6,6,1,1,ms_run[1]:controllerType=0 controllerNumber=1 scan=274 ,1,274
+MTBLS263,469,6,6,1,1, ms_run[1]:controllerType=0 controllerNumber=1 scan=290 ,1,290
+MTBLS263,469,6,6,1,1, ms_run[2]:controllerType=0 controllerNumber=1 scan=274 ,2,274
+MTBLS263,469,6,6,1,1, ms_run[2]:controllerType=0 controllerNumber=1 scan=290 ,2,290
+MTBLS263,469,6,6,1,1, ms_run[3]:controllerType=0 controllerNumber=1 scan=270 ,3,270
+MTBLS263,469,6,6,1,1, ms_run[3]:controllerType=0 controllerNumber=1 scan=288 ,3,288
+MTBLS263,469,6,6,1,1, ms_run[4]:controllerType=0 controllerNumber=1 scan=268 ,4,268
+MTBLS263,469,6,6,1,1, ms_run[4]:controllerType=0 controllerNumber=1 scan=284 ,4,284
+MTBLS263,469,6,6,1,1, ms_run[5]:controllerType=0 controllerNumber=1 scan=266 ,5,266
+MTBLS263,469,6,6,1,1, ms_run[5]:controllerType=0 controllerNumber=1 scan=282 ,5,282
+MTBLS263,469,6,6,1,1, ms_run[6]:controllerType=0 controllerNumber=1 scan=266 ,6,266
+MTBLS263,469,6,6,1,1, ms_run[6]:controllerType=0 controllerNumber=1 scan=282,6,282
+MTBLS263,469,937,937,2,2,ms_run[1]:controllerType=0 controllerNumber=1 scan=281 ,1,281
+MTBLS263,469,937,937,2,2, ms_run[2]:controllerType=0 controllerNumber=1 scan=277 ,2,277
+MTBLS263,469,937,937,2,2, ms_run[3]:controllerType=0 controllerNumber=1 scan=279 ,3,279
+MTBLS263,469,937,937,2,2, ms_run[4]:controllerType=0 controllerNumber=1 scan=273 ,4,273
+MTBLS263,469,937,937,2,2, ms_run[5]:controllerType=0 controllerNumber=1 scan=271 ,5,271
+MTBLS263,469,937,937,2,2, ms_run[6]:controllerType=0 controllerNumber=1 scan=271,6,271
+MTBLS263,495,782,782,3,3,ms_run[1]:controllerType=0 controllerNumber=1 scan=301 ,1,301
+MTBLS263,495,782,782,3,3, ms_run[2]:controllerType=0 controllerNumber=1 scan=297 ,2,297
+MTBLS263,495,782,782,3,3, ms_run[3]:controllerType=0 controllerNumber=1 scan=299 ,3,299
+MTBLS263,495,782,782,3,3, ms_run[4]:controllerType=0 controllerNumber=1 scan=291 ,4,291
+MTBLS263,495,782,782,3,3, ms_run[5]:controllerType=0 controllerNumber=1 scan=289 ,5,289
+MTBLS263,495,782,782,3,3, ms_run[6]:controllerType=0 controllerNumber=1 scan=289,6,289
+MTBLS263,528,13,13,4,4,ms_run[1]:controllerType=0 controllerNumber=1 scan=326 ,1,326
+MTBLS263,528,13,13,4,4, ms_run[1]:controllerType=0 controllerNumber=1 scan=342 ,1,342
+MTBLS263,528,13,13,4,4, ms_run[1]:controllerType=0 controllerNumber=1 scan=362 ,1,362
+MTBLS263,528,13,13,4,4, ms_run[2]:controllerType=0 controllerNumber=1 scan=324 ,2,324
+MTBLS263,528,13,13,4,4, ms_run[2]:controllerType=0 controllerNumber=1 scan=342 ,2,342
+MTBLS263,528,13,13,4,4, ms_run[2]:controllerType=0 controllerNumber=1 scan=360 ,2,360
+MTBLS263,528,13,13,4,4, ms_run[3]:controllerType=0 controllerNumber=1 scan=324 ,3,324
+MTBLS263,528,13,13,4,4, ms_run[3]:controllerType=0 controllerNumber=1 scan=340 ,3,340
+MTBLS263,528,13,13,4,4, ms_run[3]:controllerType=0 controllerNumber=1 scan=360 ,3,360
+MTBLS263,528,13,13,4,4, ms_run[4]:controllerType=0 controllerNumber=1 scan=320 ,4,320
+MTBLS263,528,13,13,4,4, ms_run[4]:controllerType=0 controllerNumber=1 scan=342 ,4,342
+MTBLS263,528,13,13,4,4, ms_run[5]:controllerType=0 controllerNumber=1 scan=312 ,5,312
+MTBLS263,528,13,13,4,4, ms_run[5]:controllerType=0 controllerNumber=1 scan=328 ,5,328
+MTBLS263,528,13,13,4,4, ms_run[5]:controllerType=0 controllerNumber=1 scan=344 ,5,344
+MTBLS263,528,13,13,4,4, ms_run[6]:controllerType=0 controllerNumber=1 scan=314 ,6,314
+MTBLS263,528,13,13,4,4, ms_run[6]:controllerType=0 controllerNumber=1 scan=330 ,6,330
+MTBLS263,528,13,13,4,4, ms_run[6]:controllerType=0 controllerNumber=1 scan=346,6,346
+MTBLS263,546,117,117,5,5,ms_run[1]:controllerType=0 controllerNumber=1 scan=354 ,1,354
+MTBLS263,546,117,117,5,5, ms_run[2]:controllerType=0 controllerNumber=1 scan=352 ,2,352
+MTBLS263,546,117,117,5,5, ms_run[3]:controllerType=0 controllerNumber=1 scan=352 ,3,352
+MTBLS263,546,117,117,5,5, ms_run[4]:controllerType=0 controllerNumber=1 scan=346 ,4,346
+MTBLS263,546,117,117,5,5, ms_run[5]:controllerType=0 controllerNumber=1 scan=340 ,5,340
+MTBLS263,546,117,117,5,5, ms_run[6]:controllerType=0 controllerNumber=1 scan=344,6,344
+MTBLS263,598,18,18,6,6,ms_run[1]:controllerType=0 controllerNumber=1 scan=400 ,1,400
+MTBLS263,598,18,18,6,6, ms_run[2]:controllerType=0 controllerNumber=1 scan=400 ,2,400
+MTBLS263,598,18,18,6,6, ms_run[3]:controllerType=0 controllerNumber=1 scan=400 ,3,400
+MTBLS263,598,18,18,6,6, ms_run[4]:controllerType=0 controllerNumber=1 scan=394 ,4,394
+MTBLS263,598,18,18,6,6, ms_run[5]:controllerType=0 controllerNumber=1 scan=386 ,5,386
+MTBLS263,598,18,18,6,6, ms_run[6]:controllerType=0 controllerNumber=1 scan=386,6,386
+MTBLS263,615,7,7,7,7,ms_run[1]:controllerType=0 controllerNumber=1 scan=416 ,1,416
+MTBLS263,615,7,7,7,7, ms_run[1]:controllerType=0 controllerNumber=1 scan=432 ,1,432
+MTBLS263,615,7,7,7,7, ms_run[1]:controllerType=0 controllerNumber=1 scan=448 ,1,448
+MTBLS263,615,7,7,7,7, ms_run[2]:controllerType=0 controllerNumber=1 scan=416 ,2,416
+MTBLS263,615,7,7,7,7, ms_run[2]:controllerType=0 controllerNumber=1 scan=432 ,2,432
+MTBLS263,615,7,7,7,7, ms_run[3]:controllerType=0 controllerNumber=1 scan=416 ,3,416
+MTBLS263,615,7,7,7,7, ms_run[3]:controllerType=0 controllerNumber=1 scan=432 ,3,432
+MTBLS263,615,7,7,7,7, ms_run[4]:controllerType=0 controllerNumber=1 scan=406 ,4,406
+MTBLS263,615,7,7,7,7, ms_run[4]:controllerType=0 controllerNumber=1 scan=422 ,4,422
+MTBLS263,615,7,7,7,7, ms_run[5]:controllerType=0 controllerNumber=1 scan=402 ,5,402
+MTBLS263,615,7,7,7,7, ms_run[5]:controllerType=0 controllerNumber=1 scan=418 ,5,418
+MTBLS263,615,7,7,7,7, ms_run[6]:controllerType=0 controllerNumber=1 scan=402 ,6,402
+MTBLS263,615,7,7,7,7, ms_run[6]:controllerType=0 controllerNumber=1 scan=418,6,418
+MTBLS263,643,153,153,8,8,ms_run[1]:controllerType=0 controllerNumber=1 scan=456 ,1,456
+MTBLS263,643,153,153,8,8, ms_run[2]:controllerType=0 controllerNumber=1 scan=456 ,2,456
+MTBLS263,643,153,153,8,8, ms_run[3]:controllerType=0 controllerNumber=1 scan=458 ,3,458
+MTBLS263,643,153,153,8,8, ms_run[4]:controllerType=0 controllerNumber=1 scan=436 ,4,436
+MTBLS263,643,153,153,8,8, ms_run[5]:controllerType=0 controllerNumber=1 scan=430 ,5,430
+MTBLS263,643,153,153,8,8, ms_run[6]:controllerType=0 controllerNumber=1 scan=432,6,432
+MTBLS263,723,49,49,9,9,ms_run[1]:controllerType=0 controllerNumber=1 scan=491 ,1,491
+MTBLS263,723,49,49,9,9, ms_run[2]:controllerType=0 controllerNumber=1 scan=489 ,2,489
+MTBLS263,723,49,49,9,9, ms_run[3]:controllerType=0 controllerNumber=1 scan=489 ,3,489
+MTBLS263,723,49,49,9,9, ms_run[4]:controllerType=0 controllerNumber=1 scan=477 ,4,477
+MTBLS263,723,49,49,9,9, ms_run[5]:controllerType=0 controllerNumber=1 scan=475 ,5,475
+MTBLS263,723,49,49,9,9, ms_run[6]:controllerType=0 controllerNumber=1 scan=473,6,473
+MTBLS263,735,774,774,10,10,ms_run[2]:controllerType=0 controllerNumber=1 scan=502,2,502
+MTBLS263,738,102,102,11,11,ms_run[1]:controllerType=0 controllerNumber=1 scan=498 ,1,498
+MTBLS263,738,102,102,11,11, ms_run[2]:controllerType=0 controllerNumber=1 scan=504 ,2,504
+MTBLS263,738,102,102,11,11, ms_run[3]:controllerType=0 controllerNumber=1 scan=502 ,3,502
+MTBLS263,738,102,102,11,11, ms_run[5]:controllerType=0 controllerNumber=1 scan=482 ,5,482
+MTBLS263,738,102,102,11,11, ms_run[6]:controllerType=0 controllerNumber=1 scan=480,6,480
+MTBLS263,767,780,780,12,12,ms_run[1]:controllerType=0 controllerNumber=1 scan=515 ,1,515
+MTBLS263,767,780,780,12,12, ms_run[2]:controllerType=0 controllerNumber=1 scan=513 ,2,513
+MTBLS263,767,780,780,12,12, ms_run[3]:controllerType=0 controllerNumber=1 scan=513 ,3,513
+MTBLS263,767,780,780,12,12, ms_run[4]:controllerType=0 controllerNumber=1 scan=501 ,4,501
+MTBLS263,767,780,780,12,12, ms_run[5]:controllerType=0 controllerNumber=1 scan=497 ,5,497
+MTBLS263,767,780,780,12,12, ms_run[6]:controllerType=0 controllerNumber=1 scan=497,6,497
+MTBLS263,768,17,17,13,13,ms_run[1]:controllerType=0 controllerNumber=1 scan=512 ,1,512
+MTBLS263,768,17,17,13,13, ms_run[2]:controllerType=0 controllerNumber=1 scan=514 ,2,514
+MTBLS263,768,17,17,13,13, ms_run[3]:controllerType=0 controllerNumber=1 scan=514 ,3,514
+MTBLS263,768,17,17,13,13, ms_run[4]:controllerType=0 controllerNumber=1 scan=498 ,4,498
+MTBLS263,768,17,17,13,13, ms_run[4]:controllerType=0 controllerNumber=1 scan=514 ,4,514
+MTBLS263,768,17,17,13,13, ms_run[5]:controllerType=0 controllerNumber=1 scan=494 ,5,494
+MTBLS263,768,17,17,13,13, ms_run[6]:controllerType=0 controllerNumber=1 scan=510 ,6,510
+MTBLS263,768,17,17,13,13, ms_run[6]:controllerType=0 controllerNumber=1 scan=492,6,492
+MTBLS263,793,956,956,14,14,ms_run[1]:controllerType=0 controllerNumber=1 scan=531 ,1,531
+MTBLS263,793,956,956,14,14, ms_run[2]:controllerType=0 controllerNumber=1 scan=529 ,2,529
+MTBLS263,793,956,956,14,14, ms_run[3]:controllerType=0 controllerNumber=1 scan=529 ,3,529
+MTBLS263,793,956,956,14,14, ms_run[4]:controllerType=0 controllerNumber=1 scan=515 ,4,515
+MTBLS263,793,956,956,14,14, ms_run[5]:controllerType=0 controllerNumber=1 scan=511 ,5,511
+MTBLS263,793,956,956,14,14, ms_run[6]:controllerType=0 controllerNumber=1 scan=511,6,511
+MTBLS263,806,513,513,15,15,ms_run[1]:controllerType=0 controllerNumber=1 scan=540 ,1,540
+MTBLS263,806,513,513,15,15, ms_run[2]:controllerType=0 controllerNumber=1 scan=538 ,2,538
+MTBLS263,806,513,513,15,15, ms_run[3]:controllerType=0 controllerNumber=1 scan=542,3,542
+MTBLS263,905,1067,1067,16,16,ms_run[1]:controllerType=0 controllerNumber=1 scan=607 ,1,607
+MTBLS263,905,1067,1067,16,16, ms_run[2]:controllerType=0 controllerNumber=1 scan=605 ,2,605
+MTBLS263,905,1067,1067,16,16, ms_run[3]:controllerType=0 controllerNumber=1 scan=607 ,3,607
+MTBLS263,905,1067,1067,16,16, ms_run[4]:controllerType=0 controllerNumber=1 scan=589 ,4,589
+MTBLS263,905,1067,1067,16,16, ms_run[5]:controllerType=0 controllerNumber=1 scan=585 ,5,585
+MTBLS263,905,1067,1067,16,16, ms_run[6]:controllerType=0 controllerNumber=1 scan=585,6,585
+MTBLS263,949,566,566,17,17,ms_run[3]:controllerType=0 controllerNumber=1 scan=644,3,644
+MTBLS263,1022,79,79,18,18,ms_run[1]:controllerType=0 controllerNumber=1 scan=856 ,1,856
+MTBLS263,1022,79,79,18,18, ms_run[1]:controllerType=0 controllerNumber=1 scan=872 ,1,872
+MTBLS263,1022,79,79,18,18, ms_run[1]:controllerType=0 controllerNumber=1 scan=886 ,1,886
+MTBLS263,1022,79,79,18,18, ms_run[2]:controllerType=0 controllerNumber=1 scan=856 ,2,856
+MTBLS263,1022,79,79,18,18, ms_run[2]:controllerType=0 controllerNumber=1 scan=872 ,2,872
+MTBLS263,1022,79,79,18,18, ms_run[2]:controllerType=0 controllerNumber=1 scan=888 ,2,888
+MTBLS263,1022,79,79,18,18, ms_run[3]:controllerType=0 controllerNumber=1 scan=862 ,3,862
+MTBLS263,1022,79,79,18,18, ms_run[3]:controllerType=0 controllerNumber=1 scan=876 ,3,876
+MTBLS263,1022,79,79,18,18, ms_run[3]:controllerType=0 controllerNumber=1 scan=890 ,3,890
+MTBLS263,1022,79,79,18,18, ms_run[4]:controllerType=0 controllerNumber=1 scan=836 ,4,836
+MTBLS263,1022,79,79,18,18, ms_run[4]:controllerType=0 controllerNumber=1 scan=850 ,4,850
+MTBLS263,1022,79,79,18,18, ms_run[4]:controllerType=0 controllerNumber=1 scan=864 ,4,864
+MTBLS263,1022,79,79,18,18, ms_run[5]:controllerType=0 controllerNumber=1 scan=836 ,5,836
+MTBLS263,1022,79,79,18,18, ms_run[5]:controllerType=0 controllerNumber=1 scan=850 ,5,850
+MTBLS263,1022,79,79,18,18, ms_run[5]:controllerType=0 controllerNumber=1 scan=864 ,5,864
+MTBLS263,1022,79,79,18,18, ms_run[6]:controllerType=0 controllerNumber=1 scan=834 ,6,834
+MTBLS263,1022,79,79,18,18, ms_run[6]:controllerType=0 controllerNumber=1 scan=848 ,6,848
+MTBLS263,1022,79,79,18,18, ms_run[6]:controllerType=0 controllerNumber=1 scan=862,6,862
+MTBLS263,1022,523,523,19,19,ms_run[1]:controllerType=0 controllerNumber=1 scan=882 ,1,882
+MTBLS263,1022,523,523,19,19, ms_run[2]:controllerType=0 controllerNumber=1 scan=870 ,2,870
+MTBLS263,1022,523,523,19,19, ms_run[3]:controllerType=0 controllerNumber=1 scan=872 ,3,872
+MTBLS263,1022,523,523,19,19, ms_run[4]:controllerType=0 controllerNumber=1 scan=846 ,4,846
+MTBLS263,1022,523,523,19,19, ms_run[5]:controllerType=0 controllerNumber=1 scan=846 ,5,846
+MTBLS263,1022,523,523,19,19, ms_run[6]:controllerType=0 controllerNumber=1 scan=854,6,854

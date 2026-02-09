@@ -1,0 +1,822 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix feature: <http://metaboKG.com/data/feature/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<result_mztab1_MTBLS2_1> a MS:1001405 ;
+    rdfs:label "Result mzTab1 1" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_1_C9H10N2>,
+        <chemical_name_mztab1_MTBLS2_1_Indol-3-ylmethylamine>,
+        <theoretical_mass_to_charge_MTBLS2_1_130.06545> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_1 .
+
+<result_mztab1_MTBLS2_10> a MS:1001405 ;
+    rdfs:label "Result mzTab1 10" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_10_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_10_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_10_400.12612> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_10 .
+
+<result_mztab1_MTBLS2_11> a MS:1001405 ;
+    rdfs:label "Result mzTab1 11" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_11_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_11_Indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_11_449.06902> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_11 .
+
+<result_mztab1_MTBLS2_12> a MS:1001405 ;
+    rdfs:label "Result mzTab1 12" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_12_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_12_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_12_479.08031> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_12 .
+
+<result_mztab1_MTBLS2_13> a MS:1001405 ;
+    rdfs:label "Result mzTab1 13" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_13_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_13_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_13_501.06372> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_13 .
+
+<result_mztab1_MTBLS2_14> a MS:1001405 ;
+    rdfs:label "Result mzTab1 14" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_14_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_14_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_14_501.05786> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_14 .
+
+<result_mztab1_MTBLS2_15> a MS:1001405 ;
+    rdfs:label "Result mzTab1 15" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_15_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_15_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_15_523.04379> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_15 .
+
+<result_mztab1_MTBLS2_16> a MS:1001405 ;
+    rdfs:label "Result mzTab1 16" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_16_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_16_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_16_523.04289> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_16 .
+
+<result_mztab1_MTBLS2_17> a MS:1001405 ;
+    rdfs:label "Result mzTab1 17" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_17_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_17_Indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_17_795.18637> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_17 .
+
+<result_mztab1_MTBLS2_18> a MS:1001405 ;
+    rdfs:label "Result mzTab1 18" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_18_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_18_Indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_18_817.17008> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_18 .
+
+<result_mztab1_MTBLS2_2> a MS:1001405 ;
+    rdfs:label "Result mzTab1 2" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_2_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_2_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <theoretical_mass_to_charge_MTBLS2_2_161.07827> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_2 .
+
+<result_mztab1_MTBLS2_3> a MS:1001405 ;
+    rdfs:label "Result mzTab1 3" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_3_C10H9NO2>,
+        <chemical_name_mztab1_MTBLS2_3_Methyl%20indole-3-carboxylate>,
+        <theoretical_mass_to_charge_MTBLS2_3_176.07003> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_3 .
+
+<result_mztab1_MTBLS2_4> a MS:1001405 ;
+    rdfs:label "Result mzTab1 4" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_4_C10H9NO2>,
+        <chemical_name_mztab1_MTBLS2_4_Methyl%20indole-3-carboxylate>,
+        <theoretical_mass_to_charge_MTBLS2_4_198.05311> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_4 .
+
+<result_mztab1_MTBLS2_5> a MS:1001405 ;
+    rdfs:label "Result mzTab1 5" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_5_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_5_Camalexin>,
+        <theoretical_mass_to_charge_MTBLS2_5_216.03539> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_5 .
+
+<result_mztab1_MTBLS2_6> a MS:1001405 ;
+    rdfs:label "Result mzTab1 6" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_6_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_6_Camalexin>,
+        <theoretical_mass_to_charge_MTBLS2_6_217.04316> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_6 .
+
+<result_mztab1_MTBLS2_7> a MS:1001405 ;
+    rdfs:label "Result mzTab1 7" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_7_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_7_Camalexin>,
+        <theoretical_mass_to_charge_MTBLS2_7_233.038> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_7 .
+
+<result_mztab1_MTBLS2_8> a MS:1001405 ;
+    rdfs:label "Result mzTab1 8" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_8_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_8_Camalexin>,
+        <theoretical_mass_to_charge_MTBLS2_8_255.02097> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_8 .
+
+<result_mztab1_MTBLS2_9> a MS:1001405 ;
+    rdfs:label "Result mzTab1 9" ;
+    prov:had_member <chemical_formula_mztab1_MTBLS2_9_C15H15NO6>,
+        <chemical_name_mztab1_MTBLS2_9_Ascorbigen>,
+        <theoretical_mass_to_charge_MTBLS2_9_328.07979> ;
+    prov:wasDerivedFrom feature:feature_mztab1_MTBLS2_9 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_10_400.12612> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 10" ;
+    prov:value 4.001261e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_11_449.06902> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 11" ;
+    prov:value 4.49069e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_12_479.08031> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 12" ;
+    prov:value 4.790803e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_13_501.06372> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 13" ;
+    prov:value 5.010637e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_14_501.05786> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 14" ;
+    prov:value 5.010579e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_15_523.04379> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 15" ;
+    prov:value 5.230438e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_16_523.04289> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 16" ;
+    prov:value 5.230429e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_17_795.18637> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 17" ;
+    prov:value 7.951864e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_18_817.17008> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 18" ;
+    prov:value 8.171701e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_1_130.06545> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 1" ;
+    prov:value 1.300654e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_2_161.07827> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 2" ;
+    prov:value 1.610783e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_3_176.07003> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 3" ;
+    prov:value 1.7607e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_4_198.05311> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 4" ;
+    prov:value 1.980531e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_5_216.03539> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 5" ;
+    prov:value 2.160354e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_6_217.04316> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 6" ;
+    prov:value 2.170432e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_7_233.038> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 7" ;
+    prov:value 2.33038e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_8_255.02097> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 8" ;
+    prov:value 2.55021e+02 .
+
+<exp_mass_to_charge_mztab1_MTBLS2_9_328.07979> a MSIO:0000187 ;
+    rdfs:label "Experimental m/z mzTab1 9" ;
+    prov:value 3.280798e+02 .
+
+<molecule_annotation_mztab1_MTBLS2_1> a class:MolecularAnnotation ;
+    rdfs:label "Indol-3-ylmethylamine" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_1_C9H10N2>,
+        <chemical_name_mztab1_MTBLS2_1_Indol-3-ylmethylamine>,
+        <exp_mass_to_charge_mztab1_MTBLS2_1_130.06545>,
+        feature:retention_time_mztab1_MTBLS2_1_121.3092 ;
+    oboInOwl:hasDbXref "CID472107" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_1> .
+
+<molecule_annotation_mztab1_MTBLS2_10> a class:MolecularAnnotation ;
+    rdfs:label "1-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_10_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_10_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_10_400.12612>,
+        feature:retention_time_mztab1_MTBLS2_10_348.2784 ;
+    oboInOwl:hasDbXref "CID9576416" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_10> .
+
+<molecule_annotation_mztab1_MTBLS2_11> a class:MolecularAnnotation ;
+    rdfs:label "Indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_11_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_11_Indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_11_449.06902>,
+        feature:retention_time_mztab1_MTBLS2_11_169.9998 ;
+    oboInOwl:hasDbXref "CID9576241" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_11> .
+
+<molecule_annotation_mztab1_MTBLS2_12> a class:MolecularAnnotation ;
+    rdfs:label "4-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_12_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_12_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_12_479.08031>,
+        feature:retention_time_mztab1_MTBLS2_12_270.2292 ;
+    oboInOwl:hasDbXref "CID9576738" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_12> .
+
+<molecule_annotation_mztab1_MTBLS2_13> a class:MolecularAnnotation ;
+    rdfs:label "1-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_13_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_13_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_13_501.06372>,
+        feature:retention_time_mztab1_MTBLS2_13_348.1488 ;
+    oboInOwl:hasDbXref "CID9576416" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_13> .
+
+<molecule_annotation_mztab1_MTBLS2_14> a class:MolecularAnnotation ;
+    rdfs:label "4-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_14_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_14_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_14_501.05786>,
+        feature:retention_time_mztab1_MTBLS2_14_271.0029 ;
+    oboInOwl:hasDbXref "CID9576738" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_14> .
+
+<molecule_annotation_mztab1_MTBLS2_15> a class:MolecularAnnotation ;
+    rdfs:label "1-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_15_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_15_1-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_15_523.04379>,
+        feature:retention_time_mztab1_MTBLS2_15_348.7575 ;
+    oboInOwl:hasDbXref "CID9576416" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_15> .
+
+<molecule_annotation_mztab1_MTBLS2_16> a class:MolecularAnnotation ;
+    rdfs:label "4-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_16_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_16_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_16_523.04289>,
+        feature:retention_time_mztab1_MTBLS2_16_271.518 ;
+    oboInOwl:hasDbXref "CID9576738" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_16> .
+
+<molecule_annotation_mztab1_MTBLS2_17> a class:MolecularAnnotation ;
+    rdfs:label "Indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_17_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_17_Indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_17_795.18637>,
+        feature:retention_time_mztab1_MTBLS2_17_170.0799 ;
+    oboInOwl:hasDbXref "CID9576241" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_17> .
+
+<molecule_annotation_mztab1_MTBLS2_18> a class:MolecularAnnotation ;
+    rdfs:label "Indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_18_C16H20N2O9S2>,
+        <chemical_name_mztab1_MTBLS2_18_Indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_18_817.17008>,
+        feature:retention_time_mztab1_MTBLS2_18_171.6492 ;
+    oboInOwl:hasDbXref "CID9576241" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_18> .
+
+<molecule_annotation_mztab1_MTBLS2_2> a class:MolecularAnnotation ;
+    rdfs:label "4-Methoxy-indol-3-ylmethylglucosinolate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_2_C17H22N2O10S2>,
+        <chemical_name_mztab1_MTBLS2_2_4-Methoxy-indol-3-ylmethylglucosinolate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_2_161.07827>,
+        feature:retention_time_mztab1_MTBLS2_2_270.7944 ;
+    oboInOwl:hasDbXref "CID9576738" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_2> .
+
+<molecule_annotation_mztab1_MTBLS2_3> a class:MolecularAnnotation ;
+    rdfs:label "Methyl indole-3-carboxylate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_3_C10H9NO2>,
+        <chemical_name_mztab1_MTBLS2_3_Methyl%20indole-3-carboxylate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_3_176.07003>,
+        feature:retention_time_mztab1_MTBLS2_3_630.681 ;
+    oboInOwl:hasDbXref "CID589098" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_3> .
+
+<molecule_annotation_mztab1_MTBLS2_4> a class:MolecularAnnotation ;
+    rdfs:label "Methyl indole-3-carboxylate" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_4_C10H9NO2>,
+        <chemical_name_mztab1_MTBLS2_4_Methyl%20indole-3-carboxylate>,
+        <exp_mass_to_charge_mztab1_MTBLS2_4_198.05311>,
+        feature:retention_time_mztab1_MTBLS2_4_630.654 ;
+    oboInOwl:hasDbXref "CID589098" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_4> .
+
+<molecule_annotation_mztab1_MTBLS2_5> a class:MolecularAnnotation ;
+    rdfs:label "Camalexin" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_5_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_5_Camalexin>,
+        <exp_mass_to_charge_mztab1_MTBLS2_5_216.03539>,
+        feature:retention_time_mztab1_MTBLS2_5_625.431 ;
+    oboInOwl:hasDbXref "CID636970" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_5> .
+
+<molecule_annotation_mztab1_MTBLS2_6> a class:MolecularAnnotation ;
+    rdfs:label "Camalexin" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_6_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_6_Camalexin>,
+        <exp_mass_to_charge_mztab1_MTBLS2_6_217.04316>,
+        feature:retention_time_mztab1_MTBLS2_6_625.566 ;
+    oboInOwl:hasDbXref "CID636970" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_6> .
+
+<molecule_annotation_mztab1_MTBLS2_7> a class:MolecularAnnotation ;
+    rdfs:label "Camalexin" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_7_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_7_Camalexin>,
+        <exp_mass_to_charge_mztab1_MTBLS2_7_233.038>,
+        feature:retention_time_mztab1_MTBLS2_7_625.266 ;
+    oboInOwl:hasDbXref "CID636970" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_7> .
+
+<molecule_annotation_mztab1_MTBLS2_8> a class:MolecularAnnotation ;
+    rdfs:label "Camalexin" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_8_C11H8N2S>,
+        <chemical_name_mztab1_MTBLS2_8_Camalexin>,
+        <exp_mass_to_charge_mztab1_MTBLS2_8_255.02097>,
+        feature:retention_time_mztab1_MTBLS2_8_625.614 ;
+    oboInOwl:hasDbXref "CID636970" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_8> .
+
+<molecule_annotation_mztab1_MTBLS2_9> a class:MolecularAnnotation ;
+    rdfs:label "Ascorbigen" ;
+    SIO:000255 <chemical_formula_mztab1_MTBLS2_9_C15H15NO6>,
+        <chemical_name_mztab1_MTBLS2_9_Ascorbigen>,
+        <exp_mass_to_charge_mztab1_MTBLS2_9_328.07979>,
+        feature:retention_time_mztab1_MTBLS2_9_340.1697 ;
+    oboInOwl:hasDbXref "CID358022" ;
+    prov:wasDerivedFrom <molecule_annotation_mztab1_MTBLS2_9> .
+
+<theoretical_mass_to_charge_MTBLS2_10_400.12612> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 10" ;
+    prov:value 4.001261e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_11_449.06902> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 11" ;
+    prov:value 4.49069e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_12_479.08031> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 12" ;
+    prov:value 4.790803e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_13_501.06372> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 13" ;
+    prov:value 5.010637e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_14_501.05786> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 14" ;
+    prov:value 5.010579e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_15_523.04379> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 15" ;
+    prov:value 5.230438e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_16_523.04289> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 16" ;
+    prov:value 5.230429e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_17_795.18637> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 17" ;
+    prov:value 7.951864e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_18_817.17008> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 18" ;
+    prov:value 8.171701e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_1_130.06545> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 1" ;
+    prov:value 1.300654e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_2_161.07827> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 2" ;
+    prov:value 1.610783e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_3_176.07003> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 3" ;
+    prov:value 1.7607e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_4_198.05311> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 4" ;
+    prov:value 1.980531e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_5_216.03539> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 5" ;
+    prov:value 2.160354e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_6_217.04316> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 6" ;
+    prov:value 2.170432e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_7_233.038> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 7" ;
+    prov:value 2.33038e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_8_255.02097> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 8" ;
+    prov:value 2.55021e+02 .
+
+<theoretical_mass_to_charge_MTBLS2_9_328.07979> a MS:1002810 ;
+    rdfs:label "Theoretical m/z 9" ;
+    prov:value 3.280798e+02 .
+
+feature:charge_mztab1_MTBLS2_10_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 10" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_11_1 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 11" ;
+    prov:value 1 .
+
+feature:charge_mztab1_MTBLS2_12_1 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 12" ;
+    prov:value 1 .
+
+feature:charge_mztab1_MTBLS2_13_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 13" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_14_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 14" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_15_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 15" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_16_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 16" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_17_1 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 17" ;
+    prov:value 1 .
+
+feature:charge_mztab1_MTBLS2_18_1 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 18" ;
+    prov:value 1 .
+
+feature:charge_mztab1_MTBLS2_1_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 1" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_2_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 2" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_3_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 3" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_4_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 4" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_5_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 5" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_6_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 6" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_7_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 7" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_8_0 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 8" ;
+    prov:value 0 .
+
+feature:charge_mztab1_MTBLS2_9_1 a MS:1000041 ;
+    rdfs:label "Charge state mzTab1 9" ;
+    prov:value 1 .
+
+feature:feature_mztab1_MTBLS2_1 a class:Feature ;
+    rdfs:label "Feature mzTab1 1" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_1_0 .
+
+feature:feature_mztab1_MTBLS2_10 a class:Feature ;
+    rdfs:label "Feature mzTab1 10" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_10_0 .
+
+feature:feature_mztab1_MTBLS2_11 a class:Feature ;
+    rdfs:label "Feature mzTab1 11" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_11_1 .
+
+feature:feature_mztab1_MTBLS2_12 a class:Feature ;
+    rdfs:label "Feature mzTab1 12" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_12_1 .
+
+feature:feature_mztab1_MTBLS2_13 a class:Feature ;
+    rdfs:label "Feature mzTab1 13" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_13_0 .
+
+feature:feature_mztab1_MTBLS2_14 a class:Feature ;
+    rdfs:label "Feature mzTab1 14" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_14_0 .
+
+feature:feature_mztab1_MTBLS2_15 a class:Feature ;
+    rdfs:label "Feature mzTab1 15" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_15_0 .
+
+feature:feature_mztab1_MTBLS2_16 a class:Feature ;
+    rdfs:label "Feature mzTab1 16" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_16_0 .
+
+feature:feature_mztab1_MTBLS2_17 a class:Feature ;
+    rdfs:label "Feature mzTab1 17" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_17_1 .
+
+feature:feature_mztab1_MTBLS2_18 a class:Feature ;
+    rdfs:label "Feature mzTab1 18" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_18_1 .
+
+feature:feature_mztab1_MTBLS2_2 a class:Feature ;
+    rdfs:label "Feature mzTab1 2" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_2_0 .
+
+feature:feature_mztab1_MTBLS2_3 a class:Feature ;
+    rdfs:label "Feature mzTab1 3" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_3_0 .
+
+feature:feature_mztab1_MTBLS2_4 a class:Feature ;
+    rdfs:label "Feature mzTab1 4" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_4_0 .
+
+feature:feature_mztab1_MTBLS2_5 a class:Feature ;
+    rdfs:label "Feature mzTab1 5" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_5_0 .
+
+feature:feature_mztab1_MTBLS2_6 a class:Feature ;
+    rdfs:label "Feature mzTab1 6" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_6_0 .
+
+feature:feature_mztab1_MTBLS2_7 a class:Feature ;
+    rdfs:label "Feature mzTab1 7" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_7_0 .
+
+feature:feature_mztab1_MTBLS2_8 a class:Feature ;
+    rdfs:label "Feature mzTab1 8" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_8_0 .
+
+feature:feature_mztab1_MTBLS2_9 a class:Feature ;
+    rdfs:label "Feature mzTab1 9" ;
+    SIO:000255 feature:charge_mztab1_MTBLS2_9_1 .
+
+feature:retention_time_mztab1_MTBLS2_10_348.2784 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 10" ;
+    prov:value 3.482784e+02 .
+
+feature:retention_time_mztab1_MTBLS2_11_169.9998 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 11" ;
+    prov:value 1.699998e+02 .
+
+feature:retention_time_mztab1_MTBLS2_12_270.2292 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 12" ;
+    prov:value 2.702292e+02 .
+
+feature:retention_time_mztab1_MTBLS2_13_348.1488 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 13" ;
+    prov:value 3.481488e+02 .
+
+feature:retention_time_mztab1_MTBLS2_14_271.0029 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 14" ;
+    prov:value 2.710029e+02 .
+
+feature:retention_time_mztab1_MTBLS2_15_348.7575 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 15" ;
+    prov:value 3.487575e+02 .
+
+feature:retention_time_mztab1_MTBLS2_16_271.518 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 16" ;
+    prov:value 2.71518e+02 .
+
+feature:retention_time_mztab1_MTBLS2_17_170.0799 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 17" ;
+    prov:value 1.700799e+02 .
+
+feature:retention_time_mztab1_MTBLS2_18_171.6492 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 18" ;
+    prov:value 1.716492e+02 .
+
+feature:retention_time_mztab1_MTBLS2_1_121.3092 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 1" ;
+    prov:value 1.213092e+02 .
+
+feature:retention_time_mztab1_MTBLS2_2_270.7944 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 2" ;
+    prov:value 2.707944e+02 .
+
+feature:retention_time_mztab1_MTBLS2_3_630.681 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 3" ;
+    prov:value 6.30681e+02 .
+
+feature:retention_time_mztab1_MTBLS2_4_630.654 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 4" ;
+    prov:value 6.30654e+02 .
+
+feature:retention_time_mztab1_MTBLS2_5_625.431 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 5" ;
+    prov:value 6.25431e+02 .
+
+feature:retention_time_mztab1_MTBLS2_6_625.566 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 6" ;
+    prov:value 6.25566e+02 .
+
+feature:retention_time_mztab1_MTBLS2_7_625.266 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 7" ;
+    prov:value 6.25266e+02 .
+
+feature:retention_time_mztab1_MTBLS2_8_625.614 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 8" ;
+    prov:value 6.25614e+02 .
+
+feature:retention_time_mztab1_MTBLS2_9_340.1697 a AFO:0001178,
+        MS:1000894 ;
+    rdfs:label "Retention time mzTab1 9" ;
+    prov:value 3.401697e+02 .
+
+<chemical_formula_mztab1_MTBLS2_10_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 10" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_11_C16H20N2O9S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 11" ;
+    prov:value "C16H20N2O9S2" .
+
+<chemical_formula_mztab1_MTBLS2_12_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 12" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_13_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 13" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_14_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 14" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_15_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 15" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_16_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 16" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_17_C16H20N2O9S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 17" ;
+    prov:value "C16H20N2O9S2" .
+
+<chemical_formula_mztab1_MTBLS2_18_C16H20N2O9S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 18" ;
+    prov:value "C16H20N2O9S2" .
+
+<chemical_formula_mztab1_MTBLS2_1_C9H10N2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 1" ;
+    prov:value "C9H10N2" .
+
+<chemical_formula_mztab1_MTBLS2_2_C17H22N2O10S2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 2" ;
+    prov:value "C17H22N2O10S2" .
+
+<chemical_formula_mztab1_MTBLS2_3_C10H9NO2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 3" ;
+    prov:value "C10H9NO2" .
+
+<chemical_formula_mztab1_MTBLS2_4_C10H9NO2> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 4" ;
+    prov:value "C10H9NO2" .
+
+<chemical_formula_mztab1_MTBLS2_5_C11H8N2S> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 5" ;
+    prov:value "C11H8N2S" .
+
+<chemical_formula_mztab1_MTBLS2_6_C11H8N2S> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 6" ;
+    prov:value "C11H8N2S" .
+
+<chemical_formula_mztab1_MTBLS2_7_C11H8N2S> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 7" ;
+    prov:value "C11H8N2S" .
+
+<chemical_formula_mztab1_MTBLS2_8_C11H8N2S> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 8" ;
+    prov:value "C11H8N2S" .
+
+<chemical_formula_mztab1_MTBLS2_9_C15H15NO6> a MS:1000866 ;
+    rdfs:label "Chemical Formula mzTab1 9" ;
+    prov:value "C15H15NO6" .
+
+<chemical_name_mztab1_MTBLS2_10_1-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 10" ;
+    prov:value "1-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_11_Indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 11" ;
+    prov:value "Indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_12_4-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 12" ;
+    prov:value "4-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_13_1-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 13" ;
+    prov:value "1-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_14_4-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 14" ;
+    prov:value "4-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_15_1-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 15" ;
+    prov:value "1-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_16_4-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 16" ;
+    prov:value "4-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_17_Indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 17" ;
+    prov:value "Indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_18_Indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 18" ;
+    prov:value "Indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_1_Indol-3-ylmethylamine> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 1" ;
+    prov:value "Indol-3-ylmethylamine" .
+
+<chemical_name_mztab1_MTBLS2_2_4-Methoxy-indol-3-ylmethylglucosinolate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 2" ;
+    prov:value "4-Methoxy-indol-3-ylmethylglucosinolate" .
+
+<chemical_name_mztab1_MTBLS2_3_Methyl%20indole-3-carboxylate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 3" ;
+    prov:value "Methyl indole-3-carboxylate" .
+
+<chemical_name_mztab1_MTBLS2_4_Methyl%20indole-3-carboxylate> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 4" ;
+    prov:value "Methyl indole-3-carboxylate" .
+
+<chemical_name_mztab1_MTBLS2_5_Camalexin> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 5" ;
+    prov:value "Camalexin" .
+
+<chemical_name_mztab1_MTBLS2_6_Camalexin> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 6" ;
+    prov:value "Camalexin" .
+
+<chemical_name_mztab1_MTBLS2_7_Camalexin> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 7" ;
+    prov:value "Camalexin" .
+
+<chemical_name_mztab1_MTBLS2_8_Camalexin> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 8" ;
+    prov:value "Camalexin" .
+
+<chemical_name_mztab1_MTBLS2_9_Ascorbigen> a class:ChemicalName ;
+    rdfs:label "Chemical name mzTab1 9" ;
+    prov:value "Ascorbigen" .
+

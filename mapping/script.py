@@ -148,18 +148,13 @@ def split_key_column(df):
     return split_df
 
 
-def mzTab_to_csv(mztab_file, id: str):
+def mzTab2_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dict[str, pd.DataFrame]:
     """Parse an mzTab file and return joined DataFrames.
 
     Adds a kg_uri column to each mzTab dataframe (small molecule, feature, evidence)
     composed of the corresponding ID (SML_ID / SMF_ID / SME_ID) suffixed with
     the provided unique string `st` and prefixed by the annotation base URI.
     """
-    print(f"Parsing mzTab file: {mztab_file}")
-    mztab_df = mztab.MzTab(mztab_file)
-
-    metadata = split_key_column(pd.DataFrame(mztab_df.metadata.items(), columns=['key', 'value']))
-
     # Extract tables
     small_molecule_table: pd.DataFrame = mztab_df.small_molecule_table # type: ignore
     small_molecule_feature_table: pd.DataFrame = mztab_df.small_molecule_feature_table # type: ignore
@@ -258,78 +253,34 @@ def mzTab_to_csv(mztab_file, id: str):
         'metadata':metadata
     }
 
-def mztab1_to_dfs(mztab1_file: str, data_id: str) -> dict[str, pd.DataFrame]:
+def mzTab1_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dict[str, pd.DataFrame]:
     #df = _parse_mztab1_small_molecule_table(mztab1_file)
-    df = mztab.MzTab(mztab1_file)
-    small_molecule_table: pd.DataFrame = df.small_molecule_table # type: ignore
+    small_molecule_table: pd.DataFrame = mztab_df.small_molecule_table # type: ignore
     if small_molecule_table is None:
         print("Error: mzTab file must contain both small molecule and small molecule feature tables.")
         sys.exit(1)
     
-    small_molecule_table["data_id"] = data_id
+    small_molecule_table["data_id"] = id
 
-    """mapping = {
-        "mztab1_small_molecule_identifier": "identifier",
-        "mztab1_small_molecule_chemical_formula": "chemical_formula",
-        "mztab1_small_molecule_smiles": "smiles",
-        "mztab1_small_molecule_inchi_key": "inchi_key",
-        "mztab1_small_molecule_description": "description",
-        "mztab1_small_molecule_uri": "uri",
-        "mztab1_small_molecule_charge": "charge",
-        "mztab1_small_molecule_exp_mass_to_charge": "exp_mass_to_charge",
-        "mztab1_small_molecule_search_engine": "search_engine",
-    }
+    small_molecule_table['SML_ID'] = pd.Series(range(1, len(small_molecule_table) + 1))
 
-    out: dict[str, pd.DataFrame] = {}
-    for name, col in mapping.items():
-        if col in df.columns:
-            out[name] = df[["data_id", col]].dropna()"""
-
-    rt_df = build_kg_uri_link_df(small_molecule_table, "retention_time", separator="|")
-        #rt_df = rt_df.rename(columns={"SML_ID": "identifier"})
-        #out["mztab1_small_molecule_retention_time"] = rt_df
-
+    mandatory_cols = ['identifier', 'chemical_formula', 'smiles', 'inchi_key', 'description', 'exp_mass_to_charge','calc_mass_to_charge','uri', 'charge', 'retention_time', 'identification_method','taxid', 'species', 'database', 'database_version','reliability','spectra_ref','search_engine','modifications']
+    for col in mandatory_cols:
+        if col not in small_molecule_table.columns:
+            small_molecule_table[col] = None
+        
     return {
         "mztab1_small_molecule": small_molecule_table,
-        "mztab1_small_molecule_retention_time": rt_df
+        'metadata':metadata
     }
 
 def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
     df = pd.read_csv(maf_file, sep="\t")
     df["data_id"] = data_id
 
-    mapping = {
-        "maf_database_identifier": "database_identifier",
-        "maf_chemical_formula": "chemical_formula",
-        "maf_smiles": "smiles",
-        "maf_inchi": "inchi",
-        "maf_metabolite_identification": "metabolite_identification",
-        "maf_uri": "uri",
-        "maf_charge": "charge",
-        "maf_mass_to_charge": "mass_to_charge",
-        "maf_retention_time": "retention_time",
-        "maf_search_engine": "search_engine",
+    return {
+        "maf_data": df
     }
-
-    out: dict[str, pd.DataFrame] = {}
-    for name, col in mapping.items():
-        if col in df.columns:
-            out[name] = df[["data_id", col]].dropna()
-
-    if "modifications" in df.columns and "database_identifier" in df.columns:
-        mod_base = df[["data_id", "database_identifier", "modifications"]].copy()
-        mod_base = mod_base.rename(columns={"database_identifier": "SML_ID"})
-        mod_df = build_kg_uri_link_df(mod_base, "modifications", separator=",")
-        mod_df = mod_df.rename(columns={"SML_ID": "database_identifier"})
-        out["maf_modifications"] = mod_df
-
-    if "fragmentation" in df.columns and "database_identifier" in df.columns:
-        frag_base = df[["data_id", "database_identifier", "fragmentation"]].copy()
-        frag_base = frag_base.rename(columns={"database_identifier": "SML_ID"})
-        frag_df = build_kg_uri_link_df(frag_base, "fragmentation", separator=",")
-        frag_df = frag_df.rename(columns={"SML_ID": "database_identifier"})
-        out["maf_fragmentation"] = frag_df
-    return out
 
 def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     with open(isatab_path) as fp:
@@ -417,37 +368,52 @@ def mapping_create_and_run(name:str, template:str, dfs: dict[str,pd.DataFrame]):
         sys.exit(1)
 
 
+def router(file, id):
+    if file.endswith(".mzTab") or file.endswith(".mztab"):
+        print(f"Parsing mzTab file: {file}")
+        mztab_df = mztab.MzTab(file)
+
+        metadata = split_key_column(pd.DataFrame(mztab_df.metadata.items(), columns=['key', 'value']))
+        mztab_version = str(metadata[(metadata['level2'] == 'version')]['value'].iloc[0])
+
+        if mztab_version.startswith('1'):
+            print("Detected mzTab version 1.x")
+            return mzTab1_to_dfs(mztab_df, metadata, id), "mzTab1.ttl"
+        elif mztab_version.startswith('2'):
+            print("Detected mzTab version 2.x")
+            return mzTab2_to_dfs(mztab_df, metadata, id), "mzTab2.ttl"
+        else:
+            print(f"Unsupported mzTab version: {mztab_version}")
+            sys.exit(1)
+
+    elif file.endswith(".tsv"):
+        return maf_to_dfs(file, id), "maf.ttl"
+    else:
+        print(f"Unsupported file format: {file}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     materialization = True
-    save = False
-    id = "MSV000097301"
-    #id = "MSV000096283"
-    mztab_file = f'data/mz2.mztab'
-    kg_name = 'Annotation_mztab2.ttl'
-    template = 'mzTab2.ttl'
-    #mztab_file = f'massive-ftp.ucsd.edu/v07/{id}/ccms_result/Neg_Guduchi.mzTab'
-    #id = "MSV000092317"
-    #mztab_file = f"/home/matthieu/Documents/ICN/MetaBoKG/mapping/massive-ftp.ucsd.edu/v06/{id}/ccms_result/R vs S PA_neg.mzTab"
-    mzTab_dfs = mzTab_to_csv(mztab_file, id)
-    # Example loaders for other formats
-    # mztab1_dfs = mztab1_to_dfs("path/to/file.mzTab", id)
-    # maf_dfs = maf_to_dfs("path/to/file.maf.tsv", id)
-    # isatab_dfs = isatab_to_dfs("path/to/i_investigation.txt", id)
-    # mzTab_dfs.update(mztab1_dfs)
-    # mzTab_dfs.update(maf_dfs)
-    # mzTab_dfs.update(isatab_dfs)
-    
-    # Save joined DataFrame to CSV for inspection
-    if save:
-        folder_path = f'mapping/csv_output/{id}'
-        os.makedirs(folder_path, exist_ok=True)
-        for var, mzTab_df in mzTab_dfs.items():
-            csv_path = f"{folder_path}/{var}.csv"
-            mzTab_df.to_csv(csv_path, index=False)
-            print(f"Saved {var} to {csv_path}")
+    save = True
 
-    if materialization:
-        print(f'{mzTab_dfs.keys()}')
-        mapping_create_and_run(kg_name, template, mzTab_dfs)
-        
+    data_files = [
+        {"id": "MSV000096283", "file": 'data/mz1.mzTab'},
+        {"id": "MTBLS2", "file": 'data/MTBLS2.mztab'},
+        {"id": "MTBLS4381", "file": 'data/maf.tsv'},
+        {"id": "MTBLS263", "file": 'data/mz2.mztab'},
+    ]
+
+    for data in data_files:
+        id, file =  data.values()
+        print(f"Processing file {file} with id {id}...")
+        dfs, template = router(file, id)
+        if save:
+            folder_path = f'mapping/csv_output/{id}'
+            os.makedirs(folder_path, exist_ok=True)
+            for var, df in dfs.items():
+                csv_path = f"{folder_path}/{var}.csv"
+                df.to_csv(csv_path, index=False)
+                print(f"Saved {var} to {csv_path}")
+        if materialization:
+            kg_name = f'Annotation_{id}.ttl'
+            mapping_create_and_run(kg_name, template, dfs)

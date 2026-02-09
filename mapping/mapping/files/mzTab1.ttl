@@ -9,316 +9,404 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <http://metaboKG.com/schema/function/>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#>.
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_>.
 
-<#MoleculeAnnotation_mzTab1> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_mztab1_{data_id}_{identifier}".
+#################################################################
+# Molecular Annotation (main entity)
+#################################################################
+<#MoleculeAnnotation_mzTab1_Subject> a rml:SubjectMap;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_mztab1_{data_id}_{SML_ID}";
+  rml:class class:MolecularAnnotation.
 
-<#MzTab1_DbXref_LogicalSource> a rml:LogicalSource;
+#################################################################
+# Feature Entity (for mzTab1 features)
+#################################################################
+<#Feature_Entity_mzTab1_Subject> a rml:SubjectMap;
+  rml:template "http://metaboKG.com/data/feature/feature_mztab1_{data_id}_{SML_ID}";
+  rml:class class:Feature.
+
+#################################################################
+# Small Molecule Data Source (main table)
+#################################################################
+
+<#MzTab1_Main_Source> a rml:LogicalSource;
   rml:source [
     a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_identifier";
+    sd:name "mztab1_small_molecule";
   ];
   rml:referenceFormulation rml:DataFrame.
 
-<#MzTab1_DbXref_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_DbXref_LogicalSource>;
-  rml:subjectMap <#MoleculeAnnotation_mzTab1>;
-  rml:predicateObjectMap [
-    rml:predicate oboInOwl:hasDbXref;
-    rml:objectMap [ rml:reference "identifier" ];
-  ].
+#################################################################
+# Molecular Annotation Mapping
+#################################################################
 
-<#MzTab1_Chemical_Formula_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_chemical_formula";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#MzTab1_Chemical_Formula_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Chemical_Formula_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_Chemical_Formula_URI>;
-    rml:class MS:1000866;
-  ];
+<#MzTab1_MolecularAnnotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MoleculeAnnotation_mzTab1_Subject>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Chemical Formula mzTab1 {identifier}";
+      rml:reference "description";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [ rml:reference "identifier" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:seeAlso;
+    rml:objectMap [ rml:reference "uri" ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#MzTab1_Chemical_Formula_URI_2>, <#MzTab1_SMILES_URI_2>, <#MzTab1_InChIKey_URI_2>, <#MzTab1_Chemical_Name_URI_2>,<#MzTab1_Retention_Time_URI_2>,<#MzTab1_Exp_Mass_To_Charge_URI_2>, <#Reliability_URI_2>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MoleculeAnnotation_mzTab1_Subject>;
+  ].
+
+#################################################################
+# Feature Mapping (using mzTab1 data)
+#################################################################
+
+<#MzTab1_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#Feature_Entity_mzTab1_Subject>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Feature mzTab1 {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#MzTab1_Charge_URI_2>;
+  ].
+
+#################################################################
+# Chemical Formula
+#################################################################
+
+<#MzTab1_Chemical_Formula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Chemical_Formula_URI_2>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Chemical Formula mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "chemical_formula" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_formula;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
   ].
 
-<#MzTab1_Chemical_Formula_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_mztab1_{data_id}_{identifier}_{chemical_formula}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_Chemical_Formula_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_mztab1_{data_id}_{SML_ID}_{chemical_formula}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000866.
 
-<#MzTab1_SMILES_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_smiles";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# SMILES
+#################################################################
 
 <#MzTab1_SMILES_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_SMILES_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_SMILES_URI>;
-    rml:class MS:1000868;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_SMILES_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "SMILES mzTab1 {identifier}";
+      rml:template "SMILES mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "smiles" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_structure;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
   ].
 
-<#MzTab1_SMILES_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_mztab1_{data_id}_{identifier}_{smiles}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_SMILES_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_mztab1_{data_id}_{SML_ID}_{smiles}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000868.
 
-<#MzTab1_InChIKey_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_inchi_key";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# InChIKey
+#################################################################
 
 <#MzTab1_InChIKey_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_InChIKey_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_InChIKey_URI>;
-    rml:class MS:1002894;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_InChIKey_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "InChIKey mzTab1 {identifier}";
+      rml:template "InChIKey mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "inchi_key" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_structure;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
   ].
 
-<#MzTab1_InChIKey_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey_mztab1_{data_id}_{identifier}_{inchi_key}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_InChIKey_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey_mztab1_{data_id}_{SML_ID}_{inchi_key}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1002894.
 
-<#MzTab1_Chemical_Name_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_description";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# Chemical Name
+#################################################################
 
 <#MzTab1_Chemical_Name_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Chemical_Name_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_Chemical_Name_URI>;
-    rml:class class:ChemicalName;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Chemical_Name_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Chemical name mzTab1 {identifier}";
+      rml:template "Chemical name mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "description" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_name;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
   ].
 
-<#MzTab1_Chemical_Name_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_name_mztab1_{data_id}_{identifier}_{description}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_Chemical_Name_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_name_mztab1_{data_id}_{SML_ID}_{description}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class class:ChemicalName.
 
-<#MzTab1_URI_LogicalSource> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_uri";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#MzTab1_URI_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_URI_LogicalSource>;
-  rml:subjectMap <#MoleculeAnnotation_mzTab1>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:seeAlso;
-    rml:objectMap [ rml:reference "uri" ];
-  ].
-
-<#MzTab1_Charge_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_charge";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# Charge
+#################################################################
 
 <#MzTab1_Charge_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Charge_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_Charge_URI>;
-    rml:class class:ChargeState;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Charge_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Charge state mzTab1 {identifier}";
+      rml:template "Charge state mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "charge" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_charge;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
+    rml:objectMap [ 
+      rml:reference "charge";
+      rml:datatype xsd:integer 
+    ];
   ].
 
-<#MzTab1_Charge_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_mztab1_{data_id}_{identifier}_{charge}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_Charge_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_mztab1_{data_id}_{SML_ID}_{charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000041.
 
-<#MzTab1_Exp_Mass_To_Charge_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_exp_mass_to_charge";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# Experimental Mass to Charge
+#################################################################
 
 <#MzTab1_Exp_Mass_To_Charge_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Exp_Mass_To_Charge_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_Exp_Mass_To_Charge_URI>;
-    rml:class class:ExperimentalMassToCharge;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Exp_Mass_To_Charge_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Experimental m/z mzTab1 {identifier}";
+      rml:template "Experimental m/z mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "exp_mass_to_charge" ];
+    rml:objectMap [ 
+      rml:reference "exp_mass_to_charge";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#MzTab1_Exp_Mass_To_Charge_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_mztab1_{data_id}_{SML_ID}_{exp_mass_to_charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MSIO:0000187.
+
+<#MzTab1_Theoretical_MZ_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Theoretical_MZ_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Theoretical m/z {SML_ID}";
+      rml:datatype xsd:string
+    ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_mass_to_charge;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
+    rml:predicate prov:value;
+    rml:objectMap [ 
+      rml:reference "calc_mass_to_charge"; 
+      rml:datatype xsd:double
+    ];
   ].
 
-<#MzTab1_Exp_Mass_To_Charge_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_mztab1_{data_id}_{identifier}_{exp_mass_to_charge}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_Theoretical_MZ_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/theoretical_mass_to_charge_{data_id}_{SML_ID}_{calc_mass_to_charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1002810.
 
-<#MzTab1_Retention_Time_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_retention_time";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# Retention Time
+#################################################################
 
 <#MzTab1_Retention_Time_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Retention_Time_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#MzTab1_Retention_Time_URI>;
-    rml:class class:RetentionTime;
-  ];
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Retention_Time_URI_2>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Retention time mzTab1 {identifier}";
+      rml:template "Retention time mzTab1 {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "retention_time" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_retention_time;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
+    rml:objectMap [ 
+      rml:reference "retention_time";
+      rml:datatype xsd:double
+    ];
   ].
 
-<#MzTab1_Retention_Time_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_mztab1_{data_id}_{identifier}_{retention_time}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#MzTab1_Retention_Time_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_mztab1_{data_id}_{SML_ID}_{retention_time}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000894, AFO:0001178.
 
-<#MzTab1_Identification_Method_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "mztab1_small_molecule_search_engine";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+#################################################################
+# Result and Search (for identification)
+#################################################################
 
-<#MzTab1_Identification_Method_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#MzTab1_Identification_Method_Source>;
+<#MzTab1_Result_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
   rml:subjectMap [
-    rml:functionExecution <#MzTab1_Identification_Method_URI>;
-    rml:class class:IdentificationMethod;
+    rml:class MS:1001405; # identification result
+    rml:template "http://metaboKG.com/data/annotation/result_mztab1_{data_id}_{SML_ID}"
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Identification method mzTab1 {identifier}";
+      rml:template "Result mzTab1 {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#MzTab1_Search_Mapping_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:had_member;
+    rml:objectMap <#MzTab1_Chemical_Formula_URI_2>, <#MzTab1_SMILES_URI_2>, <#MzTab1_InChIKey_URI_2>, <#MzTab1_Chemical_Name_URI_2>,<#MzTab1_Theoretical_MZ_URI_2>, <#Reliability_URI_2>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Feature_Entity_mzTab1_Subject>;
+  ].
+
+<#MzTab1_Search_Mapping_URI>  
+  rml:class MS:1001080; #search type
+  rml:template "http://metaboKG.com/data/source/search_mztab1_{data_id}_{search_engine}".
+
+<#MzTab1_Search_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#MzTab1_Search_Mapping_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Search {search_engine}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#Reliability_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MzTab1_Main_Source>;
+  rml:subjectMap <#Reliability_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Reliability {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "search_engine" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:is_identification_method;
-    rml:objectMap <#MoleculeAnnotation_mzTab1>
+    rml:objectMap [ 
+      rml:reference "reliability";
+      rml:datatype xsd:integer
+    ];
   ].
 
-<#MzTab1_Identification_Method_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/identification_method_mztab1_{data_id}_{identifier}_{search_engine}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<#Reliability_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/reliability_{data_id}_{SML_ID}_{reliability}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class NCIT:C73622.

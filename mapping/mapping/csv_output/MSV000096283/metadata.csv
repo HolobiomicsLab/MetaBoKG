@@ -1,0 +1,16 @@
+level1,level1_number,level2,level2_number,value
+mzTab,,version,,1.0
+mzTab,,mode,,Summary
+mzTab,,type,,Quantification
+description,,,,Aligned feature list gap-filled filtered
+software,1,,,"('MZmine', '2.53')"
+smallmolecule_search_engine_score,1,,,search engine specific score
+fixed_mod,1,,,No fixed modifications searched
+variable_mod,1,,,No variable modifications searched
+small_molecule,,quantification_unit,,Arbitrary quantification unit
+ms_run,1,location,,file://MSV000096283/peak/Gaduchi_Neg_3.mzML
+ms_run,2,location,,file://MSV000096283/peak/Gaduchi_Neg_2.mzML
+ms_run,3,location,,file://MSV000096283/peak/Gaduchi_Neg_1.mzML
+assay,1,ms_run_ref,,ms_run[1]
+assay,2,ms_run_ref,,ms_run[2]
+assay,3,ms_run_ref,,ms_run[3]
