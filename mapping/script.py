@@ -182,7 +182,7 @@ def mzTab2_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dic
                     small_molecule_links[col] = small_molecule_table[["data_id", "SML_ID", col]].dropna()
 
     sub_sm_df = small_molecule_table[['SML_ID','SMF_ID_REFS','theoretical_neutral_mass','reliability']]
-    sub_sm_df = sub_sm_df.explode(['SMF_ID_REFS','theoretical_neutral_mass','reliability'])
+    #sub_sm_df = sub_sm_df.explode(['SMF_ID_REFS','theoretical_neutral_mass','reliability'])
 
 
 
@@ -228,11 +228,30 @@ def mzTab2_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dic
         how='left'
     )
 
+    sub_sm_df = pd.merge(
+        sub_sm_df,
+        references[['SMF_ID_REFS', 'SME_ID']].drop_duplicates(),
+        left_on=['SMF_ID_REFS'],
+        right_on=['SMF_ID_REFS'],
+        how='left'
+    )
+
+    def split_and_strip(value):
+        if pd.isna(value):
+            return []
+        items = [item.strip() for item in str(value).split('|')]
+        return items
+
+    sub_sm_df.drop(['SML_ID','SMF_ID_REFS'], axis=1, inplace=True)
+    sub_sm_df['theoretical_neutral_mass'] = sub_sm_df['theoretical_neutral_mass'].apply(split_and_strip)
+    sub_sm_df['reliability'] = sub_sm_df['reliability'].apply(split_and_strip)
+    sub_sm_df = sub_sm_df.explode(['theoretical_neutral_mass','reliability'])
+
     #references = references.drop(columns=['SMF_ID_REFS', 'SME_ID_REFS'])
 
     small_molecule_evidence_table = pd.merge(
         small_molecule_evidence_table,
-        references[['SME_ID', 'SMF_ID_REFS']].drop_duplicates(),
+        references[['SML_ID','SME_ID', 'SMF_ID_REFS']].drop_duplicates(),
         left_on=['SME_ID'],
         right_on=['SME_ID'],
     )
@@ -240,11 +259,13 @@ def mzTab2_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dic
     small_molecule_evidence_table = pd.merge(
         small_molecule_evidence_table,
         sub_sm_df,
-        left_on=['SMF_ID_REFS'],
-        right_on=['SMF_ID_REFS'],
+        left_on=['SME_ID'],
+        right_on=['SME_ID'],
     )
 
     small_molecule_evidence_table['software'] = metadata[(metadata['level1'] == 'software') & (metadata['level1_number'] == '1')]['value'].iloc[0][0]
+
+    small_molecule_evidence_table.drop_duplicates(inplace=True)
 
     return {
         "small_molecule_evidence": small_molecule_evidence_table,
@@ -277,6 +298,7 @@ def mzTab1_to_dfs(mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str) -> dic
 def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
     df = pd.read_csv(maf_file, sep="\t")
     df["data_id"] = data_id
+    df['SML_ID'] = pd.Series(range(1, len(df) + 1))
 
     return {
         "maf_data": df
@@ -395,16 +417,22 @@ def router(file, id):
 if __name__ == "__main__":
     materialization = True
     save = True
+    rewrite = False
 
     data_files = [
         {"id": "MSV000096283", "file": 'data/mz1.mzTab'},
         {"id": "MTBLS2", "file": 'data/MTBLS2.mztab'},
         {"id": "MTBLS4381", "file": 'data/maf.tsv'},
         {"id": "MTBLS263", "file": 'data/mz2.mztab'},
+        {"id":"skin3", "file": 'data/skin2 DATA.mzTab'},
     ]
+
+    cache = os.listdir('kg')
 
     for data in data_files:
         id, file =  data.values()
+        if not rewrite and f'Annotation_{id}.ttl' in cache:
+            continue
         print(f"Processing file {file} with id {id}...")
         dfs, template = router(file, id)
         if save:

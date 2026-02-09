@@ -17,18 +17,18 @@
 #################################################################
 
 <#MoleculeAnnotation_MAF> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_maf_{data_id}_{database_identifier}".
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_maf_{data_id}_{SML_ID}".
 
 <#Result_Mapping_MAF> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
   rml:subjectMap [
     rml:class MS:1001405; # identification result
-    rml:template "http://metaboKG.com/data/annotation/result_maf_{data_id}_{database_identifier}"
+    rml:template "http://metaboKG.com/data/annotation/result_maf_{data_id}_{SML_ID}"
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "{search_engine} result MAF {data_id} {database_identifier}";
+      rml:template "{search_engine} result MAF {data_id} {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -84,8 +84,52 @@
   rml:predicateObjectMap [
     rml:predicate SIO:000255;
     rml:objectMap <#MAF_Chemical_Formula_URI_2>, <#MAF_SMILES_URI_2>, <#MAF_InChI_URI_2>, 
-                   <#MAF_Charge_URI_2>, <#MAF_Mass_To_Charge_URI_2>, <#MAF_Retention_Time_URI_2>;
+                   <#MAF_Charge_URI_2>, <#MAF_Retention_Time_URI_2>,<#AdductAnnotation_URI>;
   ].
+
+<#AdductAnnotation_URI> rml:class MS:1000353;
+  rml:template "http://metaboKG.com/data/annotation/adduct_annotation_{data_id}_{SML_ID}".
+
+<#MAF_Adduct_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_LogicalSource>;
+  rml:subjectMap <#AdductAnnotation_URI>; 
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "MAF adduct ion {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008;
+    rml:objectMap <#MAF_Adduct_Form_URI_2>, <#MAF_Mass_To_Charge_URI_2>; ;
+  ].
+
+<#MAF_Adduct_Form_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MAF_LogicalSource>;
+  rml:subjectMap <#MAF_Adduct_Form_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "MAF adduct ion form {SML_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "modifications" ];
+  ].
+
+<#MAF_Adduct_Form_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_ion_{data_id}_{SML_ID}_{modifications}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000353.
 
 <#MAF_Chemical_Formula_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
@@ -93,7 +137,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Chemical formula MAF {database_identifier}";
+      rml:template "Chemical formula MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -107,7 +151,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_maf_{data_id}_{database_identifier}_{chemical_formula}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_maf_{data_id}_{SML_ID}_{chemical_formula}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -119,7 +163,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "SMILES MAF {database_identifier}";
+      rml:template "SMILES MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -133,7 +177,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_maf_{data_id}_{database_identifier}_{smiles}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_maf_{data_id}_{SML_ID}_{smiles}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -145,7 +189,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "InChI MAF {database_identifier}";
+      rml:template "InChI MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -159,7 +203,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_maf_{data_id}_{database_identifier}_{inchi}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_maf_{data_id}_{SML_ID}_{inchi}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -171,7 +215,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Charge state MAF {database_identifier}";
+      rml:template "Charge state MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -188,7 +232,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_maf_{data_id}_{database_identifier}_{charge}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_maf_{data_id}_{SML_ID}_{charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -200,7 +244,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Experimental m/z MAF {database_identifier}";
+      rml:template "Experimental m/z MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -217,11 +261,11 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_maf_{data_id}_{database_identifier}_{mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_maf_{data_id}_{SML_ID}_{mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class MSIO:0000187.
+    rml:class MS:1003208.
 
 <#MAF_Retention_Time_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
@@ -229,7 +273,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Retention time MAF {database_identifier}";
+      rml:template "Retention time MAF {SML_ID}";
       rml:datatype xsd:string
     ];
   ];
@@ -246,7 +290,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_maf_{data_id}_{database_identifier}_{retention_time}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_maf_{data_id}_{SML_ID}_{retention_time}" ];
         rml:parameter grel:valueParameter;
       ]
     ];

@@ -1,6 +1,5 @@
 @base <http://metaboKG.com/data/annotation/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
-@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
@@ -8,417 +7,509 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0000089> a class:MolecularAnnotation ;
-    rdfs:label "Cytidine" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000089_242.0793>,
-        <retention_time_maf_MTBLS4381_HMDB0000089_0.93> ;
-    oboInOwl:hasDbXref "HMDB0000089" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000158> a class:MolecularAnnotation ;
-    rdfs:label "L-Tyrosine" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000158_180.0656>,
-        <retention_time_maf_MTBLS4381_HMDB0000158_1.74> ;
-    oboInOwl:hasDbXref "HMDB0000158" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000570> a class:MolecularAnnotation ;
-    rdfs:label "Coproporphyrin III" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000570_653.2657>,
-        <retention_time_maf_MTBLS4381_HMDB0000570_4.29> ;
-    oboInOwl:hasDbXref "HMDB0000570" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000619> a class:MolecularAnnotation ;
-    rdfs:label "Cholic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000619_407.2796>,
-        <retention_time_maf_MTBLS4381_HMDB0000619_6.88> ;
-    oboInOwl:hasDbXref "HMDB0000619" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000626> a class:MolecularAnnotation ;
-    rdfs:label "Deoxycholic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000626_391.2849>,
-        <retention_time_maf_MTBLS4381_HMDB0000626_7.45> ;
-    oboInOwl:hasDbXref "HMDB0000626" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000641> a class:MolecularAnnotation ;
+<molecule_annotation_maf_MTBLS4381_1> a class:MolecularAnnotation ;
     rdfs:label "L-Glutamine" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000641_145.0606>,
-        <retention_time_maf_MTBLS4381_HMDB0000641_0.86> ;
+    SIO:000255 <adduct_annotation_MTBLS4381_1>,
+        <retention_time_maf_MTBLS4381_1_0.86> ;
     oboInOwl:hasDbXref "HMDB0000641" .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0000673> a class:MolecularAnnotation ;
-    rdfs:label "Linoleic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000673_279.2326>,
-        <retention_time_maf_MTBLS4381_HMDB0000673_11.17> ;
-    oboInOwl:hasDbXref "HMDB0000673" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000929> a class:MolecularAnnotation ;
-    rdfs:label "L-Tryptophan" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000929_203.0818>,
-        <retention_time_maf_MTBLS4381_HMDB0000929_3.52> ;
-    oboInOwl:hasDbXref "HMDB0000929" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0000951> a class:MolecularAnnotation ;
-    rdfs:label "Taurochenodeoxycholic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0000951_498.289>,
-        <retention_time_maf_MTBLS4381_HMDB0000951_6.44> ;
-    oboInOwl:hasDbXref "HMDB0000951" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0001043> a class:MolecularAnnotation ;
-    rdfs:label "Arachidonic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0001043_303.2327>,
-        <retention_time_maf_MTBLS4381_HMDB0001043_10.97> ;
-    oboInOwl:hasDbXref "HMDB0001043" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0001866> a class:MolecularAnnotation ;
-    rdfs:label "3,4-Dihydroxymandelic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0001866_183.0288>,
-        <retention_time_maf_MTBLS4381_HMDB0001866_4.58> ;
-    oboInOwl:hasDbXref "HMDB0001866" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0002183> a class:MolecularAnnotation ;
-    rdfs:label "Docosahexaenoic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0002183_327.2328>,
-        <retention_time_maf_MTBLS4381_HMDB0002183_10.75> ;
-    oboInOwl:hasDbXref "HMDB0002183" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0006224> a class:MolecularAnnotation ;
-    rdfs:label "17-beta-Estradiol-3-glucuronide" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0006224_447.1998>,
-        <retention_time_maf_MTBLS4381_HMDB0006224_10.67> ;
-    oboInOwl:hasDbXref "HMDB0006224" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0006294> a class:MolecularAnnotation ;
-    rdfs:label "16-Hydroxyhexadecanoic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0006294_271.2277>,
-        <retention_time_maf_MTBLS4381_HMDB0006294_10.53> ;
-    oboInOwl:hasDbXref "HMDB0006294" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0006344> a class:MolecularAnnotation ;
-    rdfs:label "Phenylacetylglutamine" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0006344_263.1036>,
-        <retention_time_maf_MTBLS4381_HMDB0006344_4.03> ;
-    oboInOwl:hasDbXref "HMDB0006344" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0006528> a class:MolecularAnnotation ;
-    rdfs:label "Docosapentaenoic acid (22n-3)" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0006528_329.2483>,
-        <retention_time_maf_MTBLS4381_HMDB0006528_11.43> ;
-    oboInOwl:hasDbXref "HMDB0006528" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0006790> a class:MolecularAnnotation ;
-    rdfs:label "Galactosylglycerol" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0006790_253.093>,
-        <retention_time_maf_MTBLS4381_HMDB0006790_5.64> ;
-    oboInOwl:hasDbXref "HMDB0006790" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0007852> a class:MolecularAnnotation ;
+<molecule_annotation_maf_MTBLS4381_10> a class:MolecularAnnotation ;
     rdfs:label "LysoPA(0:0/18:2(9Z,12Z))" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0007852_433.2356>,
-        <retention_time_maf_MTBLS4381_HMDB0007852_6.66> ;
+    SIO:000255 <adduct_annotation_MTBLS4381_10>,
+        <retention_time_maf_MTBLS4381_10_6.66> ;
     oboInOwl:hasDbXref "HMDB0007852" .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0009413> a class:MolecularAnnotation ;
-    rdfs:label "PE(20:4(5Z,8Z,11Z,14Z)/P-18:1(11Z))" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0009413_748.5267>,
-        <retention_time_maf_MTBLS4381_HMDB0009413_12.6> ;
-    oboInOwl:hasDbXref "HMDB0009413" .
+<molecule_annotation_maf_MTBLS4381_11> a class:MolecularAnnotation ;
+    rdfs:label "Cholic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_11>,
+        <retention_time_maf_MTBLS4381_11_6.88> ;
+    oboInOwl:hasDbXref "HMDB0000619" .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0009603> a class:MolecularAnnotation ;
-    rdfs:label "PE(22:4(7Z,10Z,13Z,16Z)/22:5(4Z,7Z,10Z,13Z,16Z))" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0009603_840.5488>,
-        <retention_time_maf_MTBLS4381_HMDB0009603_8.1> ;
-    oboInOwl:hasDbXref "HMDB0009603" .
-
-<molecule_annotation_maf_MTBLS4381_HMDB0012267> a class:MolecularAnnotation ;
+<molecule_annotation_maf_MTBLS4381_12> a class:MolecularAnnotation ;
     rdfs:label "N-Succinyl-L,L-2,6-diaminopimelate" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0012267_289.1054>,
-        <retention_time_maf_MTBLS4381_HMDB0012267_7.28> ;
+    SIO:000255 <adduct_annotation_MTBLS4381_12>,
+        <retention_time_maf_MTBLS4381_12_7.28> ;
     oboInOwl:hasDbXref "HMDB0012267" .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0034564> a class:MolecularAnnotation ;
+<molecule_annotation_maf_MTBLS4381_13> a class:MolecularAnnotation ;
     rdfs:label "13-Oxo-9,11-tridecadienoic acid" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0034564_223.1333>,
-        <retention_time_maf_MTBLS4381_HMDB0034564_7.28> ;
+    SIO:000255 <adduct_annotation_MTBLS4381_13>,
+        <retention_time_maf_MTBLS4381_13_7.28> ;
     oboInOwl:hasDbXref "HMDB0034564" .
 
-<molecule_annotation_maf_MTBLS4381_HMDB0059632> a class:MolecularAnnotation ;
+<molecule_annotation_maf_MTBLS4381_14> a class:MolecularAnnotation ;
+    rdfs:label "Deoxycholic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_14>,
+        <retention_time_maf_MTBLS4381_14_7.45> ;
+    oboInOwl:hasDbXref "HMDB0000626" .
+
+<molecule_annotation_maf_MTBLS4381_15> a class:MolecularAnnotation ;
+    rdfs:label "PE(22:4(7Z,10Z,13Z,16Z)/22:5(4Z,7Z,10Z,13Z,16Z))" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_15>,
+        <retention_time_maf_MTBLS4381_15_8.1> ;
+    oboInOwl:hasDbXref "HMDB0009603" .
+
+<molecule_annotation_maf_MTBLS4381_16> a class:MolecularAnnotation ;
+    rdfs:label "16-Hydroxyhexadecanoic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_16>,
+        <retention_time_maf_MTBLS4381_16_10.53> ;
+    oboInOwl:hasDbXref "HMDB0006294" .
+
+<molecule_annotation_maf_MTBLS4381_17> a class:MolecularAnnotation ;
+    rdfs:label "17-beta-Estradiol-3-glucuronide" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_17>,
+        <retention_time_maf_MTBLS4381_17_10.67> ;
+    oboInOwl:hasDbXref "HMDB0006224" .
+
+<molecule_annotation_maf_MTBLS4381_18> a class:MolecularAnnotation ;
     rdfs:label "(9S,10S)-10-hydroxy-9-(phosphonooxy)octadecanoate" ;
-    SIO:000255 <exp_mass_to_charge_maf_MTBLS4381_HMDB0059632_395.2199>,
-        <retention_time_maf_MTBLS4381_HMDB0059632_10.74> ;
+    SIO:000255 <adduct_annotation_MTBLS4381_18>,
+        <retention_time_maf_MTBLS4381_18_10.74> ;
     oboInOwl:hasDbXref "HMDB0059632" .
 
-<result_maf_MTBLS4381_HMDB0000089> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000089_242.0793>,
-        <retention_time_maf_MTBLS4381_HMDB0000089_0.93> .
+<molecule_annotation_maf_MTBLS4381_19> a class:MolecularAnnotation ;
+    rdfs:label "Docosahexaenoic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_19>,
+        <retention_time_maf_MTBLS4381_19_10.75> ;
+    oboInOwl:hasDbXref "HMDB0002183" .
 
-<result_maf_MTBLS4381_HMDB0000158> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000158_180.0656>,
-        <retention_time_maf_MTBLS4381_HMDB0000158_1.74> .
+<molecule_annotation_maf_MTBLS4381_2> a class:MolecularAnnotation ;
+    rdfs:label "Cytidine" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_2>,
+        <retention_time_maf_MTBLS4381_2_0.93> ;
+    oboInOwl:hasDbXref "HMDB0000089" .
 
-<result_maf_MTBLS4381_HMDB0000570> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000570_653.2657>,
-        <retention_time_maf_MTBLS4381_HMDB0000570_4.29> .
+<molecule_annotation_maf_MTBLS4381_20> a class:MolecularAnnotation ;
+    rdfs:label "Arachidonic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_20>,
+        <retention_time_maf_MTBLS4381_20_10.97> ;
+    oboInOwl:hasDbXref "HMDB0001043" .
 
-<result_maf_MTBLS4381_HMDB0000619> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000619_407.2796>,
-        <retention_time_maf_MTBLS4381_HMDB0000619_6.88> .
+<molecule_annotation_maf_MTBLS4381_21> a class:MolecularAnnotation ;
+    rdfs:label "Linoleic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_21>,
+        <retention_time_maf_MTBLS4381_21_11.17> ;
+    oboInOwl:hasDbXref "HMDB0000673" .
 
-<result_maf_MTBLS4381_HMDB0000626> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000626_391.2849>,
-        <retention_time_maf_MTBLS4381_HMDB0000626_7.45> .
+<molecule_annotation_maf_MTBLS4381_22> a class:MolecularAnnotation ;
+    rdfs:label "Docosapentaenoic acid (22n-3)" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_22>,
+        <retention_time_maf_MTBLS4381_22_11.43> ;
+    oboInOwl:hasDbXref "HMDB0006528" .
 
-<result_maf_MTBLS4381_HMDB0000641> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000641_145.0606>,
-        <retention_time_maf_MTBLS4381_HMDB0000641_0.86> .
+<molecule_annotation_maf_MTBLS4381_23> a class:MolecularAnnotation ;
+    rdfs:label "PE(20:4(5Z,8Z,11Z,14Z)/P-18:1(11Z))" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_23>,
+        <retention_time_maf_MTBLS4381_23_12.6> ;
+    oboInOwl:hasDbXref "HMDB0009413" .
 
-<result_maf_MTBLS4381_HMDB0000673> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000673_279.2326>,
-        <retention_time_maf_MTBLS4381_HMDB0000673_11.17> .
+<molecule_annotation_maf_MTBLS4381_3> a class:MolecularAnnotation ;
+    rdfs:label "L-Tyrosine" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_3>,
+        <retention_time_maf_MTBLS4381_3_1.74> ;
+    oboInOwl:hasDbXref "HMDB0000158" .
 
-<result_maf_MTBLS4381_HMDB0000929> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000929_203.0818>,
-        <retention_time_maf_MTBLS4381_HMDB0000929_3.52> .
+<molecule_annotation_maf_MTBLS4381_4> a class:MolecularAnnotation ;
+    rdfs:label "L-Tryptophan" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_4>,
+        <retention_time_maf_MTBLS4381_4_3.52> ;
+    oboInOwl:hasDbXref "HMDB0000929" .
 
-<result_maf_MTBLS4381_HMDB0000951> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0000951_498.289>,
-        <retention_time_maf_MTBLS4381_HMDB0000951_6.44> .
+<molecule_annotation_maf_MTBLS4381_5> a class:MolecularAnnotation ;
+    rdfs:label "Phenylacetylglutamine" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_5>,
+        <retention_time_maf_MTBLS4381_5_4.03> ;
+    oboInOwl:hasDbXref "HMDB0006344" .
 
-<result_maf_MTBLS4381_HMDB0001043> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0001043_303.2327>,
-        <retention_time_maf_MTBLS4381_HMDB0001043_10.97> .
+<molecule_annotation_maf_MTBLS4381_6> a class:MolecularAnnotation ;
+    rdfs:label "Coproporphyrin III" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_6>,
+        <retention_time_maf_MTBLS4381_6_4.29> ;
+    oboInOwl:hasDbXref "HMDB0000570" .
 
-<result_maf_MTBLS4381_HMDB0001866> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0001866_183.0288>,
-        <retention_time_maf_MTBLS4381_HMDB0001866_4.58> .
+<molecule_annotation_maf_MTBLS4381_7> a class:MolecularAnnotation ;
+    rdfs:label "3,4-Dihydroxymandelic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_7>,
+        <retention_time_maf_MTBLS4381_7_4.58> ;
+    oboInOwl:hasDbXref "HMDB0001866" .
 
-<result_maf_MTBLS4381_HMDB0002183> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0002183_327.2328>,
-        <retention_time_maf_MTBLS4381_HMDB0002183_10.75> .
+<molecule_annotation_maf_MTBLS4381_8> a class:MolecularAnnotation ;
+    rdfs:label "Galactosylglycerol" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_8>,
+        <retention_time_maf_MTBLS4381_8_5.64> ;
+    oboInOwl:hasDbXref "HMDB0006790" .
 
-<result_maf_MTBLS4381_HMDB0006224> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0006224_447.1998>,
-        <retention_time_maf_MTBLS4381_HMDB0006224_10.67> .
+<molecule_annotation_maf_MTBLS4381_9> a class:MolecularAnnotation ;
+    rdfs:label "Taurochenodeoxycholic acid" ;
+    SIO:000255 <adduct_annotation_MTBLS4381_9>,
+        <retention_time_maf_MTBLS4381_9_6.44> ;
+    oboInOwl:hasDbXref "HMDB0000951" .
 
-<result_maf_MTBLS4381_HMDB0006294> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0006294_271.2277>,
-        <retention_time_maf_MTBLS4381_HMDB0006294_10.53> .
+<result_maf_MTBLS4381_1> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_1_145.0606>,
+        <retention_time_maf_MTBLS4381_1_0.86> .
 
-<result_maf_MTBLS4381_HMDB0006344> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0006344_263.1036>,
-        <retention_time_maf_MTBLS4381_HMDB0006344_4.03> .
+<result_maf_MTBLS4381_10> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_10_433.2356>,
+        <retention_time_maf_MTBLS4381_10_6.66> .
 
-<result_maf_MTBLS4381_HMDB0006528> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0006528_329.2483>,
-        <retention_time_maf_MTBLS4381_HMDB0006528_11.43> .
+<result_maf_MTBLS4381_11> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_11_407.2796>,
+        <retention_time_maf_MTBLS4381_11_6.88> .
 
-<result_maf_MTBLS4381_HMDB0006790> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0006790_253.093>,
-        <retention_time_maf_MTBLS4381_HMDB0006790_5.64> .
+<result_maf_MTBLS4381_12> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_12_289.1054>,
+        <retention_time_maf_MTBLS4381_12_7.28> .
 
-<result_maf_MTBLS4381_HMDB0007852> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0007852_433.2356>,
-        <retention_time_maf_MTBLS4381_HMDB0007852_6.66> .
+<result_maf_MTBLS4381_13> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_13_223.1333>,
+        <retention_time_maf_MTBLS4381_13_7.28> .
 
-<result_maf_MTBLS4381_HMDB0009413> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0009413_748.5267>,
-        <retention_time_maf_MTBLS4381_HMDB0009413_12.6> .
+<result_maf_MTBLS4381_14> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_14_391.2849>,
+        <retention_time_maf_MTBLS4381_14_7.45> .
 
-<result_maf_MTBLS4381_HMDB0009603> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0009603_840.5488>,
-        <retention_time_maf_MTBLS4381_HMDB0009603_8.1> .
+<result_maf_MTBLS4381_15> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_15_840.5488>,
+        <retention_time_maf_MTBLS4381_15_8.1> .
 
-<result_maf_MTBLS4381_HMDB0012267> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0012267_289.1054>,
-        <retention_time_maf_MTBLS4381_HMDB0012267_7.28> .
+<result_maf_MTBLS4381_16> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_16_271.2277>,
+        <retention_time_maf_MTBLS4381_16_10.53> .
 
-<result_maf_MTBLS4381_HMDB0034564> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0034564_223.1333>,
-        <retention_time_maf_MTBLS4381_HMDB0034564_7.28> .
+<result_maf_MTBLS4381_17> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_17_447.1998>,
+        <retention_time_maf_MTBLS4381_17_10.67> .
 
-<result_maf_MTBLS4381_HMDB0059632> a MS:1001405 ;
-    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_HMDB0059632_395.2199>,
-        <retention_time_maf_MTBLS4381_HMDB0059632_10.74> .
+<result_maf_MTBLS4381_18> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_18_395.2199>,
+        <retention_time_maf_MTBLS4381_18_10.74> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000089_242.0793> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000089" ;
-    prov:value 2.420793e+02 .
+<result_maf_MTBLS4381_19> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_19_327.2328>,
+        <retention_time_maf_MTBLS4381_19_10.75> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000158_180.0656> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000158" ;
-    prov:value 1.800656e+02 .
+<result_maf_MTBLS4381_2> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_2_242.0793>,
+        <retention_time_maf_MTBLS4381_2_0.93> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000570_653.2657> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000570" ;
-    prov:value 6.532657e+02 .
+<result_maf_MTBLS4381_20> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_20_303.2327>,
+        <retention_time_maf_MTBLS4381_20_10.97> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000619_407.2796> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000619" ;
-    prov:value 4.072796e+02 .
+<result_maf_MTBLS4381_21> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_21_279.2326>,
+        <retention_time_maf_MTBLS4381_21_11.17> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000626_391.2849> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000626" ;
-    prov:value 3.912849e+02 .
+<result_maf_MTBLS4381_22> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_22_329.2483>,
+        <retention_time_maf_MTBLS4381_22_11.43> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000641_145.0606> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000641" ;
-    prov:value 1.450606e+02 .
+<result_maf_MTBLS4381_23> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_23_748.5267>,
+        <retention_time_maf_MTBLS4381_23_12.6> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000673_279.2326> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000673" ;
-    prov:value 2.792326e+02 .
+<result_maf_MTBLS4381_3> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_3_180.0656>,
+        <retention_time_maf_MTBLS4381_3_1.74> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000929_203.0818> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000929" ;
-    prov:value 2.030818e+02 .
+<result_maf_MTBLS4381_4> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_4_203.0818>,
+        <retention_time_maf_MTBLS4381_4_3.52> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0000951_498.289> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0000951" ;
-    prov:value 4.98289e+02 .
+<result_maf_MTBLS4381_5> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_5_263.1036>,
+        <retention_time_maf_MTBLS4381_5_4.03> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0001043_303.2327> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0001043" ;
-    prov:value 3.032327e+02 .
+<result_maf_MTBLS4381_6> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_6_653.2657>,
+        <retention_time_maf_MTBLS4381_6_4.29> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0001866_183.0288> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0001866" ;
-    prov:value 1.830288e+02 .
+<result_maf_MTBLS4381_7> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_7_183.0288>,
+        <retention_time_maf_MTBLS4381_7_4.58> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0002183_327.2328> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0002183" ;
-    prov:value 3.272328e+02 .
+<result_maf_MTBLS4381_8> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_8_253.093>,
+        <retention_time_maf_MTBLS4381_8_5.64> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0006224_447.1998> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0006224" ;
-    prov:value 4.471998e+02 .
+<result_maf_MTBLS4381_9> a MS:1001405 ;
+    prov:had_member <exp_mass_to_charge_maf_MTBLS4381_9_498.289>,
+        <retention_time_maf_MTBLS4381_9_6.44> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0006294_271.2277> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0006294" ;
-    prov:value 2.712277e+02 .
+<adduct_annotation_MTBLS4381_1> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 1" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_1_145.0606> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0006344_263.1036> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0006344" ;
-    prov:value 2.631036e+02 .
+<adduct_annotation_MTBLS4381_10> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 10" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_10_433.2356> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0006528_329.2483> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0006528" ;
-    prov:value 3.292483e+02 .
+<adduct_annotation_MTBLS4381_11> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 11" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_11_407.2796> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0006790_253.093> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0006790" ;
-    prov:value 2.53093e+02 .
+<adduct_annotation_MTBLS4381_12> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 12" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_12_289.1054> .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0007852_433.2356> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0007852" ;
+<adduct_annotation_MTBLS4381_13> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 13" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_13_223.1333> .
+
+<adduct_annotation_MTBLS4381_14> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 14" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_14_391.2849> .
+
+<adduct_annotation_MTBLS4381_15> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 15" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_15_840.5488> .
+
+<adduct_annotation_MTBLS4381_16> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 16" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_16_271.2277> .
+
+<adduct_annotation_MTBLS4381_17> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 17" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_17_447.1998> .
+
+<adduct_annotation_MTBLS4381_18> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 18" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_18_395.2199> .
+
+<adduct_annotation_MTBLS4381_19> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 19" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_19_327.2328> .
+
+<adduct_annotation_MTBLS4381_2> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 2" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_2_242.0793> .
+
+<adduct_annotation_MTBLS4381_20> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 20" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_20_303.2327> .
+
+<adduct_annotation_MTBLS4381_21> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 21" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_21_279.2326> .
+
+<adduct_annotation_MTBLS4381_22> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 22" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_22_329.2483> .
+
+<adduct_annotation_MTBLS4381_23> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 23" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_23_748.5267> .
+
+<adduct_annotation_MTBLS4381_3> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 3" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_3_180.0656> .
+
+<adduct_annotation_MTBLS4381_4> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 4" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_4_203.0818> .
+
+<adduct_annotation_MTBLS4381_5> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 5" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_5_263.1036> .
+
+<adduct_annotation_MTBLS4381_6> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 6" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_6_653.2657> .
+
+<adduct_annotation_MTBLS4381_7> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 7" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_7_183.0288> .
+
+<adduct_annotation_MTBLS4381_8> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 8" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_8_253.093> .
+
+<adduct_annotation_MTBLS4381_9> a MS:1000353 ;
+    rdfs:label "MAF adduct ion 9" ;
+    SIO:000008 <exp_mass_to_charge_maf_MTBLS4381_9_498.289> .
+
+<exp_mass_to_charge_maf_MTBLS4381_10_433.2356> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 10" ;
     prov:value 4.332356e+02 .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0009413_748.5267> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0009413" ;
-    prov:value 7.485267e+02 .
+<exp_mass_to_charge_maf_MTBLS4381_11_407.2796> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 11" ;
+    prov:value 4.072796e+02 .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0009603_840.5488> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0009603" ;
-    prov:value 8.405488e+02 .
-
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0012267_289.1054> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0012267" ;
+<exp_mass_to_charge_maf_MTBLS4381_12_289.1054> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 12" ;
     prov:value 2.891054e+02 .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0034564_223.1333> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0034564" ;
+<exp_mass_to_charge_maf_MTBLS4381_13_223.1333> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 13" ;
     prov:value 2.231333e+02 .
 
-<exp_mass_to_charge_maf_MTBLS4381_HMDB0059632_395.2199> a MSIO:0000187 ;
-    rdfs:label "Experimental m/z MAF HMDB0059632" ;
+<exp_mass_to_charge_maf_MTBLS4381_14_391.2849> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 14" ;
+    prov:value 3.912849e+02 .
+
+<exp_mass_to_charge_maf_MTBLS4381_15_840.5488> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 15" ;
+    prov:value 8.405488e+02 .
+
+<exp_mass_to_charge_maf_MTBLS4381_16_271.2277> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 16" ;
+    prov:value 2.712277e+02 .
+
+<exp_mass_to_charge_maf_MTBLS4381_17_447.1998> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 17" ;
+    prov:value 4.471998e+02 .
+
+<exp_mass_to_charge_maf_MTBLS4381_18_395.2199> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 18" ;
     prov:value 3.952199e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000089_0.93> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000089" ;
-    prov:value 9.3e-01 .
+<exp_mass_to_charge_maf_MTBLS4381_19_327.2328> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 19" ;
+    prov:value 3.272328e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000158_1.74> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000158" ;
-    prov:value 1.74e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_1_145.0606> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 1" ;
+    prov:value 1.450606e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000570_4.29> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000570" ;
-    prov:value 4.29e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_20_303.2327> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 20" ;
+    prov:value 3.032327e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000619_6.88> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000619" ;
-    prov:value 6.88e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_21_279.2326> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 21" ;
+    prov:value 2.792326e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000626_7.45> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000626" ;
-    prov:value 7.45e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_22_329.2483> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 22" ;
+    prov:value 3.292483e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000641_0.86> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000641" ;
-    prov:value 8.6e-01 .
+<exp_mass_to_charge_maf_MTBLS4381_23_748.5267> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 23" ;
+    prov:value 7.485267e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000673_11.17> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000673" ;
-    prov:value 1.117e+01 .
+<exp_mass_to_charge_maf_MTBLS4381_2_242.0793> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 2" ;
+    prov:value 2.420793e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000929_3.52> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000929" ;
-    prov:value 3.52e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_3_180.0656> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 3" ;
+    prov:value 1.800656e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0000951_6.44> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0000951" ;
-    prov:value 6.44e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_4_203.0818> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 4" ;
+    prov:value 2.030818e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0001043_10.97> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0001043" ;
-    prov:value 1.097e+01 .
+<exp_mass_to_charge_maf_MTBLS4381_5_263.1036> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 5" ;
+    prov:value 2.631036e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0001866_4.58> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0001866" ;
-    prov:value 4.58e+00 .
+<exp_mass_to_charge_maf_MTBLS4381_6_653.2657> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 6" ;
+    prov:value 6.532657e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0002183_10.75> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0002183" ;
-    prov:value 1.075e+01 .
+<exp_mass_to_charge_maf_MTBLS4381_7_183.0288> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 7" ;
+    prov:value 1.830288e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0006224_10.67> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0006224" ;
-    prov:value 1.067e+01 .
+<exp_mass_to_charge_maf_MTBLS4381_8_253.093> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 8" ;
+    prov:value 2.53093e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0006294_10.53> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0006294" ;
-    prov:value 1.053e+01 .
+<exp_mass_to_charge_maf_MTBLS4381_9_498.289> a MS:1003208 ;
+    rdfs:label "Experimental m/z MAF 9" ;
+    prov:value 4.98289e+02 .
 
-<retention_time_maf_MTBLS4381_HMDB0006344_4.03> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0006344" ;
-    prov:value 4.03e+00 .
-
-<retention_time_maf_MTBLS4381_HMDB0006528_11.43> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0006528" ;
-    prov:value 1.143e+01 .
-
-<retention_time_maf_MTBLS4381_HMDB0006790_5.64> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0006790" ;
-    prov:value 5.64e+00 .
-
-<retention_time_maf_MTBLS4381_HMDB0007852_6.66> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0007852" ;
+<retention_time_maf_MTBLS4381_10_6.66> a MS:1000894 ;
+    rdfs:label "Retention time MAF 10" ;
     prov:value 6.66e+00 .
 
-<retention_time_maf_MTBLS4381_HMDB0009413_12.6> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0009413" ;
-    prov:value 1.26e+01 .
+<retention_time_maf_MTBLS4381_11_6.88> a MS:1000894 ;
+    rdfs:label "Retention time MAF 11" ;
+    prov:value 6.88e+00 .
 
-<retention_time_maf_MTBLS4381_HMDB0009603_8.1> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0009603" ;
+<retention_time_maf_MTBLS4381_12_7.28> a MS:1000894 ;
+    rdfs:label "Retention time MAF 12" ;
+    prov:value 7.28e+00 .
+
+<retention_time_maf_MTBLS4381_13_7.28> a MS:1000894 ;
+    rdfs:label "Retention time MAF 13" ;
+    prov:value 7.28e+00 .
+
+<retention_time_maf_MTBLS4381_14_7.45> a MS:1000894 ;
+    rdfs:label "Retention time MAF 14" ;
+    prov:value 7.45e+00 .
+
+<retention_time_maf_MTBLS4381_15_8.1> a MS:1000894 ;
+    rdfs:label "Retention time MAF 15" ;
     prov:value 8.1e+00 .
 
-<retention_time_maf_MTBLS4381_HMDB0012267_7.28> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0012267" ;
-    prov:value 7.28e+00 .
+<retention_time_maf_MTBLS4381_16_10.53> a MS:1000894 ;
+    rdfs:label "Retention time MAF 16" ;
+    prov:value 1.053e+01 .
 
-<retention_time_maf_MTBLS4381_HMDB0034564_7.28> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0034564" ;
-    prov:value 7.28e+00 .
+<retention_time_maf_MTBLS4381_17_10.67> a MS:1000894 ;
+    rdfs:label "Retention time MAF 17" ;
+    prov:value 1.067e+01 .
 
-<retention_time_maf_MTBLS4381_HMDB0059632_10.74> a MS:1000894 ;
-    rdfs:label "Retention time MAF HMDB0059632" ;
+<retention_time_maf_MTBLS4381_18_10.74> a MS:1000894 ;
+    rdfs:label "Retention time MAF 18" ;
     prov:value 1.074e+01 .
+
+<retention_time_maf_MTBLS4381_19_10.75> a MS:1000894 ;
+    rdfs:label "Retention time MAF 19" ;
+    prov:value 1.075e+01 .
+
+<retention_time_maf_MTBLS4381_1_0.86> a MS:1000894 ;
+    rdfs:label "Retention time MAF 1" ;
+    prov:value 8.6e-01 .
+
+<retention_time_maf_MTBLS4381_20_10.97> a MS:1000894 ;
+    rdfs:label "Retention time MAF 20" ;
+    prov:value 1.097e+01 .
+
+<retention_time_maf_MTBLS4381_21_11.17> a MS:1000894 ;
+    rdfs:label "Retention time MAF 21" ;
+    prov:value 1.117e+01 .
+
+<retention_time_maf_MTBLS4381_22_11.43> a MS:1000894 ;
+    rdfs:label "Retention time MAF 22" ;
+    prov:value 1.143e+01 .
+
+<retention_time_maf_MTBLS4381_23_12.6> a MS:1000894 ;
+    rdfs:label "Retention time MAF 23" ;
+    prov:value 1.26e+01 .
+
+<retention_time_maf_MTBLS4381_2_0.93> a MS:1000894 ;
+    rdfs:label "Retention time MAF 2" ;
+    prov:value 9.3e-01 .
+
+<retention_time_maf_MTBLS4381_3_1.74> a MS:1000894 ;
+    rdfs:label "Retention time MAF 3" ;
+    prov:value 1.74e+00 .
+
+<retention_time_maf_MTBLS4381_4_3.52> a MS:1000894 ;
+    rdfs:label "Retention time MAF 4" ;
+    prov:value 3.52e+00 .
+
+<retention_time_maf_MTBLS4381_5_4.03> a MS:1000894 ;
+    rdfs:label "Retention time MAF 5" ;
+    prov:value 4.03e+00 .
+
+<retention_time_maf_MTBLS4381_6_4.29> a MS:1000894 ;
+    rdfs:label "Retention time MAF 6" ;
+    prov:value 4.29e+00 .
+
+<retention_time_maf_MTBLS4381_7_4.58> a MS:1000894 ;
+    rdfs:label "Retention time MAF 7" ;
+    prov:value 4.58e+00 .
+
+<retention_time_maf_MTBLS4381_8_5.64> a MS:1000894 ;
+    rdfs:label "Retention time MAF 8" ;
+    prov:value 5.64e+00 .
+
+<retention_time_maf_MTBLS4381_9_6.44> a MS:1000894 ;
+    rdfs:label "Retention time MAF 9" ;
+    prov:value 6.44e+00 .
 
