@@ -64,11 +64,18 @@ Since the Dockerized platform and web interface are still in development, users 
    ```
 
 3. **Run RDF Conversion Scripts**:
-   - Update `config.yaml` (or equivalent configuration file) with paths to your MzTab and MGF files.
-   - Run the script:
-     ```bash
-     python convert_to_rdf.py
-     ```
+    - Update `config.yaml` (or equivalent configuration file) with paths to your MzTab and MGF files.
+    - Run the script:
+      ```bash
+      python convert_to_rdf.py
+      ```
+
+4. **Serve the ontology locally** (optional):
+    - From the repository root, start a simple HTTP server:
+      ```bash
+      python3 -m http.server 8000
+      ```
+    - Open `http://localhost:8000/` in your browser to browse ontology and graph files.
 
 ### Usage (Planned for Future Versions)
 

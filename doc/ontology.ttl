@@ -1,0 +1,1886 @@
+@prefix : <http://metaboKG.com/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://metaboKG.com/> .
+
+<http://metaboKG.com/> rdf:type owl:Ontology ;
+                        owl:versionIRI <file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> ;
+                        <http://purl.org/dc/terms/abstract> "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en ;
+                        <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0001-6711-6719> ;
+                        <http://purl.org/dc/terms/created> "2026-01-12"^^xsd:date ;
+                        <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0002-7384-5376> ;
+                        <http://purl.org/dc/terms/description> "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."@en ;
+                        <http://purl.org/dc/terms/source> <https://www.w3.org/TR/prov-o> ;
+                        <http://purl.org/dc/terms/title> "MetaboKG Ontology"@en ;
+                        <http://purl.org/vocab/vann/preferredNamespacePrefix> "metabo" ;
+                        <http://purl.org/vocab/vann/preferredNamespaceUri> "http://metaboKG.com/schema/" ;
+                        <http://schema.org/codeRepository> "https://github.com/Mattheex/MetaBoKG"^^xsd:anyURI ;
+                        <http://schema.org/image> "MetaboKG.drawio.svg"^^xsd:anyURI ;
+                        rdfs:label "MetaboKG Ontology"@en ;
+                        owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/contributor
+<http://purl.org/dc/terms/contributor> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://schema.org/codeRepository
+<http://schema.org/codeRepository> rdf:type owl:AnnotationProperty .
+
+
+###  http://schema.org/image
+<http://schema.org/image> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/ns/org#memberOf
+<http://www.w3.org/ns/org#memberOf> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/homepage
+<http://xmlns.com/foaf/0.1/homepage> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://metaboKG.com/schema/property/used
+<http://metaboKG.com/schema/property/used> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000549> ;
+                                           rdfs:range <http://purl.obolibrary.org/obo/MS_1000500> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000501> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000549> .
+
+
+###  http://metaboKG.com/schema/property/was_generated_by_activation
+<http://metaboKG.com/schema/property/was_generated_by_activation> rdf:type owl:ObjectProperty ;
+                                                                  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000045> ,
+                                                                              <http://purl.obolibrary.org/obo/MS_1000510> ;
+                                                                  rdfs:range <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                                             <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                                             <http://purl.obolibrary.org/obo/MS_1000422> .
+
+
+###  http://semanticscience.org/resource/SIO_000001
+<http://semanticscience.org/resource/SIO_000001> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                             <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/CorrelationGroup> ,
+                                                             <http://metaboKG.com/schema/class/EndMZ> ,
+                                                             <http://metaboKG.com/schema/class/EndRetentionTime> ,
+                                                             <http://metaboKG.com/schema/class/Feature> ,
+                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                             <http://metaboKG.com/schema/class/MQScore> ,
+                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                             <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/Run> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/StartMZ> ,
+                                                             <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                             <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000053> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000285> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000548> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003056> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003059> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003063> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003243> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003304> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003403> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/CF_Class> ,
+                                                            <http://metaboKG.com/schema/class/CF_Subclass> ,
+                                                            <http://metaboKG.com/schema/class/CF_Superclass> ,
+                                                            <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                            <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/CorrelationGroup> ,
+                                                            <http://metaboKG.com/schema/class/EndMZ> ,
+                                                            <http://metaboKG.com/schema/class/EndRetentionTime> ,
+                                                            <http://metaboKG.com/schema/class/Feature> ,
+                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                            <http://metaboKG.com/schema/class/MQScore> ,
+                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                            <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/Run> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/StartMZ> ,
+                                                            <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                            <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000053> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000285> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000548> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003056> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003059> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003063> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003243> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003304> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003403> ,
+                                                            <https://w3id.org/emi/npc#Class> ,
+                                                            <https://w3id.org/emi/npc#Pathway> ,
+                                                            <https://w3id.org/emi/npc#Superclass> ;
+                                                 rdfs:label "is related to"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000008
+<http://semanticscience.org/resource/SIO_000008> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
+                                                             <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/Run> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003055> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/EndMZ> ,
+                                                            <http://metaboKG.com/schema/class/EndRetentionTime> ,
+                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/StartMZ> ,
+                                                            <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                            <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000053> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000285> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000548> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003056> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003059> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003063> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003243> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003403> ;
+                                                 rdfs:label "has attribute"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000011
+<http://semanticscience.org/resource/SIO_000011> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/EndMZ> ,
+                                                             <http://metaboKG.com/schema/class/EndRetentionTime> ,
+                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/StartMZ> ,
+                                                             <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                             <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000053> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000285> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000548> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003056> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003059> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003063> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003243> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003403> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                            <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/Run> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003055> ;
+                                                 rdfs:label "is attribute of"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000212
+<http://semanticscience.org/resource/SIO_000212> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                             <http://metaboKG.com/schema/class/MQScore> ,
+                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003304> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:label "is referred to by"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000223
+<http://semanticscience.org/resource/SIO_000223> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000580> ;
+                                                 rdfs:range <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003295> ;
+                                                 rdfs:label "has property"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000224
+<http://semanticscience.org/resource/SIO_000224> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://purl.obolibrary.org/obo/MSIO_0000186> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000504> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000505> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000511> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000527> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000528> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000808> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002735> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003050> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003058> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003295> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000580> ;
+                                                 rdfs:label "is property of"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000252
+<http://semanticscience.org/resource/SIO_000252> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                             <http://metaboKG.com/schema/class/MQScore> ,
+                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003304> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:label "is referenced by"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000254
+<http://semanticscience.org/resource/SIO_000254> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003403> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:label "is annotation of"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000255
+<http://semanticscience.org/resource/SIO_000255> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000353> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000859> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000864> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000866> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000867> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000868> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000881> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001105> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001117> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002894> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003033> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003055> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003403> ;
+                                                 rdfs:label "has annotation"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000628
+<http://semanticscience.org/resource/SIO_000628> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/CF_Class> ,
+                                                            <http://metaboKG.com/schema/class/CF_Subclass> ,
+                                                            <http://metaboKG.com/schema/class/CF_Superclass> ,
+                                                            <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                            <http://metaboKG.com/schema/class/MQScore> ,
+                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003304> ,
+                                                            <https://w3id.org/emi/npc#Class> ,
+                                                            <https://w3id.org/emi/npc#Pathway> ,
+                                                            <https://w3id.org/emi/npc#Superclass> ;
+                                                 rdfs:label "refers to"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000631
+<http://semanticscience.org/resource/SIO_000631> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                            <http://metaboKG.com/schema/class/MQScore> ,
+                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003304> ;
+                                                 rdfs:label "references"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000671
+<http://semanticscience.org/resource/SIO_000671> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000579> ;
+                                                 rdfs:range <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003063> ;
+                                                 rdfs:label "has identifier"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000672
+<http://semanticscience.org/resource/SIO_000672> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003063> ;
+                                                 rdfs:range <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000579> ;
+                                                 rdfs:label "is identifier for"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000673
+<http://semanticscience.org/resource/SIO_000673> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1000579> ;
+                                                 rdfs:range <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003063> ;
+                                                 rdfs:label "has unique identifier"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000674
+<http://semanticscience.org/resource/SIO_000674> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003063> ;
+                                                 rdfs:range <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1000579> ;
+                                                 rdfs:label "is unique identifier for"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000772
+<http://semanticscience.org/resource/SIO_000772> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                            <http://metaboKG.com/schema/class/MQScore> ,
+                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                            <http://purl.obolibrary.org/obo/MS_1003304> ;
+                                                 rdfs:label "has evidence"@en .
+
+
+###  http://semanticscience.org/resource/SIO_000773
+<http://semanticscience.org/resource/SIO_000773> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
+                                                             <http://metaboKG.com/schema/class/MQScore> ,
+                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                             <http://purl.obolibrary.org/obo/MS_1003304> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:label "is evidence for"@en .
+
+
+###  http://semanticscience.org/resource/SIO_001403
+<http://semanticscience.org/resource/SIO_001403> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ;
+                                                 rdfs:range <http://metaboKG.com/schema/class/CorrelationGroup> ;
+                                                 rdfs:label "is associated with"@en .
+
+
+###  http://www.w3.org/ns/prov#atLocation
+<http://www.w3.org/ns/prov#atLocation> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001840> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1002735> ;
+                                       rdfs:range <http://www.w3.org/ns/dcat#Distribution> ;
+                                       rdfs:label "atLocation" .
+
+
+###  http://www.w3.org/ns/prov#generated
+<http://www.w3.org/ns/prov#generated> rdf:type owl:ObjectProperty ;
+                                      rdfs:domain <http://purl.obolibrary.org/obo/MS_1000035> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000543> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001249> ;
+                                      rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                 <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                 <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                 <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                 <http://www.w3.org/ns/dcat#Distribution> ;
+                                      rdfs:label "generated" .
+
+
+###  http://www.w3.org/ns/prov#had_member
+<http://www.w3.org/ns/prov#had_member> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://purl.obolibrary.org/obo/MS_1001405> ;
+                                       rdfs:range <http://metaboKG.com/schema/class/AnnotationRank> ,
+                                                  <http://metaboKG.com/schema/class/CSI_FingerID_score> ,
+                                                  <http://metaboKG.com/schema/class/Confidence_score_approximate> ,
+                                                  <http://metaboKG.com/schema/class/Confidence_score_exact> ,
+                                                  <http://metaboKG.com/schema/class/MQScore> ,
+                                                  <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                  <http://metaboKG.com/schema/class/MedianAbsoluteMassError> ,
+                                                  <http://metaboKG.com/schema/class/MedianMassError> ,
+                                                  <http://metaboKG.com/schema/class/PrecursorMzDifference> ,
+                                                  <http://metaboKG.com/schema/class/Sirius_score> ,
+                                                  <http://metaboKG.com/schema/class/Tree_score> ,
+                                                  <http://metaboKG.com/schema/class/Zodiac_score> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001138> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001184> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001221> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001227> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001805> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001975> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001976> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002810> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002882> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002883> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002888> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1002895> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003056> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003234> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003257> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003262> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003303> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003304> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003306> ,
+                                                  <http://purl.obolibrary.org/obo/MS_4000002> ,
+                                                  <http://purl.obolibrary.org/obo/MS_4000003> ,
+                                                  <http://purl.obolibrary.org/obo/MS_4000072> .
+
+
+###  http://www.w3.org/ns/prov#hasMember
+<http://www.w3.org/ns/prov#hasMember> rdf:type owl:ObjectProperty ;
+                                      rdfs:domain <http://purl.obolibrary.org/obo/MS_1001129> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001806> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001807> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001808> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001809> ;
+                                      rdfs:range <http://metaboKG.com/schema/class/Run> .
+
+
+###  http://www.w3.org/ns/prov#hasPrimarySource
+<http://www.w3.org/ns/prov#hasPrimarySource> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                         <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                             rdfs:range <http://purl.obolibrary.org/obo/MS_1001405> .
+
+
+###  http://www.w3.org/ns/prov#influenced
+<http://www.w3.org/ns/prov#influenced> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
+                                                   <http://metaboKG.com/schema/class/Run> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000016> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000035> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000500> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000501> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000503> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000512> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000543> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000585> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000616> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000792> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000827> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000828> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1000829> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001249> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001266> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001271> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1002345> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                   <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                   <http://www.w3.org/ns/dcat#Distribution> ;
+                                       rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                  <http://metaboKG.com/schema/class/Feature> ,
+                                                  <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                  <http://metaboKG.com/schema/class/Run> ,
+                                                  <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001249> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                  <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                  <http://www.w3.org/ns/dcat#Distribution> ;
+                                       rdfs:label "influenced" .
+
+
+###  http://www.w3.org/ns/prov#used
+<http://www.w3.org/ns/prov#used> rdf:type owl:ObjectProperty ;
+                                 rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                             <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                             <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                             <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                             <http://purl.obolibrary.org/obo/MS_1001249> ;
+                                 rdfs:range <http://purl.obolibrary.org/obo/MS_1000016> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000500> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000501> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000503> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000512> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000616> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000792> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000827> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000828> ,
+                                            <http://purl.obolibrary.org/obo/MS_1000829> ,
+                                            <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                            <http://purl.obolibrary.org/obo/MS_1002345> ,
+                                            <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                            <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                            <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                            <http://www.w3.org/ns/dcat#Distribution> ;
+                                 rdfs:label "used" .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+<http://www.w3.org/ns/prov#wasAssociatedWith> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                          <http://purl.obolibrary.org/obo/MS_1000547> ;
+                                              rdfs:range <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                         <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                         <http://purl.obolibrary.org/obo/MS_1000585> ,
+                                                         <http://purl.obolibrary.org/obo/MS_1001266> ,
+                                                         <http://purl.obolibrary.org/obo/MS_1001271> ;
+                                              rdfs:label "wasAssociatedWith" .
+
+
+###  http://www.w3.org/ns/prov#wasAttributedTo
+<http://www.w3.org/ns/prov#wasAttributedTo> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000580> ;
+                                            rdfs:range <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000585> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001266> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001271> ;
+                                            rdfs:label "wasAttributedTo" .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+<http://www.w3.org/ns/prov#wasDerivedFrom> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                       <http://metaboKG.com/schema/class/Feature> ,
+                                                       <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                       <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                       <http://www.w3.org/ns/dcat#Distribution> ;
+                                           rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                      <http://www.w3.org/ns/dcat#Distribution> ;
+                                           rdfs:label "wasDerivedFrom" .
+
+
+###  http://www.w3.org/ns/prov#wasGeneratedBy
+<http://www.w3.org/ns/prov#wasGeneratedBy> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
+                                                       <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                       <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                       <http://www.w3.org/ns/dcat#Distribution> ;
+                                           rdfs:range <http://purl.obolibrary.org/obo/MS_1000035> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000543> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1001249> ;
+                                           rdfs:label "wasGeneratedBy" .
+
+
+###  http://www.w3.org/ns/prov#wasInfluencedBy
+<http://www.w3.org/ns/prov#wasInfluencedBy> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
+                                                        <http://metaboKG.com/schema/class/Feature> ,
+                                                        <http://metaboKG.com/schema/class/MolecularAnnotation> ,
+                                                        <http://metaboKG.com/schema/class/Run> ,
+                                                        <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000041> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000042> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000499> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000507> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1001249> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1003064> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1003208> ,
+                                                        <http://purl.obolibrary.org/obo/MS_1003295> ,
+                                                        <http://www.w3.org/ns/dcat#Distribution> ;
+                                            rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                       <http://metaboKG.com/schema/class/Run> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000016> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000035> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000294> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000441> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000452> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000455> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000457> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000463> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000500> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000501> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000503> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000512> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000524> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000543> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000547> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000549> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000559> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000579> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000580> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000585> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000616> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000744> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000792> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000827> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000828> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1000829> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001031> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001080> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001249> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001266> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001271> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1001405> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1002345> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1002687> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1002693> ,
+                                                       <http://purl.obolibrary.org/obo/MS_1002694> ,
+                                                       <http://www.w3.org/ns/dcat#Distribution> ;
+                                            rdfs:label "wasInfluencedBy" .
+
+
+###  http://www.w3.org/ns/prov#wasInformedBy
+<http://www.w3.org/ns/prov#wasInformedBy> rdf:type owl:ObjectProperty ;
+                                          rdfs:domain <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                      <http://purl.obolibrary.org/obo/MS_1000441> ;
+                                          rdfs:range <http://metaboKG.com/schema/class/Run> ,
+                                                     <http://purl.obolibrary.org/obo/MS_1000044> ,
+                                                     <http://purl.obolibrary.org/obo/MS_1000133> ,
+                                                     <http://purl.obolibrary.org/obo/MS_1000422> ,
+                                                     <http://purl.obolibrary.org/obo/MS_1000441> ;
+                                          rdfs:label "wasInformedBy" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://metaboKG.com/schema/class/AnnotationRank
+<http://metaboKG.com/schema/class/AnnotationRank> rdf:type owl:Class ;
+                                                  rdfs:label "Annotation Rank" .
+
+
+###  http://metaboKG.com/schema/class/CF_Class
+<http://metaboKG.com/schema/class/CF_Class> rdf:type owl:Class ;
+                                            rdfs:label "Classyfire Class" .
+
+
+###  http://metaboKG.com/schema/class/CF_Subclass
+<http://metaboKG.com/schema/class/CF_Subclass> rdf:type owl:Class ;
+                                               rdfs:label "Classyfire Subclass" .
+
+
+###  http://metaboKG.com/schema/class/CF_Superclass
+<http://metaboKG.com/schema/class/CF_Superclass> rdf:type owl:Class ;
+                                                 rdfs:label "Classyfire Superclass" .
+
+
+###  http://metaboKG.com/schema/class/CSI_FingerID_score
+<http://metaboKG.com/schema/class/CSI_FingerID_score> rdf:type owl:Class ;
+                                                      rdfs:label "CSI:FingerID Score" .
+
+
+###  http://metaboKG.com/schema/class/Canopus_score
+<http://metaboKG.com/schema/class/Canopus_score> rdf:type owl:Class ;
+                                                 rdfs:label "Canopus score" .
+
+
+###  http://metaboKG.com/schema/class/ChemicalTaxonAnnotation
+<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> rdf:type owl:Class ;
+                                                           rdfs:label "Chemical Taxon Annotation" .
+
+
+###  http://metaboKG.com/schema/class/Confidence_score_approximate
+<http://metaboKG.com/schema/class/Confidence_score_approximate> rdf:type owl:Class ;
+                                                                rdfs:label "Confidence Score Approximate" .
+
+
+###  http://metaboKG.com/schema/class/Confidence_score_exact
+<http://metaboKG.com/schema/class/Confidence_score_exact> rdf:type owl:Class ;
+                                                          rdfs:label "Confidence Score Exact" .
+
+
+###  http://metaboKG.com/schema/class/CorrelationGroup
+<http://metaboKG.com/schema/class/CorrelationGroup> rdf:type owl:Class ;
+                                                    rdfs:label "Correlation Group" .
+
+
+###  http://metaboKG.com/schema/class/EndMZ
+<http://metaboKG.com/schema/class/EndMZ> rdf:type owl:Class ;
+                                         rdfs:label "End m/z" .
+
+
+###  http://metaboKG.com/schema/class/EndRetentionTime
+<http://metaboKG.com/schema/class/EndRetentionTime> rdf:type owl:Class ;
+                                                    rdfs:label "End Retention Time" .
+
+
+###  http://metaboKG.com/schema/class/Feature
+<http://metaboKG.com/schema/class/Feature> rdf:type owl:Class ;
+                                           rdfs:label "Feature" .
+
+
+###  http://metaboKG.com/schema/class/InChIKey2D
+<http://metaboKG.com/schema/class/InChIKey2D> rdf:type owl:Class ;
+                                              rdfs:label "InChIKey 2D" .
+
+
+###  http://metaboKG.com/schema/class/MQScore
+<http://metaboKG.com/schema/class/MQScore> rdf:type owl:Class ;
+                                           rdfs:label "MQ Score" .
+
+
+###  http://metaboKG.com/schema/class/MS2Query_score
+<http://metaboKG.com/schema/class/MS2Query_score> rdf:type owl:Class ;
+                                                  rdfs:label "MS2Query Score" .
+
+
+###  http://metaboKG.com/schema/class/MedianAbsoluteMassError
+<http://metaboKG.com/schema/class/MedianAbsoluteMassError> rdf:type owl:Class ;
+                                                           rdfs:label "Median Absolute Mass Error" .
+
+
+###  http://metaboKG.com/schema/class/MedianMassError
+<http://metaboKG.com/schema/class/MedianMassError> rdf:type owl:Class ;
+                                                   rdfs:label "Median Mass Error" .
+
+
+###  http://metaboKG.com/schema/class/MolecularAnnotation
+<http://metaboKG.com/schema/class/MolecularAnnotation> rdf:type owl:Class ;
+                                                       rdfs:label "Molecular Annotation" .
+
+
+###  http://metaboKG.com/schema/class/PrecursorMzDifference
+<http://metaboKG.com/schema/class/PrecursorMzDifference> rdf:type owl:Class ;
+                                                         rdfs:label "Precursor m/z Difference" .
+
+
+###  http://metaboKG.com/schema/class/Run
+<http://metaboKG.com/schema/class/Run> rdf:type owl:Class ;
+                                       rdfs:label "Run" .
+
+
+###  http://metaboKG.com/schema/class/Sirius_score
+<http://metaboKG.com/schema/class/Sirius_score> rdf:type owl:Class ;
+                                                rdfs:label "Sirius Score" .
+
+
+###  http://metaboKG.com/schema/class/SpectrumAnnotation
+<http://metaboKG.com/schema/class/SpectrumAnnotation> rdf:type owl:Class ;
+                                                      rdfs:label "Spectrum Annotation" .
+
+
+###  http://metaboKG.com/schema/class/StartMZ
+<http://metaboKG.com/schema/class/StartMZ> rdf:type owl:Class ;
+                                           rdfs:label "Start m/z" .
+
+
+###  http://metaboKG.com/schema/class/StartRententionTime
+<http://metaboKG.com/schema/class/StartRententionTime> rdf:type owl:Class ;
+                                                       rdfs:label "Start Retention Time" .
+
+
+###  http://metaboKG.com/schema/class/Tree_score
+<http://metaboKG.com/schema/class/Tree_score> rdf:type owl:Class ;
+                                              rdfs:label "Tree Score" .
+
+
+###  http://metaboKG.com/schema/class/Zodiac_score
+<http://metaboKG.com/schema/class/Zodiac_score> rdf:type owl:Class ;
+                                                rdfs:label "Zodiac Score" .
+
+
+###  http://purl.obolibrary.org/obo/MSIO_0000186
+<http://purl.obolibrary.org/obo/MSIO_0000186> rdf:type owl:Class ;
+                                              rdfs:label "m over z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000016
+<http://purl.obolibrary.org/obo/MS_1000016> rdf:type owl:Class ;
+                                            rdfs:label "scan start time" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000035
+<http://purl.obolibrary.org/obo/MS_1000035> rdf:type owl:Class ;
+                                            rdfs:label "peak picking" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000041
+<http://purl.obolibrary.org/obo/MS_1000041> rdf:type owl:Class ;
+                                            rdfs:label "charge state" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000042
+<http://purl.obolibrary.org/obo/MS_1000042> rdf:type owl:Class ;
+                                            rdfs:label "peak intensity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000044
+<http://purl.obolibrary.org/obo/MS_1000044> rdf:type owl:Class ;
+                                            rdfs:label "dissociation method" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000045
+<http://purl.obolibrary.org/obo/MS_1000045> rdf:type owl:Class ;
+                                            rdfs:label "collision energy" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000053
+<http://purl.obolibrary.org/obo/MS_1000053> rdf:type owl:Class ;
+                                            rdfs:label "sample batch" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000133
+<http://purl.obolibrary.org/obo/MS_1000133> rdf:type owl:Class ;
+                                            rdfs:label "collision-induced dissociation" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000285
+<http://purl.obolibrary.org/obo/MS_1000285> rdf:type owl:Class ;
+                                            rdfs:label "total ion current" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000294
+<http://purl.obolibrary.org/obo/MS_1000294> rdf:type owl:Class ;
+                                            rdfs:label "mass spectrum" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000353
+<http://purl.obolibrary.org/obo/MS_1000353> rdf:type owl:Class ;
+                                            rdfs:label "adduct ion" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000422
+<http://purl.obolibrary.org/obo/MS_1000422> rdf:type owl:Class ;
+                                            rdfs:label "beam-type collision-induced dissociation" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000441
+<http://purl.obolibrary.org/obo/MS_1000441> rdf:type owl:Class ;
+                                            rdfs:label "scan" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000452
+<http://purl.obolibrary.org/obo/MS_1000452> rdf:type owl:Class ;
+                                            rdfs:label "data transformation" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000455
+<http://purl.obolibrary.org/obo/MS_1000455> rdf:type owl:Class ;
+                                            rdfs:label "ion selection attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000457
+<http://purl.obolibrary.org/obo/MS_1000457> rdf:type owl:Class ;
+                                            rdfs:label "sample" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000463
+<http://purl.obolibrary.org/obo/MS_1000463> rdf:type owl:Class ;
+                                            rdfs:label "instrument" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000499
+<http://purl.obolibrary.org/obo/MS_1000499> rdf:type owl:Class ;
+                                            rdfs:label "spectrum attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000500
+<http://purl.obolibrary.org/obo/MS_1000500> rdf:type owl:Class ;
+                                            rdfs:label "scan window upper limit" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000501
+<http://purl.obolibrary.org/obo/MS_1000501> rdf:type owl:Class ;
+                                            rdfs:label "scan window lower limit" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000503
+<http://purl.obolibrary.org/obo/MS_1000503> rdf:type owl:Class ;
+                                            rdfs:label "scan attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000504
+<http://purl.obolibrary.org/obo/MS_1000504> rdf:type owl:Class ;
+                                            rdfs:label "base peak m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000505
+<http://purl.obolibrary.org/obo/MS_1000505> rdf:type owl:Class ;
+                                            rdfs:label "base peak intensity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000507
+<http://purl.obolibrary.org/obo/MS_1000507> rdf:type owl:Class ;
+                                            rdfs:label "ion property" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000510
+<http://purl.obolibrary.org/obo/MS_1000510> rdf:type owl:Class ;
+                                            rdfs:label "precursor activation attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000511
+<http://purl.obolibrary.org/obo/MS_1000511> rdf:type owl:Class ;
+                                            rdfs:label "ms level" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000512
+<http://purl.obolibrary.org/obo/MS_1000512> rdf:type owl:Class ;
+                                            rdfs:label "filter string" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000524
+<http://purl.obolibrary.org/obo/MS_1000524> rdf:type owl:Class ;
+                                            rdfs:label "data file content" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000527
+<http://purl.obolibrary.org/obo/MS_1000527> rdf:type owl:Class ;
+                                            rdfs:label "highest observed m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000528
+<http://purl.obolibrary.org/obo/MS_1000528> rdf:type owl:Class ;
+                                            rdfs:label "lowest observed m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000543
+<http://purl.obolibrary.org/obo/MS_1000543> rdf:type owl:Class ;
+                                            rdfs:label "data processing action" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000547
+<http://purl.obolibrary.org/obo/MS_1000547> rdf:type owl:Class ;
+                                            rdfs:label "object attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000548
+<http://purl.obolibrary.org/obo/MS_1000548> rdf:type owl:Class ;
+                                            rdfs:label "sample attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000549
+<http://purl.obolibrary.org/obo/MS_1000549> rdf:type owl:Class ;
+                                            rdfs:label "selection window attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000559
+<http://purl.obolibrary.org/obo/MS_1000559> rdf:type owl:Class ;
+                                            rdfs:label "spectrum type" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000579
+<http://purl.obolibrary.org/obo/MS_1000579> rdf:type owl:Class ;
+                                            rdfs:label "MS1 spectrum" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000580
+<http://purl.obolibrary.org/obo/MS_1000580> rdf:type owl:Class ;
+                                            rdfs:label "MSn spectrum" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000585
+<http://purl.obolibrary.org/obo/MS_1000585> rdf:type owl:Class ;
+                                            rdfs:label "contact attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000616
+<http://purl.obolibrary.org/obo/MS_1000616> rdf:type owl:Class ;
+                                            rdfs:label "preset scan configuration" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000744
+<http://purl.obolibrary.org/obo/MS_1000744> rdf:type owl:Class ;
+                                            rdfs:label "selected ion m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000792
+<http://purl.obolibrary.org/obo/MS_1000792> rdf:type owl:Class ;
+                                            rdfs:label "isolation window attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000808
+<http://purl.obolibrary.org/obo/MS_1000808> rdf:type owl:Class ;
+                                            rdfs:label "chromatogram attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000827
+<http://purl.obolibrary.org/obo/MS_1000827> rdf:type owl:Class ;
+                                            rdfs:label "isolation window target m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000828
+<http://purl.obolibrary.org/obo/MS_1000828> rdf:type owl:Class ;
+                                            rdfs:label "isolation window lower offset" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000829
+<http://purl.obolibrary.org/obo/MS_1000829> rdf:type owl:Class ;
+                                            rdfs:label "isolation window upper offset" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000859
+<http://purl.obolibrary.org/obo/MS_1000859> rdf:type owl:Class ;
+                                            rdfs:label "molecule" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000864
+<http://purl.obolibrary.org/obo/MS_1000864> rdf:type owl:Class ;
+                                            rdfs:label "chemical formula" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000866
+<http://purl.obolibrary.org/obo/MS_1000866> rdf:type owl:Class ;
+                                            rdfs:label "molecular formula" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000867
+<http://purl.obolibrary.org/obo/MS_1000867> rdf:type owl:Class ;
+                                            rdfs:label "structural formula" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000868
+<http://purl.obolibrary.org/obo/MS_1000868> rdf:type owl:Class ;
+                                            rdfs:label "SMILES string" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000881
+<http://purl.obolibrary.org/obo/MS_1000881> rdf:type owl:Class ;
+                                            rdfs:label "molecular entity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000894
+<http://purl.obolibrary.org/obo/MS_1000894> rdf:type owl:Class ;
+                                            rdfs:label "retention time" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001031
+<http://purl.obolibrary.org/obo/MS_1001031> rdf:type owl:Class ;
+                                            rdfs:label "spectral library search" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001080
+<http://purl.obolibrary.org/obo/MS_1001080> rdf:type owl:Class ;
+                                            rdfs:label "search type" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001105
+<http://purl.obolibrary.org/obo/MS_1001105> rdf:type owl:Class ;
+                                            rdfs:label "peptide sequence-level identification attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001117
+<http://purl.obolibrary.org/obo/MS_1001117> rdf:type owl:Class ;
+                                            rdfs:label "theoretical neutral mass" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001129
+<http://purl.obolibrary.org/obo/MS_1001129> rdf:type owl:Class ;
+                                            rdfs:label "quantification information" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001138
+<http://purl.obolibrary.org/obo/MS_1001138> rdf:type owl:Class ;
+                                            rdfs:label "error on absolute quantity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001184
+<http://purl.obolibrary.org/obo/MS_1001184> rdf:type owl:Class ;
+                                            rdfs:label "search statistics" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001221
+<http://purl.obolibrary.org/obo/MS_1001221> rdf:type owl:Class ;
+                                            rdfs:label "product ion attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001227
+<http://purl.obolibrary.org/obo/MS_1001227> rdf:type owl:Class ;
+                                            rdfs:label "product ion m/z error" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001249
+<http://purl.obolibrary.org/obo/MS_1001249> rdf:type owl:Class ;
+                                            rdfs:label "search input details" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001266
+<http://purl.obolibrary.org/obo/MS_1001266> rdf:type owl:Class ;
+                                            rdfs:label "role type" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001271
+<http://purl.obolibrary.org/obo/MS_1001271> rdf:type owl:Class ;
+                                            rdfs:label "researcher" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001405
+<http://purl.obolibrary.org/obo/MS_1001405> rdf:type owl:Class ;
+                                            rdfs:label "spectrum identification result details" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001805
+<http://purl.obolibrary.org/obo/MS_1001805> rdf:type owl:Class ;
+                                            rdfs:label "quantification datatype" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001806
+<http://purl.obolibrary.org/obo/MS_1001806> rdf:type owl:Class ;
+                                            rdfs:label "quantification object attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001807
+<http://purl.obolibrary.org/obo/MS_1001807> rdf:type owl:Class ;
+                                            rdfs:label "study variable attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001808
+<http://purl.obolibrary.org/obo/MS_1001808> rdf:type owl:Class ;
+                                            rdfs:label "technical replicate" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001809
+<http://purl.obolibrary.org/obo/MS_1001809> rdf:type owl:Class ;
+                                            rdfs:label "biological replicate" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001840
+<http://purl.obolibrary.org/obo/MS_1001840> rdf:type owl:Class ;
+                                            rdfs:label "LC-MS feature intensity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001975
+<http://purl.obolibrary.org/obo/MS_1001975> rdf:type owl:Class ;
+                                            rdfs:label "delta m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001976
+<http://purl.obolibrary.org/obo/MS_1001976> rdf:type owl:Class ;
+                                            rdfs:label "delta M" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002345
+<http://purl.obolibrary.org/obo/MS_1002345> rdf:type owl:Class ;
+                                            rdfs:label "PSM-level attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002687
+<http://purl.obolibrary.org/obo/MS_1002687> rdf:type owl:Class ;
+                                            rdfs:label "analysis attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002693
+<http://purl.obolibrary.org/obo/MS_1002693> rdf:type owl:Class ;
+                                            rdfs:label "identification attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002694
+<http://purl.obolibrary.org/obo/MS_1002694> rdf:type owl:Class ;
+                                            rdfs:label "single identification result attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002735
+<http://purl.obolibrary.org/obo/MS_1002735> rdf:type owl:Class ;
+                                            rdfs:label "feature-level quantification datatype" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002810
+<http://purl.obolibrary.org/obo/MS_1002810> rdf:type owl:Class ;
+                                            rdfs:label "adduct ion X m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002882
+<http://purl.obolibrary.org/obo/MS_1002882> rdf:type owl:Class ;
+                                            rdfs:label "study variable average function" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002883
+<http://purl.obolibrary.org/obo/MS_1002883> rdf:type owl:Class ;
+                                            rdfs:label "median" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002888
+<http://purl.obolibrary.org/obo/MS_1002888> rdf:type owl:Class ;
+                                            rdfs:label "small molecule confidence measure" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002894
+<http://purl.obolibrary.org/obo/MS_1002894> rdf:type owl:Class ;
+                                            rdfs:label "InChIKey" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1002895
+<http://purl.obolibrary.org/obo/MS_1002895> rdf:type owl:Class ;
+                                            rdfs:label "small molecule identification attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003033
+<http://purl.obolibrary.org/obo/MS_1003033> rdf:type owl:Class ;
+                                            rdfs:label "molecular entity attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003050
+<http://purl.obolibrary.org/obo/MS_1003050> rdf:type owl:Class ;
+                                            rdfs:label "peptidoform attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003055
+<http://purl.obolibrary.org/obo/MS_1003055> rdf:type owl:Class ;
+                                            rdfs:label "adduct" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003056
+<http://purl.obolibrary.org/obo/MS_1003056> rdf:type owl:Class ;
+                                            rdfs:label "adduct ion property" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003058
+<http://purl.obolibrary.org/obo/MS_1003058> rdf:type owl:Class ;
+                                            rdfs:label "spectrum property" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003059
+<http://purl.obolibrary.org/obo/MS_1003059> rdf:type owl:Class ;
+                                            rdfs:label "number of peaks" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003063
+<http://purl.obolibrary.org/obo/MS_1003063> rdf:type owl:Class ;
+                                            rdfs:label "universal spectrum identifier" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003064
+<http://purl.obolibrary.org/obo/MS_1003064> rdf:type owl:Class ;
+                                            rdfs:label "spectrum aggregation attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003208
+<http://purl.obolibrary.org/obo/MS_1003208> rdf:type owl:Class ;
+                                            rdfs:label "experimental precursor monoisotopic m/z" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003234
+<http://purl.obolibrary.org/obo/MS_1003234> rdf:type owl:Class ;
+                                            rdfs:label "library spectrum attribute" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003243
+<http://purl.obolibrary.org/obo/MS_1003243> rdf:type owl:Class ;
+                                            rdfs:label "adduct ion mass" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003257
+<http://purl.obolibrary.org/obo/MS_1003257> rdf:type owl:Class ;
+                                            rdfs:label "library spectrum cross reference" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003262
+<http://purl.obolibrary.org/obo/MS_1003262> rdf:type owl:Class ;
+                                            rdfs:label "similar spectrum" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003295
+<http://purl.obolibrary.org/obo/MS_1003295> rdf:type owl:Class ;
+                                            rdfs:label "summary statistics of replicates" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003303
+<http://purl.obolibrary.org/obo/MS_1003303> rdf:type owl:Class ;
+                                            rdfs:label "spectral similarity" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003304
+<http://purl.obolibrary.org/obo/MS_1003304> rdf:type owl:Class ;
+                                            rdfs:label "spectral dot product" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003306
+<http://purl.obolibrary.org/obo/MS_1003306> rdf:type owl:Class ;
+                                            rdfs:label "shared peak count" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1003403
+<http://purl.obolibrary.org/obo/MS_1003403> rdf:type owl:Class ;
+                                            rdfs:label "InChI" .
+
+
+###  http://purl.obolibrary.org/obo/MS_4000002
+<http://purl.obolibrary.org/obo/MS_4000002> rdf:type owl:Class ;
+                                            rdfs:label "QC metric value type" .
+
+
+###  http://purl.obolibrary.org/obo/MS_4000003
+<http://purl.obolibrary.org/obo/MS_4000003> rdf:type owl:Class ;
+                                            rdfs:label "single value" .
+
+
+###  http://purl.obolibrary.org/obo/MS_4000072
+<http://purl.obolibrary.org/obo/MS_4000072> rdf:type owl:Class ;
+                                            rdfs:label "observed mass accuracy" .
+
+
+###  http://www.w3.org/ns/dcat#Distribution
+<http://www.w3.org/ns/dcat#Distribution> rdf:type owl:Class ;
+                                         rdfs:label "Datadistribution"@da ,
+                                                    "Datamanifestation"@da ,
+                                                    "Datarepræsentation"@da ,
+                                                    "Dataudstilling"@da ,
+                                                    "Distribuce"@cs ,
+                                                    "Distribución"@es ,
+                                                    "Distribution"@da ,
+                                                    "Distribution"@en ,
+                                                    "Distribution"@fr ,
+                                                    "Distribuzione"@it ,
+                                                    "Διανομή"@el ,
+                                                    "التوزيع"@ar ,
+                                                    "配信"@ja .
+
+
+###  http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> rdf:type owl:Class .
+
+
+###  https://w3id.org/emi/npc#Class
+<https://w3id.org/emi/npc#Class> rdf:type owl:Class ;
+                                 rdfs:label "Natural product class" .
+
+
+###  https://w3id.org/emi/npc#Pathway
+<https://w3id.org/emi/npc#Pathway> rdf:type owl:Class ;
+                                   rdfs:label "Natural product pathway" .
+
+
+###  https://w3id.org/emi/npc#Superclass
+<https://w3id.org/emi/npc#Superclass> rdf:type owl:Class ;
+                                      rdfs:label "Natural product superclass" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://metaboKG.com/schema/class/Blank
+<http://metaboKG.com/schema/class/Blank> rdf:type owl:NamedIndividual ;
+                                         rdfs:label "Blank" .
+
+
+###  http://metaboKG.com/schema/class/GNPS
+<http://metaboKG.com/schema/class/GNPS> rdf:type owl:NamedIndividual ;
+                                        rdfs:label "GNPS" .
+
+
+###  http://metaboKG.com/schema/class/SIRIUS
+<http://metaboKG.com/schema/class/SIRIUS> rdf:type owl:NamedIndividual ;
+                                          rdfs:label "SIRIUS" .
+
+
+###  http://metaboKG.com/schema/class/matchms
+<http://metaboKG.com/schema/class/matchms> rdf:type owl:NamedIndividual ;
+                                           rdfs:label "matchms" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000544
+<http://purl.obolibrary.org/obo/MS_1000544> rdf:type owl:NamedIndividual ;
+                                            rdfs:label "Conversion to mzML" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1000615
+<http://purl.obolibrary.org/obo/MS_1000615> rdf:type owl:NamedIndividual ;
+                                            rdfs:label "ProteoWizard software" .
+
+
+###  http://purl.obolibrary.org/obo/MS_1001582
+<http://purl.obolibrary.org/obo/MS_1001582> rdf:type owl:NamedIndividual ;
+                                            rdfs:label "XCMS" .
+
+
+###  https://icn.univ-cotedazur.fr
+<https://icn.univ-cotedazur.fr> rdf:type owl:NamedIndividual ,
+                                         <http://xmlns.com/foaf/0.1/Organization> ;
+                                <http://xmlns.com/foaf/0.1/homepage> "https://icn.univ-cotedazur.fr" ;
+                                <http://xmlns.com/foaf/0.1/name> "Institut de Chimie de Nice" .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+<https://orcid.org/0000-0001-6711-6719> <http://www.w3.org/ns/org#memberOf> <https://icn.univ-cotedazur.fr> ;
+                                        <http://xmlns.com/foaf/0.1/name> "Louis-Félix Nothias"@en .
+
+
+<https://orcid.org/0000-0002-7384-5376> <http://www.w3.org/ns/org#memberOf> <https://icn.univ-cotedazur.fr> ;
+                                        <http://xmlns.com/foaf/0.1/name> "Matthieu Féraud"@en .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

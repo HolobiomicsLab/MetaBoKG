@@ -5,9 +5,8 @@
 @prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix runData: <http://metaboKG.com/data/run/> .
 @prefix sourceData: <http://metaboKG.com/data/source/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <filter_string_1_2_1> a MS:1000016 ;
     rdfs:label "scan 2 filter string" ;
@@ -43,8 +42,8 @@
         <preset_config_1_1_1>,
         <scan_window_1_1_1_1> ;
     prov:wasAssociatedWith <Mass_spectrometer_1> ;
-    prov:wasDerivedFrom sourceData:20230711_mzML_file ;
-    prov:wasInformedBy sampleData:run_1 .
+    prov:atLocation sourceData:20230711_mzML_file ;
+    prov:wasInformedBy runData:run_1 .
 
 <scan_1_2_1> a MS:1000441 ;
     rdfs:label "scan 2" ;
@@ -53,7 +52,7 @@
         <preset_config_1_2_1>,
         <scan_window_1_1_2_1> ;
     prov:wasAssociatedWith <Mass_spectrometer_1> ;
-    prov:wasDerivedFrom sourceData:20230711_mzML_file ;
+    prov:atLocation sourceData:20230711_mzML_file ;
     prov:wasInformedBy <activation_1>,
         <scan_1_1_1> .
 

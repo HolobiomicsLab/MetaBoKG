@@ -1,0 +1,1711 @@
+<http://metaboKG.com/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://metaboKG.com/> <http://www.w3.org/2002/07/owl#versionIRI> <file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> .
+<http://metaboKG.com/> <http://purl.org/dc/terms/abstract> "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en .
+<http://metaboKG.com/> <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0001-6711-6719> .
+<http://metaboKG.com/> <http://purl.org/dc/terms/created> "2026-01-12"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://metaboKG.com/> <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0002-7384-5376> .
+<http://metaboKG.com/> <http://purl.org/dc/terms/description> "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."@en .
+<http://metaboKG.com/> <http://purl.org/dc/terms/source> <https://www.w3.org/TR/prov-o> .
+<http://metaboKG.com/> <http://purl.org/dc/terms/title> "MetaboKG Ontology"@en .
+<http://metaboKG.com/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "metabo" .
+<http://metaboKG.com/> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://metaboKG.com/schema/" .
+<http://metaboKG.com/> <http://schema.org/codeRepository> "https://github.com/Mattheex/MetaBoKG"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+<http://metaboKG.com/> <http://schema.org/image> "MetaboKG.drawio.svg"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+<http://metaboKG.com/> <http://www.w3.org/2000/01/rdf-schema#label> "MetaboKG Ontology"@en .
+<http://metaboKG.com/> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/contributor
+<http://purl.org/dc/terms/contributor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://schema.org/codeRepository
+<http://schema.org/codeRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://schema.org/image
+<http://schema.org/image> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/ns/org#memberOf
+<http://www.w3.org/ns/org#memberOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://xmlns.com/foaf/0.1/homepage
+<http://xmlns.com/foaf/0.1/homepage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://metaboKG.com/schema/property/used
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000500> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000501> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
+# 
+# http://metaboKG.com/schema/property/was_generated_by_activation
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000045> .
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000510> .
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
+# 
+# http://semanticscience.org/resource/SIO_000001
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000053> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000285> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000548> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003056> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003059> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003243> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Class> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Subclass> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Superclass> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000053> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000285> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000548> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003056> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003059> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003243> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Class> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Pathway> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Superclass> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#label> "is related to"@en .
+# 
+# http://semanticscience.org/resource/SIO_000008
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000053> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000285> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000548> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003056> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003059> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003243> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#label> "has attribute"@en .
+# 
+# http://semanticscience.org/resource/SIO_000011
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000053> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000285> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000548> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003056> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003059> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003243> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#label> "is attribute of"@en .
+# 
+# http://semanticscience.org/resource/SIO_000212
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#label> "is referred to by"@en .
+# 
+# http://semanticscience.org/resource/SIO_000223
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#label> "has property"@en .
+# 
+# http://semanticscience.org/resource/SIO_000224
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MSIO_0000186> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000504> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000505> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000511> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000527> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000528> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000808> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000894> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003050> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003058> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#label> "is property of"@en .
+# 
+# http://semanticscience.org/resource/SIO_000252
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#label> "is referenced by"@en .
+# 
+# http://semanticscience.org/resource/SIO_000254
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#label> "is annotation of"@en .
+# 
+# http://semanticscience.org/resource/SIO_000255
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000859> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000864> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000866> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000867> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000868> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000881> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001105> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001117> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002894> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003033> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003055> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003403> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#label> "has annotation"@en .
+# 
+# http://semanticscience.org/resource/SIO_000628
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Class> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Subclass> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Superclass> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Class> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Pathway> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/emi/npc#Superclass> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#label> "refers to"@en .
+# 
+# http://semanticscience.org/resource/SIO_000631
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#label> "references"@en .
+# 
+# http://semanticscience.org/resource/SIO_000671
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000671> <http://www.w3.org/2000/01/rdf-schema#label> "has identifier"@en .
+# 
+# http://semanticscience.org/resource/SIO_000672
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000672> <http://www.w3.org/2000/01/rdf-schema#label> "is identifier for"@en .
+# 
+# http://semanticscience.org/resource/SIO_000673
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000673> <http://www.w3.org/2000/01/rdf-schema#label> "has unique identifier"@en .
+# 
+# http://semanticscience.org/resource/SIO_000674
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003063> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://semanticscience.org/resource/SIO_000674> <http://www.w3.org/2000/01/rdf-schema#label> "is unique identifier for"@en .
+# 
+# http://semanticscience.org/resource/SIO_000772
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#label> "has evidence"@en .
+# 
+# http://semanticscience.org/resource/SIO_000773
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#label> "is evidence for"@en .
+# 
+# http://semanticscience.org/resource/SIO_001403
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#label> "is associated with"@en .
+# 
+# http://www.w3.org/ns/prov#atLocation
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001840> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002735> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#label> "atLocation" .
+# 
+# http://www.w3.org/ns/prov#generated
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000035> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000543> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#label> "generated" .
+# 
+# http://www.w3.org/ns/prov#had_member
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/AnnotationRank> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CSI_FingerID_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Confidence_score_approximate> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Confidence_score_exact> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MedianAbsoluteMassError> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MedianMassError> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/PrecursorMzDifference> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Sirius_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Tree_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Zodiac_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001138> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001184> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001221> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001227> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001805> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001975> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001976> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002810> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002882> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002883> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002888> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002895> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003056> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003234> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003257> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003262> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003303> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003304> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003306> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_4000002> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_4000003> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_4000072> .
+# 
+# http://www.w3.org/ns/prov#hasMember
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001129> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001806> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001807> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001808> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001809> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+# 
+# http://www.w3.org/ns/prov#hasPrimarySource
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+# 
+# http://www.w3.org/ns/prov#influenced
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000016> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000035> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000500> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000501> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000503> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000512> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000543> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000585> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000616> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000792> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000827> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000828> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000829> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001266> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001271> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002345> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#label> "influenced" .
+# 
+# http://www.w3.org/ns/prov#used
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000016> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000500> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000501> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000503> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000512> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000616> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000792> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000827> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000828> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000829> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002345> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#label> "used" .
+# 
+# http://www.w3.org/ns/prov#wasAssociatedWith
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000585> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001266> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001271> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#label> "wasAssociatedWith" .
+# 
+# http://www.w3.org/ns/prov#wasAttributedTo
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000585> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001266> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001271> .
+<http://www.w3.org/ns/prov#wasAttributedTo> <http://www.w3.org/2000/01/rdf-schema#label> "wasAttributedTo" .
+# 
+# http://www.w3.org/ns/prov#wasDerivedFrom
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#label> "wasDerivedFrom" .
+# 
+# http://www.w3.org/ns/prov#wasGeneratedBy
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000035> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000543> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#label> "wasGeneratedBy" .
+# 
+# http://www.w3.org/ns/prov#wasInfluencedBy
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000507> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000016> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000035> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000452> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000457> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000463> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000500> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000501> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000503> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000512> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000543> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000579> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000580> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000585> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000616> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000744> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000792> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000827> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000828> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000829> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001031> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001080> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001249> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001266> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001271> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002345> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002694> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#label> "wasInfluencedBy" .
+# 
+# http://www.w3.org/ns/prov#wasInformedBy
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000441> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#label> "wasInformedBy" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://metaboKG.com/schema/class/AnnotationRank
+<http://metaboKG.com/schema/class/AnnotationRank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/AnnotationRank> <http://www.w3.org/2000/01/rdf-schema#label> "Annotation Rank" .
+# 
+# http://metaboKG.com/schema/class/CF_Class
+<http://metaboKG.com/schema/class/CF_Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/CF_Class> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Class" .
+# 
+# http://metaboKG.com/schema/class/CF_Subclass
+<http://metaboKG.com/schema/class/CF_Subclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/CF_Subclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Subclass" .
+# 
+# http://metaboKG.com/schema/class/CF_Superclass
+<http://metaboKG.com/schema/class/CF_Superclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/CF_Superclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Superclass" .
+# 
+# http://metaboKG.com/schema/class/CSI_FingerID_score
+<http://metaboKG.com/schema/class/CSI_FingerID_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/CSI_FingerID_score> <http://www.w3.org/2000/01/rdf-schema#label> "CSI:FingerID Score" .
+# 
+# http://metaboKG.com/schema/class/Canopus_score
+<http://metaboKG.com/schema/class/Canopus_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Canopus_score> <http://www.w3.org/2000/01/rdf-schema#label> "Canopus score" .
+# 
+# http://metaboKG.com/schema/class/ChemicalTaxonAnnotation
+<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Chemical Taxon Annotation" .
+# 
+# http://metaboKG.com/schema/class/Confidence_score_approximate
+<http://metaboKG.com/schema/class/Confidence_score_approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Confidence_score_approximate> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Approximate" .
+# 
+# http://metaboKG.com/schema/class/Confidence_score_exact
+<http://metaboKG.com/schema/class/Confidence_score_exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Confidence_score_exact> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Exact" .
+# 
+# http://metaboKG.com/schema/class/CorrelationGroup
+<http://metaboKG.com/schema/class/CorrelationGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/CorrelationGroup> <http://www.w3.org/2000/01/rdf-schema#label> "Correlation Group" .
+# 
+# http://metaboKG.com/schema/class/EndMZ
+<http://metaboKG.com/schema/class/EndMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/EndMZ> <http://www.w3.org/2000/01/rdf-schema#label> "End m/z" .
+# 
+# http://metaboKG.com/schema/class/EndRetentionTime
+<http://metaboKG.com/schema/class/EndRetentionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/EndRetentionTime> <http://www.w3.org/2000/01/rdf-schema#label> "End Retention Time" .
+# 
+# http://metaboKG.com/schema/class/Feature
+<http://metaboKG.com/schema/class/Feature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Feature> <http://www.w3.org/2000/01/rdf-schema#label> "Feature" .
+# 
+# http://metaboKG.com/schema/class/InChIKey2D
+<http://metaboKG.com/schema/class/InChIKey2D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/InChIKey2D> <http://www.w3.org/2000/01/rdf-schema#label> "InChIKey 2D" .
+# 
+# http://metaboKG.com/schema/class/MQScore
+<http://metaboKG.com/schema/class/MQScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/MQScore> <http://www.w3.org/2000/01/rdf-schema#label> "MQ Score" .
+# 
+# http://metaboKG.com/schema/class/MS2Query_score
+<http://metaboKG.com/schema/class/MS2Query_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/MS2Query_score> <http://www.w3.org/2000/01/rdf-schema#label> "MS2Query Score" .
+# 
+# http://metaboKG.com/schema/class/MedianAbsoluteMassError
+<http://metaboKG.com/schema/class/MedianAbsoluteMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/MedianAbsoluteMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Absolute Mass Error" .
+# 
+# http://metaboKG.com/schema/class/MedianMassError
+<http://metaboKG.com/schema/class/MedianMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/MedianMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Mass Error" .
+# 
+# http://metaboKG.com/schema/class/MolecularAnnotation
+<http://metaboKG.com/schema/class/MolecularAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/MolecularAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Molecular Annotation" .
+# 
+# http://metaboKG.com/schema/class/PrecursorMzDifference
+<http://metaboKG.com/schema/class/PrecursorMzDifference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/PrecursorMzDifference> <http://www.w3.org/2000/01/rdf-schema#label> "Precursor m/z Difference" .
+# 
+# http://metaboKG.com/schema/class/Run
+<http://metaboKG.com/schema/class/Run> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Run> <http://www.w3.org/2000/01/rdf-schema#label> "Run" .
+# 
+# http://metaboKG.com/schema/class/Sirius_score
+<http://metaboKG.com/schema/class/Sirius_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Sirius_score> <http://www.w3.org/2000/01/rdf-schema#label> "Sirius Score" .
+# 
+# http://metaboKG.com/schema/class/SpectrumAnnotation
+<http://metaboKG.com/schema/class/SpectrumAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/SpectrumAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Spectrum Annotation" .
+# 
+# http://metaboKG.com/schema/class/StartMZ
+<http://metaboKG.com/schema/class/StartMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/StartMZ> <http://www.w3.org/2000/01/rdf-schema#label> "Start m/z" .
+# 
+# http://metaboKG.com/schema/class/StartRententionTime
+<http://metaboKG.com/schema/class/StartRententionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/StartRententionTime> <http://www.w3.org/2000/01/rdf-schema#label> "Start Retention Time" .
+# 
+# http://metaboKG.com/schema/class/Tree_score
+<http://metaboKG.com/schema/class/Tree_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Tree_score> <http://www.w3.org/2000/01/rdf-schema#label> "Tree Score" .
+# 
+# http://metaboKG.com/schema/class/Zodiac_score
+<http://metaboKG.com/schema/class/Zodiac_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://metaboKG.com/schema/class/Zodiac_score> <http://www.w3.org/2000/01/rdf-schema#label> "Zodiac Score" .
+# 
+# http://purl.obolibrary.org/obo/MSIO_0000186
+<http://purl.obolibrary.org/obo/MSIO_0000186> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MSIO_0000186> <http://www.w3.org/2000/01/rdf-schema#label> "m over z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000016
+<http://purl.obolibrary.org/obo/MS_1000016> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000016> <http://www.w3.org/2000/01/rdf-schema#label> "scan start time" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000035
+<http://purl.obolibrary.org/obo/MS_1000035> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000035> <http://www.w3.org/2000/01/rdf-schema#label> "peak picking" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000041
+<http://purl.obolibrary.org/obo/MS_1000041> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000041> <http://www.w3.org/2000/01/rdf-schema#label> "charge state" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000042
+<http://purl.obolibrary.org/obo/MS_1000042> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000042> <http://www.w3.org/2000/01/rdf-schema#label> "peak intensity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000044
+<http://purl.obolibrary.org/obo/MS_1000044> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000044> <http://www.w3.org/2000/01/rdf-schema#label> "dissociation method" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000045
+<http://purl.obolibrary.org/obo/MS_1000045> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000045> <http://www.w3.org/2000/01/rdf-schema#label> "collision energy" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000053
+<http://purl.obolibrary.org/obo/MS_1000053> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000053> <http://www.w3.org/2000/01/rdf-schema#label> "sample batch" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000133
+<http://purl.obolibrary.org/obo/MS_1000133> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000133> <http://www.w3.org/2000/01/rdf-schema#label> "collision-induced dissociation" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000285
+<http://purl.obolibrary.org/obo/MS_1000285> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000285> <http://www.w3.org/2000/01/rdf-schema#label> "total ion current" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000294
+<http://purl.obolibrary.org/obo/MS_1000294> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000294> <http://www.w3.org/2000/01/rdf-schema#label> "mass spectrum" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000353
+<http://purl.obolibrary.org/obo/MS_1000353> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000353> <http://www.w3.org/2000/01/rdf-schema#label> "adduct ion" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000422
+<http://purl.obolibrary.org/obo/MS_1000422> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000422> <http://www.w3.org/2000/01/rdf-schema#label> "beam-type collision-induced dissociation" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000441
+<http://purl.obolibrary.org/obo/MS_1000441> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000441> <http://www.w3.org/2000/01/rdf-schema#label> "scan" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000452
+<http://purl.obolibrary.org/obo/MS_1000452> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000452> <http://www.w3.org/2000/01/rdf-schema#label> "data transformation" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000455
+<http://purl.obolibrary.org/obo/MS_1000455> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000455> <http://www.w3.org/2000/01/rdf-schema#label> "ion selection attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000457
+<http://purl.obolibrary.org/obo/MS_1000457> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000457> <http://www.w3.org/2000/01/rdf-schema#label> "sample" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000463
+<http://purl.obolibrary.org/obo/MS_1000463> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000463> <http://www.w3.org/2000/01/rdf-schema#label> "instrument" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000499
+<http://purl.obolibrary.org/obo/MS_1000499> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000499> <http://www.w3.org/2000/01/rdf-schema#label> "spectrum attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000500
+<http://purl.obolibrary.org/obo/MS_1000500> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000500> <http://www.w3.org/2000/01/rdf-schema#label> "scan window upper limit" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000501
+<http://purl.obolibrary.org/obo/MS_1000501> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000501> <http://www.w3.org/2000/01/rdf-schema#label> "scan window lower limit" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000503
+<http://purl.obolibrary.org/obo/MS_1000503> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000503> <http://www.w3.org/2000/01/rdf-schema#label> "scan attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000504
+<http://purl.obolibrary.org/obo/MS_1000504> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000504> <http://www.w3.org/2000/01/rdf-schema#label> "base peak m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000505
+<http://purl.obolibrary.org/obo/MS_1000505> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000505> <http://www.w3.org/2000/01/rdf-schema#label> "base peak intensity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000507
+<http://purl.obolibrary.org/obo/MS_1000507> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000507> <http://www.w3.org/2000/01/rdf-schema#label> "ion property" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000510
+<http://purl.obolibrary.org/obo/MS_1000510> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000510> <http://www.w3.org/2000/01/rdf-schema#label> "precursor activation attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000511
+<http://purl.obolibrary.org/obo/MS_1000511> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000511> <http://www.w3.org/2000/01/rdf-schema#label> "ms level" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000512
+<http://purl.obolibrary.org/obo/MS_1000512> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000512> <http://www.w3.org/2000/01/rdf-schema#label> "filter string" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000524
+<http://purl.obolibrary.org/obo/MS_1000524> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000524> <http://www.w3.org/2000/01/rdf-schema#label> "data file content" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000527
+<http://purl.obolibrary.org/obo/MS_1000527> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000527> <http://www.w3.org/2000/01/rdf-schema#label> "highest observed m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000528
+<http://purl.obolibrary.org/obo/MS_1000528> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000528> <http://www.w3.org/2000/01/rdf-schema#label> "lowest observed m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000543
+<http://purl.obolibrary.org/obo/MS_1000543> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000543> <http://www.w3.org/2000/01/rdf-schema#label> "data processing action" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000547
+<http://purl.obolibrary.org/obo/MS_1000547> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000547> <http://www.w3.org/2000/01/rdf-schema#label> "object attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000548
+<http://purl.obolibrary.org/obo/MS_1000548> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000548> <http://www.w3.org/2000/01/rdf-schema#label> "sample attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000549
+<http://purl.obolibrary.org/obo/MS_1000549> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000549> <http://www.w3.org/2000/01/rdf-schema#label> "selection window attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000559
+<http://purl.obolibrary.org/obo/MS_1000559> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000559> <http://www.w3.org/2000/01/rdf-schema#label> "spectrum type" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000579
+<http://purl.obolibrary.org/obo/MS_1000579> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000579> <http://www.w3.org/2000/01/rdf-schema#label> "MS1 spectrum" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000580
+<http://purl.obolibrary.org/obo/MS_1000580> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000580> <http://www.w3.org/2000/01/rdf-schema#label> "MSn spectrum" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000585
+<http://purl.obolibrary.org/obo/MS_1000585> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000585> <http://www.w3.org/2000/01/rdf-schema#label> "contact attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000616
+<http://purl.obolibrary.org/obo/MS_1000616> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000616> <http://www.w3.org/2000/01/rdf-schema#label> "preset scan configuration" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000744
+<http://purl.obolibrary.org/obo/MS_1000744> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000744> <http://www.w3.org/2000/01/rdf-schema#label> "selected ion m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000792
+<http://purl.obolibrary.org/obo/MS_1000792> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000792> <http://www.w3.org/2000/01/rdf-schema#label> "isolation window attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000808
+<http://purl.obolibrary.org/obo/MS_1000808> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000808> <http://www.w3.org/2000/01/rdf-schema#label> "chromatogram attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000827
+<http://purl.obolibrary.org/obo/MS_1000827> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000827> <http://www.w3.org/2000/01/rdf-schema#label> "isolation window target m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000828
+<http://purl.obolibrary.org/obo/MS_1000828> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000828> <http://www.w3.org/2000/01/rdf-schema#label> "isolation window lower offset" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000829
+<http://purl.obolibrary.org/obo/MS_1000829> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000829> <http://www.w3.org/2000/01/rdf-schema#label> "isolation window upper offset" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000859
+<http://purl.obolibrary.org/obo/MS_1000859> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000859> <http://www.w3.org/2000/01/rdf-schema#label> "molecule" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000864
+<http://purl.obolibrary.org/obo/MS_1000864> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000864> <http://www.w3.org/2000/01/rdf-schema#label> "chemical formula" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000866
+<http://purl.obolibrary.org/obo/MS_1000866> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000866> <http://www.w3.org/2000/01/rdf-schema#label> "molecular formula" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000867
+<http://purl.obolibrary.org/obo/MS_1000867> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000867> <http://www.w3.org/2000/01/rdf-schema#label> "structural formula" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000868
+<http://purl.obolibrary.org/obo/MS_1000868> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000868> <http://www.w3.org/2000/01/rdf-schema#label> "SMILES string" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000881
+<http://purl.obolibrary.org/obo/MS_1000881> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000881> <http://www.w3.org/2000/01/rdf-schema#label> "molecular entity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000894
+<http://purl.obolibrary.org/obo/MS_1000894> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1000894> <http://www.w3.org/2000/01/rdf-schema#label> "retention time" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001031
+<http://purl.obolibrary.org/obo/MS_1001031> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001031> <http://www.w3.org/2000/01/rdf-schema#label> "spectral library search" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001080
+<http://purl.obolibrary.org/obo/MS_1001080> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001080> <http://www.w3.org/2000/01/rdf-schema#label> "search type" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001105
+<http://purl.obolibrary.org/obo/MS_1001105> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001105> <http://www.w3.org/2000/01/rdf-schema#label> "peptide sequence-level identification attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001117
+<http://purl.obolibrary.org/obo/MS_1001117> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001117> <http://www.w3.org/2000/01/rdf-schema#label> "theoretical neutral mass" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001129
+<http://purl.obolibrary.org/obo/MS_1001129> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001129> <http://www.w3.org/2000/01/rdf-schema#label> "quantification information" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001138
+<http://purl.obolibrary.org/obo/MS_1001138> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001138> <http://www.w3.org/2000/01/rdf-schema#label> "error on absolute quantity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001184
+<http://purl.obolibrary.org/obo/MS_1001184> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001184> <http://www.w3.org/2000/01/rdf-schema#label> "search statistics" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001221
+<http://purl.obolibrary.org/obo/MS_1001221> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001221> <http://www.w3.org/2000/01/rdf-schema#label> "product ion attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001227
+<http://purl.obolibrary.org/obo/MS_1001227> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001227> <http://www.w3.org/2000/01/rdf-schema#label> "product ion m/z error" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001249
+<http://purl.obolibrary.org/obo/MS_1001249> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001249> <http://www.w3.org/2000/01/rdf-schema#label> "search input details" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001266
+<http://purl.obolibrary.org/obo/MS_1001266> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001266> <http://www.w3.org/2000/01/rdf-schema#label> "role type" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001271
+<http://purl.obolibrary.org/obo/MS_1001271> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001271> <http://www.w3.org/2000/01/rdf-schema#label> "researcher" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001405
+<http://purl.obolibrary.org/obo/MS_1001405> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001405> <http://www.w3.org/2000/01/rdf-schema#label> "spectrum identification result details" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001805
+<http://purl.obolibrary.org/obo/MS_1001805> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001805> <http://www.w3.org/2000/01/rdf-schema#label> "quantification datatype" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001806
+<http://purl.obolibrary.org/obo/MS_1001806> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001806> <http://www.w3.org/2000/01/rdf-schema#label> "quantification object attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001807
+<http://purl.obolibrary.org/obo/MS_1001807> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001807> <http://www.w3.org/2000/01/rdf-schema#label> "study variable attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001808
+<http://purl.obolibrary.org/obo/MS_1001808> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001808> <http://www.w3.org/2000/01/rdf-schema#label> "technical replicate" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001809
+<http://purl.obolibrary.org/obo/MS_1001809> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001809> <http://www.w3.org/2000/01/rdf-schema#label> "biological replicate" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001840
+<http://purl.obolibrary.org/obo/MS_1001840> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001840> <http://www.w3.org/2000/01/rdf-schema#label> "LC-MS feature intensity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001975
+<http://purl.obolibrary.org/obo/MS_1001975> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001975> <http://www.w3.org/2000/01/rdf-schema#label> "delta m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001976
+<http://purl.obolibrary.org/obo/MS_1001976> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1001976> <http://www.w3.org/2000/01/rdf-schema#label> "delta M" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002345
+<http://purl.obolibrary.org/obo/MS_1002345> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002345> <http://www.w3.org/2000/01/rdf-schema#label> "PSM-level attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002687
+<http://purl.obolibrary.org/obo/MS_1002687> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002687> <http://www.w3.org/2000/01/rdf-schema#label> "analysis attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002693
+<http://purl.obolibrary.org/obo/MS_1002693> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002693> <http://www.w3.org/2000/01/rdf-schema#label> "identification attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002694
+<http://purl.obolibrary.org/obo/MS_1002694> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002694> <http://www.w3.org/2000/01/rdf-schema#label> "single identification result attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002735
+<http://purl.obolibrary.org/obo/MS_1002735> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002735> <http://www.w3.org/2000/01/rdf-schema#label> "feature-level quantification datatype" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002810
+<http://purl.obolibrary.org/obo/MS_1002810> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002810> <http://www.w3.org/2000/01/rdf-schema#label> "adduct ion X m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002882
+<http://purl.obolibrary.org/obo/MS_1002882> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002882> <http://www.w3.org/2000/01/rdf-schema#label> "study variable average function" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002883
+<http://purl.obolibrary.org/obo/MS_1002883> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002883> <http://www.w3.org/2000/01/rdf-schema#label> "median" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002888
+<http://purl.obolibrary.org/obo/MS_1002888> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002888> <http://www.w3.org/2000/01/rdf-schema#label> "small molecule confidence measure" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002894
+<http://purl.obolibrary.org/obo/MS_1002894> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002894> <http://www.w3.org/2000/01/rdf-schema#label> "InChIKey" .
+# 
+# http://purl.obolibrary.org/obo/MS_1002895
+<http://purl.obolibrary.org/obo/MS_1002895> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1002895> <http://www.w3.org/2000/01/rdf-schema#label> "small molecule identification attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003033
+<http://purl.obolibrary.org/obo/MS_1003033> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003033> <http://www.w3.org/2000/01/rdf-schema#label> "molecular entity attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003050
+<http://purl.obolibrary.org/obo/MS_1003050> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003050> <http://www.w3.org/2000/01/rdf-schema#label> "peptidoform attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003055
+<http://purl.obolibrary.org/obo/MS_1003055> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003055> <http://www.w3.org/2000/01/rdf-schema#label> "adduct" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003056
+<http://purl.obolibrary.org/obo/MS_1003056> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003056> <http://www.w3.org/2000/01/rdf-schema#label> "adduct ion property" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003058
+<http://purl.obolibrary.org/obo/MS_1003058> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003058> <http://www.w3.org/2000/01/rdf-schema#label> "spectrum property" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003059
+<http://purl.obolibrary.org/obo/MS_1003059> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003059> <http://www.w3.org/2000/01/rdf-schema#label> "number of peaks" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003063
+<http://purl.obolibrary.org/obo/MS_1003063> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003063> <http://www.w3.org/2000/01/rdf-schema#label> "universal spectrum identifier" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003064
+<http://purl.obolibrary.org/obo/MS_1003064> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003064> <http://www.w3.org/2000/01/rdf-schema#label> "spectrum aggregation attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003208
+<http://purl.obolibrary.org/obo/MS_1003208> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003208> <http://www.w3.org/2000/01/rdf-schema#label> "experimental precursor monoisotopic m/z" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003234
+<http://purl.obolibrary.org/obo/MS_1003234> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003234> <http://www.w3.org/2000/01/rdf-schema#label> "library spectrum attribute" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003243
+<http://purl.obolibrary.org/obo/MS_1003243> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003243> <http://www.w3.org/2000/01/rdf-schema#label> "adduct ion mass" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003257
+<http://purl.obolibrary.org/obo/MS_1003257> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003257> <http://www.w3.org/2000/01/rdf-schema#label> "library spectrum cross reference" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003262
+<http://purl.obolibrary.org/obo/MS_1003262> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003262> <http://www.w3.org/2000/01/rdf-schema#label> "similar spectrum" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003295
+<http://purl.obolibrary.org/obo/MS_1003295> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003295> <http://www.w3.org/2000/01/rdf-schema#label> "summary statistics of replicates" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003303
+<http://purl.obolibrary.org/obo/MS_1003303> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003303> <http://www.w3.org/2000/01/rdf-schema#label> "spectral similarity" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003304
+<http://purl.obolibrary.org/obo/MS_1003304> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003304> <http://www.w3.org/2000/01/rdf-schema#label> "spectral dot product" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003306
+<http://purl.obolibrary.org/obo/MS_1003306> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003306> <http://www.w3.org/2000/01/rdf-schema#label> "shared peak count" .
+# 
+# http://purl.obolibrary.org/obo/MS_1003403
+<http://purl.obolibrary.org/obo/MS_1003403> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_1003403> <http://www.w3.org/2000/01/rdf-schema#label> "InChI" .
+# 
+# http://purl.obolibrary.org/obo/MS_4000002
+<http://purl.obolibrary.org/obo/MS_4000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_4000002> <http://www.w3.org/2000/01/rdf-schema#label> "QC metric value type" .
+# 
+# http://purl.obolibrary.org/obo/MS_4000003
+<http://purl.obolibrary.org/obo/MS_4000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_4000003> <http://www.w3.org/2000/01/rdf-schema#label> "single value" .
+# 
+# http://purl.obolibrary.org/obo/MS_4000072
+<http://purl.obolibrary.org/obo/MS_4000072> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obolibrary.org/obo/MS_4000072> <http://www.w3.org/2000/01/rdf-schema#label> "observed mass accuracy" .
+# 
+# http://www.w3.org/ns/dcat#Distribution
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Datadistribution"@da .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Datamanifestation"@da .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Datarepræsentation"@da .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Dataudstilling"@da .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribuce"@cs .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribución"@es .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribution"@da .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribution"@en .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribution"@fr .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribuzione"@it .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Διανομή"@el .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "التوزيع"@ar .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "配信"@ja .
+# 
+# http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/emi/npc#Class
+<https://w3id.org/emi/npc#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/emi/npc#Class> <http://www.w3.org/2000/01/rdf-schema#label> "Natural product class" .
+# 
+# https://w3id.org/emi/npc#Pathway
+<https://w3id.org/emi/npc#Pathway> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/emi/npc#Pathway> <http://www.w3.org/2000/01/rdf-schema#label> "Natural product pathway" .
+# 
+# https://w3id.org/emi/npc#Superclass
+<https://w3id.org/emi/npc#Superclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/emi/npc#Superclass> <http://www.w3.org/2000/01/rdf-schema#label> "Natural product superclass" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://metaboKG.com/schema/class/Blank
+<http://metaboKG.com/schema/class/Blank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://metaboKG.com/schema/class/Blank> <http://www.w3.org/2000/01/rdf-schema#label> "Blank" .
+# 
+# http://metaboKG.com/schema/class/GNPS
+<http://metaboKG.com/schema/class/GNPS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://metaboKG.com/schema/class/GNPS> <http://www.w3.org/2000/01/rdf-schema#label> "GNPS" .
+# 
+# http://metaboKG.com/schema/class/SIRIUS
+<http://metaboKG.com/schema/class/SIRIUS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://metaboKG.com/schema/class/SIRIUS> <http://www.w3.org/2000/01/rdf-schema#label> "SIRIUS" .
+# 
+# http://metaboKG.com/schema/class/matchms
+<http://metaboKG.com/schema/class/matchms> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://metaboKG.com/schema/class/matchms> <http://www.w3.org/2000/01/rdf-schema#label> "matchms" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000544
+<http://purl.obolibrary.org/obo/MS_1000544> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://purl.obolibrary.org/obo/MS_1000544> <http://www.w3.org/2000/01/rdf-schema#label> "Conversion to mzML" .
+# 
+# http://purl.obolibrary.org/obo/MS_1000615
+<http://purl.obolibrary.org/obo/MS_1000615> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://purl.obolibrary.org/obo/MS_1000615> <http://www.w3.org/2000/01/rdf-schema#label> "ProteoWizard software" .
+# 
+# http://purl.obolibrary.org/obo/MS_1001582
+<http://purl.obolibrary.org/obo/MS_1001582> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://purl.obolibrary.org/obo/MS_1001582> <http://www.w3.org/2000/01/rdf-schema#label> "XCMS" .
+# 
+# https://icn.univ-cotedazur.fr
+<https://icn.univ-cotedazur.fr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://icn.univ-cotedazur.fr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Organization> .
+<https://icn.univ-cotedazur.fr> <http://xmlns.com/foaf/0.1/homepage> "https://icn.univ-cotedazur.fr" .
+<https://icn.univ-cotedazur.fr> <http://xmlns.com/foaf/0.1/name> "Institut de Chimie de Nice" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Annotations
+# #
+# #################################################################
+# 
+# 
+<https://orcid.org/0000-0001-6711-6719> <http://www.w3.org/ns/org#memberOf> <https://icn.univ-cotedazur.fr> .
+<https://orcid.org/0000-0001-6711-6719> <http://xmlns.com/foaf/0.1/name> "Louis-Félix Nothias"@en .
+# 
+<https://orcid.org/0000-0002-7384-5376> <http://www.w3.org/ns/org#memberOf> <https://icn.univ-cotedazur.fr> .
+<https://orcid.org/0000-0002-7384-5376> <http://xmlns.com/foaf/0.1/name> "Matthieu Féraud"@en .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

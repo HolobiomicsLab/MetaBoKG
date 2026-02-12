@@ -1,0 +1,13 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix : <> .
+<file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> a prov:Entity;
+	 dc:title "MetaboKG Ontology";
+	 prov:wasAttributedTo <https://orcid.org/0000-0002-7384-5376>;
+	 dc:creator <https://orcid.org/0000-0002-7384-5376>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0001-6711-6719>;
+	 dc:contributor <https://orcid.org/0000-0001-6711-6719>;
+	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
+	 prov:wasGeneratedAt "2026-01-12";
+.

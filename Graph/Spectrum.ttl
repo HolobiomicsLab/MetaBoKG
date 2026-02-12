@@ -3,13 +3,11 @@
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix featData: <http://metaboKG.com/data/feature/> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
-@prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sampleData: <http://metaboKG.com/data/sample/> .
+@prefix runData: <http://metaboKG.com/data/run/> .
 @prefix scanData: <http://metaboKG.com/data/scan/> .
 @prefix sourceData: <http://metaboKG.com/data/source/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <select_charge_state_1> a MS:1000041,
         prov:Entity ;
@@ -79,7 +77,7 @@
 
 <mass_spectrum_1_1> a MS:1000579 ;
     rdfs:label "mass spectrum 1.1" ;
-    prop:has_usi <USI_1_1> ;
+    SIO:000673 <USI_1_1> ;
     SIO:000008 <ms_level_1>,
         <total_ion_current_1_1>,
         MS:1000127,
@@ -91,9 +89,9 @@
         <lowest_observed_mz_1_1> ;
     oboInOwl:id 0 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
-    prov:wasDerivedFrom sampleData:Assay_1,
-        sourceData:20230711_mzML_file ;
-    prov:wasGeneratedBy scanData:scan_1_1_1 .
+    prov:wasDerivedFrom runData:Sample_1 ;
+    prov:wasGeneratedBy scanData:scan_1_1_1 ;
+    prov:atLocation sourceData:20230711_mzML_file .
 
 <mass_spectrum_1_2> a MS:1000580,
         prov:Entity ;
@@ -113,10 +111,9 @@
     oboInOwl:id 9 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
     prov:wasDerivedFrom featData:FT00019_1,
-        sampleData:Assay_1,
-        sourceData:20230711_mzML_file,
-        <mass_spectrum_1_1> ;
-    prov:wasGeneratedBy scanData:scan_1_2_1 .
+        runData:Sample_1 ;
+    prov:wasGeneratedBy scanData:scan_1_2_1 ;
+    prov:atLocation sourceData:20230711_mzML_file .
 
 <selected_ion_mz_1> a MS:1000744,
         prov:Entity ;

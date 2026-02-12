@@ -61,7 +61,7 @@
     rml:objectMap <#SMF_Adduct_URI_2>, <#SMF_Isotopomer_URI_2>;
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000255;
+    rml:predicate SIO:000008;
     rml:objectMap <#SMF_Charge_URI_2>, <#SMF_RT_Start_URI_2>, <#SMF_RT_End_URI_2>;
   ];
   rml:predicateObjectMap [
@@ -558,7 +558,7 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class MS:1003208.
+    rml:class MSIO:0000186.
 
 <#SME_Charge_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;

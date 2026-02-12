@@ -1,11 +1,14 @@
-@base <http://metaboKG.com/schema/class/> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix emi: <https://w3id.org/emi#> .
 @prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 
+@base <http://metaboKG.com/schema/class/> .
 <Blank> a MS:1000548,
         owl:NamedIndividual ;
     rdfs:label "Blank" ;
@@ -78,6 +81,15 @@
     rdfs:subClassOf <SpectrumAnnotation> ;
     skos:closeMatch emi:StructuralAnnotation .
 
+<Run> a owl:Class ;
+    rdfs:label "Run" ;
+    rdfs:comment "A class representing a run of mass spectrometry data acquisition." .
+
+<AnnotationRank> a owl:Class ;
+    rdfs:label "Annotation Rank" ;
+    rdfs:comment "A class representing the rank of an annotation based on its confidence score or other criteria." ;
+    rdfs:subClassOf MS:1002895 .
+
 <Sirius_score> a owl:Class ;
     rdfs:label "Sirius Score" ;
     rdfs:comment "A class representing the confidence score assigned by the SIRIUS tool for molecular formula and structure prediction." ;
@@ -133,3 +145,73 @@
     rdfs:label "Adduct Ion m/z" ;
     rdfs:comment "A class representing the mass-to-charge ratio (m/z) of an adduct ion in mass spectrometry." ;
     rdfs:subClassOf MS:1003056 .
+
+<GNPS> a owl:NamedIndividual ;
+    rdfs:label "GNPS" ;
+    rdfs:comment "Global Natural Products Social Molecular Networking, a platform for sharing and analyzing mass spectrometry data." ;
+    rdfs:subClassOf MS:1001456 .
+
+<SIRIUS> a owl:NamedIndividual ;
+    rdfs:label "SIRIUS" ;
+    rdfs:comment "SIRIUS is a software tool for the analysis of mass spectrometry data, particularly for molecular formula and structure prediction." ;
+    rdfs:subClassOf MS:1001456 .
+
+<matchms> a owl:NamedIndividual ;
+    rdfs:label "matchms" ;
+    rdfs:comment "matchms is a Python library for processing and comparing mass spectrometry data, particularly MS/MS spectra." ;
+    rdfs:subClassOf MS:1001456 .
+
+<MedianAbsoluteMassError> a owl:Class ;
+    rdfs:label "Median Absolute Mass Error" ;
+    rdfs:comment "A class representing the median absolute mass error calculated for a set of mass spectrometry data." ;
+    rdfs:subClassOf MS:1001138,
+        MS:1001227,
+        MS:1002883 .
+
+<MedianMassError> a owl:Class ;
+    rdfs:label "Median Mass Error" ;
+    rdfs:comment "A class representing the median mass error calculated for a set of mass spectrometry data." ;
+    rdfs:subClassOf MS:1001227,
+        MS:1002883.
+
+<PrecursorMzDifference> a owl:Class ;
+    rdfs:label "Precursor m/z Difference" ;
+    rdfs:comment "A class representing the difference in mass-to-charge ratio (m/z) between a precursor ion and a reference value." ;
+    rdfs:subClassOf MS:1001975 .
+
+<StartRententionTime> a owl:Class ;
+    rdfs:label "Start Retention Time" ;
+    rdfs:comment "A class representing the start retention time of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MS:1000894, AFO:0001178 .
+
+<EndRetentionTime> a owl:Class ;
+    rdfs:label "End Retention Time" ;
+    rdfs:comment "A class representing the end retention time of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MS:1000894, AFO:0001180 .
+
+<StartMZ> a owl:Class ;
+    rdfs:label "Start m/z" ;
+    rdfs:comment "A class representing the start mass-to-charge ratio (m/z) of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MSIO:0000186,AFO:0001178 .
+
+<EndMZ> a owl:Class ;
+    rdfs:label "End m/z" ;
+    rdfs:comment "A class representing the end mass-to-charge ratio (m/z) of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MSIO:0000186,AFO:0001180 .
+
+MS:1000615 a owl:NamedIndividual .
+
+MS:1001582 a owl:NamedIndividual .
+
+MS:1000544 a owl:NamedIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty prov:used ;
+        owl:allValuesFrom MS:1003083
+    ] .
+
+[
+    a owl:Restriction ;
+    owl:onProperty prov:wasAttributedTo ;
+    owl:someValuesFrom <GNPS>, <SIRIUS>, <matchms>,MS:1000615,MS:1001582
+] rdfs:subClassOf MS:1003084 .

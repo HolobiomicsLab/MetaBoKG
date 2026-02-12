@@ -1,4 +1,3 @@
-@base <http://metaboKG.com/data/sample/> .
 @prefix BTO: <http://purl.obolibrary.org/obo/BTO_> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CL: <http://purl.obolibrary.org/obo/CL_> .
@@ -13,6 +12,7 @@
 @prefix schemaorg: <http://schema.org/> .
 @prefix sourceData: <http://metaboKG.com/data/source/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <http://metaboKG.com/data/run/> .
 
 <run_solvent_1> a CHEBI:46787 ;
     rdfs:label "run solvent 1" ;
@@ -48,8 +48,7 @@
     prop:has_variation_function MS:1002963 ;
     prov:hasMember <run_1> .
 
-<run_1> a MS:1003213,
-        prov:Activity ;
+<run_1> a class:Run; # Not sure if it's not a mass spectrometry acquisition method
     rdfs:label "LC-MS/MS Acquisition Run" ;
     SIO:000008 <run_batch_1> ;
     SIO:000223 MS:1000077 ;
@@ -57,6 +56,6 @@
     prov:startedAtTime "2023-07-11T15:26:53"^^xsd:dateTime ;
     prov:used <Sample_1>,
         <run_solvent_1> ;
-    prov:wasAttributedTo <Researcher_1> ;
-    prov:wasDerivedFrom sourceData:Metadata_final_1 .
+    prov:wasAssociatedWith <Researcher_1> ;
+    prov:atLocation sourceData:Metadata_final_1 .
 
