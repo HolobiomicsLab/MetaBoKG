@@ -58,9 +58,9 @@ def format_ttl_file(path):
     base = infer_base_iri(path)
 
     # If we can't determine a base, skip formatting.
-    if not base:
-        print(f"Skipping (no base inferred) {path}")
-        return
+    #if not base:
+    #    print(f"Skipping (no base inferred) {path}")
+    #    return
 
     with open(path, 'wb') as fp:
         serializer.serialize(fp, base=base)

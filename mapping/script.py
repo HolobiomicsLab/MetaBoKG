@@ -352,10 +352,10 @@ def mapping_create_and_run(name:str, template:str, dfs: dict[str,pd.DataFrame]):
     logging_level={LOGS_LEVEL}
     logs_file=
 
-    udfs=udf.py
+    udfs=mapping/udf.py
     
     [DataSource]
-    mappings: mapping/files/{template}
+    mappings: mapping/mapping/files/{template}
     """
 
     kg_path = f"kg/{name}"
@@ -431,6 +431,7 @@ if __name__ == "__main__":
 
     for data in data_files:
         id, file =  data.values()
+        
         if not rewrite and f'Annotation_{id}.ttl' in cache:
             continue
         print(f"Processing file {file} with id {id}...")
@@ -444,4 +445,5 @@ if __name__ == "__main__":
                 print(f"Saved {var} to {csv_path}")
         if materialization:
             kg_name = f'Annotation_{id}.ttl'
+            #template = f"mapping/mapping/files/{template}"
             mapping_create_and_run(kg_name, template, dfs)

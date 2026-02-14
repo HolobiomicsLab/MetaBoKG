@@ -4,7 +4,6 @@
 @prefix func: <http://metaboKG.com/schema/function/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
-@prefix prop: <http://metaboKG.com/schema/property/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rml: <http://w3id.org/rml/> .
@@ -120,7 +119,7 @@
     rml:objectMap [ rml:reference "isotopomer" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:isotopomer;
+    rml:predicate SIO:000254;
     rml:objectMap <#Feature_Entity>
   ].
 

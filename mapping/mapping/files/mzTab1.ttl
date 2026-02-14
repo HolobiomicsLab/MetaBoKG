@@ -1,6 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
 @prefix class: <http://metaboKG.com/schema/class/>.
-@prefix prop: <http://metaboKG.com/schema/property/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
@@ -67,7 +66,7 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:wasDerivedFrom;
-    rml:objectMap <#MoleculeAnnotation_mzTab1_Subject>;
+    rml:objectMap <#Feature_Entity_mzTab1_Subject>;
   ].
 
 #################################################################
@@ -85,7 +84,7 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000255;
+    rml:predicate SIO:000223;
     rml:objectMap <#MzTab1_Charge_URI_2>;
   ].
 
@@ -207,7 +206,7 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class class:ChemicalName.
+    rml:class MS:1003033.
 
 #################################################################
 # Charge
@@ -273,7 +272,7 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class MSIO:0000187.
+    rml:class MSIO:0000186.
 
 <#MzTab1_Theoretical_MZ_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MzTab1_Main_Source>;

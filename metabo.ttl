@@ -1,1038 +1,1447 @@
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix dct: <http://purl.org/dc/terms/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
-@prefix SIO: <http://semanticscience.org/resource/SIO_> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
-@prefix schemaorg: <http://schema.org/> .
 @prefix : <http://metaboKG.com/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdf4j: <http://rdf4j.org/schema/rdf4j#> .
-@prefix sesame: <http://www.openrdf.org/schema/sesame#> .
-@prefix fn: <http://www.w3.org/2005/xpath-functions#> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix npc: <https://w3id.org/emi/npc#> .
 @prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schemaorg: <http://schema.org/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+class:AnnotationRank a owl:Class ;
+    rdfs:label "Annotation Rank" .
+
+class:CF_Class a owl:Class ;
+    rdfs:label "Classyfire Class" .
+
+class:CF_Subclass a owl:Class ;
+    rdfs:label "Classyfire Subclass" .
+
+class:CF_Superclass a owl:Class ;
+    rdfs:label "Classyfire Superclass" .
+
+class:CSI_FingerID_score a owl:Class ;
+    rdfs:label "CSI:FingerID Score" .
+
+class:Canopus_score a owl:Class ;
+    rdfs:label "Canopus score" .
+
+class:ChemicalTaxonAnnotation a owl:Class ;
+    rdfs:label "Chemical Taxon Annotation" .
+
+class:Confidence_score_approximate a owl:Class ;
+    rdfs:label "Confidence Score Approximate" .
+
+class:Confidence_score_exact a owl:Class ;
+    rdfs:label "Confidence Score Exact" .
+
+class:CorrelationGroup a owl:Class ;
+    rdfs:label "Correlation Group" .
+
+class:EndMZ a owl:Class ;
+    rdfs:label "End m/z" .
+
+class:EndRetentionTime a owl:Class ;
+    rdfs:label "End Retention Time" .
+
+class:Feature a owl:Class ;
+    rdfs:label "Feature" .
+
+class:InChIKey2D a owl:Class ;
+    rdfs:label "InChIKey 2D" .
+
+class:MQScore a owl:Class ;
+    rdfs:label "MQ Score" .
+
+class:MS2Query_score a owl:Class ;
+    rdfs:label "MS2Query Score" .
+
+class:MedianAbsoluteMassError a owl:Class ;
+    rdfs:label "Median Absolute Mass Error" .
+
+class:MedianMassError a owl:Class ;
+    rdfs:label "Median Mass Error" .
+
+class:MolecularAnnotation a owl:Class ;
+    rdfs:label "Molecular Annotation" .
+
+class:PrecursorMzDifference a owl:Class ;
+    rdfs:label "Precursor m/z Difference" .
+
+class:Run a owl:Class ;
+    rdfs:label "Run" .
+
+class:Sirius_score a owl:Class ;
+    rdfs:label "Sirius Score" .
+
+class:SpectrumAnnotation a owl:Class ;
+    rdfs:label "Spectrum Annotation" .
+
+class:StartMZ a owl:Class ;
+    rdfs:label "Start m/z" .
+
+class:StartRententionTime a owl:Class ;
+    rdfs:label "Start Retention Time" .
+
+class:Tree_score a owl:Class ;
+    rdfs:label "Tree Score" .
+
+class:Zodiac_score a owl:Class ;
+    rdfs:label "Zodiac Score" .
+
+MSIO:0000186 a owl:Class ;
+    rdfs:label "m over z" .
+
+MS:1000016 a owl:Class ;
+    rdfs:label "scan start time" .
+
+MS:1000035 a owl:Class ;
+    rdfs:label "peak picking" .
+
+MS:1000041 a owl:Class ;
+    rdfs:label "charge state" .
+
+MS:1000042 a owl:Class ;
+    rdfs:label "peak intensity" .
+
+MS:1000044 a owl:Class ;
+    rdfs:label "dissociation method" .
+
+MS:1000045 a owl:Class ;
+    rdfs:label "collision energy" .
+
+MS:1000053 a owl:Class ;
+    rdfs:label "sample batch" .
+
+MS:1000133 a owl:Class ;
+    rdfs:label "collision-induced dissociation" .
+
+MS:1000285 a owl:Class ;
+    rdfs:label "total ion current" .
+
+MS:1000294 a owl:Class ;
+    rdfs:label "mass spectrum" .
+
+MS:1000353 a owl:Class ;
+    rdfs:label "adduct ion" .
+
+MS:1000422 a owl:Class ;
+    rdfs:label "beam-type collision-induced dissociation" .
+
+MS:1000441 a owl:Class ;
+    rdfs:label "scan" .
+
+MS:1000452 a owl:Class ;
+    rdfs:label "data transformation" .
+
+MS:1000455 a owl:Class ;
+    rdfs:label "ion selection attribute" .
+
+MS:1000457 a owl:Class ;
+    rdfs:label "sample" .
+
+MS:1000463 a owl:Class ;
+    rdfs:label "instrument" .
+
+MS:1000499 a owl:Class ;
+    rdfs:label "spectrum attribute" .
+
+MS:1000500 a owl:Class ;
+    rdfs:label "scan window upper limit" .
+
+MS:1000501 a owl:Class ;
+    rdfs:label "scan window lower limit" .
+
+MS:1000503 a owl:Class ;
+    rdfs:label "scan attribute" .
+
+MS:1000504 a owl:Class ;
+    rdfs:label "base peak m/z" .
+
+MS:1000505 a owl:Class ;
+    rdfs:label "base peak intensity" .
+
+MS:1000507 a owl:Class ;
+    rdfs:label "ion property" .
+
+MS:1000510 a owl:Class ;
+    rdfs:label "precursor activation attribute" .
+
+MS:1000511 a owl:Class ;
+    rdfs:label "ms level" .
+
+MS:1000512 a owl:Class ;
+    rdfs:label "filter string" .
+
+MS:1000524 a owl:Class ;
+    rdfs:label "data file content" .
+
+MS:1000527 a owl:Class ;
+    rdfs:label "highest observed m/z" .
+
+MS:1000528 a owl:Class ;
+    rdfs:label "lowest observed m/z" .
+
+MS:1000543 a owl:Class ;
+    rdfs:label "data processing action" .
+
+MS:1000547 a owl:Class ;
+    rdfs:label "object attribute" .
+
+MS:1000548 a owl:Class ;
+    rdfs:label "sample attribute" .
+
+MS:1000549 a owl:Class ;
+    rdfs:label "selection window attribute" .
+
+MS:1000559 a owl:Class ;
+    rdfs:label "spectrum type" .
+
+MS:1000579 a owl:Class ;
+    rdfs:label "MS1 spectrum" .
+
+MS:1000580 a owl:Class ;
+    rdfs:label "MSn spectrum" .
+
+MS:1000585 a owl:Class ;
+    rdfs:label "contact attribute" .
+
+MS:1000616 a owl:Class ;
+    rdfs:label "preset scan configuration" .
+
+MS:1000744 a owl:Class ;
+    rdfs:label "selected ion m/z" .
+
+MS:1000792 a owl:Class ;
+    rdfs:label "isolation window attribute" .
+
+MS:1000808 a owl:Class ;
+    rdfs:label "chromatogram attribute" .
+
+MS:1000827 a owl:Class ;
+    rdfs:label "isolation window target m/z" .
+
+MS:1000828 a owl:Class ;
+    rdfs:label "isolation window lower offset" .
+
+MS:1000829 a owl:Class ;
+    rdfs:label "isolation window upper offset" .
+
+MS:1000859 a owl:Class ;
+    rdfs:label "molecule" .
+
+MS:1000864 a owl:Class ;
+    rdfs:label "chemical formula" .
+
+MS:1000866 a owl:Class ;
+    rdfs:label "molecular formula" .
+
+MS:1000867 a owl:Class ;
+    rdfs:label "structural formula" .
+
+MS:1000868 a owl:Class ;
+    rdfs:label "SMILES string" .
+
+MS:1000881 a owl:Class ;
+    rdfs:label "molecular entity" .
+
+MS:1000894 a owl:Class ;
+    rdfs:label "retention time" .
+
+MS:1001031 a owl:Class ;
+    rdfs:label "spectral library search" .
+
+MS:1001080 a owl:Class ;
+    rdfs:label "search type" .
+
+MS:1001105 a owl:Class ;
+    rdfs:label "peptide sequence-level identification attribute" .
+
+MS:1001117 a owl:Class ;
+    rdfs:label "theoretical neutral mass" .
+
+MS:1001129 a owl:Class ;
+    rdfs:label "quantification information" .
+
+MS:1001138 a owl:Class ;
+    rdfs:label "error on absolute quantity" .
+
+MS:1001184 a owl:Class ;
+    rdfs:label "search statistics" .
+
+MS:1001221 a owl:Class ;
+    rdfs:label "product ion attribute" .
+
+MS:1001227 a owl:Class ;
+    rdfs:label "product ion m/z error" .
+
+MS:1001249 a owl:Class ;
+    rdfs:label "search input details" .
+
+MS:1001266 a owl:Class ;
+    rdfs:label "role type" .
+
+MS:1001271 a owl:Class ;
+    rdfs:label "researcher" .
+
+MS:1001405 a owl:Class ;
+    rdfs:label "spectrum identification result details" .
+
+MS:1001805 a owl:Class ;
+    rdfs:label "quantification datatype" .
+
+MS:1001806 a owl:Class ;
+    rdfs:label "quantification object attribute" .
+
+MS:1001807 a owl:Class ;
+    rdfs:label "study variable attribute" .
+
+MS:1001808 a owl:Class ;
+    rdfs:label "technical replicate" .
+
+MS:1001809 a owl:Class ;
+    rdfs:label "biological replicate" .
+
+MS:1001840 a owl:Class ;
+    rdfs:label "LC-MS feature intensity" .
+
+MS:1001975 a owl:Class ;
+    rdfs:label "delta m/z" .
+
+MS:1001976 a owl:Class ;
+    rdfs:label "delta M" .
+
+MS:1002345 a owl:Class ;
+    rdfs:label "PSM-level attribute" .
+
+MS:1002687 a owl:Class ;
+    rdfs:label "analysis attribute" .
+
+MS:1002693 a owl:Class ;
+    rdfs:label "identification attribute" .
+
+MS:1002694 a owl:Class ;
+    rdfs:label "single identification result attribute" .
+
+MS:1002735 a owl:Class ;
+    rdfs:label "feature-level quantification datatype" .
+
+MS:1002810 a owl:Class ;
+    rdfs:label "adduct ion X m/z" .
+
+MS:1002882 a owl:Class ;
+    rdfs:label "study variable average function" .
+
+MS:1002883 a owl:Class ;
+    rdfs:label "median" .
+
+MS:1002888 a owl:Class ;
+    rdfs:label "small molecule confidence measure" .
+
+MS:1002894 a owl:Class ;
+    rdfs:label "InChIKey" .
+
+MS:1002895 a owl:Class ;
+    rdfs:label "small molecule identification attribute" .
+
+MS:1003033 a owl:Class ;
+    rdfs:label "molecular entity attribute" .
+
+MS:1003050 a owl:Class ;
+    rdfs:label "peptidoform attribute" .
+
+MS:1003055 a owl:Class ;
+    rdfs:label "adduct" .
+
+MS:1003056 a owl:Class ;
+    rdfs:label "adduct ion property" .
+
+MS:1003058 a owl:Class ;
+    rdfs:label "spectrum property" .
+
+MS:1003059 a owl:Class ;
+    rdfs:label "number of peaks" .
+
+MS:1003063 a owl:Class ;
+    rdfs:label "universal spectrum identifier" .
+
+MS:1003064 a owl:Class ;
+    rdfs:label "spectrum aggregation attribute" .
+
+MS:1003208 a owl:Class ;
+    rdfs:label "experimental precursor monoisotopic m/z" .
+
+MS:1003234 a owl:Class ;
+    rdfs:label "library spectrum attribute" .
+
+MS:1003243 a owl:Class ;
+    rdfs:label "adduct ion mass" .
+
+MS:1003257 a owl:Class ;
+    rdfs:label "library spectrum cross reference" .
+
+MS:1003262 a owl:Class ;
+    rdfs:label "similar spectrum" .
+
+MS:1003295 a owl:Class ;
+    rdfs:label "summary statistics of replicates" .
+
+MS:1003303 a owl:Class ;
+    rdfs:label "spectral similarity" .
+
+MS:1003304 a owl:Class ;
+    rdfs:label "spectral dot product" .
+
+MS:1003306 a owl:Class ;
+    rdfs:label "shared peak count" .
+
+MS:1003403 a owl:Class ;
+    rdfs:label "InChI" .
+
+MS:4000002 a owl:Class ;
+    rdfs:label "QC metric value type" .
+
+MS:4000003 a owl:Class ;
+    rdfs:label "single value" .
+
+MS:4000072 a owl:Class ;
+    rdfs:label "observed mass accuracy" .
+
+dcat:Distribution a owl:Class ;
+    rdfs:label "التوزيع"@ar,
+        "Distribuce"@cs,
+        "Datadistribution"@da,
+        "Datamanifestation"@da,
+        "Datarepræsentation"@da,
+        "Dataudstilling"@da,
+        "Distribution"@da,
+        "Διανομή"@el,
+        "Distribution"@en,
+        "Distribución"@es,
+        "Distribution"@fr,
+        "Distribuzione"@it,
+        "配信"@ja .
+
+npc:Class a owl:Class ;
+    rdfs:label "Natural product class" .
+
+npc:Pathway a owl:Class ;
+    rdfs:label "Natural product pathway" .
+
+npc:Superclass a owl:Class ;
+    rdfs:label "Natural product superclass" .
+
+class:Blank a owl:NamedIndividual ;
+    rdfs:label "Blank" .
+
+class:GNPS a owl:NamedIndividual ;
+    rdfs:label "GNPS" .
+
+class:SIRIUS a owl:NamedIndividual ;
+    rdfs:label "SIRIUS" .
+
+class:matchms a owl:NamedIndividual ;
+    rdfs:label "matchms" .
+
+MS:1000544 a owl:NamedIndividual ;
+    rdfs:label "Conversion to mzML" .
+
+MS:1000615 a owl:NamedIndividual ;
+    rdfs:label "ProteoWizard software" .
+
+MS:1001582 a owl:NamedIndividual ;
+    rdfs:label "XCMS" .
+
+<http://metaboKG.com/schema/property/used> a owl:ObjectProperty ;
+    rdfs:domain MS:1000547,
+        MS:1000549 ;
+    rdfs:range MS:1000500,
+        MS:1000501,
+        MS:1000547,
+        MS:1000549 .
+
+<http://metaboKG.com/schema/property/was_generated_by_activation> a owl:ObjectProperty ;
+    rdfs:domain MS:1000045,
+        MS:1000510 ;
+    rdfs:range MS:1000044,
+        MS:1000133,
+        MS:1000422 .
+
+SIO:000001 a owl:ObjectProperty ;
+    rdfs:label "is related to"@en ;
+    rdfs:domain class:Canopus_score,
+        class:ChemicalTaxonAnnotation,
+        class:CorrelationGroup,
+        class:EndMZ,
+        class:EndRetentionTime,
+        class:Feature,
+        class:InChIKey2D,
+        class:MQScore,
+        class:MS2Query_score,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        class:StartMZ,
+        class:StartRententionTime,
+        MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000053,
+        MS:1000285,
+        MS:1000294,
+        MS:1000353,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000524,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000548,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1000808,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1000894,
+        MS:1001105,
+        MS:1001117,
+        MS:1001129,
+        MS:1001405,
+        MS:1001805,
+        MS:1001840,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002735,
+        MS:1002888,
+        MS:1002894,
+        MS:1003033,
+        MS:1003050,
+        MS:1003055,
+        MS:1003056,
+        MS:1003058,
+        MS:1003059,
+        MS:1003063,
+        MS:1003064,
+        MS:1003208,
+        MS:1003243,
+        MS:1003295,
+        MS:1003303,
+        MS:1003304,
+        MS:1003403 ;
+    rdfs:range class:CF_Class,
+        class:CF_Subclass,
+        class:CF_Superclass,
+        class:Canopus_score,
+        class:ChemicalTaxonAnnotation,
+        class:CorrelationGroup,
+        class:EndMZ,
+        class:EndRetentionTime,
+        class:Feature,
+        class:InChIKey2D,
+        class:MQScore,
+        class:MS2Query_score,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        class:StartMZ,
+        class:StartRententionTime,
+        MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000053,
+        MS:1000285,
+        MS:1000294,
+        MS:1000353,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000524,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000548,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1000808,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1000894,
+        MS:1001105,
+        MS:1001117,
+        MS:1001129,
+        MS:1001405,
+        MS:1001805,
+        MS:1001840,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002735,
+        MS:1002888,
+        MS:1002894,
+        MS:1003033,
+        MS:1003050,
+        MS:1003055,
+        MS:1003056,
+        MS:1003058,
+        MS:1003059,
+        MS:1003063,
+        MS:1003064,
+        MS:1003208,
+        MS:1003243,
+        MS:1003295,
+        MS:1003303,
+        MS:1003304,
+        MS:1003403,
+        npc:Class,
+        npc:Pathway,
+        npc:Superclass .
+
+SIO:000008 a owl:ObjectProperty ;
+    rdfs:label "has attribute"@en ;
+    rdfs:domain class:Feature,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        MS:1000294,
+        MS:1000353,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000859,
+        MS:1000881,
+        MS:1003055 ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:EndMZ,
+        class:EndRetentionTime,
+        class:InChIKey2D,
+        class:SpectrumAnnotation,
+        class:StartMZ,
+        class:StartRententionTime,
+        MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000053,
+        MS:1000285,
+        MS:1000353,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000548,
+        MS:1000744,
+        MS:1000808,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1000894,
+        MS:1001105,
+        MS:1001117,
+        MS:1001129,
+        MS:1001405,
+        MS:1001805,
+        MS:1001840,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002735,
+        MS:1002894,
+        MS:1003033,
+        MS:1003050,
+        MS:1003055,
+        MS:1003056,
+        MS:1003058,
+        MS:1003059,
+        MS:1003063,
+        MS:1003064,
+        MS:1003208,
+        MS:1003243,
+        MS:1003295,
+        MS:1003403 .
+
+SIO:000011 a owl:ObjectProperty ;
+    rdfs:label "is attribute of"@en ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:EndMZ,
+        class:EndRetentionTime,
+        class:InChIKey2D,
+        class:SpectrumAnnotation,
+        class:StartMZ,
+        class:StartRententionTime,
+        MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000053,
+        MS:1000285,
+        MS:1000353,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000548,
+        MS:1000744,
+        MS:1000808,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1000894,
+        MS:1001105,
+        MS:1001117,
+        MS:1001129,
+        MS:1001405,
+        MS:1001805,
+        MS:1001840,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002735,
+        MS:1002894,
+        MS:1003033,
+        MS:1003050,
+        MS:1003055,
+        MS:1003056,
+        MS:1003058,
+        MS:1003059,
+        MS:1003063,
+        MS:1003064,
+        MS:1003208,
+        MS:1003243,
+        MS:1003295,
+        MS:1003403 ;
+    rdfs:range class:Feature,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        MS:1000294,
+        MS:1000353,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000859,
+        MS:1000881,
+        MS:1003055 .
+
+SIO:000212 a owl:ObjectProperty ;
+    rdfs:label "is referred to by"@en ;
+    rdfs:domain class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304 ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation .
+
+SIO:000223 a owl:ObjectProperty ;
+    rdfs:label "has property"@en ;
+    rdfs:domain class:Feature,
+        MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580 ;
+    rdfs:range MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000744,
+        MS:1000808,
+        MS:1000894,
+        MS:1001129,
+        MS:1001805,
+        MS:1001840,
+        MS:1002735,
+        MS:1003050,
+        MS:1003058,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295 .
+
+SIO:000224 a owl:ObjectProperty ;
+    rdfs:label "is property of"@en ;
+    rdfs:domain MSIO:0000186,
+        MS:1000041,
+        MS:1000042,
+        MS:1000455,
+        MS:1000499,
+        MS:1000504,
+        MS:1000505,
+        MS:1000507,
+        MS:1000511,
+        MS:1000527,
+        MS:1000528,
+        MS:1000547,
+        MS:1000744,
+        MS:1000808,
+        MS:1000894,
+        MS:1001129,
+        MS:1001805,
+        MS:1001840,
+        MS:1002735,
+        MS:1003050,
+        MS:1003058,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295 ;
+    rdfs:range class:Feature,
+        MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580 .
+
+SIO:000252 a owl:ObjectProperty ;
+    rdfs:label "is referenced by"@en ;
+    rdfs:domain class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304 ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation .
+
+SIO:000254 a owl:ObjectProperty ;
+    rdfs:label "is annotation of"@en ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:InChIKey2D,
+        class:SpectrumAnnotation,
+        MS:1000353,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1001105,
+        MS:1001117,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002894,
+        MS:1003033,
+        MS:1003055,
+        MS:1003403 ;
+    rdfs:range class:MolecularAnnotation,
+        class:SpectrumAnnotation .
+
+SIO:000255 a owl:ObjectProperty ;
+    rdfs:label "has annotation"@en ;
+    rdfs:domain class:MolecularAnnotation,
+        class:SpectrumAnnotation ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:InChIKey2D,
+        class:SpectrumAnnotation,
+        MS:1000353,
+        MS:1000859,
+        MS:1000864,
+        MS:1000866,
+        MS:1000867,
+        MS:1000868,
+        MS:1000881,
+        MS:1001105,
+        MS:1001117,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002894,
+        MS:1003033,
+        MS:1003055,
+        MS:1003403 .
+
+SIO:000628 a owl:ObjectProperty ;
+    rdfs:label "refers to"@en ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation ;
+    rdfs:range class:CF_Class,
+        class:CF_Subclass,
+        class:CF_Superclass,
+        class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304,
+        npc:Class,
+        npc:Pathway,
+        npc:Superclass .
+
+SIO:000631 a owl:ObjectProperty ;
+    rdfs:label "references"@en ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation ;
+    rdfs:range class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304 .
+
+SIO:000671 a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:domain MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579 ;
+    rdfs:range MS:1000499,
+        MS:1003063 .
+
+SIO:000672 a owl:ObjectProperty ;
+    rdfs:label "is identifier for"@en ;
+    rdfs:domain MS:1000499,
+        MS:1003063 ;
+    rdfs:range MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579 .
+
+SIO:000673 a owl:ObjectProperty ;
+    rdfs:label "has unique identifier"@en ;
+    rdfs:domain MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579 ;
+    rdfs:range MS:1000499,
+        MS:1003063 .
+
+SIO:000674 a owl:ObjectProperty ;
+    rdfs:label "is unique identifier for"@en ;
+    rdfs:domain MS:1000499,
+        MS:1003063 ;
+    rdfs:range MS:1000294,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579 .
+
+SIO:000772 a owl:ObjectProperty ;
+    rdfs:label "has evidence"@en ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation ;
+    rdfs:range class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304 .
+
+SIO:000773 a owl:ObjectProperty ;
+    rdfs:label "is evidence for"@en ;
+    rdfs:domain class:Canopus_score,
+        class:MQScore,
+        class:MS2Query_score,
+        MS:1001405,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002888,
+        MS:1003303,
+        MS:1003304 ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:SpectrumAnnotation .
+
+SIO:001403 a owl:ObjectProperty ;
+    rdfs:label "is associated with"@en ;
+    rdfs:domain class:Feature ;
+    rdfs:range class:CorrelationGroup .
+
+prov:atLocation a owl:ObjectProperty ;
+    rdfs:label "atLocation" ;
+    rdfs:domain class:Run,
+        MS:1000294,
+        MS:1000441,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1001129,
+        MS:1001405,
+        MS:1001805,
+        MS:1001840,
+        MS:1002735 ;
+    rdfs:range dcat:Distribution .
+
+prov:generated a owl:ObjectProperty ;
+    rdfs:label "generated" ;
+    rdfs:domain MS:1000035,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000463,
+        MS:1000543,
+        MS:1000547,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249 ;
+    rdfs:range class:Feature,
+        class:MolecularAnnotation,
+        class:SpectrumAnnotation,
+        MS:1000041,
+        MS:1000042,
+        MS:1000294,
+        MS:1000455,
+        MS:1000499,
+        MS:1000507,
+        MS:1000524,
+        MS:1000547,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1001405,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295,
+        dcat:Distribution .
+
+prov:had_member a owl:ObjectProperty ;
+    rdfs:domain MS:1001405 ;
+    rdfs:range class:AnnotationRank,
+        class:CSI_FingerID_score,
+        class:Confidence_score_approximate,
+        class:Confidence_score_exact,
+        class:MQScore,
+        class:MS2Query_score,
+        class:MedianAbsoluteMassError,
+        class:MedianMassError,
+        class:PrecursorMzDifference,
+        class:Sirius_score,
+        class:Tree_score,
+        class:Zodiac_score,
+        MS:1001129,
+        MS:1001138,
+        MS:1001184,
+        MS:1001221,
+        MS:1001227,
+        MS:1001405,
+        MS:1001805,
+        MS:1001975,
+        MS:1001976,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        MS:1002810,
+        MS:1002882,
+        MS:1002883,
+        MS:1002888,
+        MS:1002895,
+        MS:1003056,
+        MS:1003234,
+        MS:1003257,
+        MS:1003262,
+        MS:1003303,
+        MS:1003304,
+        MS:1003306,
+        MS:4000002,
+        MS:4000003,
+        MS:4000072 .
+
+prov:hasMember a owl:ObjectProperty ;
+    rdfs:domain MS:1001129,
+        MS:1001806,
+        MS:1001807,
+        MS:1001808,
+        MS:1001809 ;
+    rdfs:range class:Run .
+
+prov:hasPrimarySource a owl:ObjectProperty ;
+    rdfs:domain class:MolecularAnnotation,
+        class:SpectrumAnnotation ;
+    rdfs:range MS:1001405 .
+
+prov:influenced a owl:ObjectProperty ;
+    rdfs:label "influenced" ;
+    rdfs:domain class:Feature,
+        class:Run,
+        MS:1000016,
+        MS:1000035,
+        MS:1000044,
+        MS:1000133,
+        MS:1000294,
+        MS:1000422,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000457,
+        MS:1000463,
+        MS:1000500,
+        MS:1000501,
+        MS:1000503,
+        MS:1000512,
+        MS:1000524,
+        MS:1000543,
+        MS:1000547,
+        MS:1000549,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000585,
+        MS:1000616,
+        MS:1000744,
+        MS:1000792,
+        MS:1000827,
+        MS:1000828,
+        MS:1000829,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249,
+        MS:1001266,
+        MS:1001271,
+        MS:1001405,
+        MS:1002345,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        dcat:Distribution ;
+    rdfs:range class:ChemicalTaxonAnnotation,
+        class:Feature,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        MS:1000041,
+        MS:1000042,
+        MS:1000044,
+        MS:1000133,
+        MS:1000294,
+        MS:1000422,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000457,
+        MS:1000499,
+        MS:1000507,
+        MS:1000524,
+        MS:1000547,
+        MS:1000549,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249,
+        MS:1001405,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295,
+        dcat:Distribution .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:domain class:Run,
+        MS:1000044,
+        MS:1000133,
+        MS:1000422,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000547,
+        MS:1000549,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249 ;
+    rdfs:range MS:1000016,
+        MS:1000294,
+        MS:1000457,
+        MS:1000500,
+        MS:1000501,
+        MS:1000503,
+        MS:1000512,
+        MS:1000524,
+        MS:1000547,
+        MS:1000549,
+        MS:1000559,
+        MS:1000579,
+        MS:1000616,
+        MS:1000792,
+        MS:1000827,
+        MS:1000828,
+        MS:1000829,
+        MS:1001405,
+        MS:1002345,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        dcat:Distribution .
+
+prov:wasAssociatedWith a owl:ObjectProperty ;
+    rdfs:label "wasAssociatedWith" ;
+    rdfs:domain class:Run,
+        MS:1000044,
+        MS:1000133,
+        MS:1000422,
+        MS:1000441,
+        MS:1000455,
+        MS:1000547 ;
+    rdfs:range MS:1000463,
+        MS:1000547,
+        MS:1000585,
+        MS:1001266,
+        MS:1001271 .
+
+prov:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:label "wasAttributedTo" ;
+    rdfs:domain MS:1000294,
+        MS:1000457,
+        MS:1000524,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580 ;
+    rdfs:range MS:1000463,
+        MS:1000547,
+        MS:1000585,
+        MS:1001266,
+        MS:1001271 .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "wasDerivedFrom" ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:Feature,
+        class:MolecularAnnotation,
+        class:SpectrumAnnotation,
+        MS:1000294,
+        MS:1000455,
+        MS:1000499,
+        MS:1000524,
+        MS:1000547,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1001405,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295,
+        dcat:Distribution ;
+    rdfs:range class:Feature,
+        MS:1000294,
+        MS:1000455,
+        MS:1000457,
+        MS:1000524,
+        MS:1000547,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        dcat:Distribution .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "wasGeneratedBy" ;
+    rdfs:domain class:Feature,
+        class:MolecularAnnotation,
+        class:SpectrumAnnotation,
+        MS:1000041,
+        MS:1000042,
+        MS:1000294,
+        MS:1000455,
+        MS:1000499,
+        MS:1000507,
+        MS:1000524,
+        MS:1000547,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1001405,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295,
+        dcat:Distribution ;
+    rdfs:range MS:1000035,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000463,
+        MS:1000543,
+        MS:1000547,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249 .
+
+prov:wasInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "wasInfluencedBy" ;
+    rdfs:domain class:ChemicalTaxonAnnotation,
+        class:Feature,
+        class:MolecularAnnotation,
+        class:Run,
+        class:SpectrumAnnotation,
+        MS:1000041,
+        MS:1000042,
+        MS:1000044,
+        MS:1000133,
+        MS:1000294,
+        MS:1000422,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000457,
+        MS:1000499,
+        MS:1000507,
+        MS:1000524,
+        MS:1000547,
+        MS:1000549,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000744,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249,
+        MS:1001405,
+        MS:1003064,
+        MS:1003208,
+        MS:1003295,
+        dcat:Distribution ;
+    rdfs:range class:Feature,
+        class:Run,
+        MS:1000016,
+        MS:1000035,
+        MS:1000044,
+        MS:1000133,
+        MS:1000294,
+        MS:1000422,
+        MS:1000441,
+        MS:1000452,
+        MS:1000455,
+        MS:1000457,
+        MS:1000463,
+        MS:1000500,
+        MS:1000501,
+        MS:1000503,
+        MS:1000512,
+        MS:1000524,
+        MS:1000543,
+        MS:1000547,
+        MS:1000549,
+        MS:1000559,
+        MS:1000579,
+        MS:1000580,
+        MS:1000585,
+        MS:1000616,
+        MS:1000744,
+        MS:1000792,
+        MS:1000827,
+        MS:1000828,
+        MS:1000829,
+        MS:1001031,
+        MS:1001080,
+        MS:1001249,
+        MS:1001266,
+        MS:1001271,
+        MS:1001405,
+        MS:1002345,
+        MS:1002687,
+        MS:1002693,
+        MS:1002694,
+        dcat:Distribution .
+
+prov:wasInformedBy a owl:ObjectProperty ;
+    rdfs:label "wasInformedBy" ;
+    rdfs:domain MS:1000044,
+        MS:1000133,
+        MS:1000422,
+        MS:1000441 ;
+    rdfs:range class:Run,
+        MS:1000044,
+        MS:1000133,
+        MS:1000422,
+        MS:1000441 .
 
 : a owl:Ontology ;
     rdfs:label "MetaboKG Ontology"@en ;
-    dct:title "MetaboKG Ontology"@en ;
-    dct:description """MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."""@en ;
-    dct:abstract """MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."""@en ;
-    owl:versionIRI <1.0.0> ;
-    owl:versionInfo "1.0.0" ;
-    #dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    vann:preferredNamespaceUri "http://metaboKG.com/schema/" ;
-    vann:preferredNamespacePrefix "metabo" ;
+    dct:abstract "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en ;
+    dct:contributor <https://orcid.org/0000-0001-6711-6719> ;
     dct:created "2026-01-12"^^xsd:date ;
     dct:creator <https://orcid.org/0000-0002-7384-5376> ;
-    dct:contributor <https://orcid.org/0000-0001-6711-6719> ;
-    schemaorg:codeRepository "https://github.com/Mattheex/MetaBoKG"^^xsd:anyURI ; 
+    dct:description "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."@en ;
+    dct:source <https://www.w3.org/TR/prov-o> ;
+    dct:title "MetaboKG Ontology"@en ;
+    vann:preferredNamespacePrefix "metabo" ;
+    vann:preferredNamespaceUri "http://metaboKG.com/schema/" ;
+    schemaorg:codeRepository "https://github.com/Mattheex/MetaBoKG"^^xsd:anyURI ;
     schemaorg:image "MetaboKG.drawio.svg"^^xsd:anyURI ;
-    dct:source <https://www.w3.org/TR/prov-o> .
-
-<https://orcid.org/0000-0002-7384-5376> foaf:name "Matthieu Féraud"@en ;
-	org:memberOf <https://icn.univ-cotedazur.fr> .
-
-<https://orcid.org/0000-0001-6711-6719> foaf:name "Louis-Félix Nothias"@en ;
-	org:memberOf <https://icn.univ-cotedazur.fr> .
+    owl:versionIRI <file:///home/matthieu/Documents/ICN/MetaBoKG/1.0.0> ;
+    owl:versionInfo "1.0.0" .
 
 <https://icn.univ-cotedazur.fr> a foaf:Organization ;
     foaf:homepage "https://icn.univ-cotedazur.fr" ;
     foaf:name "Institut de Chimie de Nice" .
 
-<http://purl.obolibrary.org/obo/MS_1002888> a owl:Class;
-  rdfs:label "small molecule confidence measure" .
+<https://orcid.org/0000-0001-6711-6719> org:memberOf <https://icn.univ-cotedazur.fr> ;
+    foaf:name "Louis-Félix Nothias"@en .
 
-<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> a owl:Class;
-  rdfs:label "Chemical Taxon Annotation" .
+<https://orcid.org/0000-0002-7384-5376> org:memberOf <https://icn.univ-cotedazur.fr> ;
+    foaf:name "Matthieu Féraud"@en .
 
-<http://semanticscience.org/resource/SIO_000001> a owl:ObjectProperty;
-  rdfs:label "is related to"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/Canopus_score>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://metaboKG.com/schema/class/MQScore>, <http://purl.obolibrary.org/obo/MS_1003304>,
-    <http://purl.obolibrary.org/obo/MS_1003303>, <http://purl.obolibrary.org/obo/MS_1000580>,
-    <http://purl.obolibrary.org/obo/MS_1000524>, <http://purl.obolibrary.org/obo/MS_1000294>,
-    <http://purl.obolibrary.org/obo/MS_1000559>, <http://metaboKG.com/schema/class/MS2Query_score>,
-    <http://metaboKG.com/schema/class/InChIKey2D>, <http://metaboKG.com/schema/class/MolecularAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000859>, <http://purl.obolibrary.org/obo/MS_1000353>,
-    <http://purl.obolibrary.org/obo/MS_1003055>, <http://purl.obolibrary.org/obo/MS_1000881>,
-    <http://purl.obolibrary.org/obo/MS_1000866>, <http://purl.obolibrary.org/obo/MS_1000864>,
-    <http://purl.obolibrary.org/obo/MS_1003033>, <http://purl.obolibrary.org/obo/MS_1002894>,
-    <http://purl.obolibrary.org/obo/MS_1003403>, <http://purl.obolibrary.org/obo/MS_1000867>,
-    <http://purl.obolibrary.org/obo/MS_1001117>, <http://purl.obolibrary.org/obo/MS_1001105>,
-    <http://purl.obolibrary.org/obo/MS_1000868>, <http://purl.obolibrary.org/obo/MS_1003056>,
-    <http://purl.obolibrary.org/obo/MS_1003243>, <http://purl.obolibrary.org/obo/MSIO_0000186>,
-    <http://metaboKG.com/schema/class/CorrelationGroup>, <http://metaboKG.com/schema/class/Feature>,
-    <http://purl.obolibrary.org/obo/MS_1000894>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1003050>, <http://purl.obolibrary.org/obo/MS_1003295>,
-    <http://purl.obolibrary.org/obo/MS_1003064>, <http://purl.obolibrary.org/obo/MS_1001840>,
-    <http://purl.obolibrary.org/obo/MS_1001129>, <http://purl.obolibrary.org/obo/MS_1001805>,
-    <http://purl.obolibrary.org/obo/MS_1002735>, <http://purl.obolibrary.org/obo/MS_1000511>,
-    <http://metaboKG.com/schema/class/StartRententionTime>, <http://metaboKG.com/schema/class/EndRetentionTime>,
-    <http://purl.obolibrary.org/obo/MS_1003059>, <http://purl.obolibrary.org/obo/MS_1003058>,
-    <http://metaboKG.com/schema/class/StartMZ>, <http://metaboKG.com/schema/class/EndMZ>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000548>,
-    <http://purl.obolibrary.org/obo/MS_1000053>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://metaboKG.com/schema/class/Run>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/MQScore>,
-    <http://purl.obolibrary.org/obo/MS_1003304>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1003303>,
-    <http://metaboKG.com/schema/class/MolecularAnnotation>, <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000507>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000042>,
-    <http://purl.obolibrary.org/obo/MS_1000285>, <http://purl.obolibrary.org/obo/MS_1003058>,
-    <http://purl.obolibrary.org/obo/MS_1000504>, <http://purl.obolibrary.org/obo/MS_1000505>,
-    <http://purl.obolibrary.org/obo/MS_1000511>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1000528>, <http://purl.obolibrary.org/obo/MS_1000808>,
-    <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1003295>,
-    <http://purl.obolibrary.org/obo/MS_1003064>, <http://purl.obolibrary.org/obo/MS_1000744>,
-    <http://metaboKG.com/schema/class/Canopus_score>, <http://metaboKG.com/schema/class/MS2Query_score>,
-    <http://purl.obolibrary.org/obo/MS_1000859>, <http://purl.obolibrary.org/obo/MS_1000353>,
-    <http://purl.obolibrary.org/obo/MS_1003055>, <http://purl.obolibrary.org/obo/MS_1000881>,
-    <http://purl.obolibrary.org/obo/MS_1000866>, <http://purl.obolibrary.org/obo/MS_1000864>,
-    <http://purl.obolibrary.org/obo/MS_1003033>, <http://purl.obolibrary.org/obo/MS_1002894>,
-    <http://purl.obolibrary.org/obo/MS_1003403>, <http://purl.obolibrary.org/obo/MS_1000867>,
-    <http://purl.obolibrary.org/obo/MS_1001117>, <http://purl.obolibrary.org/obo/MS_1001105>,
-    <http://purl.obolibrary.org/obo/MSIO_0000186>, <http://purl.obolibrary.org/obo/MS_1000868>,
-    <http://purl.obolibrary.org/obo/MS_1003056>, <http://purl.obolibrary.org/obo/MS_1003243>,
-    <http://metaboKG.com/schema/class/InChIKey2D>, <http://metaboKG.com/schema/class/Feature>,
-    <http://metaboKG.com/schema/class/CorrelationGroup>, <http://purl.obolibrary.org/obo/MS_1000894>,
-    <http://purl.obolibrary.org/obo/MS_1003050>, <http://purl.obolibrary.org/obo/MS_1001840>,
-    <http://purl.obolibrary.org/obo/MS_1001129>, <http://purl.obolibrary.org/obo/MS_1001805>,
-    <http://purl.obolibrary.org/obo/MS_1002735>, <http://metaboKG.com/schema/class/StartRententionTime>,
-    <http://metaboKG.com/schema/class/EndRetentionTime>, <http://purl.obolibrary.org/obo/MS_1003059>,
-    <http://metaboKG.com/schema/class/StartMZ>, <http://metaboKG.com/schema/class/EndMZ>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1000527>, <http://purl.obolibrary.org/obo/MS_1003063>,
-    <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000548>,
-    <http://purl.obolibrary.org/obo/MS_1000053> .
-
-<http://metaboKG.com/schema/class/SpectrumAnnotation> a owl:Class;
-  rdfs:label "Spectrum Annotation" .
-
-<http://semanticscience.org/resource/SIO_000212> a owl:ObjectProperty;
-  rdfs:label "is referred to by"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/Canopus_score>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://metaboKG.com/schema/class/MQScore>, <http://purl.obolibrary.org/obo/MS_1003304>,
-    <http://purl.obolibrary.org/obo/MS_1003303>, <http://metaboKG.com/schema/class/MS2Query_score>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-
-<http://semanticscience.org/resource/SIO_000773> a owl:ObjectProperty;
-  rdfs:label "is evidence for"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/Canopus_score>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://metaboKG.com/schema/class/MQScore>, <http://purl.obolibrary.org/obo/MS_1003304>,
-    <http://purl.obolibrary.org/obo/MS_1003303>, <http://metaboKG.com/schema/class/MS2Query_score>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-
-<http://semanticscience.org/resource/SIO_000252> a owl:ObjectProperty;
-  rdfs:label "is referenced by"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/Canopus_score>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://metaboKG.com/schema/class/MQScore>, <http://purl.obolibrary.org/obo/MS_1003304>,
-    <http://purl.obolibrary.org/obo/MS_1003303>, <http://metaboKG.com/schema/class/MS2Query_score>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-
-<http://metaboKG.com/schema/class/Canopus_score> a owl:Class;
-  rdfs:label "Canopus score" .
-
-<http://purl.obolibrary.org/obo/MS_1001405> a owl:Class;
-  rdfs:label "spectrum identification result details" .
-
-<http://purl.obolibrary.org/obo/MS_1002694> a owl:Class;
-  rdfs:label "single identification result attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1002687> a owl:Class;
-  rdfs:label "analysis attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1002693> a owl:Class;
-  rdfs:label "identification attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000580> a owl:Class;
-  rdfs:label "MSn spectrum" .
-
-prov:wasDerivedFrom a owl:ObjectProperty;
-  rdfs:label "wasDerivedFrom";
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/MolecularAnnotation>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000579>,
-    <http://www.w3.org/ns/dcat#Distribution>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000457>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://www.w3.org/ns/dcat#Distribution> .
-
-<http://purl.obolibrary.org/obo/MS_1000524> a owl:Class;
-  rdfs:label "data file content" .
-
-<http://purl.obolibrary.org/obo/MS_1000294> a owl:Class;
-  rdfs:label "mass spectrum" .
-
-<http://purl.obolibrary.org/obo/MS_1000559> a owl:Class;
-  rdfs:label "spectrum type" .
-
-<http://semanticscience.org/resource/SIO_000628> a owl:ObjectProperty;
-  rdfs:label "refers to"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/MQScore>,
-    <http://purl.obolibrary.org/obo/MS_1003304>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1003303>,
-    <http://metaboKG.com/schema/class/Canopus_score>, <http://metaboKG.com/schema/class/MS2Query_score> .
-
-<http://metaboKG.com/schema/class/MQScore> a owl:Class;
-  rdfs:label "MQ Score" .
-
-<http://purl.obolibrary.org/obo/MS_1003304> a owl:Class;
-  rdfs:label "spectral dot product" .
-
-<http://purl.obolibrary.org/obo/MS_1003303> a owl:Class;
-  rdfs:label "spectral similarity" .
-
-<http://semanticscience.org/resource/SIO_000772> a owl:ObjectProperty;
-  rdfs:label "has evidence"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/MQScore>,
-    <http://purl.obolibrary.org/obo/MS_1003304>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1003303>,
-    <http://metaboKG.com/schema/class/Canopus_score>, <http://metaboKG.com/schema/class/MS2Query_score> .
-
-prov:wasInfluencedBy a owl:ObjectProperty;
-  rdfs:label "wasInfluencedBy";
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/MolecularAnnotation>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://metaboKG.com/schema/class/Feature>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000452>,
-    <http://www.w3.org/ns/dcat#Distribution>, <http://purl.obolibrary.org/obo/MS_1000457>,
-    <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000422>,
-    <http://purl.obolibrary.org/obo/MS_1000044>, <http://purl.obolibrary.org/obo/MS_1000133>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000457>,
-    <http://purl.obolibrary.org/obo/MS_1000463>, <http://purl.obolibrary.org/obo/MS_1000441>,
-    <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://www.w3.org/ns/dcat#Distribution>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000452>,
-    <http://purl.obolibrary.org/obo/MS_1000035>, <http://purl.obolibrary.org/obo/MS_1000543>,
-    <http://purl.obolibrary.org/obo/MS_1001271>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000585>, <http://purl.obolibrary.org/obo/MS_1001266>,
-    <http://purl.obolibrary.org/obo/MS_1000828>, <http://purl.obolibrary.org/obo/MS_1000792>,
-    <http://purl.obolibrary.org/obo/MS_1000827>, <http://purl.obolibrary.org/obo/MS_1000829> .
-
-<http://metaboKG.com/schema/class/MolecularAnnotation> a owl:Class;
-  rdfs:label "Molecular Annotation" .
-
-<http://semanticscience.org/resource/SIO_000011> a owl:ObjectProperty;
-  rdfs:label "is attribute of"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://metaboKG.com/schema/class/InChIKey2D>, <http://purl.obolibrary.org/obo/MS_1000859>,
-    <http://purl.obolibrary.org/obo/MS_1000353>, <http://purl.obolibrary.org/obo/MS_1003055>,
-    <http://purl.obolibrary.org/obo/MS_1000881>, <http://purl.obolibrary.org/obo/MS_1000866>,
-    <http://purl.obolibrary.org/obo/MS_1000864>, <http://purl.obolibrary.org/obo/MS_1003033>,
-    <http://purl.obolibrary.org/obo/MS_1002894>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1003403>, <http://purl.obolibrary.org/obo/MS_1000867>,
-    <http://purl.obolibrary.org/obo/MS_1001117>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1001105>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1000868>,
-    <http://purl.obolibrary.org/obo/MS_1003056>, <http://purl.obolibrary.org/obo/MS_1003243>,
-    <http://purl.obolibrary.org/obo/MSIO_0000186>, <http://purl.obolibrary.org/obo/MS_1000894>,
-    <http://purl.obolibrary.org/obo/MS_1000499>, <http://purl.obolibrary.org/obo/MS_1003050>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1001840>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001805>, <http://purl.obolibrary.org/obo/MS_1002735>,
-    <http://purl.obolibrary.org/obo/MS_1000511>, <http://metaboKG.com/schema/class/StartRententionTime>,
-    <http://metaboKG.com/schema/class/EndRetentionTime>, <http://purl.obolibrary.org/obo/MS_1003059>,
-    <http://purl.obolibrary.org/obo/MS_1003058>, <http://metaboKG.com/schema/class/StartMZ>,
-    <http://metaboKG.com/schema/class/EndMZ>, <http://purl.obolibrary.org/obo/MS_1000548>,
-    <http://purl.obolibrary.org/obo/MS_1000053>, <http://purl.obolibrary.org/obo/MS_1000547>;
-  rdfs:range <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000859>, <http://purl.obolibrary.org/obo/MS_1000353>,
-    <http://purl.obolibrary.org/obo/MS_1003055>, <http://purl.obolibrary.org/obo/MS_1000881>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000579>,
-    <http://purl.obolibrary.org/obo/MS_1000524>, <http://purl.obolibrary.org/obo/MS_1000294>,
-    <http://purl.obolibrary.org/obo/MS_1000559>, <http://metaboKG.com/schema/class/Run> .
-
-<http://semanticscience.org/resource/SIO_000631> a owl:ObjectProperty;
-  rdfs:label "references"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/MQScore>,
-    <http://purl.obolibrary.org/obo/MS_1003304>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1003303>,
-    <http://metaboKG.com/schema/class/Canopus_score>, <http://metaboKG.com/schema/class/MS2Query_score> .
-
-<http://semanticscience.org/resource/SIO_000254> a owl:ObjectProperty;
-  rdfs:label "is annotation of"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://metaboKG.com/schema/class/InChIKey2D>, <http://purl.obolibrary.org/obo/MS_1000859>,
-    <http://purl.obolibrary.org/obo/MS_1000353>, <http://purl.obolibrary.org/obo/MS_1003055>,
-    <http://purl.obolibrary.org/obo/MS_1000881>, <http://purl.obolibrary.org/obo/MS_1000866>,
-    <http://purl.obolibrary.org/obo/MS_1000864>, <http://purl.obolibrary.org/obo/MS_1003033>,
-    <http://purl.obolibrary.org/obo/MS_1002894>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1003403>, <http://purl.obolibrary.org/obo/MS_1000867>,
-    <http://purl.obolibrary.org/obo/MS_1001117>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1001105>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1000868>;
-  rdfs:range <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation> .
-
-<http://purl.obolibrary.org/obo/MS_1000463> a owl:Class;
-  rdfs:label "instrument" .
-
-prov:wasAttributedTo a owl:ObjectProperty;
-  rdfs:label "wasAttributedTo";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000457>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000463>, <http://purl.obolibrary.org/obo/MS_1001271>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000585>,
-    <http://purl.obolibrary.org/obo/MS_1001266> .
-
-<http://metaboKG.com/schema/class/Feature> a owl:Class;
-  rdfs:label "Feature" .
-
-<http://purl.obolibrary.org/obo/MS_1000457> a owl:Class;
-  rdfs:label "sample" .
-
-<http://purl.obolibrary.org/obo/MS_1000441> a owl:Class;
-  rdfs:label "scan" .
-
-prov:wasGeneratedBy a owl:ObjectProperty;
-  rdfs:label "wasGeneratedBy";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://metaboKG.com/schema/class/Feature>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://www.w3.org/ns/dcat#Distribution>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000441>, <http://purl.obolibrary.org/obo/MS_1001031>,
-    <http://purl.obolibrary.org/obo/MS_1001080>, <http://purl.obolibrary.org/obo/MS_1001249>,
-    <http://purl.obolibrary.org/obo/MS_1000452>, <http://purl.obolibrary.org/obo/MS_1000035>,
-    <http://purl.obolibrary.org/obo/MS_1000543> .
-
-<http://purl.obolibrary.org/obo/MS_1000041> a owl:Class;
-  rdfs:label "charge state" .
-
-<http://semanticscience.org/resource/SIO_000008> a owl:ObjectProperty;
-  rdfs:label "has attribute"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000859>, <http://purl.obolibrary.org/obo/MS_1000353>,
-    <http://purl.obolibrary.org/obo/MS_1003055>, <http://purl.obolibrary.org/obo/MS_1000881>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000579>,
-    <http://metaboKG.com/schema/class/Run>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000041>, <http://purl.obolibrary.org/obo/MS_1000455>,
-    <http://purl.obolibrary.org/obo/MS_1000507>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1000285>,
-    <http://purl.obolibrary.org/obo/MS_1003058>, <http://purl.obolibrary.org/obo/MS_1000504>,
-    <http://purl.obolibrary.org/obo/MS_1000505>, <http://purl.obolibrary.org/obo/MS_1000511>,
-    <http://purl.obolibrary.org/obo/MS_1000499>, <http://purl.obolibrary.org/obo/MS_1000528>,
-    <http://purl.obolibrary.org/obo/MS_1000808>, <http://purl.obolibrary.org/obo/MS_1003208>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1000744>, <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>,
-    <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://purl.obolibrary.org/obo/MS_1000859>,
-    <http://purl.obolibrary.org/obo/MS_1000353>, <http://purl.obolibrary.org/obo/MS_1003055>,
-    <http://purl.obolibrary.org/obo/MS_1000881>, <http://purl.obolibrary.org/obo/MS_1000866>,
-    <http://purl.obolibrary.org/obo/MS_1000864>, <http://purl.obolibrary.org/obo/MS_1003033>,
-    <http://purl.obolibrary.org/obo/MS_1002894>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1003403>, <http://purl.obolibrary.org/obo/MS_1000867>,
-    <http://purl.obolibrary.org/obo/MS_1001117>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1001105>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MSIO_0000186>,
-    <http://purl.obolibrary.org/obo/MS_1000868>, <http://purl.obolibrary.org/obo/MS_1003056>,
-    <http://purl.obolibrary.org/obo/MS_1003243>, <http://metaboKG.com/schema/class/InChIKey2D>,
-    <http://purl.obolibrary.org/obo/MS_1000894>, <http://purl.obolibrary.org/obo/MS_1003050>,
-    <http://purl.obolibrary.org/obo/MS_1001840>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001805>, <http://purl.obolibrary.org/obo/MS_1002735>,
-    <http://metaboKG.com/schema/class/StartRententionTime>, <http://metaboKG.com/schema/class/EndRetentionTime>,
-    <http://purl.obolibrary.org/obo/MS_1003059>, <http://metaboKG.com/schema/class/StartMZ>,
-    <http://metaboKG.com/schema/class/EndMZ>, <http://purl.obolibrary.org/obo/MS_1000527>,
-    <http://purl.obolibrary.org/obo/MS_1003063>, <http://purl.obolibrary.org/obo/MS_1000548>,
-    <http://purl.obolibrary.org/obo/MS_1000053> .
-
-<http://purl.obolibrary.org/obo/MS_1000455> a owl:Class;
-  rdfs:label "ion selection attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000507> a owl:Class;
-  rdfs:label "ion property" .
-
-<http://purl.obolibrary.org/obo/MS_1000547> a owl:Class;
-  rdfs:label "object attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000042> a owl:Class;
-  rdfs:label "peak intensity" .
-
-<http://purl.obolibrary.org/obo/MS_1000285> a owl:Class;
-  rdfs:label "total ion current" .
-
-<http://purl.obolibrary.org/obo/MS_1003058> a owl:Class;
-  rdfs:label "spectrum property" .
-
-<http://purl.obolibrary.org/obo/MS_1000504> a owl:Class;
-  rdfs:label "base peak m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1000505> a owl:Class;
-  rdfs:label "base peak intensity" .
-
-<http://purl.obolibrary.org/obo/MS_1000511> a owl:Class;
-  rdfs:label "ms level" .
-
-<http://purl.obolibrary.org/obo/MS_1000499> a owl:Class;
-  rdfs:label "spectrum attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000528> a owl:Class;
-  rdfs:label "lowest observed m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1000808> a owl:Class;
-  rdfs:label "chromatogram attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1003208> a owl:Class;
-  rdfs:label "experimental precursor monoisotopic m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1003295> a owl:Class;
-  rdfs:label "summary statistics of replicates" .
-
-<http://purl.obolibrary.org/obo/MS_1003064> a owl:Class;
-  rdfs:label "spectrum aggregation attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000744> a owl:Class;
-  rdfs:label "selected ion m/z" .
-
-<http://semanticscience.org/resource/SIO_000223> a owl:ObjectProperty;
-  rdfs:label "has property"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://metaboKG.com/schema/class/Feature>, <http://purl.obolibrary.org/obo/MS_1000579>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000041>, <http://purl.obolibrary.org/obo/MS_1000455>,
-    <http://purl.obolibrary.org/obo/MS_1000507>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1000504>,
-    <http://purl.obolibrary.org/obo/MS_1003058>, <http://purl.obolibrary.org/obo/MS_1000505>,
-    <http://purl.obolibrary.org/obo/MS_1000528>, <http://purl.obolibrary.org/obo/MS_1000808>,
-    <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1000744>, <http://purl.obolibrary.org/obo/MSIO_0000186>,
-    <http://purl.obolibrary.org/obo/MS_1000894>, <http://purl.obolibrary.org/obo/MS_1003050>,
-    <http://purl.obolibrary.org/obo/MS_1001840>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001805>, <http://purl.obolibrary.org/obo/MS_1002735>,
-    <http://purl.obolibrary.org/obo/MS_1000511>, <http://purl.obolibrary.org/obo/MS_1000527> .
-
-<http://www.w3.org/ns/dcat#Distribution> a owl:Class;
-  rdfs:label "Distribuce"@cs, "Distribución"@es, "Distribution"@en, "Distribution"@fr,
-    "Distribuzione"@it, "Διανομή"@el, "التوزيع"@ar, "配信"@ja, "Distribution"@da, "Datadistribution"@da,
-    "Datarepræsentation"@da, "Datamanifestation"@da, "Dataudstilling"@da .
-
-prov:atLocation a owl:ObjectProperty;
-  rdfs:label "atLocation";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1001840>,
-    <http://purl.obolibrary.org/obo/MS_1001129>, <http://purl.obolibrary.org/obo/MS_1001805>,
-    <http://purl.obolibrary.org/obo/MS_1002735>, <http://purl.obolibrary.org/obo/MS_1000579>,
-    <http://metaboKG.com/schema/class/Run>;
-  rdfs:range <http://www.w3.org/ns/dcat#Distribution> .
-
-prov:influenced a owl:ObjectProperty;
-  rdfs:label "influenced";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://metaboKG.com/schema/class/Feature>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000452>,
-    <http://www.w3.org/ns/dcat#Distribution>, <http://purl.obolibrary.org/obo/MS_1000457>,
-    <http://purl.obolibrary.org/obo/MS_1001271>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000585>, <http://purl.obolibrary.org/obo/MS_1001266>,
-    <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1000016>, <http://purl.obolibrary.org/obo/MS_1000503>,
-    <http://purl.obolibrary.org/obo/MS_1002345>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://purl.obolibrary.org/obo/MS_1000422>, <http://purl.obolibrary.org/obo/MS_1000044>,
-    <http://purl.obolibrary.org/obo/MS_1000133>, <http://purl.obolibrary.org/obo/MS_1000828>,
-    <http://purl.obolibrary.org/obo/MS_1000792>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://metaboKG.com/schema/class/MolecularAnnotation>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://www.w3.org/ns/dcat#Distribution>, <http://purl.obolibrary.org/obo/MS_1000580>,
-    <http://purl.obolibrary.org/obo/MS_1000524>, <http://purl.obolibrary.org/obo/MS_1000294>,
-    <http://purl.obolibrary.org/obo/MS_1000559>, <http://metaboKG.com/schema/class/Feature>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://purl.obolibrary.org/obo/MS_1000452>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://metaboKG.com/schema/class/Run>,
-    <http://purl.obolibrary.org/obo/MS_1000457>, <http://purl.obolibrary.org/obo/MS_1000441>,
-    <http://purl.obolibrary.org/obo/MS_1000422>, <http://purl.obolibrary.org/obo/MS_1000044>,
-    <http://purl.obolibrary.org/obo/MS_1000133> .
-
-<http://metaboKG.com/schema/class/MS2Query_score> a owl:Class;
-  rdfs:label "MS2Query Score" .
-
-<http://metaboKG.com/schema/class/InChIKey2D> a owl:Class;
-  rdfs:label "InChIKey 2D" .
-
-<http://semanticscience.org/resource/SIO_000255> a owl:ObjectProperty;
-  rdfs:label "has annotation"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>;
-  rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation>, <http://metaboKG.com/schema/class/SpectrumAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1000859>, <http://purl.obolibrary.org/obo/MS_1000353>,
-    <http://purl.obolibrary.org/obo/MS_1003055>, <http://purl.obolibrary.org/obo/MS_1000881>,
-    <http://purl.obolibrary.org/obo/MS_1000866>, <http://purl.obolibrary.org/obo/MS_1000864>,
-    <http://purl.obolibrary.org/obo/MS_1003033>, <http://purl.obolibrary.org/obo/MS_1002894>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1003403>,
-    <http://purl.obolibrary.org/obo/MS_1000867>, <http://purl.obolibrary.org/obo/MS_1001117>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1001105>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://purl.obolibrary.org/obo/MS_1000868>, <http://metaboKG.com/schema/class/InChIKey2D> .
-
-<http://purl.obolibrary.org/obo/MS_1000859> a owl:Class;
-  rdfs:label "molecule" .
-
-<http://purl.obolibrary.org/obo/MS_1000353> a owl:Class;
-  rdfs:label "adduct ion" .
-
-<http://purl.obolibrary.org/obo/MS_1003055> a owl:Class;
-  rdfs:label "adduct" .
-
-<http://purl.obolibrary.org/obo/MS_1000881> a owl:Class;
-  rdfs:label "molecular entity" .
-
-<http://purl.obolibrary.org/obo/MS_1000866> a owl:Class;
-  rdfs:label "molecular formula" .
-
-<http://purl.obolibrary.org/obo/MS_1000864> a owl:Class;
-  rdfs:label "chemical formula" .
-
-<http://purl.obolibrary.org/obo/MS_1003033> a owl:Class;
-  rdfs:label "molecular entity attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1002894> a owl:Class;
-  rdfs:label "InChIKey" .
-
-<http://purl.obolibrary.org/obo/MS_1003403> a owl:Class;
-  rdfs:label "InChI" .
-
-<http://purl.obolibrary.org/obo/MS_1000867> a owl:Class;
-  rdfs:label "structural formula" .
-
-<http://purl.obolibrary.org/obo/MS_1001117> a owl:Class;
-  rdfs:label "theoretical neutral mass" .
-
-<http://purl.obolibrary.org/obo/MS_1001105> a owl:Class;
-  rdfs:label "peptide sequence-level identification attribute" .
-
-prov:hasPrimarySource a owl:ObjectProperty;
-  rdfs:domain <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1001405> .
-
-<http://purl.obolibrary.org/obo/MS_1001031> a owl:Class;
-  rdfs:label "spectral library search" .
-
-<http://purl.obolibrary.org/obo/MS_1001080> a owl:Class;
-  rdfs:label "search type" .
-
-<http://purl.obolibrary.org/obo/MS_1001249> a owl:Class;
-  rdfs:label "search input details" .
-
-<http://purl.obolibrary.org/obo/MSIO_0000186> a owl:Class;
-  rdfs:label "m over z" .
-
-prov:had_member a owl:ObjectProperty;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1001405>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1002888>, <http://metaboKG.com/schema/class/MQScore>,
-    <http://purl.obolibrary.org/obo/MS_1003304>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1003303>,
-    <http://purl.obolibrary.org/obo/MS_1001976>, <http://purl.obolibrary.org/obo/MS_4000072>,
-    <http://purl.obolibrary.org/obo/MS_4000003>, <http://purl.obolibrary.org/obo/MS_4000002>,
-    <http://purl.obolibrary.org/obo/MS_1003306>, <http://purl.obolibrary.org/obo/MS_1003262>,
-    <http://purl.obolibrary.org/obo/MS_1003234>, <http://purl.obolibrary.org/obo/MS_1003257>,
-    <http://metaboKG.com/schema/class/MS2Query_score>, <http://purl.obolibrary.org/obo/MS_1003056>,
-    <http://purl.obolibrary.org/obo/MS_1002810>, <http://metaboKG.com/schema/class/PrecursorMzDifference>,
-    <http://purl.obolibrary.org/obo/MS_1001975>, <http://metaboKG.com/schema/class/CSI_FingerID_score>,
-    <http://metaboKG.com/schema/class/Sirius_score>, <http://metaboKG.com/schema/class/Zodiac_score>,
-    <http://metaboKG.com/schema/class/Confidence_score_approximate>, <http://metaboKG.com/schema/class/Confidence_score_exact>,
-    <http://metaboKG.com/schema/class/AnnotationRank>, <http://purl.obolibrary.org/obo/MS_1002895>,
-    <http://metaboKG.com/schema/class/MedianAbsoluteMassError>, <http://purl.obolibrary.org/obo/MS_1001138>,
-    <http://purl.obolibrary.org/obo/MS_1001227>, <http://purl.obolibrary.org/obo/MS_1002883>,
-    <http://purl.obolibrary.org/obo/MS_1002882>, <http://purl.obolibrary.org/obo/MS_1001221>,
-    <http://purl.obolibrary.org/obo/MS_1001184>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001805>, <http://metaboKG.com/schema/class/MedianMassError>,
-    <http://metaboKG.com/schema/class/Tree_score> .
-
-<http://purl.obolibrary.org/obo/MS_1001976> a owl:Class;
-  rdfs:label "delta M" .
-
-<http://purl.obolibrary.org/obo/MS_4000072> a owl:Class;
-  rdfs:label "observed mass accuracy" .
-
-<http://purl.obolibrary.org/obo/MS_4000003> a owl:Class;
-  rdfs:label "single value" .
-
-<http://purl.obolibrary.org/obo/MS_4000002> a owl:Class;
-  rdfs:label "QC metric value type" .
-
-<http://purl.obolibrary.org/obo/MS_1003306> a owl:Class;
-  rdfs:label "shared peak count" .
-
-<http://purl.obolibrary.org/obo/MS_1003262> a owl:Class;
-  rdfs:label "similar spectrum" .
-
-<http://purl.obolibrary.org/obo/MS_1003234> a owl:Class;
-  rdfs:label "library spectrum attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1003257> a owl:Class;
-  rdfs:label "library spectrum cross reference" .
-
-prov:used a owl:ObjectProperty;
-  rdfs:label "used";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://purl.obolibrary.org/obo/MS_1000452>,
-    <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000422>,
-    <http://purl.obolibrary.org/obo/MS_1000044>, <http://purl.obolibrary.org/obo/MS_1000133>;
-  rdfs:range <http://www.w3.org/ns/dcat#Distribution>, <http://purl.obolibrary.org/obo/MS_1000457>,
-    <http://purl.obolibrary.org/obo/MS_1000828>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000792>, <http://purl.obolibrary.org/obo/MS_1000827>,
-    <http://purl.obolibrary.org/obo/MS_1000829> .
-
-prov:generated a owl:ObjectProperty;
-  rdfs:label "generated";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1001031>, <http://purl.obolibrary.org/obo/MS_1001080>,
-    <http://purl.obolibrary.org/obo/MS_1001249>, <http://purl.obolibrary.org/obo/MS_1000452>;
-  rdfs:range <http://metaboKG.com/schema/class/SpectrumAnnotation>, <http://metaboKG.com/schema/class/MolecularAnnotation>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://www.w3.org/ns/dcat#Distribution>,
-    <http://metaboKG.com/schema/class/Feature> .
-
-<http://purl.obolibrary.org/obo/MS_1000868> a owl:Class;
-  rdfs:label "SMILES string" .
-
-<http://purl.obolibrary.org/obo/MS_1003056> a owl:Class;
-  rdfs:label "adduct ion property" .
-
-<http://purl.obolibrary.org/obo/MS_1002810> a owl:Class;
-  rdfs:label "adduct ion X m/z" .
-
-<http://metaboKG.com/schema/class/PrecursorMzDifference> a owl:Class;
-  rdfs:label "Precursor m/z Difference" .
-
-<http://purl.obolibrary.org/obo/MS_1001975> a owl:Class;
-  rdfs:label "delta m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1003243> a owl:Class;
-  rdfs:label "adduct ion mass" .
-
-<http://metaboKG.com/schema/class/CSI_FingerID_score> a owl:Class;
-  rdfs:label "CSI:FingerID Score" .
-
-<http://metaboKG.com/schema/class/Sirius_score> a owl:Class;
-  rdfs:label "Sirius Score" .
-
-<http://metaboKG.com/schema/class/Zodiac_score> a owl:Class;
-  rdfs:label "Zodiac Score" .
-
-<http://metaboKG.com/schema/class/Confidence_score_approximate> a owl:Class;
-  rdfs:label "Confidence Score Approximate" .
-
-<http://metaboKG.com/schema/class/Confidence_score_exact> a owl:Class;
-  rdfs:label "Confidence Score Exact" .
-
-<http://metaboKG.com/schema/class/AnnotationRank> a owl:Class;
-  rdfs:label "Annotation Rank" .
-
-<http://purl.obolibrary.org/obo/MS_1002895> a owl:Class;
-  rdfs:label "small molecule identification attribute" .
-
-<http://metaboKG.com/schema/class/CorrelationGroup> a owl:Class;
-  rdfs:label "Correlation Group" .
-
-<http://purl.obolibrary.org/obo/MS_1000579> a owl:Class;
-  rdfs:label "MS1 spectrum" .
-
-<http://purl.obolibrary.org/obo/MS_1000452> a owl:Class;
-  rdfs:label "data transformation" .
-
-<http://purl.obolibrary.org/obo/MS_1000894> a owl:Class;
-  rdfs:label "retention time" .
-
-<http://purl.obolibrary.org/obo/MS_1003050> a owl:Class;
-  rdfs:label "peptidoform attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1001840> a owl:Class;
-  rdfs:label "LC-MS feature intensity" .
-
-<http://purl.obolibrary.org/obo/MS_1001129> a owl:Class;
-  rdfs:label "quantification information" .
-
-<http://purl.obolibrary.org/obo/MS_1001805> a owl:Class;
-  rdfs:label "quantification datatype" .
-
-<http://purl.obolibrary.org/obo/MS_1002735> a owl:Class;
-  rdfs:label "feature-level quantification datatype" .
-
-<http://metaboKG.com/schema/class/StartRententionTime> a owl:Class;
-  rdfs:label "Start Retention Time" .
-
-<http://metaboKG.com/schema/class/EndRetentionTime> a owl:Class;
-  rdfs:label "End Retention Time" .
-
-<http://purl.obolibrary.org/obo/MS_1003059> a owl:Class;
-  rdfs:label "number of peaks" .
-
-<http://metaboKG.com/schema/class/StartMZ> a owl:Class;
-  rdfs:label "Start m/z" .
-
-<http://metaboKG.com/schema/class/EndMZ> a owl:Class;
-  rdfs:label "End m/z" .
-
-<http://semanticscience.org/resource/SIO_001403> a owl:ObjectProperty;
-  rdfs:label "is associated with"@en;
-  rdfs:domain <http://metaboKG.com/schema/class/Feature>;
-  rdfs:range <http://metaboKG.com/schema/class/CorrelationGroup> .
-
-<http://semanticscience.org/resource/SIO_000224> a owl:ObjectProperty;
-  rdfs:label "is property of"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MSIO_0000186>, <http://purl.obolibrary.org/obo/MS_1000894>,
-    <http://purl.obolibrary.org/obo/MS_1000499>, <http://purl.obolibrary.org/obo/MS_1003050>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1001840>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001805>, <http://purl.obolibrary.org/obo/MS_1002735>,
-    <http://purl.obolibrary.org/obo/MS_1000511>;
-  rdfs:range <http://metaboKG.com/schema/class/Feature> .
-
-<http://purl.obolibrary.org/obo/MS_1000527> a owl:Class;
-  rdfs:label "highest observed m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1003063> a owl:Class;
-  rdfs:label "universal spectrum identifier" .
-
-<http://semanticscience.org/resource/SIO_000673> a owl:ObjectProperty;
-  rdfs:label "has unique identifier"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1003063>, <http://purl.obolibrary.org/obo/MS_1000499> .
-
-<http://semanticscience.org/resource/SIO_000671> a owl:ObjectProperty;
-  rdfs:label "has identifier"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1003063>, <http://purl.obolibrary.org/obo/MS_1000499> .
-
-<http://purl.obolibrary.org/obo/MS_1000035> a owl:Class;
-  rdfs:label "peak picking" .
-
-<http://purl.obolibrary.org/obo/MS_1000543> a owl:Class;
-  rdfs:label "data processing action" .
-
-<http://metaboKG.com/schema/class/MedianAbsoluteMassError> a owl:Class;
-  rdfs:label "Median Absolute Mass Error" .
-
-<http://purl.obolibrary.org/obo/MS_1001138> a owl:Class;
-  rdfs:label "error on absolute quantity" .
-
-<http://purl.obolibrary.org/obo/MS_1001227> a owl:Class;
-  rdfs:label "product ion m/z error" .
-
-<http://purl.obolibrary.org/obo/MS_1002883> a owl:Class;
-  rdfs:label "median" .
-
-<http://purl.obolibrary.org/obo/MS_1002882> a owl:Class;
-  rdfs:label "study variable average function" .
-
-<http://purl.obolibrary.org/obo/MS_1001221> a owl:Class;
-  rdfs:label "product ion attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1001184> a owl:Class;
-  rdfs:label "search statistics" .
-
-<http://metaboKG.com/schema/class/MedianMassError> a owl:Class;
-  rdfs:label "Median Mass Error" .
-
-<http://metaboKG.com/schema/class/Tree_score> a owl:Class;
-  rdfs:label "Tree Score" .
-
-<http://purl.obolibrary.org/obo/MS_1000548> a owl:Class;
-  rdfs:label "sample attribute" .
-
-<http://metaboKG.com/schema/class/Run> a owl:Class;
-  rdfs:label "Run" .
-
-<http://purl.obolibrary.org/obo/MS_1000053> a owl:Class;
-  rdfs:label "sample batch" .
-
-<http://purl.obolibrary.org/obo/MS_1001271> a owl:Class;
-  rdfs:label "researcher" .
-
-<http://purl.obolibrary.org/obo/MS_1000585> a owl:Class;
-  rdfs:label "contact attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1001266> a owl:Class;
-  rdfs:label "role type" .
-
-<http://purl.obolibrary.org/obo/MS_1001807> a owl:Class;
-  rdfs:label "study variable attribute" .
-
-prov:hasMember a owl:ObjectProperty;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1001807>, <http://purl.obolibrary.org/obo/MS_1001808>,
-    <http://purl.obolibrary.org/obo/MS_1001806>, <http://purl.obolibrary.org/obo/MS_1001129>,
-    <http://purl.obolibrary.org/obo/MS_1001809>;
-  rdfs:range <http://metaboKG.com/schema/class/Run> .
-
-<http://purl.obolibrary.org/obo/MS_1001808> a owl:Class;
-  rdfs:label "technical replicate" .
-
-<http://purl.obolibrary.org/obo/MS_1001806> a owl:Class;
-  rdfs:label "quantification object attribute" .
-
-prov:wasAssociatedWith a owl:ObjectProperty;
-  rdfs:label "wasAssociatedWith";
-  rdfs:domain <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000422>,
-    <http://purl.obolibrary.org/obo/MS_1000044>, <http://purl.obolibrary.org/obo/MS_1000133>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1001271>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000585>, <http://purl.obolibrary.org/obo/MS_1001266>,
-    <http://purl.obolibrary.org/obo/MS_1000463> .
-
-<http://purl.obolibrary.org/obo/MS_1001809> a owl:Class;
-  rdfs:label "biological replicate" .
-
-<http://purl.obolibrary.org/obo/MS_1000016> a owl:Class;
-  rdfs:label "scan start time" .
-
-<http://purl.obolibrary.org/obo/MS_1000503> a owl:Class;
-  rdfs:label "scan attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1002345> a owl:Class;
-  rdfs:label "PSM-level attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000045> a owl:Class;
-  rdfs:label "collision energy" .
-
-<http://purl.obolibrary.org/obo/MS_1000422> a owl:Class;
-  rdfs:label "beam-type collision-induced dissociation" .
-
-<http://metaboKG.com/schema/property/was_generated_by_activation> a owl:ObjectProperty;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000045>, <http://purl.obolibrary.org/obo/MS_1000510>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000422>, <http://purl.obolibrary.org/obo/MS_1000044>,
-    <http://purl.obolibrary.org/obo/MS_1000133> .
-
-<http://purl.obolibrary.org/obo/MS_1000044> a owl:Class;
-  rdfs:label "dissociation method" .
-
-<http://purl.obolibrary.org/obo/MS_1000133> a owl:Class;
-  rdfs:label "collision-induced dissociation" .
-
-<http://purl.obolibrary.org/obo/MS_1000510> a owl:Class;
-  rdfs:label "precursor activation attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000828> a owl:Class;
-  rdfs:label "isolation window lower offset" .
-
-<http://purl.obolibrary.org/obo/MS_1000792> a owl:Class;
-  rdfs:label "isolation window attribute" .
-
-<http://purl.obolibrary.org/obo/MS_1000827> a owl:Class;
-  rdfs:label "isolation window target m/z" .
-
-<http://purl.obolibrary.org/obo/MS_1000829> a owl:Class;
-  rdfs:label "isolation window upper offset" .
-
-prov:wasInformedBy a owl:ObjectProperty;
-  rdfs:label "wasInformedBy";
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000422>, <http://purl.obolibrary.org/obo/MS_1000044>,
-    <http://purl.obolibrary.org/obo/MS_1000133>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000441> .
-
-prov:influenced rdfs:domain <http://purl.obolibrary.org/obo/MS_1000827>, <http://purl.obolibrary.org/obo/MS_1000829>,
-    <http://purl.obolibrary.org/obo/MS_1000463>, <http://purl.obolibrary.org/obo/MS_1000441>,
-    <http://purl.obolibrary.org/obo/MS_1000512>, <http://purl.obolibrary.org/obo/MS_1000616>,
-    <http://purl.obolibrary.org/obo/MS_1000549>, <http://purl.obolibrary.org/obo/MS_1000500>,
-    <http://purl.obolibrary.org/obo/MS_1000501>, <http://purl.obolibrary.org/obo/MS_1000035>,
-    <http://purl.obolibrary.org/obo/MS_1000543>, <http://purl.obolibrary.org/obo/MS_1000455>,
-    <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1000549>, <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000507>, <http://purl.obolibrary.org/obo/MS_1000042>,
-    <http://purl.obolibrary.org/obo/MS_1000744> .
-
-prov:generated rdfs:domain <http://purl.obolibrary.org/obo/MS_1000463>, <http://purl.obolibrary.org/obo/MS_1000441>,
-    <http://purl.obolibrary.org/obo/MS_1000035>, <http://purl.obolibrary.org/obo/MS_1000543>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000547>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1003208>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000507>, <http://purl.obolibrary.org/obo/MS_1000042>,
-    <http://purl.obolibrary.org/obo/MS_1000744> .
-
-<http://purl.obolibrary.org/obo/MS_1000512> a owl:Class;
-  rdfs:label "filter string" .
-
-prov:used rdfs:domain <http://purl.obolibrary.org/obo/MS_1000441>, <http://purl.obolibrary.org/obo/MS_1000549>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000455>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000512>, <http://purl.obolibrary.org/obo/MS_1000503>,
-    <http://purl.obolibrary.org/obo/MS_1000616>, <http://purl.obolibrary.org/obo/MS_1000549>,
-    <http://purl.obolibrary.org/obo/MS_1001405>, <http://purl.obolibrary.org/obo/MS_1000016>,
-    <http://purl.obolibrary.org/obo/MS_1002345>, <http://purl.obolibrary.org/obo/MS_1002694>,
-    <http://purl.obolibrary.org/obo/MS_1002687>, <http://purl.obolibrary.org/obo/MS_1002693>,
-    <http://purl.obolibrary.org/obo/MS_1000500>, <http://purl.obolibrary.org/obo/MS_1000501>,
-    <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559> .
-
-<http://purl.obolibrary.org/obo/MS_1000616> a owl:Class;
-  rdfs:label "preset scan configuration" .
-
-<http://purl.obolibrary.org/obo/MS_1000549> a owl:Class;
-  rdfs:label "selection window attribute" .
-
-prov:atLocation rdfs:domain <http://purl.obolibrary.org/obo/MS_1000441> .
-
-prov:wasAssociatedWith rdfs:domain <http://purl.obolibrary.org/obo/MS_1000441>, <http://purl.obolibrary.org/obo/MS_1000455>,
-    <http://purl.obolibrary.org/obo/MS_1000547> .
-
-prov:wasInformedBy rdfs:domain <http://purl.obolibrary.org/obo/MS_1000441>;
-  rdfs:range <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000422>,
-    <http://purl.obolibrary.org/obo/MS_1000044>, <http://purl.obolibrary.org/obo/MS_1000133> .
-
-prov:wasInfluencedBy rdfs:domain <http://purl.obolibrary.org/obo/MS_1000441>, <http://purl.obolibrary.org/obo/MS_1000549>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000507>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1003208>,
-    <http://purl.obolibrary.org/obo/MS_1000499>, <http://purl.obolibrary.org/obo/MS_1003295>,
-    <http://purl.obolibrary.org/obo/MS_1003064>, <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://metaboKG.com/schema/class/Run>, <http://purl.obolibrary.org/obo/MS_1000512>,
-    <http://purl.obolibrary.org/obo/MS_1000503>, <http://purl.obolibrary.org/obo/MS_1000616>,
-    <http://purl.obolibrary.org/obo/MS_1000549>, <http://purl.obolibrary.org/obo/MS_1001405>,
-    <http://purl.obolibrary.org/obo/MS_1000016>, <http://purl.obolibrary.org/obo/MS_1002345>,
-    <http://purl.obolibrary.org/obo/MS_1002694>, <http://purl.obolibrary.org/obo/MS_1002687>,
-    <http://purl.obolibrary.org/obo/MS_1002693>, <http://purl.obolibrary.org/obo/MS_1000422>,
-    <http://purl.obolibrary.org/obo/MS_1000044>, <http://purl.obolibrary.org/obo/MS_1000133>,
-    <http://purl.obolibrary.org/obo/MS_1000500>, <http://purl.obolibrary.org/obo/MS_1000501>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000744> .
-
-<http://purl.obolibrary.org/obo/MS_1000500> a owl:Class;
-  rdfs:label "scan window upper limit" .
-
-<http://metaboKG.com/schema/property/used> a owl:ObjectProperty;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1000549>, <http://purl.obolibrary.org/obo/MS_1000547>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000500>, <http://purl.obolibrary.org/obo/MS_1000549>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000501> .
-
-<http://purl.obolibrary.org/obo/MS_1000501> a owl:Class;
-  rdfs:label "scan window lower limit" .
-
-prov:wasGeneratedBy rdfs:domain <http://purl.obolibrary.org/obo/MS_1000041>, <http://purl.obolibrary.org/obo/MS_1000455>,
-    <http://purl.obolibrary.org/obo/MS_1000507>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1003208>,
-    <http://purl.obolibrary.org/obo/MS_1000499>, <http://purl.obolibrary.org/obo/MS_1003295>,
-    <http://purl.obolibrary.org/obo/MS_1003064>, <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000547>,
-    <http://purl.obolibrary.org/obo/MS_1000463> .
-
-<http://semanticscience.org/resource/SIO_000001> rdfs:domain <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000507>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1000285>,
-    <http://purl.obolibrary.org/obo/MS_1000504>, <http://purl.obolibrary.org/obo/MS_1000505>,
-    <http://purl.obolibrary.org/obo/MS_1000527>, <http://purl.obolibrary.org/obo/MS_1000808>,
-    <http://purl.obolibrary.org/obo/MS_1000528>, <http://purl.obolibrary.org/obo/MS_1003063>,
-    <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000580>, <http://metaboKG.com/schema/class/CF_Class>,
-    <https://w3id.org/emi/npc#Class>, <https://w3id.org/emi/npc#Pathway>, <http://metaboKG.com/schema/class/CF_Subclass>,
-    <http://metaboKG.com/schema/class/CF_Superclass>, <https://w3id.org/emi/npc#Superclass> .
-
-<http://semanticscience.org/resource/SIO_000011> rdfs:domain <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000507>,
-    <http://purl.obolibrary.org/obo/MS_1000042>, <http://purl.obolibrary.org/obo/MS_1000285>,
-    <http://purl.obolibrary.org/obo/MS_1000504>, <http://purl.obolibrary.org/obo/MS_1000505>,
-    <http://purl.obolibrary.org/obo/MS_1000527>, <http://purl.obolibrary.org/obo/MS_1000808>,
-    <http://purl.obolibrary.org/obo/MS_1000528>, <http://purl.obolibrary.org/obo/MS_1003063>,
-    <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000580> .
-
-<http://semanticscience.org/resource/SIO_000224> rdfs:domain <http://purl.obolibrary.org/obo/MS_1000041>,
-    <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000507>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000042>,
-    <http://purl.obolibrary.org/obo/MS_1000504>, <http://purl.obolibrary.org/obo/MS_1003058>,
-    <http://purl.obolibrary.org/obo/MS_1000505>, <http://purl.obolibrary.org/obo/MS_1000527>,
-    <http://purl.obolibrary.org/obo/MS_1000808>, <http://purl.obolibrary.org/obo/MS_1000528>,
-    <http://purl.obolibrary.org/obo/MS_1003208>, <http://purl.obolibrary.org/obo/MS_1000744>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000580>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559>,
-    <http://purl.obolibrary.org/obo/MS_1000579> .
-
-<http://semanticscience.org/resource/SIO_000672> a owl:ObjectProperty;
-  rdfs:label "is identifier for"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1003063>, <http://purl.obolibrary.org/obo/MS_1000499>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559> .
-
-<http://semanticscience.org/resource/SIO_000674> a owl:ObjectProperty;
-  rdfs:label "is unique identifier for"@en;
-  rdfs:domain <http://purl.obolibrary.org/obo/MS_1003063>, <http://purl.obolibrary.org/obo/MS_1000499>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000579>, <http://purl.obolibrary.org/obo/MS_1000524>,
-    <http://purl.obolibrary.org/obo/MS_1000294>, <http://purl.obolibrary.org/obo/MS_1000559> .
-
-prov:wasDerivedFrom rdfs:domain <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1003208>,
-    <http://purl.obolibrary.org/obo/MS_1000547>, <http://purl.obolibrary.org/obo/MS_1000499>,
-    <http://purl.obolibrary.org/obo/MS_1003295>, <http://purl.obolibrary.org/obo/MS_1003064>;
-  rdfs:range <http://purl.obolibrary.org/obo/MS_1000455>, <http://purl.obolibrary.org/obo/MS_1000744>,
-    <http://purl.obolibrary.org/obo/MS_1000547> .
-
-<http://metaboKG.com/schema/class/CF_Class> a owl:Class;
-  rdfs:label "Classyfire Class" .
-
-<http://semanticscience.org/resource/SIO_000628> rdfs:range <http://metaboKG.com/schema/class/CF_Class>,
-    <https://w3id.org/emi/npc#Class>, <https://w3id.org/emi/npc#Pathway>, <http://metaboKG.com/schema/class/CF_Subclass>,
-    <http://metaboKG.com/schema/class/CF_Superclass>, <https://w3id.org/emi/npc#Superclass> .
-
-<https://w3id.org/emi/npc#Class> a owl:Class;
-  rdfs:label "Natural product class" .
-
-<https://w3id.org/emi/npc#Pathway> a owl:Class;
-  rdfs:label "Natural product pathway" .
-
-<http://metaboKG.com/schema/class/CF_Subclass> a owl:Class;
-  rdfs:label "Classyfire Subclass" .
-
-<http://metaboKG.com/schema/class/CF_Superclass> a owl:Class;
-  rdfs:label "Classyfire Superclass" .
-
-<https://w3id.org/emi/npc#Superclass> a owl:Class;
-  rdfs:label "Natural product superclass" .
-
-<http://metaboKG.com/schema/class/Blank> a owl:NamedIndividual;
-  rdfs:label "Blank" .
-
-<http://metaboKG.com/schema/class/GNPS> a owl:NamedIndividual;
-  rdfs:label "GNPS" .
-
-<http://metaboKG.com/schema/class/SIRIUS> a owl:NamedIndividual;
-  rdfs:label "SIRIUS" .
-
-<http://metaboKG.com/schema/class/matchms> a owl:NamedIndividual;
-  rdfs:label "matchms" .
-
-<http://purl.obolibrary.org/obo/MS_1000615> a owl:NamedIndividual;
-  rdfs:label "ProteoWizard software" .
-
-<http://purl.obolibrary.org/obo/MS_1001582> a owl:NamedIndividual;
-  rdfs:label "XCMS" .
-
-<http://purl.obolibrary.org/obo/MS_1000544> a owl:NamedIndividual;
-  rdfs:label "Conversion to mzML" .

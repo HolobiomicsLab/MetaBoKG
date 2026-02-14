@@ -1,8 +1,8 @@
 @prefix rml: <http://w3id.org/rml/>.
 @prefix class: <http://metaboKG.com/schema/class/>.
-@prefix prop: <http://metaboKG.com/schema/property/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
@@ -10,7 +10,6 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <http://metaboKG.com/schema/function/>.
-@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
 
 #################################################################
 # MAF (LC-MS) - Aligned with mzTab structure
@@ -265,7 +264,7 @@
         rml:parameter grel:valueParameter;
       ]
     ];
-    rml:class MS:1003208.
+    rml:class MSIO:0000186.
 
 <#MAF_Retention_Time_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;

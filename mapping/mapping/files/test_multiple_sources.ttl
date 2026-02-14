@@ -1,0 +1,44 @@
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix func: <http://metaboKG.com/schema/function/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+<#SourceName> a sd:DatasetSpecification;
+sd:name "small_molecule_evidence".
+
+<#Adduct_Ref> rml:reference "adduct_ion".
+
+<#Small_Molecule_Evidence_Source> a rml:LogicalSource;
+  rml:source <#SourceName>;
+  rml:referenceFormulation rml:DataFrame.
+
+<#SME_Adduct_Form_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Small_Molecule_Evidence_Source>;
+  rml:subjectMap <#SME_Adduct_Form_URI_2> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "SME adduct ion form {SME_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap <#Adduct_Ref>;
+  ].
+
+<#SME_Adduct_Form_URI_2>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_ion_{data_id}_{SME_ID}_{adduct_ion}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000353.

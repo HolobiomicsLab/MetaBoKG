@@ -1,7 +1,8 @@
 @prefix rml: <http://w3id.org/rml/>.
 @prefix class: <http://metaboKG.com/schema/class/>.
-@prefix prop: <http://metaboKG.com/schema/property/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
@@ -59,7 +60,7 @@
     rml:objectMap [ rml:reference "chemical_formula" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_formula;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -94,7 +95,7 @@
     rml:objectMap [ rml:reference "smiles" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_structure;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -129,7 +130,7 @@
     rml:objectMap [ rml:reference "inchi" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_structure;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -150,7 +151,7 @@
   rml:logicalSource <#ISATab_Chemical_Name_Source>;
   rml:subjectMap [
     rml:functionExecution <#ISATab_Chemical_Name_URI>;
-    rml:class class:ChemicalName;
+    rml:class MS:1003033;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -164,7 +165,7 @@
     rml:objectMap [ rml:reference "chemical_name" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_name;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -200,7 +201,7 @@
   rml:logicalSource <#ISATab_Charge_Source>;
   rml:subjectMap [
     rml:functionExecution <#ISATab_Charge_URI>;
-    rml:class class:ChargeState;
+    rml:class MS:1000041;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -211,10 +212,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "charge" ];
+    rml:objectMap [ rml:reference "charge"; rml:datatype xsd:integer ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_charge;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -235,7 +236,7 @@
   rml:logicalSource <#ISATab_Mass_To_Charge_Source>;
   rml:subjectMap [
     rml:functionExecution <#ISATab_Mass_To_Charge_URI>;
-    rml:class class:ExperimentalMassToCharge;
+    rml:class MSIO:0000186;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -246,10 +247,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "exp_mass_to_charge" ];
+    rml:objectMap [ rml:reference "exp_mass_to_charge"; rml:datatype xsd:double ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_mass_to_charge;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -270,7 +271,7 @@
   rml:logicalSource <#ISATab_Retention_Time_Source>;
   rml:subjectMap [
     rml:functionExecution <#ISATab_Retention_Time_URI>;
-    rml:class class:RetentionTime;
+    rml:class MS:1000894;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -281,10 +282,10 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
-    rml:objectMap [ rml:reference "retention_time" ];
+    rml:objectMap [ rml:reference "retention_time"; rml:datatype xsd:double ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_retention_time;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
@@ -305,7 +306,7 @@
   rml:logicalSource <#ISATab_Identification_Method_Source>;
   rml:subjectMap [
     rml:functionExecution <#ISATab_Identification_Method_URI>;
-    rml:class class:IdentificationMethod;
+    rml:class MS:1001080;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -319,7 +320,7 @@
     rml:objectMap [ rml:reference "identification_method" ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:is_identification_method;
+    rml:predicate SIO:000254;
     rml:objectMap <#MoleculeAnnotation_ISATab>
   ].
 
