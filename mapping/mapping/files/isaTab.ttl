@@ -1,331 +1,114 @@
-@prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
-@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
-@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
-@prefix SIO: <http://semanticscience.org/resource/SIO_>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix prov: <http://www.w3.org/ns/prov#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-@prefix sd: <https://w3id.org/okn/o/sd#>.
-@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
-@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
+@base <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-
-
-#################################################################
-# ISA-Tab (generic assay-level small molecule annotations)
-#################################################################
-
-<#MoleculeAnnotation_ISATab> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_isatab_{data_id}_{sample_name}".
-
-<#ISATab_DbXref_LogicalSource> a rml:LogicalSource;
+<StudySource> a rml:LogicalSource ;
   rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_database_identifier";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+    a rml:Source ;
+    rml:path "test/SDM/isa.json" ;
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.studies[*]" .
 
-<#ISATab_DbXref_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_DbXref_LogicalSource>;
-  rml:subjectMap <#MoleculeAnnotation_ISATab>;
+<ProtocolView> a rml:LogicalView ;
+  rml:viewOn <StudySource>; 
+
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "study_identifier" ;
+    rml:reference "$.identifier" ;
+  ] ;
+
+  rml:field [
+    a rml:IterableField ;
+    rml:fieldName "protocols" ;
+    rml:reference "$.protocols[*]" ;
+    rml:field [
+        a rml:ExpressionField ;
+      rml:fieldName "name" ;
+      rml:reference "$.name" ;
+    ] ;
+  ] .
+
+<#Investigation_URI> rml:class OBI:0000066 ;
+  rml:template "http://metaboKG.com/data/run/studies_{identifier}" .
+
+<#Investigation_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <StudySource> ;
+  rml:subjectMap <#Investigation_URI> ;
+
+  # dct:title  ← study.title
   rml:predicateObjectMap [
-    rml:predicate oboInOwl:hasDbXref;
-    rml:objectMap [ rml:reference "database_identifier" ];
-  ].
-
-<#ISATab_Chemical_Formula_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_chemical_formula";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Chemical_Formula_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Chemical_Formula_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_Chemical_Formula_URI>;
-    rml:class MS:1000866;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:title ;
     rml:objectMap [
-      rml:template "Chemical Formula ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "chemical_formula" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
+      rml:reference "title" ;
+    ] ;
+  ] ;
 
-<#ISATab_Chemical_Formula_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_isatab_{data_id}_{sample_name}_{chemical_formula}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_SMILES_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_smiles";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_SMILES_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_SMILES_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_SMILES_URI>;
-    rml:class MS:1000868;
-  ];
+  # rdfs:label ← study.title
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate rdfs:label ;
     rml:objectMap [
-      rml:template "SMILES ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "smiles" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
+      rml:reference "title" ;
+    ] ;
+  ] ;
 
-<#ISATab_SMILES_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_isatab_{data_id}_{sample_name}_{smiles}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_InChI_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_inchi";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_InChI_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_InChI_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_InChI_URI>;
-    rml:class MS:1003403;
-  ];
+  # dct:description ← study.description
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:description ;
     rml:objectMap [
-      rml:template "InChI ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "inchi" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
+      rml:reference "description" ;
+    ] ;
+  ] ;
 
-<#ISATab_InChI_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_isatab_{data_id}_{sample_name}_{inchi}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_Chemical_Name_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_chemical_name";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Chemical_Name_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Chemical_Name_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_Chemical_Name_URI>;
-    rml:class MS:1003033;
-  ];
+  # dct:identifier ← study.identifier
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:identifier ;
     rml:objectMap [
-      rml:template "Chemical name ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
+      rml:reference "identifier" ;
+    ] ;
+  ] ;
+
+  # dct:created ← study.submissionDate
   rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "chemical_name" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
-
-<#ISATab_Chemical_Name_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_name_isatab_{data_id}_{sample_name}_{chemical_name}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_URI_LogicalSource> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_uri";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_URI_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_URI_LogicalSource>;
-  rml:subjectMap <#MoleculeAnnotation_ISATab>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:seeAlso;
-    rml:objectMap [ rml:reference "uri" ];
-  ].
-
-<#ISATab_Charge_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_charge";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Charge_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Charge_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_Charge_URI>;
-    rml:class MS:1000041;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:created ;
     rml:objectMap [
-      rml:template "Charge state ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "charge"; rml:datatype xsd:integer ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
+      rml:reference "submissionDate" ;
+      rml:datatype xsd:date
+    ] ;
+  ] ;
 
-<#ISATab_Charge_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_isatab_{data_id}_{sample_name}_{charge}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_Mass_To_Charge_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_exp_mass_to_charge";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Mass_To_Charge_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Mass_To_Charge_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_Mass_To_Charge_URI>;
-    rml:class MSIO:0000186;
-  ];
+  # dct:issued ← study.publicReleaseDate
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:issued ;
     rml:objectMap [
-      rml:template "Experimental m/z ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "exp_mass_to_charge"; rml:datatype xsd:double ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
+      rml:reference "publicReleaseDate" ;
+      rml:datatype xsd:date
+    ] ;
   ].
 
-<#ISATab_Mass_To_Charge_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_isatab_{data_id}_{sample_name}_{exp_mass_to_charge}" ];
-    rml:parameter grel:valueParameter;
-  ].
+<ProtocolView_map> a rml:TriplesMap ;
+  rml:logicalSource <ProtocolView> ;
 
-<#ISATab_Retention_Time_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_retention_time";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Retention_Time_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Retention_Time_Source>;
   rml:subjectMap [
-    rml:functionExecution <#ISATab_Retention_Time_URI>;
-    rml:class MS:1000894;
-  ];
+    rml:template "http://metaboKG.com/data/run/protocol{study_identifier}_{protocols.name}" ;
+    rml:class OBI:0000272  
+  ] ;
+
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate dct:title ;
     rml:objectMap [
-      rml:template "Retention time ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "retention_time"; rml:datatype xsd:double ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
+      rml:reference "protocols.name" ;
+    ] ;
+  ] ;
 
-<#ISATab_Retention_Time_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_isatab_{data_id}_{sample_name}_{retention_time}" ];
-    rml:parameter grel:valueParameter;
-  ].
-
-<#ISATab_Identification_Method_Source> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "isatab_identification_method";
-  ];
-  rml:referenceFormulation rml:DataFrame.
-
-<#ISATab_Identification_Method_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#ISATab_Identification_Method_Source>;
-  rml:subjectMap [
-    rml:functionExecution <#ISATab_Identification_Method_URI>;
-    rml:class MS:1001080;
-  ];
   rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate prov:hadPlan ;
     rml:objectMap [
-      rml:template "Identification method ISA-Tab {sample_name}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "identification_method" ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000254;
-    rml:objectMap <#MoleculeAnnotation_ISATab>
-  ].
-
-<#ISATab_Identification_Method_URI> rml:function func:encode_uri;
-  rml:input [
-    rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/identification_method_isatab_{data_id}_{sample_name}_{identification_method}" ];
-    rml:parameter grel:valueParameter;
-  ].
+      rml:template "http://metaboKG.com/data/run/studies_{study_identifier}" ;
+    ] ;
+  ] .

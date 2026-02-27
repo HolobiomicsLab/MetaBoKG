@@ -1,0 +1,40 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runData: <http://metaboKG.com/data/run/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+runData:protocolMTBLS12820_Chromatography a OBI:0000272 ;
+    dct:title "Chromatography" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:protocolMTBLS12820_Data%20transformation a OBI:0000272 ;
+    dct:title "Data transformation" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:protocolMTBLS12820_Extraction a OBI:0000272 ;
+    dct:title "Extraction" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:protocolMTBLS12820_Mass%20spectrometry a OBI:0000272 ;
+    dct:title "Mass spectrometry" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:protocolMTBLS12820_Metabolite%20identification a OBI:0000272 ;
+    dct:title "Metabolite identification" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:protocolMTBLS12820_Sample%20collection a OBI:0000272 ;
+    dct:title "Sample collection" ;
+    prov:hadPlan runData:studies_MTBLS12820 .
+
+runData:studies_MTBLS12820 a OBI:0000066 ;
+    rdfs:label "Integrated Multi-Omics Analysis of Dampness-Heat Gout Reveals Diagnostic Biomarkers and Therapeutic Targets" ;
+    dct:created "2025-08-06"^^xsd:date ;
+    dct:description "<p>Damp-heat gout (DHG) is a clinically recognized subtype of gout characterized by a specific syndrome in traditional Chinese medicine (TCM). However, its pathomechanism remains unclear, and there is a lack of quantifiable indicators for accurate clinical diagnosis and treatment. This study aimed to elucidate the pathological mechanisms underlying DHG and to establish a symptom-centered model for its diagnosis and treatment. A total of 136 participants, comprising healthy controls and diagnosed DHG patients, were recruited for the analysis. Utilizing serum metabolomics and proteomics methodologies, we identified 21 common pathways associated with DHG, highlighting four crucial pathways: bile secretion, cholesterol metabolism, purine metabolism, and arachidonic acid metabolism, which were found to correlate significantly with the primary symptoms of DHG. Additionally, six key biomarkers—hypoxanthine, prostaglandin E2, uric acid, deoxycholic acid, taurochenodeoxycholic acid, and bilirubin—were identified. These biomarkers demonstrated robust diagnostic potential, with AUC values of 0.987 in the discovery cohort and above 0.99 in the validation cohort. </p>" ;
+    dct:identifier "MTBLS12820" ;
+    dct:issued "2026-02-04"^^xsd:date ;
+    dct:title "Integrated Multi-Omics Analysis of Dampness-Heat Gout Reveals Diagnostic Biomarkers and Therapeutic Targets" .
+
