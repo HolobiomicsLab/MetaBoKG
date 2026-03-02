@@ -2,7 +2,7 @@ import argparse
 import os
 import sys
 
-from mapping.script import mapping_create_and_run, process_file, router
+from mapping.script import process_file
 
 
 def parse_args() -> argparse.Namespace:
@@ -77,28 +77,6 @@ def main() -> None:
         sys.exit(1)
 
     process_file(file, data_id, materialize, save, rewrite)
-
-    """kg_name = f"Annotation_{data_id}.ttl"
-    cache = os.listdir(kg_dir) if os.path.isdir(kg_dir) else []
-
-    if not rewrite and kg_name in cache:
-        print(f"KG '{kg_name}' already exists in '{kg_dir}'. Use --rewrite to regenerate.")
-        return
-
-    print(f"Processing file '{file}' with id '{data_id}' ...")
-    dfs, template = router(file, data_id)
-
-    if save:
-        folder_path = os.path.join(csv_dir, data_id)
-        os.makedirs(folder_path, exist_ok=True)
-        for var, df in dfs.items():
-            csv_path = os.path.join(folder_path, f"{var}.csv")
-            df.to_csv(csv_path, index=False)
-            print(f"  Saved {var} -> {csv_path}")
-
-    if materialize:
-        mapping_create_and_run(kg_name, template, dfs)
-        print(f"  KG written -> {os.path.join(kg_dir, kg_name)}")"""
 
 
 if __name__ == "__main__":

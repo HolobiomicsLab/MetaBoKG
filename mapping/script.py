@@ -314,13 +314,33 @@ def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
     return {"maf_data": df}
 
+def gnps_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
+    df = pd.read_csv(file, sep="\t")
+    df["data_id"] = data_id
+    df.rename(columns={'#Scan#':'scan'}, inplace=True)
+
+    print(df.columns)
+    #df["SML_ID"] = pd.Series(range(1, len(df) + 1))
+
+    return {"gnps_data": df}
+
+
+
 
 def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
     print(f"Parsing ISA-Tab file: {isatab_path}")
     with open(isatab_path) as fp:
         investigation = isatab.load(fp)
 
-    isa_dict: dict = investigation.to_dict()  # type: ignore
+    isa_dict: dict = investigation.to_dict(True)  # type: ignore
+
+    # Write JSON to fixed tmp path consumed by the RML mapping (mapping/tmp/isa-tab.json)
+    """tmp_dir = os.path.join("mapping", "tmp")
+    os.makedirs(tmp_dir, exist_ok=True)
+    tmp_path = os.path.join(tmp_dir, "isa-tab.json")
+    with open(tmp_path, "w") as fp:
+        json.dump(isa_dict, fp, indent=2)"""
+    #print(f"ISA-TAB JSON written to {tmp_path}")
 
     return {"isa-tab": isa_dict}
 
@@ -334,7 +354,7 @@ def mapping_create_and_run(
     else:
         os.makedirs("kg", exist_ok=True)
 
-    if isinstance(next(iter(dfs)), dict):  # dataframe morph-kgc
+    if isinstance(next(iter(dfs.values())), pd.DataFrame):  # dataframe morph-kgc
         config = f"""
         [CONFIGURATION]
         # INPUT
@@ -347,13 +367,33 @@ def mapping_create_and_run(
         udfs=mapping/udf.py
         
         [DataSource]
-        mappings: mapping/mapping/files/{template}
+        mappings: mapping/rml/{template}
         """
+        base = "http://metaboKG.com/data/annotation/"
 
         print("Running morph-KGC...")
         final_kg = morph_kgc.materialize(config, dfs)
-    else:  # dict/json
-        config_dict = {
+    else:  # dict/json isatab
+
+        base = "http://metaboKG.com/data/run"
+
+        def fix_context(obj):
+            if isinstance(obj, dict):
+                if (
+                    "@context" in obj
+                    and isinstance(obj["@context"], str)
+                    and obj["@context"].startswith("/")
+                ):
+                    obj["@context"] = [obj["@context"], {"@base": base}]
+
+
+        doc = dfs["isa-tab"]
+        fix_context(doc)
+        final_kg = Graph()
+        final_kg.parse(data=json.dumps(doc), format="json-ld")
+        print(len(final_kg))
+
+        """config_dict = {
             "datasets": {
                 "number_of_datasets": "1",
                 "output_folder": "mapping/kg",
@@ -384,9 +424,7 @@ def mapping_create_and_run(
 
         final_kg = Graph()
         with open(output_file, 'r') as f:
-            final_kg.parse(f, format=output_format)
-
-    base = "http://metaboKG.com/data/annotation/"
+            final_kg.parse(f, format=output_format)"""
 
     namespaces = {
         "MS": MS,
@@ -410,7 +448,7 @@ def mapping_create_and_run(
         final_kg.bind(prefix, uri)
 
     final_kg.serialize(kg_path, format="turtle", base=base)
-    print(f"RDF graph serialized to {output_file} in {output_format} format.")
+    print("RDF graph serialized")
 
 
 def router(file, id):
@@ -436,9 +474,12 @@ def router(file, id):
             sys.exit(1)
 
     elif file.endswith(".tsv"):
-        return maf_to_dfs(file, id), "maf.ttl"
+        if 'gnps' in file:
+            return gnps_to_dfs(file, id), "GNPS.ttl"
+        else:
+            return maf_to_dfs(file, id), "maf.ttl"
     elif file.endswith(".txt"):
-        return isatab_to_dfs(file, id), "isaTab.ttl"
+        return isatab_to_dfs(file, id), "isaTab_small.ttl"
     else:
         print(f"Unsupported file format: {file}")
         sys.exit(1)
@@ -464,7 +505,6 @@ def process_file(
         folder_path = f"mapping/csv_output/{id}"
         os.makedirs(folder_path, exist_ok=True)
         for var, df in dfs.items():
-            print(type(df))
             if isinstance(df, dict):
                 csv_path = f"{folder_path}/{var}.json"
                 with open(csv_path, "w") as fp:

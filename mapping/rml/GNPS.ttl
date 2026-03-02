@@ -1,0 +1,871 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_>.
+@prefix EMI: <https://purl.org/emi#>.
+@prefix npc: <https://w3id.org/emi/npc#>.
+@prefix CHEMONTID: <https://purl.org/classyfire#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+
+#################################################################
+# GNPS - Global Natural Products Social Molecular Networking
+# Aligned with mzTab/MAF graph structure
+# One row = one spectral library match (query scan vs library spectrum)
+#################################################################
+
+# Shared subject URI templates
+<#MoleculeAnnotation_GNPS> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SpectrumID}".
+
+<#Feature_GNPS> rml:class class:Feature;
+  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{FileScanUniqueID}".
+
+<#Spectrum_GNPS> rml:class MS:1000579; # mass spectrum
+  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SpectrumFile}_{scan}".
+
+#################################################################
+# Logical Source
+#################################################################
+
+<#GNPS_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "gnps_data";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
+# Feature (Query Spectrum as detected feature)
+#################################################################
+
+<#GNPS_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#Feature_GNPS>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "GNPS Feature {FileScanUniqueID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000223; # has measurement
+    rml:objectMap <#GNPS_SpecMZ_URI>, <#GNPS_RT_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#GNPS_Charge_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255; # has component
+    rml:objectMap <#GNPS_Adduct_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ].
+
+#################################################################
+# Spectrum (Query Mass Spectrum)
+#################################################################
+
+<#GNPS_Spectrum_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#Spectrum_GNPS>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Spectrum {SpectrumFile} scan {scan}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# Molecular Annotation
+#################################################################
+
+<#GNPS_Annotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#MoleculeAnnotation_GNPS>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "Compound_Name";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [
+      rml:template "PUBMED:{Pubmed_ID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255; # has component
+    rml:objectMap <#GNPS_Chemical_Formula_URI>, <#GNPS_Smiles_URI>, <#GNPS_InChI_URI>,
+                   <#GNPS_ExactMass_URI>, <#GNPS_LibMZ_URI>, <#GNPS_Adduct_URI>,
+                   <#GNPS_InChIKey_URI>,
+                   <#GNPS_CF_Superclass_URI>, <#GNPS_CF_Class_URI>, <#GNPS_CF_Subclass_URI>,
+                   <#GNPS_NPC_Superclass_URI>, <#GNPS_NPC_Class_URI>, <#GNPS_NPC_Pathway_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:hasPrimarySource;
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#GNPS_Search_URI>;
+  ].
+
+#################################################################
+# Identification Result (spectral match)
+#################################################################
+
+<#GNPS_Result_URI> rml:class MS:1001405; # identification result
+  rml:template "http://metaboKG.com/data/annotation/result_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_Result_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Result_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "GNPS result {data_id} {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#GNPS_Search_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Feature_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:had_member;
+    rml:objectMap <#GNPS_MQScore_URI>, <#GNPS_SharedPeaks_URI>, <#GNPS_MZErrorPPM_URI>,
+                   <#GNPS_LibraryClass_URI>, <#GNPS_SpecMZ_URI>, <#GNPS_LibMZ_URI>;
+  ].
+
+#################################################################
+# Search / Library
+#################################################################
+
+<#GNPS_Search_URI> rml:class MS:1001080; # search type
+  rml:template "http://metaboKG.com/data/source/search_gnps_{data_id}_{LibraryName}".
+
+<#GNPS_Search_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Search_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "GNPS library search {LibraryName}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# Chemical Formula
+#################################################################
+
+<#GNPS_Chemical_Formula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Chemical_Formula_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Chemical formula GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "molecular_formula" ];
+  ].
+
+<#GNPS_Chemical_Formula_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_gnps_{data_id}_{SpectrumID}_{molecular_formula}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000866.
+
+#################################################################
+# SMILES
+#################################################################
+
+<#GNPS_Smiles_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Smiles_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "SMILES GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "Smiles" ];
+  ].
+
+<#GNPS_Smiles_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_gnps_{data_id}_{SpectrumID}_{Smiles}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000868.
+
+#################################################################
+# InChI
+#################################################################
+
+<#GNPS_InChI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_InChI_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "InChI GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "INCHI" ];
+  ].
+
+<#GNPS_InChI_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_gnps_{data_id}_{SpectrumID}_{INCHI}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1003403.
+
+#################################################################
+# Adduct Ion
+#################################################################
+
+<#GNPS_Adduct_URI> rml:class MS:1000353;
+  rml:template "http://metaboKG.com/data/annotation/adduct_annotation_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_Adduct_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Adduct_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "GNPS adduct ion {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#GNPS_Adduct_Form_URI>, <#GNPS_SpecMZ_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute — ion mode
+    rml:objectMap [ rml:constant MS:1002821 ]; # positive/negative ion mode term
+  ].
+
+<#GNPS_Adduct_Form_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Adduct_Form_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "GNPS adduct ion form {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "Adduct" ];
+  ].
+
+<#GNPS_Adduct_Form_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_ion_gnps_{data_id}_{SpectrumID}_{Adduct}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000353.
+
+#################################################################
+# Charge
+#################################################################
+
+<#GNPS_Charge_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Charge_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Charge state GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "Charge";
+      rml:datatype xsd:integer
+    ];
+  ].
+
+<#GNPS_Charge_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_gnps_{data_id}_{FileScanUniqueID}_{Charge}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000041.
+
+#################################################################
+# Experimental m/z (SpecMZ = precursor m/z of the query spectrum)
+#################################################################
+
+<#GNPS_SpecMZ_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_SpecMZ_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Experimental m/z GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "SpecMZ";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_SpecMZ_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/exp_mass_to_charge_gnps_{data_id}_{FileScanUniqueID}_{SpecMZ}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MSIO:0000186.
+
+#################################################################
+# Library m/z (LibMZ = theoretical precursor m/z from the library)
+#################################################################
+
+<#GNPS_LibMZ_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_LibMZ_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Library m/z GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "LibMZ";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_LibMZ_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/library_mz_gnps_{data_id}_{SpectrumID}_{LibMZ}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1002810.
+
+#################################################################
+# Exact Mass (theoretical neutral mass)
+#################################################################
+
+<#GNPS_ExactMass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_ExactMass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Exact mass GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "ExactMass";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_ExactMass_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exact_mass_gnps_{data_id}_{SpectrumID}_{ExactMass}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1001117.
+
+#################################################################
+# Retention Time (RT_Query)
+#################################################################
+
+<#GNPS_RT_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_RT_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time GNPS {FileScanUniqueID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "RT_Query";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_RT_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_gnps_{data_id}_{FileScanUniqueID}_{RT_Query}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1000894.
+
+#################################################################
+# MQScore (Mirror Query Score - spectral match score)
+#################################################################
+
+<#GNPS_MQScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_MQScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "MQScore GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "MQScore";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_MQScore_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/mqscore_gnps_{data_id}_{SpectrumID}_{MQScore}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1001173. # search engine specific score
+
+#################################################################
+# Shared Peaks
+#################################################################
+
+<#GNPS_SharedPeaks_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_SharedPeaks_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Shared peaks GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "SharedPeaks";
+      rml:datatype xsd:integer
+    ];
+  ].
+
+<#GNPS_SharedPeaks_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/shared_peaks_gnps_{data_id}_{SpectrumID}_{SharedPeaks}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1001866. # number of matched peaks
+
+#################################################################
+# MZ Error PPM
+#################################################################
+
+<#GNPS_MZErrorPPM_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_MZErrorPPM_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "m/z error ppm GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "MZErrorPPM";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_MZErrorPPM_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/mz_error_ppm_gnps_{data_id}_{SpectrumID}_{MZErrorPPM}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MSIO:0000187. # mass accuracy
+
+#################################################################
+# Library Class (quality: 1=Gold, 2=Silver, 3=Bronze → reliability)
+#################################################################
+
+<#GNPS_LibraryClass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_LibraryClass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Library class GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "Library_Class";
+      rml:datatype xsd:integer
+    ];
+  ].
+
+<#GNPS_LibraryClass_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/library_class_gnps_{data_id}_{SpectrumID}_{Library_Class}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class NCIT:C73622. # reliability
+
+#################################################################
+# InChIKey (typed resource MS:1002894)
+#################################################################
+
+<#GNPS_InChIKey_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_InChIKey_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "InChIKey GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "InChIKey" ];
+  ].
+
+<#GNPS_InChIKey_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey_gnps_{data_id}_{SpectrumID}_{InChIKey}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class MS:1002894. # InChIKey
+
+#################################################################
+# ClassyFire Superclass
+#################################################################
+
+<#GNPS_CF_Superclass_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_superclass_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_CF_Superclass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_CF_Superclass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "CF superclass GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant class:CF_Superclass ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "superclass";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# ClassyFire Class
+#################################################################
+
+<#GNPS_CF_Class_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_class_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_CF_Class_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_CF_Class_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "CF class GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant class:CF_Class ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "class";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# ClassyFire Subclass
+#################################################################
+
+<#GNPS_CF_Subclass_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_subclass_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_CF_Subclass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_CF_Subclass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "CF subclass GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant class:CF_Subclass ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "subclass";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# NPC Superclass
+#################################################################
+
+<#GNPS_NPC_Superclass_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_superclass_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_NPC_Superclass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_NPC_Superclass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "NPC superclass GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant npc:Superclass ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "npclassifier_superclass";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# NPC Class
+#################################################################
+
+<#GNPS_NPC_Class_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_class_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_NPC_Class_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_NPC_Class_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "NPC class GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant npc:Class ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "npclassifier_class";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# NPC Pathway
+#################################################################
+
+<#GNPS_NPC_Pathway_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_pathway_gnps_{data_id}_{SpectrumID}".
+
+<#GNPS_NPC_Pathway_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_NPC_Pathway_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "NPC pathway GNPS {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628; # is about
+    rml:objectMap [ rml:constant npc:Pathway ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772; # has measurement
+    rml:objectMap <#GNPS_Result_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_GNPS>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "npclassifier_pathway";
+      rml:datatype xsd:string
+    ];
+  ].
