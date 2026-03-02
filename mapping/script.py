@@ -11,6 +11,7 @@ from rdflib import Graph
 
 MS = "http://purl.obolibrary.org/obo/MS_"
 PROP = "http://metaboKG.com/schema/property/"
+MAPPING_FOLDER = "mapping/rml/"
 
 LOGS_LEVEL = "NOTSET"
 
@@ -314,17 +315,60 @@ def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
     return {"maf_data": df}
 
+
 def gnps_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
     df = pd.read_csv(file, sep="\t")
     df["data_id"] = data_id
-    df.rename(columns={'#Scan#':'scan'}, inplace=True)
-
-    print(df.columns)
-    #df["SML_ID"] = pd.Series(range(1, len(df) + 1))
+    df.rename(columns={"#Scan#": "scan"}, inplace=True)
 
     return {"gnps_data": df}
 
 
+def sirius_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
+
+    files_mapping = [
+        {
+            "dataset_id": "canopus_formula_summary",
+            "file": "canopus_formula_summary.tsv",
+            "mapping": "sirius_canopus_formula.ttl",
+        },
+        {
+            "dataset_id": "canopus_structure_summary",
+            "file": "canopus_structure_summary.tsv",
+            "mapping": "sirius_canopus_structure.ttl",
+        },
+        {
+            "dataset_id": "formula_identifications",
+            "file": "formula_identifications.tsv",
+            "mapping": "sirius_formula_identifications.ttl",
+        },
+        {
+            "dataset_id": "structure_identifications",
+            "file": "structure_identifications.tsv",
+            "mapping": "sirius_structure_identifications.ttl",
+        },
+    ]
+
+    SIRIUS_mapping = ""
+    data = {}
+
+    for row in files_mapping:
+        path = f"{file}/{row['file']}"
+        if os.path.exists(path):
+            df = pd.read_csv(path, sep="\t")
+            df["data_id"] = data_id
+
+            with open(f"{MAPPING_FOLDER}{row['mapping']}") as f:
+                SIRIUS_mapping += f.read()
+                SIRIUS_mapping += "\n"
+
+            data[row['dataset_id']] = df
+
+
+    with open(f"{MAPPING_FOLDER}SIRIUS.ttl", 'w') as f:
+        f.write(SIRIUS_mapping)
+
+    return data
 
 
 def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
@@ -334,13 +378,11 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
 
     isa_dict: dict = investigation.to_dict(True)  # type: ignore
 
-    # Write JSON to fixed tmp path consumed by the RML mapping (mapping/tmp/isa-tab.json)
     """tmp_dir = os.path.join("mapping", "tmp")
     os.makedirs(tmp_dir, exist_ok=True)
     tmp_path = os.path.join(tmp_dir, "isa-tab.json")
     with open(tmp_path, "w") as fp:
         json.dump(isa_dict, fp, indent=2)"""
-    #print(f"ISA-TAB JSON written to {tmp_path}")
 
     return {"isa-tab": isa_dict}
 
@@ -358,7 +400,7 @@ def mapping_create_and_run(
         config = f"""
         [CONFIGURATION]
         # INPUT
-        na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None
+        na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul
         
         # LOGS
         logging_level={LOGS_LEVEL}
@@ -367,14 +409,13 @@ def mapping_create_and_run(
         udfs=mapping/udf.py
         
         [DataSource]
-        mappings: mapping/rml/{template}
+        mappings: {MAPPING_FOLDER}{template}
         """
         base = "http://metaboKG.com/data/annotation/"
 
         print("Running morph-KGC...")
         final_kg = morph_kgc.materialize(config, dfs)
     else:  # dict/json isatab
-
         base = "http://metaboKG.com/data/run"
 
         def fix_context(obj):
@@ -385,7 +426,6 @@ def mapping_create_and_run(
                     and obj["@context"].startswith("/")
                 ):
                     obj["@context"] = [obj["@context"], {"@base": base}]
-
 
         doc = dfs["isa-tab"]
         fix_context(doc)
@@ -474,12 +514,15 @@ def router(file, id):
             sys.exit(1)
 
     elif file.endswith(".tsv"):
-        if 'gnps' in file:
+        if "gnps" in file:
             return gnps_to_dfs(file, id), "GNPS.ttl"
         else:
             return maf_to_dfs(file, id), "maf.ttl"
     elif file.endswith(".txt"):
         return isatab_to_dfs(file, id), "isaTab_small.ttl"
+    elif "sirius" in str(file).lower():
+        print(f"Parsing SIRIUS folder: {file}")
+        return sirius_to_dfs(file, id), "SIRIUS.ttl"
     else:
         print(f"Unsupported file format: {file}")
         sys.exit(1)
@@ -493,11 +536,6 @@ def process_file(
     rewrite: bool = False,
 ) -> None:
     kg_name = f"Annotation_{id}.ttl"
-    cache = os.listdir("mapping/kg")
-
-    if not rewrite and kg_name in cache:
-        print(f"KG '{kg_name}' already exists. Use rewrite=True to regenerate.")
-        return
 
     print(f"Processing file {file} with id {id}...")
     dfs, template = router(file, id)

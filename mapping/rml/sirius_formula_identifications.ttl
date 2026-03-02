@@ -128,8 +128,7 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prov:had_member;
-    rml:objectMap <#SiriusScore_URI>, <#TreeScore_URI>, <#IsotopeScore_URI>,
-                   <#ZodiacScore_URI>, <#MassErrorPrecursor_URI>, <#FormulaRank_URI>
+    rml:objectMap <#SiriusScore_Formula_URI>, <#TreeScore_URI>, <#IsotopeScore_URI>, <#MassErrorPrecursor_URI>, <#FormulaRank_URI>
   ].
 
 #################################################################
@@ -271,7 +270,7 @@
 # SiriusScore (MS:1001173)
 #################################################################
 
-<#SiriusScore_URI>
+<#SiriusScore_Formula_URI>
   rml:termType rml:IRI;
   rml:functionExecution [
     rml:function func:encode_uri;
@@ -282,9 +281,9 @@
   ];
   rml:class MS:1001173.
 
-<#SiriusScore_Mapping> a rml:TriplesMap;
+<#SiriusScore_Formula_Mapping> a rml:TriplesMap;
   rml:logicalSource <#FormulaIdent_Source>;
-  rml:subjectMap <#SiriusScore_URI>;
+  rml:subjectMap <#SiriusScore_Formula_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [ rml:template "SiriusScore formula {formulaId}"; rml:datatype xsd:string ]
@@ -347,34 +346,6 @@
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "IsotopeScore"; rml:datatype xsd:double ]
   ].
-
-#################################################################
-# ZodiacScore (MS:1001173)
-#################################################################
-
-<#ZodiacScore_URI>
-  rml:termType rml:IRI;
-  rml:functionExecution [
-    rml:function func:encode_uri;
-    rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/zodiac_score_sirius_{data_id}_{formulaId}" ];
-      rml:parameter grel:valueParameter
-    ]
-  ];
-  rml:class MS:1001173.
-
-<#ZodiacScore_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#FormulaIdent_Source>;
-  rml:subjectMap <#ZodiacScore_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [ rml:template "ZodiacScore formula {formulaId}"; rml:datatype xsd:string ]
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [ rml:reference "ZodiacScore"; rml:datatype xsd:double ]
-  ].
-
 #################################################################
 # Mass Error Precursor ppm (MSIO:0000187)
 #################################################################
