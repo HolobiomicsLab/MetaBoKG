@@ -1,0 +1,490 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix BAO: <http://www.bioassayontology.org/bao#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+
+#################################################################
+# SIRIUS — structure_identifications.tsv
+# Columns: structurePerIdRank, formulaRank, ConfidenceScoreExact,
+#   ConfidenceScoreApproximate, CSI:FingerIDScore, ZodiacScore,
+#   SiriusScore, molecularFormula, adduct, precursorFormula,
+#   InChIkey2D, InChI, name, smiles, xlogp, pubchemids,
+#   links, dbflags, ionMass, retentionTimeInSeconds,
+#   formulaId, alignedFeatureId, featureId
+#################################################################
+
+<#Feature_SIRIUS_S> rml:class class:Feature;
+  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{alignedFeatureId}".
+
+<#StructureAnnotation_URI> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/structure_annotation_{data_id}_{formulaId}_{structurePerIdRank}".
+
+<#Structure_Result_URI> rml:class MS:1001405;
+  rml:template "http://metaboKG.com/data/results/sirius_structure_result_{data_id}_{formulaId}_{structurePerIdRank}".
+
+<#CSIFingerID_Search_URI> rml:class MS:1001080;
+  rml:template "http://metaboKG.com/data/source/search_csi_fingerid_{data_id}".
+
+#################################################################
+# Logical Source
+#################################################################
+
+<#StructureIdent_Source> a rml:LogicalSource;
+  rml:source [ a sd:DatasetSpecification; sd:name "structure_identifications" ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
+# Structure Molecular Annotation (CSI:FingerID)
+#################################################################
+
+<#StructureAnnotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#StructureAnnotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "name"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [ rml:template "PUBCHEM:{pubchemids}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#Structure_MolecularFormula_URI>, <#Structure_Smiles_URI>,
+                   <#Structure_InChI_URI>, <#Structure_InChIKey2D_URI>,
+                   <#Structure_XLogP_URI>, <#Structure_Adduct_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#Feature_Mapping>;
+      rml:joinCondition [ rml:child "alignedFeatureId"; rml:parent "alignedFeatureId" ]
+    ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:hasPrimarySource;
+    rml:objectMap <#Structure_Result_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#CSIFingerID_Search_URI>
+  ].
+
+#################################################################
+# Feature (for join target)
+#################################################################
+
+<#Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Feature_SIRIUS_S>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS Feature {alignedFeatureId}"; rml:datatype xsd:string ]
+  ].
+
+#################################################################
+# Structure Result
+#################################################################
+
+<#Structure_Result_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_Result_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CSI:FingerID result {data_id} {formulaId} rank {structurePerIdRank}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#CSIFingerID_Search_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Feature_SIRIUS_S>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:had_member;
+    rml:objectMap <#CSIScore_URI>, <#ConfidenceExact_URI>, <#ConfidenceApprox_URI>,
+                   <#ZodiacScore_URI>, <#SiriusScore_URI>, <#StructureRank_URI>
+  ].
+
+#################################################################
+# CSI:FingerID Search Activity
+#################################################################
+
+<#CSIFingerID_Search_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#CSIFingerID_Search_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CSI:FingerID search {data_id}"; rml:datatype xsd:string ]
+  ].
+
+#################################################################
+# Molecular Formula (MS:1000866)
+#################################################################
+
+<#Structure_MolecularFormula_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/molecular_formula_structure_sirius_{data_id}_{formulaId}_{molecularFormula}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000866.
+
+<#Structure_MolecularFormula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_MolecularFormula_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Molecular formula structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "molecularFormula" ]
+  ].
+
+#################################################################
+# Adduct Ion (MS:1000353)
+#################################################################
+
+<#Structure_Adduct_URI> rml:class MS:1000353;
+  rml:template "http://metaboKG.com/data/annotation/adduct_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}".
+
+<#Structure_Adduct_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_Adduct_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS structure adduct {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008;
+    rml:objectMap <#Structure_AdductForm_URI>, <#Structure_IonMass_URI>
+  ].
+
+<#Structure_AdductForm_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_form_structure_sirius_{data_id}_{formulaId}_{adduct}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000353.
+
+<#Structure_AdductForm_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_AdductForm_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS structure adduct form {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "adduct" ]
+  ].
+
+<#Structure_IonMass_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/ion_mass_structure_sirius_{data_id}_{formulaId}_{ionMass}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1003243.
+
+<#Structure_IonMass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_IonMass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Ion mass structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ionMass"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# SMILES (MS:1000868)
+#################################################################
+
+<#Structure_Smiles_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_structure_sirius_{data_id}_{formulaId}_{smiles}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000868.
+
+<#Structure_Smiles_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_Smiles_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SMILES structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "smiles" ]
+  ].
+
+#################################################################
+# InChI (MS:1003403)
+#################################################################
+
+<#Structure_InChI_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_structure_sirius_{data_id}_{formulaId}_{InChI}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1003403.
+
+<#Structure_InChI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_InChI_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "InChI structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "InChI" ]
+  ].
+
+#################################################################
+# InChIKey 2D / Planar (class:InChIKey2D)
+#################################################################
+
+<#Structure_InChIKey2D_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey2d_structure_sirius_{data_id}_{formulaId}_{InChIkey2D}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:InChIKey2D.
+
+<#Structure_InChIKey2D_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_InChIKey2D_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "InChIKey planar structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "InChIkey2D" ]
+  ].
+
+#################################################################
+# XLogP (BAO:0002130)
+#################################################################
+
+<#Structure_XLogP_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/xlogp_structure_sirius_{data_id}_{formulaId}_{xlogp}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class BAO:0002130.
+
+<#Structure_XLogP_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#Structure_XLogP_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "XLogP structure SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "xlogp"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# CSI:FingerID Score (MS:1001173)
+#################################################################
+
+<#CSIScore_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/csi_fingerid_score_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#CSIScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#CSIScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CSI:FingerID score {formulaId} rank {structurePerIdRank}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "CSI:FingerIDScore"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Confidence Score Exact (MS:1001173)
+#################################################################
+
+<#ConfidenceExact_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/confidence_exact_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#ConfidenceExact_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#ConfidenceExact_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Confidence score exact {formulaId} rank {structurePerIdRank}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ConfidenceScoreExact"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Confidence Score Approximate (MS:1001173)
+#################################################################
+
+<#ConfidenceApprox_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/confidence_approx_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#ConfidenceApprox_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#ConfidenceApprox_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Confidence score approx {formulaId} rank {structurePerIdRank}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ConfidenceScoreApproximate"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# ZodiacScore (MS:1001173)
+#################################################################
+
+<#ZodiacScore_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/zodiac_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#ZodiacScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#ZodiacScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "ZodiacScore structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ZodiacScore"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# SiriusScore (MS:1001173)
+#################################################################
+
+<#SiriusScore_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/sirius_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#SiriusScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#SiriusScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SiriusScore structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "SiriusScore"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Structure Rank (MS:1000926)
+#################################################################
+
+<#StructureRank_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/structure_rank_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000926.
+
+<#StructureRank_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#StructureIdent_Source>;
+  rml:subjectMap <#StructureRank_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Structure rank SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "structurePerIdRank"; rml:datatype xsd:integer ]
+  ].

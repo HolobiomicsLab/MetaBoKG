@@ -1,0 +1,407 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix npc: <https://w3id.org/emi/npc#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+
+#################################################################
+# SIRIUS — canopus_structure_summary.tsv
+# Same columns as canopus_formula_summary, applied at the
+# structure (CSI:FingerID) level:
+#   formulaRank, molecularFormula, adduct, precursorFormula,
+#   NPC#pathway, NPC#pathway Probability, NPC#superclass,
+#   NPC#superclass Probability, NPC#class, NPC#class Probability,
+#   ClassyFire#most specific class,
+#   ClassyFire#most specific class Probability,
+#   ClassyFire#level 5, ClassyFire#level 5 Probability,
+#   ClassyFire#subclass, ClassyFire#subclass Probability,
+#   ClassyFire#class, ClassyFire#class Probability,
+#   ClassyFire#superclass, ClassyFire#superclass probability,
+#   ClassyFire#all classifications,
+#   ionMass, retentionTimeInSeconds,
+#   formulaId, alignedFeatureId, featureId
+#################################################################
+
+<#CanopusStructure_Annotation_URI> rml:class class:MolecularAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/canopus_structure_annotation_{data_id}_{formulaId}".
+
+<#CanopusStructure_Result_URI> rml:class MS:1001405;
+  rml:template "http://metaboKG.com/data/results/canopus_structure_result_{data_id}_{formulaId}".
+
+#################################################################
+# Logical Source
+#################################################################
+
+<#CanopusStructure_Source> a rml:LogicalSource;
+  rml:source [ a sd:DatasetSpecification; sd:name "canopus_structure_summary" ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
+# CANOPUS Structure Annotation (top-level molecular annotation)
+#################################################################
+
+<#CanopusStructure_Annotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CanopusStructure_Annotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CANOPUS structure classification {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#NPC_Pathway_SAnnot_URI>, <#NPC_Superclass_SAnnot_URI>,
+                   <#NPC_Class_SAnnot_URI>, <#CF_Superclass_SAnnot_URI>,
+                   <#CF_Class_SAnnot_URI>, <#CF_Subclass_SAnnot_URI>,
+                   <#CF_MostSpecific_SAnnot_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:hasPrimarySource;
+    rml:objectMap <#CanopusStructure_Result_URI>
+  ].
+
+#################################################################
+# CANOPUS Structure Result
+#################################################################
+
+<#CanopusStructure_Result_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CanopusStructure_Result_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CANOPUS structure result {data_id} {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:had_member;
+    rml:objectMap <#NPC_Pathway_Prob_S_URI>, <#NPC_Superclass_Prob_S_URI>,
+                   <#NPC_Class_Prob_S_URI>, <#CF_Superclass_Prob_S_URI>,
+                   <#CF_Class_Prob_S_URI>, <#CF_Subclass_Prob_S_URI>,
+                   <#CF_MostSpecific_Prob_S_URI>
+  ].
+
+#################################################################
+# NPC Pathway (structure)
+#################################################################
+
+<#NPC_Pathway_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_pathway_canopus_structure_{data_id}_{formulaId}".
+
+<#NPC_Pathway_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Pathway_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "NPC#pathway"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant npc:Pathway ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#NPC_Pathway_Prob_S_URI>
+  ].
+
+<#NPC_Pathway_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_pathway_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#NPC_Pathway_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Pathway_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "NPC pathway probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "NPC#pathway Probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# NPC Superclass (structure)
+#################################################################
+
+<#NPC_Superclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_superclass_canopus_structure_{data_id}_{formulaId}".
+
+<#NPC_Superclass_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Superclass_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "NPC#superclass"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant npc:Superclass ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#NPC_Superclass_Prob_S_URI>
+  ].
+
+<#NPC_Superclass_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#NPC_Superclass_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Superclass_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "NPC superclass probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "NPC#superclass Probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# NPC Class (structure)
+#################################################################
+
+<#NPC_Class_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/npc_class_canopus_structure_{data_id}_{formulaId}".
+
+<#NPC_Class_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Class_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "NPC#class"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant npc:Class ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#NPC_Class_Prob_S_URI>
+  ].
+
+<#NPC_Class_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_class_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#NPC_Class_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#NPC_Class_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "NPC class probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "NPC#class Probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# ClassyFire Superclass (structure)
+#################################################################
+
+<#CF_Superclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_superclass_canopus_structure_{data_id}_{formulaId}".
+
+<#CF_Superclass_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Superclass_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "ClassyFire#superclass"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant class:CF_Superclass ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#CF_Superclass_Prob_S_URI>
+  ].
+
+<#CF_Superclass_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#CF_Superclass_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Superclass_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CF superclass probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ClassyFire#superclass probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# ClassyFire Class (structure)
+#################################################################
+
+<#CF_Class_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_class_canopus_structure_{data_id}_{formulaId}".
+
+<#CF_Class_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Class_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "ClassyFire#class"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant class:CF_Class ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#CF_Class_Prob_S_URI>
+  ].
+
+<#CF_Class_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_class_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#CF_Class_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Class_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CF class probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ClassyFire#class Probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# ClassyFire Subclass (structure)
+#################################################################
+
+<#CF_Subclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_subclass_canopus_structure_{data_id}_{formulaId}".
+
+<#CF_Subclass_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Subclass_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "ClassyFire#subclass"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant class:CF_Subclass ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#CF_Subclass_Prob_S_URI>
+  ].
+
+<#CF_Subclass_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_subclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#CF_Subclass_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_Subclass_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CF subclass probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ClassyFire#subclass Probability"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# ClassyFire Most Specific Class (structure)
+#################################################################
+
+<#CF_MostSpecific_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
+  rml:template "http://metaboKG.com/data/annotation/cf_most_specific_canopus_structure_{data_id}_{formulaId}".
+
+<#CF_MostSpecific_SAnnot_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_MostSpecific_SAnnot_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:reference "ClassyFire#most specific class"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000628;
+    rml:objectMap [ rml:constant class:CF_Class ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000772;
+    rml:objectMap <#CF_MostSpecific_Prob_S_URI>
+  ].
+
+<#CF_MostSpecific_Prob_S_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_most_specific_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class class:Canopus_score.
+
+<#CF_MostSpecific_Prob_S_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#CanopusStructure_Source>;
+  rml:subjectMap <#CF_MostSpecific_Prob_S_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "CF most specific class probability CANOPUS structure {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ClassyFire#most specific class Probability"; rml:datatype xsd:double ]
+  ].
