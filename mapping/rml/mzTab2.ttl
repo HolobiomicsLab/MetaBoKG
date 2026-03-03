@@ -363,9 +363,180 @@
     rml:predicate prov:wasGeneratedBy;
     rml:objectMap <#Search_Mapping_URI>;
   ];
+  rml:predicateObjectMap[
+    rml:predicate prov:atLocation;
+    rml:objectMap <#Search_Mapping_URI>;
+  ];
   rml:predicateObjectMap [
     rml:predicate prov:had_member;
     rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Adduct_Form_URI_2>, <#SME_Charge_URI_2>, <#SME_Theoretical_MZ_URI_2>, <#SME_Rank_URI_2>, <#Reliability_URI_2> ;
+  ].
+
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<#Result_file_source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "source";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Result_file_URI>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:encode_uri;
+      rml:input [
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/source/result_file_{id}_{file}" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ];
+    rml:class dcat:Distribution.
+
+<#Result_file_Software_URI>  rml:class class:Software;
+  rml:template "http://metaboKG.com/data/source/software_{id}_{software}".
+
+<#Result_file_Dataset_URI>  rml:class dcat:Dataset;
+  rml:template "http://metaboKG.com/data/source/dataset_{id}".
+
+<#Result_file_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Result_file_source>;
+  rml:subjectMap <#Result_file_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:template "File {file} {id}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:downloadURL;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:function func:encode_uri;
+        rml:input [
+          rml:inputValueMap [rml:reference "download_url"];
+          rml:parameter grel:valueParameter;
+        ]
+      ];
+      rml:termType rml:IRI;
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:mediaType;
+    rml:objectMap [
+      rml:constant MS:1000564; # mzTab file (MS CV term)
+      rml:termType rml:IRI
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasAttributedTo;
+    rml:objectMap <#Result_file_Software_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#Result_file_Dataset_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:reference "ms_run_url";
+      rml:termType rml:IRI
+    ];
+  ].
+
+<#Result_file_Software_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Result_file_source>;
+  rml:subjectMap <#Result_file_Software_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "software";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#Result_file_Dataset_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Result_file_source>;
+  rml:subjectMap <#Result_file_Dataset_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier;
+    rml:objectMap [
+      rml:reference "id";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:template "MassIVE dataset {id}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# Catalog (dcat:Dataset from MassIVE API)
+#################################################################
+
+<#Catalog_source> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "catalog";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+<#Catalog_Dataset_URI>  rml:class dcat:Dataset;
+  rml:template "http://metaboKG.com/data/source/catalog_{id}".
+
+<#Catalog_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Catalog_source>;
+  rml:subjectMap <#Catalog_Dataset_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier;
+    rml:objectMap [
+      rml:reference "id";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:reference "title";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:description;
+    rml:objectMap [
+      rml:reference "description";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:subject;
+    rml:objectMap [
+      rml:reference "species";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:relation;
+    rml:objectMap [
+      rml:reference "instrument";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:landingPage;
+    rml:objectMap [
+      rml:reference "dataset_url";
+      rml:termType rml:IRI
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:distribution;
+    rml:objectMap <#Result_file_URI>;
   ].
 
 <#Search_Mapping_URI>  rml:class MS:1001080; #search type

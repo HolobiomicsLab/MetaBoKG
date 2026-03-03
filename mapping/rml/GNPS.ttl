@@ -177,6 +177,12 @@
       rml:template "GNPS library search {LibraryName}";
       rml:datatype xsd:string
     ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasAssociatedWith;
+    rml:objectMap [
+      rml:constant class:GNPS
+    ]
   ].
 
 #################################################################

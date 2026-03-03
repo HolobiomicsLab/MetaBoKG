@@ -109,13 +109,22 @@ def split_key_column(df):
 
 
 def mzTab2_to_dfs(
-    mztab_df: mztab.MzTab, metadata: pd.DataFrame, id: str
+    mztab_df: mztab.MzTab,
+    metadata: pd.DataFrame,
+    id: str,
+    file_path: str = "",
+    download_url: str = "",
+    catalog_meta: dict | None = None,
 ) -> dict[str, pd.DataFrame]:
     """Parse an mzTab file and return joined DataFrames.
 
     Adds a kg_uri column to each mzTab dataframe (small molecule, feature, evidence)
     composed of the corresponding ID (SML_ID / SMF_ID / SME_ID) suffixed with
     the provided unique string `st` and prefixed by the annotation base URI.
+
+    Also builds a ``source`` DataFrame representing the mzTab file as a
+    ``dcat:Distribution``, with one row per ms_run referenced in the metadata,
+    and a ``catalog`` DataFrame representing the MassIVE ``dcat:Dataset``.
     """
     # Extract tables
     small_molecule_table: pd.DataFrame = mztab_df.small_molecule_table  # type: ignore
@@ -257,11 +266,72 @@ def mzTab2_to_dfs(
 
     small_molecule_evidence_table.drop_duplicates(inplace=True)
 
+    # -------------------------
+    # Build source / DCAT dataframe
+    # -------------------------
+    software_name = ""
+    sw_rows = metadata[
+        (metadata["level1"] == "software") & (metadata["level1_number"] == "1")
+    ]
+    if not sw_rows.empty:
+        sw_val = sw_rows["value"].iloc[0]
+        software_name = sw_val[0] if isinstance(sw_val, list) else str(sw_val)
+
+    ms_run_rows = metadata[
+        (metadata["level1"] == "ms_run") & (metadata["level2"] == "location")
+    ]
+
+    file_basename = os.path.basename(file_path) if file_path else ""
+
+    if not ms_run_rows.empty:
+        source_records = [
+            {
+                "id": id,
+                "file": file_basename,
+                "download_url": download_url,
+                "software": software_name,
+                "ms_run_url": str(row["value"]),
+            }
+            for _, row in ms_run_rows.iterrows()
+        ]
+    else:
+        source_records = [
+            {
+                "id": id,
+                "file": file_basename,
+                "download_url": download_url,
+                "software": software_name,
+                "ms_run_url": "",
+            }
+        ]
+
+    source_df = pd.DataFrame(source_records)
+
+    # -------------------------
+    # Build catalog / dcat:Dataset dataframe from MassIVE API response
+    # -------------------------
+    if catalog_meta is None:
+        catalog_meta = {}
+
+    catalog_df = pd.DataFrame([{
+        "id":          catalog_meta.get("id", id),
+        "title":       catalog_meta.get("title", ""),
+        "description": catalog_meta.get("description", ""),
+        "species":     catalog_meta.get("species", ""),
+        "instrument":  catalog_meta.get("instrument", ""),
+        "dataset_url": catalog_meta.get(
+            "dataset_url",
+            f"https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession={id}",
+        ),
+    }])
+
     return {
         "small_molecule_evidence": small_molecule_evidence_table,
         "references": references,
         "small_molecule_feature": small_molecule_feature_table,
         "metadata": metadata,
+        "source": source_df,
+        "catalog": catalog_df,
     }
 
 
@@ -491,7 +561,7 @@ def mapping_create_and_run(
     print("RDF graph serialized")
 
 
-def router(file, id):
+def router(file, id, download_url: str = "", catalog_meta: dict | None = None):
     if file.endswith(".mzTab") or file.endswith(".mztab"):
         print(f"Parsing mzTab file: {file}")
         mztab_df = mztab.MzTab(file)
@@ -508,7 +578,17 @@ def router(file, id):
             return mzTab1_to_dfs(mztab_df, metadata, id), "mzTab1.ttl"
         elif mztab_version.startswith("2"):
             print("Detected mzTab version 2.x")
-            return mzTab2_to_dfs(mztab_df, metadata, id), "mzTab2.ttl"
+            return (
+                mzTab2_to_dfs(
+                    mztab_df,
+                    metadata,
+                    id,
+                    file_path=file,
+                    download_url=download_url,
+                    catalog_meta=catalog_meta,
+                ),
+                "mzTab2.ttl",
+            )
         else:
             print(f"Unsupported mzTab version: {mztab_version}")
             sys.exit(1)
@@ -534,11 +614,13 @@ def process_file(
     materialize: bool = True,
     save: bool = True,
     rewrite: bool = False,
+    download_url: str = "",
+    catalog_meta: dict | None = None,
 ) -> None:
     kg_name = f"Annotation_{id}.ttl"
 
     print(f"Processing file {file} with id {id}...")
-    dfs, template = router(file, id)
+    dfs, template = router(file, id, download_url=download_url, catalog_meta=catalog_meta)
     if save:
         folder_path = f"mapping/csv_output/{id}"
         os.makedirs(folder_path, exist_ok=True)

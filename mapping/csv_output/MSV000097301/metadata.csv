@@ -1,0 +1,109 @@
+level1,level1_number,level2,level2_number,value
+mzTab,,version,,2.2.0-M
+mzTab,,ID,,skin3
+title,,,,add here
+custom,1,,,"('Datetime', '12-Mar-2025 18:01:04')"
+cv,1,label,,MS
+cv,1,full_name,,PSI-MS controlled vocabulary
+cv,1,version,,4.1.52
+cv,1,uri,,https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo
+database,1,,,HMDB
+database,1,prefix,,hmdb
+database,1,version,,4.0
+database,1,uri,,http://www.hmdb.ca/
+database,2,,,CHEBI
+database,2,prefix,,chebi
+database,2,version,,Unknown
+database,2,uri,,https://www.ebi.ac.uk/chebi/
+database,3,,,KEGG Compound
+database,3,prefix,,c
+database,3,version,,Unknown
+database,3,uri,,https://www.genome.jp/kegg/compound/
+database,4,,,"('""no database""', 'null')"
+database,4,prefix,,
+database,4,version,,Unknown
+database,4,uri,,
+small_molecule,,quantification_unit,,MS1 feature maximum intensity
+small_molecule_feature,,quantification_unit,,MS1 feature maximum intensity
+small_molecule,,identification_reliability,,hr-ms compound identification confidence level
+id_confidence_measure,1,,,small molecule confidence measure
+software,1,,,"('ProteoWizard msconvert', 'unknown')"
+software,2,,,"('fiaMiner', '1')"
+instrument,1,name,,6550 iFunnel Q-TOF LC/MS
+instrument,1,source,,ESI
+quantification_method ,,,,LC-MS label-free quantitation analysis
+sample,1,,,skin_3_001
+sample,1,description,,wound 5d
+sample,2,,,skin_3_002
+sample,2,description,,wound 5d
+sample,3,,,skin_3_003
+sample,3,description,,wound 5d
+sample,4,,,skin_3_005
+sample,4,description,,skin 5d
+sample,5,,,skin_3_008
+sample,5,description,,skin 5d
+ms_run,1,location,,file:///20180309173101525-1989049
+ms_run,1,format,,mzML file
+ms_run,1,id_format,,spectrum identifier nativeID format
+ms_run,1,scan_polarity,1,negative  scan
+ms_run,2,location,,file:///20180309173102563-1989050
+ms_run,2,format,,mzML file
+ms_run,2,id_format,,spectrum identifier nativeID format
+ms_run,2,scan_polarity,1,negative  scan
+ms_run,3,location,,file:///20180309173103528-1989051
+ms_run,3,format,,mzML file
+ms_run,3,id_format,,spectrum identifier nativeID format
+ms_run,3,scan_polarity,1,negative  scan
+ms_run,4,location,,file:///20180309173105376-1989053
+ms_run,4,format,,mzML file
+ms_run,4,id_format,,spectrum identifier nativeID format
+ms_run,4,scan_polarity,1,negative  scan
+ms_run,5,location,,file:///20180309173106244-1989054
+ms_run,5,format,,mzML file
+ms_run,5,id_format,,spectrum identifier nativeID format
+ms_run,5,scan_polarity,1,negative  scan
+ms_run,6,location,,file:///20180309173107249-1989055
+ms_run,6,format,,mzML file
+ms_run,6,id_format,,spectrum identifier nativeID format
+ms_run,6,scan_polarity,1,negative  scan
+ms_run,7,location,,file:///20180309173108197-1989056
+ms_run,7,format,,mzML file
+ms_run,7,id_format,,spectrum identifier nativeID format
+ms_run,7,scan_polarity,1,negative  scan
+ms_run,8,location,,file:///20180309173115040-1989063
+ms_run,8,format,,mzML file
+ms_run,8,id_format,,spectrum identifier nativeID format
+ms_run,8,scan_polarity,1,negative  scan
+ms_run,9,location,,file:///20180309173116010-1989064
+ms_run,9,format,,mzML file
+ms_run,9,id_format,,spectrum identifier nativeID format
+ms_run,9,scan_polarity,1,negative  scan
+assay,1,,,seq_inj_0001
+assay,1,sample_ref,,sample[3]
+assay,1,ms_run_ref,,ms_run[1]
+assay,2,,,seq_inj_0002
+assay,2,sample_ref,,sample[3]
+assay,2,ms_run_ref,,ms_run[2]
+assay,3,,,seq_inj_0003
+assay,3,sample_ref,,sample[5]
+assay,3,ms_run_ref,,ms_run[3]
+assay,4,,,seq_inj_0004
+assay,4,sample_ref,,sample[1]
+assay,4,ms_run_ref,,ms_run[4]
+assay,5,,,seq_inj_0005
+assay,5,sample_ref,,sample[1]
+assay,5,ms_run_ref,,ms_run[5]
+assay,6,,,seq_inj_0006
+assay,6,sample_ref,,sample[4]
+assay,6,ms_run_ref,,ms_run[6]
+assay,7,,,seq_inj_0007
+assay,7,sample_ref,,sample[4]
+assay,7,ms_run_ref,,ms_run[7]
+assay,8,,,seq_inj_0008
+assay,8,sample_ref,,sample[2]
+assay,8,ms_run_ref,,ms_run[8]
+assay,9,,,seq_inj_0009
+assay,9,sample_ref,,sample[2]
+assay,9,ms_run_ref,,ms_run[9]
+study_variable,1,,,"""undefined"""
+study_variable[1]_refs,,,,"""undefined"""
