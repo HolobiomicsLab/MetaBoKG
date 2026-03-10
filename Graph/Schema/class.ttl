@@ -1,13 +1,16 @@
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix UO: <http://purl.obolibrary.org/obo/UO_> .
 @prefix emi: <https://w3id.org/emi#> .
 @prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
-@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
-
+@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
 @base <http://metaboKG.com/schema/class/> .
 <Blank> a MS:1000548,
         owl:NamedIndividual ;
@@ -215,3 +218,17 @@ MS:1000544 a owl:NamedIndividual ;
     owl:onProperty prov:wasAttributedTo ;
     owl:someValuesFrom <GNPS>, <SIRIUS>, <matchms>,MS:1000615,MS:1001582
 ] rdfs:subClassOf MS:1003084 .
+
+NCIT:C25150 rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty MS:has_units ;
+        owl:someValuesFrom UO:0000036
+    ] .
+
+<AcuteIllness> a owl:Class;
+    rdfs:label "Acute illness";
+    rdfs:subClassOf SIO:000954, PATO:0000389.
+
+<ChronicIllness> a owl:Class;
+    rdfs:label "Chronic illnesss";
+    rdfs:subClassOf SIO:000954, PATO:0001863.

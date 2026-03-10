@@ -1,0 +1,35 @@
+term,super,property,attribute,uri
+blood NOS,OBI:1110095,blood specimen collection,,NCIT:C22928
+"blood draw, capillary",OBI:1110095,blood specimen collection,,NCIT:C28221;NCIT:C12685
+"blood draw, venous",OBI:1110095,blood specimen collection,,NCIT:C28221;NCIT:C25291
+dermaplane,OBI:0600005,collecting specimen from organism,,null
+"extract, solid phase extraction (C18)",CHMO:0001583,liquid-solid extraction,,CIT:C82948;CHMO:0001583
+"extract, solid phase extraction (NOS)",CHMO:0001583,liquid-solid extraction,,CIT:C82948;CHMO:0001583
+feces,GENEPIO:0002114,feces collection,,NCIT:C13234
+hollow fiber-liquid phase microextraction,CHMO:0002364,hollow fibre liquid-phase micro-extraction,,CHMO:0002364
+"in vivo, head space solid phase microextraction",CHMO:0001589,headspace solid-phase micro-extraction,OBI:0001199,NCIT:C15744;CHMO:0001589
+liquid,CHMO:0001577,extraction,NCIT:C45298,NCIT:C45298
+"liquid, solid phase extraction (ABN)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (C18)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (DVB)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (ENVI-Carb)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (HLB)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (PPL)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+"liquid, solid phase extraction (polymeric resin)",CHMO:0001583,liquid-solid extraction,NCIT:C45298,NCIT:C45298;CHMO:0001583
+lumbar puncture,NCIT:C15327,Lumbar Puncture,,NCIT:C15327
+needle trap device,NCIT:C50290,Needle Device,,NCIT:C50290
+"solid material, NOS",OBI:0000659,specimen collection process,NCIT:C45300,NCIT:C45300
+"solid material, PDMS patch, head space solid phase microextraction",CHMO:0001589,headspace solid-phase micro-extraction,NCIT:C45300,NCIT:C45300;CHEBI:61466;CHMO:0001589
+"solid material, dried",OBI:0000659,specimen collection process,NCIT:C45300,NCIT:C45300;NCIT:C80399
+"solid material, dried in silica at room temperature",OBI:0000659,specimen collection process,NCIT:C45300,NCIT:C45300;NCIT:C80399
+"solid material, fresh",OBI:0000659,specimen collection process,NCIT:C45300,NCIT:C45300;NCIT:C75531
+"solid material, frozen",OBI:0000659,specimen collection process,NCIT:C45300,NCIT:C45300;NCIT:C48160
+"solid material, head space solid phase microextraction",CHMO:0001589,headspace solid-phase micro-extraction,NCIT:C45300,NCIT:C45300;CHMO:0001589
+"solid, solid phase extraction (C18)",CHMO:0001583,liquid-solid extraction,NCIT:C45300,NCIT:C45300;CHMO:0001583
+"swabs, dry",OBI:0002600,collecting specimen with swab,NCIT:C80399,NCIT:C17627;NCIT:C80399
+"swabs, moist (50% EtOH)",OBI:0002600,collecting specimen with swab,NCIT:C206328,NCIT:C17627;NCIT:C206328
+"swabs, solution (100% EtOH)",OBI:0002600,collecting specimen with swab,NCIT:C70830,NCIT:C17627;NCIT:C70830
+"swabs, solution (95% EtOH)",OBI:0002600,collecting specimen with swab,NCIT:C70830,NCIT:C17627;NCIT:C70830
+"urine, 24-hour",EFO:0009123,urine collection,,NCIT:C13283;NCIT:C118250
+"urine, NOS",EFO:0009123,urine collection,,NCIT:C13283
+"urine, spot",EFO:0009123,urine collection,,NCIT:C13283;NCIT:C48039

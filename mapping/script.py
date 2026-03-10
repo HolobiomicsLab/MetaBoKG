@@ -6,11 +6,12 @@ from pyteomics import mztab
 import pandas as pd
 import os
 from isatools import isatab
-import rdfizer
 from rdflib import Graph
 
-MS = "http://purl.obolibrary.org/obo/MS_"
-PROP = "http://metaboKG.com/schema/property/"
+from utils.config import bind_graph, validator
+
+#MS = "http://purl.obolibrary.org/obo/MS_"
+#PROP = "http://metaboKG.com/schema/property/"
 MAPPING_FOLDER = "mapping/rml/"
 
 LOGS_LEVEL = "NOTSET"
@@ -395,7 +396,6 @@ def gnps_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
 
 def sirius_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
-
     files_mapping = [
         {
             "dataset_id": "canopus_formula_summary",
@@ -456,6 +456,15 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
 
     return {"isa-tab": isa_dict}
 
+def pan_redu_to_dfs(redu_path: str) -> dict[str, pd.DataFrame]:
+    print(f"Parsing Pan-ReDu file: {redu_path}")
+
+    df = pd.read_csv(redu_path, sep='\t')
+
+    validator(df, 'run')
+
+    return {'pan_redu': df}
+
 
 def mapping_create_and_run(
     name: str, template: str, dfs: dict[str, pd.DataFrame | dict]
@@ -470,13 +479,13 @@ def mapping_create_and_run(
         config = f"""
         [CONFIGURATION]
         # INPUT
-        na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul
+        na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul,missing value,not specified
         
         # LOGS
         logging_level={LOGS_LEVEL}
         logs_file=
 
-        udfs=mapping/udf.py
+        udfs=utils/udf.py
         
         [DataSource]
         mappings: {MAPPING_FOLDER}{template}
@@ -501,61 +510,9 @@ def mapping_create_and_run(
         fix_context(doc)
         final_kg = Graph()
         final_kg.parse(data=json.dumps(doc), format="json-ld")
-        print(len(final_kg))
+        #print(len(final_kg))
 
-        """config_dict = {
-            "datasets": {
-                "number_of_datasets": "1",
-                "output_folder": "mapping/kg",
-                "all_in_one_file": "yes",
-                "remove_duplicate": "yes",
-                "enrichment": "no",
-                "name": f'{name[:-4]}',
-                "new_formulation": "yes",
-                "output_format": "turtle",
-                "ordered": "yes"
-            },
-            "dataset1": {
-                "name": f'{name[:-4]}',
-                "mapping": f"mapping/mapping/files/{template}"
-            }
-        }
-
-        print('Running rdfizer...')
-        rdfizer.semantify(config_dict)
-
-        output_format = config_dict["datasets"]["output_format"]
-        output_file = config_dict["datasets"]["output_folder"] + "/" + config_dict["datasets"]["name"]
-
-        if "turtle" == output_format.lower():
-            output_file = output_file + ".ttl"
-        else:
-            output_file = output_file + ".nt"
-
-        final_kg = Graph()
-        with open(output_file, 'r') as f:
-            final_kg.parse(f, format=output_format)"""
-
-    namespaces = {
-        "MS": MS,
-        "SIO": "http://semanticscience.org/resource/SIO_",
-        "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
-        "prov": "http://www.w3.org/ns/prov#",
-        "MSIO": "http://purl.obolibrary.org/obo/MSIO_",
-        "AFO": "http://purl.allotrope.org/ontologies/result#",
-        "NCIT": "http://purl.obolibrary.org/obo/NCIT_",
-        "OBI": "http://purl.obolibrary.org/obo/OBI_",
-        "prop": PROP,
-        "specData": "http://metaboKG.com/data/spectrum/",
-        "source": "http://metaboKG.com/data/source/",
-        "feature": "http://metaboKG.com/data/feature/",
-        "scanData": "http://metaboKG.com/data/scan/",
-        "runData": "http://metaboKG.com/data/run/",
-        "class": "http://metaboKG.com/schema/class/",
-    }
-
-    for prefix, uri in namespaces.items():
-        final_kg.bind(prefix, uri)
+    bind_graph(final_kg)
 
     final_kg.serialize(kg_path, format="turtle", base=base)
     print("RDF graph serialized")
@@ -596,6 +553,8 @@ def router(file, id, download_url: str = "", catalog_meta: dict | None = None):
     elif file.endswith(".tsv"):
         if "gnps" in file:
             return gnps_to_dfs(file, id), "GNPS.ttl"
+        elif "redu" in file.lower():
+            return pan_redu_to_dfs(file), "PanRadu.ttl"
         else:
             return maf_to_dfs(file, id), "maf.ttl"
     elif file.endswith(".txt"):
