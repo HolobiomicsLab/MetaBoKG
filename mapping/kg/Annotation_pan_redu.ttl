@@ -1,0 +1,161 @@
+@base <http://metaboKG.com/data/annotation/> .
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runData: <http://metaboKG.com/data/run/> .
+@prefix source: <http://metaboKG.com/data/source/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+runData:run_MSV000089817_S-455 a class:Run ;
+    rdfs:label "Sample run MSV000089817_S-455" ;
+    SIO:000008 runData:env_MSV000089817_S-455,
+        source:batch_MSV000089817,
+        "DDA" ;
+    SIO:000629 "f.ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A1.mzML" ;
+    oboInOwl:hasDbXref "mzspec:MSV000089817:ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A1.mzML" ;
+    oboInOwl:id 1247 ;
+    prov:atLocation runData:geo_MSV000089817_S-455 ;
+    prov:startedAtTime "06/14/2022 - 06/30/2022" ;
+    prov:used runData:sample_MSV000089817_S-455,
+        runData:solvent_MSV000089817_S-455,
+        source:instrument_Q%20Exactive%7CMS%3A1001911 .
+
+runData:run_MSV000089817_S-474 a class:Run ;
+    rdfs:label "Sample run MSV000089817_S-474" ;
+    SIO:000008 runData:env_MSV000089817_S-474,
+        source:batch_MSV000089817,
+        "DDA" ;
+    SIO:000629 "f.ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A2.mzML" ;
+    oboInOwl:hasDbXref "mzspec:MSV000089817:ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A2.mzML" ;
+    oboInOwl:id 858 ;
+    prov:atLocation runData:geo_MSV000089817_S-474 ;
+    prov:startedAtTime "06/14/2022 - 06/30/2022" ;
+    prov:used runData:sample_MSV000089817_S-474,
+        runData:solvent_MSV000089817_S-474,
+        source:instrument_Q%20Exactive%7CMS%3A1001911 .
+
+runData:run_MSV000089817_S-475 a class:Run ;
+    rdfs:label "Sample run MSV000089817_S-475" ;
+    SIO:000008 runData:env_MSV000089817_S-475,
+        source:batch_MSV000089817,
+        "DDA" ;
+    SIO:000629 "f.ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A3.mzML" ;
+    oboInOwl:hasDbXref "mzspec:MSV000089817:ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A3.mzML" ;
+    oboInOwl:id 1197 ;
+    prov:atLocation runData:geo_MSV000089817_S-475 ;
+    prov:startedAtTime "06/14/2022 - 06/30/2022" ;
+    prov:used runData:sample_MSV000089817_S-475,
+        runData:solvent_MSV000089817_S-475,
+        source:instrument_Q%20Exactive%7CMS%3A1001911 .
+
+runData:run_MSV000089817_S-481 a class:Run ;
+    rdfs:label "Sample run MSV000089817_S-481" ;
+    SIO:000008 runData:env_MSV000089817_S-481,
+        source:batch_MSV000089817,
+        "inconclusive (limited MS2)" ;
+    SIO:000629 "f.ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A4.mzML" ;
+    oboInOwl:hasDbXref "mzspec:MSV000089817:ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A4.mzML" ;
+    oboInOwl:id 14 ;
+    prov:atLocation runData:geo_MSV000089817_S-481 ;
+    prov:startedAtTime "06/14/2022 - 06/30/2022" ;
+    prov:used runData:sample_MSV000089817_S-481,
+        runData:solvent_MSV000089817_S-481,
+        source:instrument_Q%20Exactive%7CMS%3A1001911 .
+
+runData:run_MSV000089817_S-495 a class:Run ;
+    rdfs:label "Sample run MSV000089817_S-495" ;
+    SIO:000008 runData:env_MSV000089817_S-495,
+        source:batch_MSV000089817,
+        "DDA" ;
+    SIO:000629 "f.ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A5.mzML" ;
+    oboInOwl:hasDbXref "mzspec:MSV000089817:ccms_peak/PLT3_TSA_Raw/PLT3_TSA_A5.mzML" ;
+    oboInOwl:id 1216 ;
+    prov:atLocation runData:geo_MSV000089817_S-495 ;
+    prov:startedAtTime "06/14/2022 - 06/30/2022" ;
+    prov:used runData:sample_MSV000089817_S-495,
+        runData:solvent_MSV000089817_S-495,
+        source:instrument_Q%20Exactive%7CMS%3A1001911 .
+
+runData:sample_MSV000089817_S-455 a MS:1000457 ;
+    rdfs:label "Sample S-455" ;
+    prop:sample_type "culture_bacterial" ;
+    prov:wasDerivedFrom runData:taxonomy_1883%7CStreptomyces .
+
+runData:sample_MSV000089817_S-474 a MS:1000457 ;
+    rdfs:label "Sample S-474" ;
+    prop:sample_type "culture_bacterial" ;
+    prov:wasDerivedFrom runData:taxonomy_1883%7CStreptomyces .
+
+runData:sample_MSV000089817_S-475 a MS:1000457 ;
+    rdfs:label "Sample S-475" ;
+    prop:sample_type "culture_bacterial" ;
+    prov:wasDerivedFrom runData:taxonomy_1883%7CStreptomyces .
+
+runData:sample_MSV000089817_S-481 a MS:1000457 ;
+    rdfs:label "Sample S-481" ;
+    prop:sample_type "culture_bacterial" ;
+    prov:wasDerivedFrom runData:taxonomy_1883%7CStreptomyces .
+
+runData:sample_MSV000089817_S-495 a MS:1000457 ;
+    rdfs:label "Sample S-495" ;
+    prop:sample_type "culture_bacterial" ;
+    prov:wasDerivedFrom runData:taxonomy_1883%7CStreptomyces .
+
+runData:solvent_MSV000089817_S-455 a CHEBI:46787 ;
+    rdfs:label "Extraction solvent MSV000089817_S-455" ;
+    SIO:000008 class:solid%20material%2C%20dried,
+        "sulfadimethoxine" ;
+    prov:value class:methanol-water%20%281%3A1%29 .
+
+runData:solvent_MSV000089817_S-474 a CHEBI:46787 ;
+    rdfs:label "Extraction solvent MSV000089817_S-474" ;
+    SIO:000008 class:solid%20material%2C%20dried,
+        "sulfadimethoxine" ;
+    prov:value class:methanol-water%20%281%3A1%29 .
+
+runData:solvent_MSV000089817_S-475 a CHEBI:46787 ;
+    rdfs:label "Extraction solvent MSV000089817_S-475" ;
+    SIO:000008 class:solid%20material%2C%20dried,
+        "sulfadimethoxine" ;
+    prov:value class:methanol-water%20%281%3A1%29 .
+
+runData:solvent_MSV000089817_S-481 a CHEBI:46787 ;
+    rdfs:label "Extraction solvent MSV000089817_S-481" ;
+    SIO:000008 class:solid%20material%2C%20dried,
+        "sulfadimethoxine" ;
+    prov:value class:methanol-water%20%281%3A1%29 .
+
+runData:solvent_MSV000089817_S-495 a CHEBI:46787 ;
+    rdfs:label "Extraction solvent MSV000089817_S-495" ;
+    SIO:000008 class:solid%20material%2C%20dried,
+        "sulfadimethoxine" ;
+    prov:value class:methanol-water%20%281%3A1%29 .
+
+runData:taxonomy_1883%7CStreptomyces a class:Taxon ;
+    rdfs:label "1883|Streptomyces" ;
+    SIO:000008 "Actinomycetes",
+        "Actinomycetota",
+        "Bacillati",
+        "Bacteria",
+        "Kitasatosporales",
+        "Streptomyces",
+        "Streptomycetaceae",
+        "genus" .
+
+source:batch_MSV000089817 a MS:1000053 ;
+    rdfs:label "Dataset batch MSV000089817" ;
+    SIO:000629 "GNPS" ;
+    prov:startedAtTime "2022" ;
+    prov:value "MSV000089817" .
+
+source:instrument_Q%20Exactive%7CMS%3A1001911 a MS:1000031 ;
+    rdfs:label "Q Exactive|MS:1001911" ;
+    SIO:000008 "electrospray ionization (positive)",
+        "reverse phase (C18)" ;
+    prov:value "Q Exactive|MS:1001911" .
+

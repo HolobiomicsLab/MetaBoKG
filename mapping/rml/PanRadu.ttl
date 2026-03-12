@@ -458,7 +458,7 @@
     rml:predicate prov:value;
     rml:objectMap [
       rml:reference "SampleExtractionMethod";
-      rml:datatype xsd:string
+      rml:termType rml:IRI;
     ];
   ];
   # Sample collection method
@@ -466,7 +466,7 @@
     rml:predicate SIO:000008;
     rml:objectMap [
       rml:reference "SampleCollectionMethod";
-      rml:datatype xsd:string
+      rml:termType rml:IRI;
     ];
   ];
   # Internal standards used

@@ -5,7 +5,8 @@ Match terms from a CSV file against ontology databases using the EBI OLS4 API
 (https://www.ebi.ac.uk/ols4).
 
 Up to *top* candidate URIs are returned for each term, each stored in its own
-column (uri_1, uri_2, …, uri_<top>).  Unmatched positions get "null".
+column (uri_1, uri_2, …, uri_<top>), with a matching label column beside each
+URI column (label_1, label_2, …, label_<top>).  Unmatched positions get "null".
 
 Preprocessing (applied to every sub-term before querying)
 ----------------------------------------------------------
@@ -104,12 +105,13 @@ def _search_ols(
     exact: bool,
     top: int,
     session: requests.Session,
-) -> list[str]:
+) -> list[tuple[str, str]]:
     """
     Query the EBI OLS4 /api/search endpoint.
 
-    Returns a list of up to *top* prefixed URIs (obo_id preferred, otherwise
-    full IRI).  An empty list is returned when no results are found or on error.
+    Returns a list of up to *top* (uri, label) pairs where *uri* is the
+    obo_id (preferred) or full IRI and *label* is the ontology term label.
+    An empty list is returned when no results are found or on error.
     """
     params: dict = {
         "q":         term,
@@ -131,18 +133,20 @@ def _search_ols(
         return []
 
     docs = resp.json().get("response", {}).get("docs", [])
-    uris: list[str] = []
+    pairs: list[tuple[str, str]] = []
     for doc in docs[:top]:
         uri = doc.get("obo_id") or doc.get("iri")
         if uri:
-            uris.append(uri)
-    return uris
+            label = doc.get("label") or ""
+            pairs.append((uri, label))
+    return pairs
 
 
 # ---------------------------------------------------------------------------
 # Main processing function
 # ---------------------------------------------------------------------------
 
+comma_skip = True
 def process(
     terms_csv: str,
     term_column: str,
@@ -158,10 +162,11 @@ def process(
     Read terms from *terms_csv*, query EBI OLS4 for each one, and write
     results to *output_csv*.
 
-    Output columns: term, uri_1, uri_2, …, uri_<top>
+    Output columns: term, uri_1, label_1, uri_2, label_2, …, uri_<top>, label_<top>
     Each uri_N column holds the N-th best URI for that term (or "null").
+    Each label_N column holds the ontology label for that URI (or "null").
     When a cell contains several sub-terms (";"-separated or comma-split
-    mixture components) the URIs for each position are joined with ";".
+    mixture components) the URIs and labels for each position are joined with ";".
     """
     # -- Read terms ----------------------------------------------------------
     terms_df = pd.read_csv(terms_csv, skiprows=1)
@@ -180,7 +185,7 @@ def process(
         groups: list[list[str]] = []
         for st in semi_terms:
             qt = _strip_concentration(st)
-            if "," in qt:
+            if "," in qt and not comma_skip:
                 components = [c.strip() for c in qt.split(",") if c.strip()]
                 groups.append(components)
             else:
@@ -199,25 +204,28 @@ def process(
     matched_any = 0
     lookup_index = 0
 
-    uri_columns = [f"uri_{n}" for n in range(1, top + 1)]
+    uri_columns   = [f"uri_{n}"   for n in range(1, top + 1)]
+    label_columns = [f"label_{n}" for n in range(1, top + 1)]
 
     with requests.Session() as session:
         session.headers.update({"Accept": "application/json"})
 
         for cell, groups in expanded:
-            cell_uris: list[list[str]] = [[] for _ in range(top)]
+            cell_uris:   list[list[str]] = [[] for _ in range(top)]
+            cell_labels: list[list[str]] = [[] for _ in range(top)]
 
             for components in groups:
                 original_semi = ",".join(components)
                 if len(components) > 1:
                     print(f"         ↳ comma mixture split: {original_semi!r} → {components}")
 
-                comp_pos_uris: list[list[str]] = [[] for _ in range(top)]
+                comp_pos_uris:   list[list[str]] = [[] for _ in range(top)]
+                comp_pos_labels: list[list[str]] = [[] for _ in range(top)]
 
                 for component in components:
                     lookup_index += 1
 
-                    uris = _search_ols(
+                    pairs = _search_ols(
                         component,
                         ontologies=ontologies,
                         entity_type=entity_type,
@@ -226,14 +234,19 @@ def process(
                         session=session,
                     )
 
-                    if uris:
+                    if pairs:
                         matched_any += 1
 
                     for k in range(top):
-                        val = uris[k] if k < len(uris) else "null"
-                        comp_pos_uris[k].append(val)
+                        if k < len(pairs):
+                            uri, label = pairs[k]
+                            comp_pos_uris[k].append(uri)
+                            comp_pos_labels[k].append(label)
+                        else:
+                            comp_pos_uris[k].append("null")
+                            comp_pos_labels[k].append("null")
 
-                    summary = " | ".join(uris) if uris else "— not found"
+                    summary = " | ".join(uri for uri, _ in pairs) if pairs else "— not found"
                     print(f"  [{lookup_index:>4}/{total_lookups}] {component!r:45s}  →  {summary}")
 
                     if delay > 0 and lookup_index < total_lookups:
@@ -241,14 +254,18 @@ def process(
 
                 for k in range(top):
                     cell_uris[k].append(";".join(comp_pos_uris[k]))
+                    cell_labels[k].append(";".join(comp_pos_labels[k]))
 
             row: dict = {"term": cell}
-            for k, col in enumerate(uri_columns):
-                row[col] = ";".join(cell_uris[k])
+            for k, (uri_col, label_col) in enumerate(zip(uri_columns, label_columns)):
+                row[uri_col]   = ";".join(cell_uris[k])
+                row[label_col] = ";".join(cell_labels[k])
             rows_out.append(row)
 
     # -- Save ----------------------------------------------------------------
-    out_columns = ["term"] + uri_columns
+    out_columns = ["term"]
+    for uri_col, label_col in zip(uri_columns, label_columns):
+        out_columns += [uri_col, label_col]
     result_df = pd.DataFrame(rows_out, columns=out_columns)
     os.makedirs(os.path.dirname(os.path.abspath(output_csv)), exist_ok=True)
     result_df.to_csv(output_csv, index=False, quoting=csv.QUOTE_NONNUMERIC)

@@ -5,8 +5,6 @@ def read_metadata(file:str):
 
     print(f"Metadata dataframe has {len(df)} rows")
     print(f'Column {df.loc[0, :]}')
-    print(f"SampleCollectionMethod values: {df['SampleCollectionMethod'].unique()}")
-    print(f"SampleExtractionMethod values: {df['SampleExtractionMethod'].unique()}")
     print(f"InternalStandardsUsed values: {df['InternalStandardsUsed'].unique()}")
 
     return df

@@ -232,3 +232,7 @@ NCIT:C25150 rdfs:subClassOf [
 <ChronicIllness> a owl:Class;
     rdfs:label "Chronic illnesss";
     rdfs:subClassOf SIO:000954, PATO:0001863.
+
+<Asexual> a owl:Class;
+    rdfs:label "Asexuel";
+    rdfs:subClassOf SIO:010029.

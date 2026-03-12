@@ -12,3 +12,6 @@ NewOntology
 old
 uv.lock
 error.log
+data_retriever/papers
+data_retriever/papers_md
+Ontology

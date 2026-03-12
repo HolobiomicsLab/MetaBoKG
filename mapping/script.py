@@ -8,7 +8,7 @@ import os
 from isatools import isatab
 from rdflib import Graph
 
-from utils.config import bind_graph, validator
+from utils.config import bind_graph, validator, panredu_map
 
 #MS = "http://purl.obolibrary.org/obo/MS_"
 #PROP = "http://metaboKG.com/schema/property/"
@@ -459,9 +459,16 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
 def pan_redu_to_dfs(redu_path: str) -> dict[str, pd.DataFrame]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t')
+    df = pd.read_csv(redu_path, sep='\t', nrows=5)
 
-    validator(df, 'run')
+    df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
+    df['BiologicalSex'] = df['BiologicalSex'].map(panredu_map)
+    df['SampleCollectionMethod'] = df['SampleCollectionMethod'].map(panredu_map)
+    df['SampleExtractionMethod'] = df['SampleExtractionMethod'].map(panredu_map)
+
+    
+
+    #validator(df, 'run')
 
     return {'pan_redu': df}
 
