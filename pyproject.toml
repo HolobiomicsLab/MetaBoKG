@@ -15,4 +15,5 @@ dependencies = [
     "tqdm>=4.67.3",
     "docling>=2.69.1",
     "sparqlwrapper>=2.0.0",
+    "matplotlib>=3.9.4",
 ]

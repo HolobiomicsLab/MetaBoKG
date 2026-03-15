@@ -18,7 +18,7 @@
     rdfs:label "FT00019 feature from MS1" ;
     SIO:000223 <MZ_FT00019_1>,
         <RT_FT00019>,
-        <feat_intensity_1>,
+        <feat_intensity_1>,<Aligned_RT_FT00019>,
         specData:ms_level_1 ;
     SIO:000008 <RT_FT00019_start>, <RT_FT00019_end>,<nb_peaks_FT00019>,<MZ_FT00019_1_start>,<MZ_FT00019_1_end> ;
     SIO:001403 <group_11> ;
@@ -44,6 +44,11 @@
 <RT_FT00019> a MS:1000894 ;
     rdfs:label "retention time" ;
     prov:value 51.1329650878906 .
+
+<Aligned_RT_FT00019> a class:AlignedRT;
+    rdfs:label "aligned retention time";
+    prov:value 51.2084845648845;
+    prov:wasGeneratedBy sourceData:XCMS_preprocessing_alignment_1.
 
 <RT_FT00019_start> a class:StartRententionTime;
     rdfs:label "retention time peak start";

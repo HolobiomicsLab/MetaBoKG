@@ -1,7 +1,9 @@
 @prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+@prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix UO: <http://purl.obolibrary.org/obo/UO_> .
 @prefix emi: <https://w3id.org/emi#> .
@@ -10,7 +12,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
+
 @base <http://metaboKG.com/schema/class/> .
 <Blank> a MS:1000548,
         owl:NamedIndividual ;
@@ -61,6 +63,10 @@
 <Feature> a owl:Class ;
     rdfs:label "Feature" ;
     rdfs:comment "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity." .
+
+<AlignedRT> a owl:Class;
+    rdfs:label "Aligned retention time";
+    rdfs:subClassOf MS:1000894.
 
 <InChIKey2D> a owl:Class ;
     rdfs:label "InChIKey 2D" ;
@@ -236,3 +242,49 @@ NCIT:C25150 rdfs:subClassOf [
 <Asexual> a owl:Class;
     rdfs:label "Asexuel";
     rdfs:subClassOf SIO:010029.
+
+<NegativeAPPIMS> a owl:Class;
+    rdfs:label "Negative atmospheric pressure photoionisation mass spectrometry";
+    rdfs:subClassOf CHMO:0000526.
+
+<PositiveAPPIMS> a owl:Class;
+    rdfs:label "Positive atmospheric pressure photoionisation mass spectrometry";
+    rdfs:subClassOf CHMO:0000526.
+
+<AlternatingESI> a owl:Class;
+    rdfs:label "alternating electrospray ionisation";
+    rdfs:subClassOf CHMO:0001659.
+
+<HILIC_2D_RPLC> a owl:Class;
+    rdfs:label "2-Dimensional hydrophilic interaction Reversed-Phase Liquid Chromatography";
+    rdfs:subClassOf CHMO:0002262, NCIT:C161775, CHMO:0001050.
+
+
+<GNPS_repo> a owl:NamedIndividual;
+    rdfs:label "GNPS/MassIVE";
+    rdfs:subClassOf NCIT:C15426.
+
+<MetaboLights_repo> a owl:NamedIndividual;
+    rdfs:label "MetaboLights";
+    rdfs:subClassOf NCIT:C15426.
+
+<NORMAN_repo> a owl:NamedIndividual;
+    rdfs:label "NORMAN";
+    rdfs:subClassOf NCIT:C189151;
+    rdfs:seeAlso <https://www.norman-network.net/>.
+
+<Workbench_repo> a owl:NamedIndividual;
+    rdfs:label "Metabolomics Workbench’s National Metabolomics Data Repository";
+    rdfs:subClassOf NCIT:C189151.
+
+<Middle_adulthood> a owl:NamedIndividual;
+    rdfs:label "Middle Adulthood (45 yrs < x <= 65 yrs)";
+    rdfs:subClassOf NCIT:C199314 .
+
+<Later_adulthood> a owl:NamedIndividual;
+    rdfs:label "Later Adulthood (>65 yrs)";
+    rdfs:subClassOf NCIT:C199314 .
+
+<Early_adulthood> a owl:NamedIndividual;
+    rdfs:label "Early Adulthood (18 yrs < x <= 45 yrs)";
+    rdfs:subClassOf NCIT:C199314 .

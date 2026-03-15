@@ -1,26 +1,144 @@
 import pandas as pd
+import xml.etree.ElementTree as ET
+import re
 
 def read_metadata(file:str):
     df = pd.read_csv(file, sep='\t')
 
     print(f"Metadata dataframe has {len(df)} rows")
-    print(f'Column {df.loc[0, :]}')
-    print(f"InternalStandardsUsed values: {df['InternalStandardsUsed'].unique()}")
+    #print(f'Column {df.loc[0, :]}')
+
+    return df
+    #df.loc[1000:2000,:].to_csv('metadata_part_0.csv', index=False)
+
+    
+    
+    for col in ['NCBITaxonomy','classification']:
+        print(f"{col} values: {df[col].unique()}")
+
+    print('Column with data:')
+    for col in df.columns:
+        if len(df[col].unique()) > 1:
+            print(f'    {col}')
+    
+    return
+
+    group_col = ['filename']
+    columns_to_check = [col for col in df.columns if col != group_col]
+
+    grouped = df.groupby(group_col)
+
+    for col in columns_to_check:
+        nunique_per_group = grouped[col].transform('nunique')
+        
+        mask = (nunique_per_group < 3) & (nunique_per_group > 0)
+        
+        if mask.all():
+            groups_with_variation = df.loc[mask, group_col].unique()
+            print(f"Study col {col}: {len(groups_with_variation)} groups have 2 unique values")
+    return
+    grouped = df.groupby(['ATTRIBUTE_DatasetAccession'])
+
+    for col in df.columns:
+        # Check if values are constant within each group
+        #nunique = grouped[col].nunique()
+
+        groups_with_variation = grouped.filter(lambda x: x[col].nunique() < 3)
+        if len(groups_with_variation) > 1:
+            print(f'study col {col=}')
+        #groups_with_variation.to_csv(f'metadata_part_{col}.csv', index=False)
+        """if len(nunique) > 1:
+            grouped[nunique.index].to_csv('metadata_part_0.csv',index=False)
+            break"""
+
+            #print(f'{col=} non unique for dataset {nunique.index}')
+
+    
 
     return df
 
-def metabolite_propagation(files: list[str]):
+def read_summary(file:str,metadata_df,id_df):
+    summary_df = pd.read_csv(file)
+    #summary_df = summary_df[['massive_datasets']]
+    summary_df.dropna(inplace=True,subset=['massive_datasets', 'gnps_urls'])
+    summary_df.drop(['authors','journal','year','doi','pmcid','abstract'], axis=1,inplace=True)
+    summary_df['massive_datasets'] = summary_df['massive_datasets'].str.split(' | ')
+    summary_df = summary_df.explode('massive_datasets')
+
+    print(f'len summary {len(summary_df)}')
+
+    id_df = id_df.rename({'MASSIVEID':'massive_datasets'})
+    id_df['title'] = 'identification_part_0'
+    print(f'len id_df {len(id_df)}')
+    #summary_df = pd.concat([summary_df,id_df], ignore_index=True)
+    #print(f'len summary {len(summary_df)}')
+    
+
+    id_df['filename'] = id_df['filename'].str.split('/').str[-2:].str.join('/')
+    print(f'id_df data {id_df.loc[0, :]}')
+
+    md_sub = metadata_df[['ATTRIBUTE_DatasetAccession','filename']]
+
+    metadata_df['filename'] = metadata_df['filename'].str.split('/').str[-2:].str.join('/')
+
+    print(f'metadata_df {metadata_df.loc[0, :]}')
+
+    merge_df = pd.merge(id_df, metadata_df, left_on="filename",right_on="filename", how="inner"
+    )
+
+    merge_df.sort_values(by='ATTRIBUTE_DatasetAccession', inplace=True)
+    print(f'{len(merge_df)=}')
+    
+    merge_df.loc[0:5000,:].to_csv('merge.csv', index=False)
+
+def metabolite_propagation(folders: list[str]):
     all_dataframes = []
-    for file in files:
-        df = pd.read_csv(file, sep='\t', nrows=200)
-        all_dataframes.append(df)
+    for folder in folders:
+        file = f'{folder}MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications-main.tsv'
+        df = pd.read_csv(file, sep='\t')
 
-    df_identifications = pd.concat(all_dataframes, ignore_index=True)
+        df['local_file'] = df['SpectrumFile'].str.replace('temp/','', regex=False)
+        #df['filename'] = df['filename'].str.split('/').str[-2:].str.join('/')
 
-    print(f"Identification df has {len(df_identifications)} rows")
-    print(f'Metabolite columns {df_identifications.columns}')
+        #print(f'MP data {df.loc[0, :]}')
+        #all_dataframes.append(df)
 
-    return df_identifications
+        #df_identifications = pd.concat(all_dataframes, ignore_index=True)
+
+        #print(f"Identification df has {len(df_identifications)} rows")
+        #print(f'Metabolite columns {df_identifications.columns}')
+
+        upload_mappings = []
+        xml_file = f'{folder}params.xml'
+        tree = ET.parse(xml_file)
+        root = tree.getroot()
+        for param in root.findall('parameter'):
+            if param.get('name') == 'upload_file_mapping':
+                upload_mappings.append(param.text)
+        
+        # Extract MASSIVEID and filename from each mapping
+        data = []
+        for mapping in upload_mappings:
+            # Split the mapping into local filename and full path
+            local_file, full_path = mapping.split('|')
+            
+            # Extract MASSIVEID from the full path
+            # Pattern: MSVXXXXX/...
+            match = re.search(r'(MSV\d+)', full_path)
+            if match:
+                massive_id = match.group(1)
+                filename = full_path
+                data.append({'MASSIVEID': massive_id, 'filename': filename, 'local_file':local_file})
+    
+        # Create DataFrame
+        params_df = pd.DataFrame(data)
+
+        df_identifications = pd.merge(df,params_df, left_on='local_file', right_on='local_file')
+        all_dataframes.append(df_identifications)
+    df = pd.concat(all_dataframes)
+    return df
+
+    #return df_identifications
 
 def link_df (identi, metadata):
     for id in range(len(identi)):
@@ -37,9 +155,13 @@ def link_df (identi, metadata):
 if __name__ == "__main__":
     metdata_file = "/home/matthieu/Téléchargements/all_sampleinformation.tsv"
     metadata_df = read_metadata(metdata_file)
+    
+    identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
 
-    identification_path = "/home/matthieu/Téléchargements/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications (2)/MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications-main.tsv"
+    id_df = metabolite_propagation([identification_path])
 
-    #id_df = metabolite_propagation([identification_path])
+    summary = 'data_retriever/papers_summary_FBMN.csv'
+    metadata_df = read_summary(summary,metadata_df,id_df)
+
     
     #link_df = link_df(id_df,metadata_df)

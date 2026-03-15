@@ -1,5 +1,6 @@
 """
-Data retriever for papers citing PubMed article 32839597 (2020-2025).
+Data retriever for papers citing a given PubMed article.
+Citing PMIDs are retrieved from the NIH iCite API (https://icite.od.nih.gov/api).
 Downloads full-text PDFs via the PMC AWS S3 Cloud Service (open access).
 Falls back to PMC XML/TXT if PDF is unavailable.
 Generates a CSV summary of all papers and download status.
@@ -18,11 +19,11 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 # ── Configuration ────────────────────────────────────────────────────────────
-SOURCE_PMID = "32839597"
-DATE_RANGE  = ("2020", "2025")
+SOURCE_PMID = "27504778"
 OUTPUT_DIR  = Path(__file__).parent / "papers"
 CSV_OUTPUT  = Path(__file__).parent / "papers_summary.csv"
 
+ICITE_BASE    = "https://icite.od.nih.gov/api"
 ENTREZ_BASE   = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 NCBI_EMAIL    = "user@example.com"          # replace with your e-mail if needed
 
@@ -55,62 +56,23 @@ log = logging.getLogger(__name__)
 
 # ── PubMed helpers ───────────────────────────────────────────────────────────
 
-def fetch_citing_pmids(source_pmid: str, year_min: str, year_max: str) -> list[str]:
-    """Return PMIDs of articles that cite *source_pmid*, filtered by year range."""
-    log.info("Fetching citing PMIDs for PMID %s (%s–%s)…", source_pmid, year_min, year_max)
-
-    # Step 1: elink to get all citing PMIDs
-    elink_url = (
-        f"{ENTREZ_BASE}/elink.fcgi"
-        f"?dbfrom=pubmed&db=pubmed&linkname=pubmed_pubmed_citedin"
-        f"&id={source_pmid}&retmode=xml&email={NCBI_EMAIL}"
-    )
-    resp = requests.get(elink_url, headers=HEADERS, timeout=30)
+def fetch_citing_pmids(source_pmid: str) -> list[str]:
+    """Return PMIDs of all articles that cite *source_pmid* via the NIH iCite API."""
+    log.info("Fetching citing PMIDs for PMID %s via iCite…", source_pmid)
+    url = f"{ICITE_BASE}/pubs?pmids={source_pmid}"
+    resp = requests.get(url, headers=HEADERS, timeout=30)
     resp.raise_for_status()
-    root = ET.fromstring(resp.text)
+    data = resp.json()
 
-    pmids: list[str] = []
-    for link_set_db in root.findall(".//LinkSetDb"):
-        name = link_set_db.findtext("LinkName", "")
-        if name == "pubmed_pubmed_citedin":
-            pmids = [id_el.text for id_el in link_set_db.findall("Link/Id") if id_el.text]
-            break
-
-    log.info("  Found %d citing articles (all years).", len(pmids))
-    if not pmids:
+    pubs = data.get("data", [])
+    if not pubs:
+        log.warning("iCite returned no data for PMID %s.", source_pmid)
         return []
+
+    cited_by = pubs[0].get("cited_by", []) or []
+    pmids = [str(p) for p in cited_by]
+    log.info("  Found %d citing articles.", len(pmids))
     return pmids
-
-    # Step 2: upload IDs to NCBI history server via epost, then esearch with date filter
-    ids_str = ",".join(pmids)
-    epost_resp = requests.post(
-        f"{ENTREZ_BASE}/epost.fcgi",
-        data={"db": "pubmed", "id": ids_str, "email": NCBI_EMAIL},
-        headers=HEADERS,
-        timeout=30,
-    )
-    epost_resp.raise_for_status()
-    epost_root = ET.fromstring(epost_resp.text)
-    webenv    = epost_root.findtext("WebEnv", "")
-    query_key = epost_root.findtext("QueryKey", "")
-
-    if not webenv or not query_key:
-        log.warning("  epost did not return WebEnv/QueryKey – returning all PMIDs unfiltered.")
-        return pmids
-
-    # Step 3: esearch using history server, apply date filter
-    esearch_url = (
-        f"{ENTREZ_BASE}/esearch.fcgi"
-        f"?db=pubmed&query_key={query_key}&WebEnv={webenv}"
-        f"&term=%23{query_key}+AND+{year_min}:{year_max}[pdat]"
-        f"&retmax=10000&retmode=xml&email={NCBI_EMAIL}"
-    )
-    resp2 = requests.get(esearch_url, headers=HEADERS, timeout=30)
-    resp2.raise_for_status()
-    root2 = ET.fromstring(resp2.text)
-    filtered = [el.text for el in root2.findall(".//IdList/Id") if el.text]
-    log.info("  After year filter (%s–%s): %d articles.", year_min, year_max, len(filtered))
-    return filtered
 
 
 def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
@@ -354,7 +316,7 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Collect citing PMIDs
-    pmids = fetch_citing_pmids(SOURCE_PMID, *DATE_RANGE)
+    pmids = fetch_citing_pmids(SOURCE_PMID)
     if not pmids:
         log.warning("No citing articles found. Exiting.")
         return

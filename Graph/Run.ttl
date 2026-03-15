@@ -71,7 +71,18 @@
     prop:has_variation_function MS:1002963 ;
     prov:hasMember <run_1> .
 
-<run_1> a class:Run; # Not sure if it's not a mass spectrometry acquisition method
+<run_1> a SIO:001180; # mass spectrometry experiment
+    rdfs:label "LC-MS/MS Acquisition Run" ;
+    SIO:000008 <run_batch_1> ;
+    SIO:000223 MS:1000077 ;
+    oboInOwl:id 21 ;
+    prov:startedAtTime "2023-07-11T15:26:53"^^xsd:dateTime ;
+    prov:used <Sample_1>,
+        <run_solvent_1> ;
+    prov:wasAssociatedWith <Researcher_1> ;
+    prov:atLocation sourceData:Metadata_final_1 .
+
+<experiment_1> a SIO:001180; # mass spectrometry experiment
     rdfs:label "LC-MS/MS Acquisition Run" ;
     SIO:000008 <run_batch_1> ;
     SIO:000223 MS:1000077 ;

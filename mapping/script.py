@@ -7,8 +7,9 @@ import pandas as pd
 import os
 from isatools import isatab
 from rdflib import Graph
+import xml.etree.ElementTree as ET
 
-from utils.config import bind_graph, validator, panredu_map
+from utils.config import bind_graph, validator, panredu_map, namespaces
 
 #MS = "http://purl.obolibrary.org/obo/MS_"
 #PROP = "http://metaboKG.com/schema/property/"
@@ -456,21 +457,62 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
 
     return {"isa-tab": isa_dict}
 
-def pan_redu_to_dfs(redu_path: str) -> dict[str, pd.DataFrame]:
+def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t', nrows=5)
+    df = pd.read_csv(redu_path, sep='\t', nrows=1000)
 
     df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
-    df['BiologicalSex'] = df['BiologicalSex'].map(panredu_map)
-    df['SampleCollectionMethod'] = df['SampleCollectionMethod'].map(panredu_map)
-    df['SampleExtractionMethod'] = df['SampleExtractionMethod'].map(panredu_map)
+    df['NCBITaxonomy'] = df['NCBITaxonomy'].replace('http://purl.obolibrary.org/obo/NCBITaxon_missing value','missing value')
+    df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1]
+    df['MassSpectrometer'] = df['MassSpectrometer'].str.replace('MS:', namespaces['MS'])
+
+    for col, mapping in panredu_map.items():
+        df[col] = df[col].map(mapping)
+
+    df["data_id"] = data_id
+    df["row_id"] = pd.Series(range(1, len(df) + 1))
+
+    folder = 'test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications'
+    mp_df = metabolite_propagation([folder])
 
     
 
     #validator(df, 'run')
 
     return {'pan_redu': df}
+
+def metabolite_propagation(folders: list[str]):
+    all_dataframes = []
+    for folder in folders:
+        file = f'{folder}MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications-main.tsv'
+        df = pd.read_csv(file, sep='\t', nrows=200)
+        all_dataframes.append(df)
+
+        #df_identifications = pd.concat(all_dataframes, ignore_index=True)
+
+        upload_mappings = []
+        xml_file = f'{folder}params.xml'
+        tree = ET.parse(xml_file)
+        root = tree.getroot()
+        for param in root.findall('parameter'):
+            if param.get('name') == 'upload_file_mapping':
+                upload_mappings.append(param.text)
+        
+        data = []
+        for mapping in upload_mappings:
+            local_file, full_path = mapping.split('|')
+            
+            match = re.search(r'(MSV\d+)', full_path)
+            if match:
+                massive_id = match.group(1)
+                filename = local_file
+                data.append({'MASSIVEID': massive_id, 'filename': filename})
+    
+        df = pd.DataFrame(data)
+        all_dataframes.append(df)
+    df = pd.concat(all_dataframes)
+    return df
 
 
 def mapping_create_and_run(
@@ -561,7 +603,7 @@ def router(file, id, download_url: str = "", catalog_meta: dict | None = None):
         if "gnps" in file:
             return gnps_to_dfs(file, id), "GNPS.ttl"
         elif "redu" in file.lower():
-            return pan_redu_to_dfs(file), "PanRadu.ttl"
+            return pan_redu_to_dfs(file,id), "PanRedu.ttl"
         else:
             return maf_to_dfs(file, id), "maf.ttl"
     elif file.endswith(".txt"):

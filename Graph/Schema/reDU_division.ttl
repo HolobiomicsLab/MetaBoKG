@@ -1,0 +1,51 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ncbitaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@prefix : <http://metaboKG.com/schema/class/> .
+
+# Individuals
+:Bacteria a owl:NamedIndividual ;
+    rdfs:label "Bacteria" ;
+    owl:equivalentClass ncbitaxon:2 .
+
+:Environmental_samples a owl:NamedIndividual ;
+    rdfs:label "Environmental samples" ;
+    owl:equivalentClass ncbitaxon:1565304 .
+
+:Invertebrates a owl:NamedIndividual ;
+    rdfs:label "Invertebrates" .
+
+:Mammals a owl:NamedIndividual ;
+    rdfs:label "Mammals" ;
+    owl:equivalentClass ncbitaxon:40674 .
+
+:Phages a owl:NamedIndividual ;
+    rdfs:label "Phages" ;
+    owl:equivalentClass ncbitaxon:2731619 .
+
+:Plants_and_Fungi a owl:NamedIndividual ;
+    rdfs:label "Plants and Fungi" .
+
+:Primates a owl:NamedIndividual ;
+    rdfs:label "Primates" ;
+    owl:equivalentClass ncbitaxon:9443 .
+
+:Rodents a owl:NamedIndividual ;
+    rdfs:label "Rodents" ;
+    owl:equivalentClass ncbitaxon:9989 .
+
+:Synthetic_and_Chimeric a owl:NamedIndividual ;
+    rdfs:label "Synthetic and Chimeric" .
+
+:Unassigned a owl:NamedIndividual ;
+    rdfs:label "Unassigned" ;
+    owl:equivalentClass ncbitaxon:2788787 .
+
+:Vertebrates a owl:NamedIndividual ;
+    rdfs:label "Vertebrates" ;
+    owl:equivalentClass ncbitaxon:7742 .
+
+:Viruses a owl:NamedIndividual ;
+    rdfs:label "Viruses" ;
+    owl:equivalentClass ncbitaxon:10239 .

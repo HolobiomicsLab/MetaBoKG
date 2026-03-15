@@ -1,4 +1,3 @@
-@base <http://metaboKG.com/data/annotation/> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
 @prefix EFO: <http://www.ebi.ac.uk/efo/EFO_> .

@@ -11,6 +11,11 @@
     rdfs:label "Thermo/Xcalibur peak picking" ;
     prov:wasInformedBy MS:1000544 .
 
+<XCMS_preprocessing_alignment_1> a MS:1000452,
+        prov:Activity ;
+    rdfs:label "XCMS preprocessing alignment" ;
+    prov:wasInformedBy <XCMS_preprocessing_1> .
+
 <XCMS_preprocessing_1> a MS:1000452,
         prov:Activity ;
     rdfs:label "XCMS preprocessing" ;
@@ -33,7 +38,7 @@ MS:1000544 a prov:Activity ;
     dcat:downloadURL <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/feature_table.txt> ;
     prov:wasAssociatedWith MS:1001582 ;
     prov:wasDerivedFrom <20230711_mzML_file> ;
-    prov:wasGeneratedBy <XCMS_preprocessing_1> .
+    prov:wasGeneratedBy <XCMS_preprocessing_1>,<XCMS_preprocessing_alignment_1> .
 
 <ms2spectra_all_for_Sirius_file> a dcat:Distribution;
     dct:title "ms2spectra_all_for_Sirius.mgf" ;
@@ -41,7 +46,7 @@ MS:1000544 a prov:Activity ;
     dcat:downloadURL <file:///C:/Users/matth/Downloads/ICN/MetaBoKG/1_Output_files_XCMS/ms2spectra_all_for_Sirius.mgf> ;
     prov:wasAssociatedWith <SIRIUS>;
     prov:wasDerivedFrom <20230711_mzML_file> ;
-    prov:wasGeneratedBy <XCMS_preprocessing_1> .
+    prov:wasGeneratedBy <XCMS_preprocessing_1>,<XCMS_preprocessing_alignment_1> .
 
 <GNPS_library_search_1> a MS:1001031 ;
     rdfs:label "GNPS library search" ;

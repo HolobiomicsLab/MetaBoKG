@@ -32,6 +32,12 @@
 # Subject URI templates (shared across TriplesMap blocks)
 #################################################################
 
+<#Study_URI_Redu> rml:class SIO:001066;
+  rml:template "http://metaboKG.com/data/run/study_{ATTRIBUTE_DatasetAccession}".
+
+<#Subject_URI_Redu> rml:class SIO:s001066;
+  rml:template "http://metaboKG.com/data/run/subject_{ATTRIBUTE_DatasetAccession}".
+
 <#Run_URI_Redu> rml:class class:Run;
   rml:template "http://metaboKG.com/data/run/run_{UniqueSubjectID}".
 
@@ -65,6 +71,74 @@
 # Aligns with <run_1> a class:Run in Graph/Run.ttl
 #################################################################
 
+<#Redu_Study_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#LogicalSource_Redu>;
+  rml:subjectMap <#Study_URI_Redu>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Study {ATTRIBUTE_DatasetAccession}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [
+      rml:reference "ATTRIBUTE_DatasetAccession";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [
+      rml:reference "DataSource";
+      rml:termType rml:IRI;
+    ];
+  ];
+rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [
+      rml:reference "YearOfAnalysis";
+      rml:datatype xsd:date;
+    ];
+  ].
+
+<#Redu_Subject_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#LogicalSource_Redu>;
+  rml:subjectMap <#Subject_URI_Redu>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Subject {SubjectIdentifierAsRecorded}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [
+      rml:reference "SubjectIdentifierAsRecorded";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#Redu_Organism_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#LogicalSource_Redu>;
+  rml:subjectMap <#Subject_URI_Redu>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Subject {SubjectIdentifierAsRecorded}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:id;
+    rml:objectMap [
+      rml:reference "SubjectIdentifierAsRecorded";
+      rml:datatype xsd:string
+    ];
+  ].
+
 <#Redu_Run_Mapping> a rml:TriplesMap;
   rml:logicalSource <#LogicalSource_Redu>;
   rml:subjectMap <#Run_URI_Redu>;
@@ -75,11 +149,7 @@
       rml:datatype xsd:string
     ];
   ];
-  # Link to batch/dataset (SIO:000008 = has attribute, mirrors Graph/Run.ttl)
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008;
-    rml:objectMap <#Batch_URI_Redu>;
-  ];
+
   # Link to sample consumed (prov:used, mirrors Graph/Run.ttl)
   rml:predicateObjectMap [
     rml:predicate prov:used;

@@ -1,0 +1,14 @@
+{
+  "Bacteria": "http://metaboKG.com/schema/class/Bacteria",
+  "Environmental samples": "http://metaboKG.com/schema/class/Environmental_samples",
+  "Invertebrates": "http://metaboKG.com/schema/class/Invertebrates",
+  "Mammals": "http://metaboKG.com/schema/class/Mammals",
+  "Phages": "http://metaboKG.com/schema/class/Phages",
+  "Plants and Fungi": "http://metaboKG.com/schema/class/Plants_and_Fungi",
+  "Primates": "http://metaboKG.com/schema/class/Primates",
+  "Rodents": "http://metaboKG.com/schema/class/Rodents",
+  "Synthetic and Chimeric": "http://metaboKG.com/schema/class/Synthetic_and_Chimeric",
+  "Unassigned": "http://metaboKG.com/schema/class/Unassigned",
+  "Vertebrates": "http://metaboKG.com/schema/class/Vertebrates",
+  "Viruses": "http://metaboKG.com/schema/class/Viruses"
+}
