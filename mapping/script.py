@@ -389,9 +389,12 @@ def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
 
 def gnps_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
-    df = pd.read_csv(file, sep="\t")
+    df = pd.read_csv(file, sep="\t", nrows=100000)
     df["data_id"] = data_id
     df.rename(columns={"#Scan#": "scan"}, inplace=True)
+
+    if 'molecular_formula' not in df.columns:
+        df['molecular_formula'] = None
 
     return {"gnps_data": df}
 
@@ -435,12 +438,10 @@ def sirius_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
             data[row['dataset_id']] = df
 
-
     with open(f"{MAPPING_FOLDER}SIRIUS.ttl", 'w') as f:
         f.write(SIRIUS_mapping)
 
     return data
-
 
 def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
     print(f"Parsing ISA-Tab file: {isatab_path}")
@@ -457,13 +458,50 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
 
     return {"isa-tab": isa_dict}
 
+def pan_redu_gnps(redu_path:str, mp_paths:list[str], data_id:str):
+    panredu_df = pan_redu_to_dfs(redu_path,data_id)['pan_redu']
+    mp_df = metabolite_propagation(mp_paths,data_id)
+
+    print('Metadata and metabolite propagation read')
+
+    mp_df['title'] = 'identification_part_0'
+    mp_df['filepath'] = mp_df['full_CCMS_path'].str.split('/').str[1:].str.join('/')
+
+    panredu_df['filepath'] = panredu_df['USI'].str.split(':').str[2]
+
+    mp_df_indexed = mp_df[['data_id','SpectrumID','filepath']].set_index('filepath')
+    panredu_df_indexed = panredu_df[['filepath','ATTRIBUTE_DatasetAccession','row_id']].set_index('filepath')
+
+    print('Merging Metadata and metabolite propagation...')
+
+    gnps_panredu_df = mp_df_indexed.join(panredu_df_indexed,how="inner").reset_index()
+
+    #gnps_panredu_df = pd.merge(mp_df[['data_id','SpectrumID','filepath']], panredu_df[['filepath','ATTRIBUTE_DatasetAccession','row_id']], on="filepath")
+
+    SIRIUS_mapping = ""
+    files_mapping = ['GNPS.ttl','PanRedu.ttl','Link_GNPS_PanRedu.ttl']
+
+    for rml in files_mapping:
+        path = f"{MAPPING_FOLDER}{rml}"
+        with open(path) as f:
+            SIRIUS_mapping += f.read()
+            SIRIUS_mapping += "\n"
+
+
+    with open(f"{MAPPING_FOLDER}PanRedu_GNPS.ttl", 'w') as f:
+        f.write(SIRIUS_mapping)
+
+    return {'gnps_panredu':gnps_panredu_df}
+
+    return {'pan_redu': panredu_df, 'gnps_data':mp_df,'gnps_panredu':gnps_panredu_df}
+
 def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t', nrows=1000)
+    df = pd.read_csv(redu_path, sep='\t',nrows=2000)
 
     df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
-    df['NCBITaxonomy'] = df['NCBITaxonomy'].replace('http://purl.obolibrary.org/obo/NCBITaxon_missing value','missing value')
+    df['NCBITaxonomy'] = df['NCBITaxonomy'].replace('http://purl.obolibrary.org/obo/NCBITaxon_missing value','http://purl.obolibrary.org/obo/NCBITaxon_131567')
     df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1]
     df['MassSpectrometer'] = df['MassSpectrometer'].str.replace('MS:', namespaces['MS'])
 
@@ -473,23 +511,39 @@ def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     df["data_id"] = data_id
     df["row_id"] = pd.Series(range(1, len(df) + 1))
 
-    folder = 'test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications'
-    mp_df = metabolite_propagation([folder])
+    # Build a stable key for each unique protocol combination per dataset.
+    # Rows sharing the same (dataset, MassSpectrometer, IonizationSourceAndPolarity,
+    # ChromatographyAndPhase) will produce the same protocol_key → same URI in RML.
+    # If ALL protocol fields are empty/null, protocol_key is set to None so morph-KGC
+    # skips the template entirely and does not create the Protocol node.
+    protocol_value_cols = ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase"]
+    protocol_cols = ["ATTRIBUTE_DatasetAccession"] + protocol_value_cols
 
-    
+    all_na_mask = df[protocol_value_cols].isna().all(axis=1)
+    key_strings = df[protocol_cols].fillna("").astype(str).agg("_".join, axis=1)
+    hashes = pd.util.hash_pandas_object(key_strings, index=False) % (10**10)
+    # Where all value cols were NaN keep pd.NA; elsewhere store the compact hash.
+    df["protocol_key"] = hashes.where(~all_na_mask).astype("Int64")
 
     #validator(df, 'run')
 
     return {'pan_redu': df}
 
-def metabolite_propagation(folders: list[str]):
+def metabolite_propagation(folders: list[str],data_id:str):
     all_dataframes = []
-    for folder in folders:
-        file = f'{folder}MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications-main.tsv'
-        df = pd.read_csv(file, sep='\t', nrows=200)
-        all_dataframes.append(df)
+    folder = 'test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications'
 
-        #df_identifications = pd.concat(all_dataframes, ignore_index=True)
+    for folder in folders:
+        file = folder.replace('ProteoSAFe-','')
+        file = f'test/data/{folder}/{file}-main.tsv'
+        
+        df = gnps_to_dfs(file,data_id)['gnps_data']
+        
+
+        return df
+        #df = pd.read_csv(file, sep='\t', nrows=10000)
+
+        df['local_file'] = df['SpectrumFile'].str.replace('temp/','', regex=False)
 
         upload_mappings = []
         xml_file = f'{folder}params.xml'
@@ -506,11 +560,13 @@ def metabolite_propagation(folders: list[str]):
             match = re.search(r'(MSV\d+)', full_path)
             if match:
                 massive_id = match.group(1)
-                filename = local_file
-                data.append({'MASSIVEID': massive_id, 'filename': filename})
+                #filename = full_path
+                data.append({'MASSIVEID': massive_id, 'local_file':local_file})
     
-        df = pd.DataFrame(data)
-        all_dataframes.append(df)
+        params_df = pd.DataFrame(data)
+
+        df_identifications = pd.merge(df,params_df, on='local_file')
+        all_dataframes.append(df_identifications)
     df = pd.concat(all_dataframes)
     return df
 
@@ -529,6 +585,7 @@ def mapping_create_and_run(
         [CONFIGURATION]
         # INPUT
         na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul,missing value,not specified
+        number_of_processes=4
         
         # LOGS
         logging_level={LOGS_LEVEL}
@@ -543,6 +600,7 @@ def mapping_create_and_run(
 
         print("Running morph-KGC...")
         final_kg = morph_kgc.materialize(config, dfs)
+        print("Kg materialized...")
     else:  # dict/json isatab
         base = "http://metaboKG.com/data/run"
 
@@ -561,7 +619,9 @@ def mapping_create_and_run(
         final_kg.parse(data=json.dumps(doc), format="json-ld")
         #print(len(final_kg))
 
-    bind_graph(final_kg)
+
+
+    final_kg = bind_graph(final_kg)
 
     final_kg.serialize(kg_path, format="turtle", base=base)
     print("RDF graph serialized")
@@ -600,9 +660,11 @@ def router(file, id, download_url: str = "", catalog_meta: dict | None = None):
             sys.exit(1)
 
     elif file.endswith(".tsv"):
-        if "gnps" in file:
+        if "gnps" in file or 'MOLECULAR-LIBRARYSEARCH' in file:
             return gnps_to_dfs(file, id), "GNPS.ttl"
         elif "redu" in file.lower():
+            #mp_folder = ['ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications']
+            #return pan_redu_gnps(file, mp_folder,id), "PanRedu_GNPS.ttl"
             return pan_redu_to_dfs(file,id), "PanRedu.ttl"
         else:
             return maf_to_dfs(file, id), "maf.ttl"
@@ -628,7 +690,11 @@ def process_file(
     kg_name = f"Annotation_{id}.ttl"
 
     print(f"Processing file {file} with id {id}...")
-    dfs, template = router(file, id, download_url=download_url, catalog_meta=catalog_meta)
+    if 'link' in id:
+        mp_folder = ['ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications']
+        dfs, template = pan_redu_gnps(file, mp_folder,id), "Link_GNPS_PanRedu.ttl"
+    else: 
+        dfs, template = router(file, id, download_url=download_url, catalog_meta=catalog_meta)
     if save:
         folder_path = f"mapping/csv_output/{id}"
         os.makedirs(folder_path, exist_ok=True)

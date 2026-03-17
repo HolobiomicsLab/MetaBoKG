@@ -49,10 +49,10 @@ panredu_map = {
         'Middle Adulthood (45 yrs < x <= 65 yrs)':'http://metaboKG.com/schema/class/Middle_adulthood'
     },
     "HealthStatus": {
-        "acute illness": "class:AcuteIllness",
-        "chronic illness": "class:ChronicIllness",
-        "healthy": "SIO:001012",
-        "unhealthy (NOS)": "SIO:000954",
+        "acute illness": "http://metaboKG.com/schema/class/AcuteIllness",
+        "chronic illness": "http://metaboKG.com/schema/class/ChronicIllness",
+        "healthy": "http://semanticscience.org/resource/SIO_001012",
+        "unhealthy (NOS)": "http://semanticscience.org/resource/SIO_000954",
     },
     "Country": {
         "Afghanistan": "http://purl.obolibrary.org/obo/NCIT_C16267",
@@ -468,7 +468,7 @@ panredu_map = {
         "isolate": "http://purl.obolibrary.org/obo/TAXRANK_0001002",
         "kingdom": "http://purl.obolibrary.org/obo/TAXRANK_0000017",
         "morph": "http://purl.obolibrary.org/obo/TAXRANK_0001009",
-        "no rank": "TAXRANK_0000060",
+        "no rank": "http://purl.obolibrary.org/obo/TAXRANK_0000060",
         "order": "http://purl.obolibrary.org/obo/TAXRANK_0000003",
         "parvorder": "http://purl.obolibrary.org/obo/TAXRANK_0000021",
         "pathogroup": "http://purl.obolibrary.org/obo/TAXRANK_0001011",
@@ -519,6 +519,10 @@ panredu_map = {
         "MetaboLights": "http://metaboKG.com/schema/class/MetaboLights_repo",
         "NORMAN": "http://metaboKG.com/schema/class/NORMAN_repo",
     },
+    "classification": {
+        'DDA' :'http://purl.obolibrary.org/obo/MS_1003221',
+        'DIA-SWATH' :'http://purl.obolibrary.org/obo/MS_1003224',
+    }
 }
 
 

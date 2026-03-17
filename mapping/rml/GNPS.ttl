@@ -23,13 +23,13 @@
 
 # Shared subject URI templates
 <#MoleculeAnnotation_GNPS> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SpectrumID}".
+  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{SpectrumID}".
 
 <#Feature_GNPS> rml:class class:Feature;
-  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{FileScanUniqueID}".
+  rml:template "http://metaboKG.com/data/feature/feature_{SpectrumID}".
 
 <#Spectrum_GNPS> rml:class MS:1000579; # mass spectrum
-  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SpectrumFile}_{scan}".
+  rml:template "http://metaboKG.com/data/spectrum/spectrum_{SpectrumID}".
 
 #################################################################
 # Logical Source
@@ -83,7 +83,14 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Spectrum {SpectrumFile} scan {scan}";
+      rml:template "Spectrum {SpectrumID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:atLocation;
+    rml:objectMap [
+      rml:reference "full_CCMS_path";
       rml:datatype xsd:string
     ];
   ].
@@ -354,7 +361,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_gnps_{data_id}_{FileScanUniqueID}_{Charge}" ];
+        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_gnps_{data_id}_{SpectrumID}_{Charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];

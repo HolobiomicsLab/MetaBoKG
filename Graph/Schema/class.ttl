@@ -288,3 +288,14 @@ NCIT:C25150 rdfs:subClassOf [
 <Early_adulthood> a owl:NamedIndividual;
     rdfs:label "Early Adulthood (18 yrs < x <= 45 yrs)";
     rdfs:subClassOf NCIT:C199314 .
+
+<qiitaID> a owl:Class;
+    rdfs:label "Qiita ID";
+    rdfs:subClassOf MS:1000878;
+    rdfs:seeAlso <https://qiita.ucsd.edu/>.
+
+<inconclusive> a owl:Class;
+    rdfs:label "inconclusive (limited MS2)";
+    rdfs:subClassOf MS:1003213.
+
+

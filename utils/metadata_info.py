@@ -8,13 +8,18 @@ def read_metadata(file:str):
     print(f"Metadata dataframe has {len(df)} rows")
     #print(f'Column {df.loc[0, :]}')
 
+    for col in ['NCBITaxonomy','classification']:
+        print(f"{col} values: {df[col].unique()}")
+
+    # no_organism = df[df['NCBITaxonomy'] == 'missing value' && df['NCBITaxonomy'] == 'missing value']
+    # no_organism.to_csv('no_organism.csv',index=False)
+
     return df
     #df.loc[1000:2000,:].to_csv('metadata_part_0.csv', index=False)
 
     
     
-    for col in ['NCBITaxonomy','classification']:
-        print(f"{col} values: {df[col].unique()}")
+    
 
     print('Column with data:')
     for col in df.columns:
@@ -58,7 +63,7 @@ def read_metadata(file:str):
     return df
 
 def read_summary(file:str,metadata_df,id_df):
-    summary_df = pd.read_csv(file)
+    summary_df = pd.read_csv(file, nrows=10)
     #summary_df = summary_df[['massive_datasets']]
     summary_df.dropna(inplace=True,subset=['massive_datasets', 'gnps_urls'])
     summary_df.drop(['authors','journal','year','doi','pmcid','abstract'], axis=1,inplace=True)
@@ -74,22 +79,21 @@ def read_summary(file:str,metadata_df,id_df):
     #print(f'len summary {len(summary_df)}')
     
 
-    id_df['filename'] = id_df['filename'].str.split('/').str[-2:].str.join('/')
+    id_df['filepath'] = id_df['full_CCMS_path'].str.split('/').str[1:].str.join('/')
     print(f'id_df data {id_df.loc[0, :]}')
 
     md_sub = metadata_df[['ATTRIBUTE_DatasetAccession','filename']]
 
-    metadata_df['filename'] = metadata_df['filename'].str.split('/').str[-2:].str.join('/')
+    metadata_df['filepath'] = metadata_df['USI'].str.split(':').str[2]
 
     print(f'metadata_df {metadata_df.loc[0, :]}')
 
-    merge_df = pd.merge(id_df, metadata_df, left_on="filename",right_on="filename", how="inner"
-    )
+    merge_df = pd.merge(id_df, metadata_df, on="filepath")
 
     merge_df.sort_values(by='ATTRIBUTE_DatasetAccession', inplace=True)
     print(f'{len(merge_df)=}')
     
-    merge_df.loc[0:5000,:].to_csv('merge.csv', index=False)
+    merge_df.to_csv('merge.csv', index=False)
 
 def metabolite_propagation(folders: list[str]):
     all_dataframes = []
@@ -97,7 +101,12 @@ def metabolite_propagation(folders: list[str]):
         file = f'{folder}MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications-main.tsv'
         df = pd.read_csv(file, sep='\t')
 
+        print(f'Lentgth metabolite propagation {len(df)}')
+
         df['local_file'] = df['SpectrumFile'].str.replace('temp/','', regex=False)
+
+        #mzXML_ex = df[df['full_CCMS_path'] == 'MSV000078552/ccms_peak/Bacillus/Bacillus_GP24.mzXML']
+        #print(f'Bacillus_GP24.mzXML {len(mzXML_ex)} hits')
         #df['filename'] = df['filename'].str.split('/').str[-2:].str.join('/')
 
         #print(f'MP data {df.loc[0, :]}')
@@ -127,13 +136,13 @@ def metabolite_propagation(folders: list[str]):
             match = re.search(r'(MSV\d+)', full_path)
             if match:
                 massive_id = match.group(1)
-                filename = full_path
-                data.append({'MASSIVEID': massive_id, 'filename': filename, 'local_file':local_file})
+                #filename = full_path
+                data.append({'MASSIVEID': massive_id, 'local_file':local_file})
     
         # Create DataFrame
         params_df = pd.DataFrame(data)
 
-        df_identifications = pd.merge(df,params_df, left_on='local_file', right_on='local_file')
+        df_identifications = pd.merge(df,params_df, on='local_file')
         all_dataframes.append(df_identifications)
     df = pd.concat(all_dataframes)
     return df
@@ -152,16 +161,58 @@ def link_df (identi, metadata):
 
         #sub_df.to_csv(f'metadata_{massiveID}')
 
+def count_missing_values(df: pd.DataFrame, output_file: str = "missing_values.csv") -> pd.DataFrame:
+    """
+    Count missing values across all columns in a dataframe.
+    Counts both NaN values and the literal string 'missing value'.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        The metadata dataframe to analyse.
+    output_file : str
+        Path of the CSV file to save the results to.
+
+    Returns
+    -------
+    pd.DataFrame
+        A dataframe with columns ['column', 'nan_count', 'missing_value_string_count', 'total_missing', 'missing_pct'].
+    """
+    total_rows = len(df)
+    records = []
+    for col in df.columns:
+        nan_count = int(df[col].isna().sum())
+        mv_string_count = int((df[col] == "missing value").sum())
+        total_missing = nan_count + mv_string_count
+        missing_pct = round(total_missing / total_rows * 100, 2) if total_rows > 0 else 0.0
+        records.append({
+            "column": col,
+            "nan_count": nan_count,
+            "missing_value_string_count": mv_string_count,
+            "total_missing": total_missing,
+            "missing_pct": missing_pct,
+        })
+
+    missing_df = pd.DataFrame(records)
+    missing_df.sort_values("total_missing", ascending=False, inplace=True)
+    missing_df.to_csv(output_file, index=False)
+    print(f"Missing values summary saved to '{output_file}'")
+    return missing_df
+
+
 if __name__ == "__main__":
     metdata_file = "/home/matthieu/Téléchargements/all_sampleinformation.tsv"
     metadata_df = read_metadata(metdata_file)
-    
+
+    #missing_df = count_missing_values(metadata_df, output_file="missing_values.csv")
+    #print(missing_df.to_string(index=False))
+
     identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
 
     id_df = metabolite_propagation([identification_path])
 
-    summary = 'data_retriever/papers_summary_FBMN.csv'
-    metadata_df = read_summary(summary,metadata_df,id_df)
+    #summary = 'data_retriever/papers_summary_FBMN.csv'
+    #metadata_df = read_summary(summary,metadata_df,id_df)
 
     
     #link_df = link_df(id_df,metadata_df)

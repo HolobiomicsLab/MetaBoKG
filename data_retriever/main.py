@@ -337,7 +337,7 @@ def main() -> None:
         downloaded, filename = download_paper(record, OUTPUT_DIR)
         record["downloaded"] = "yes" if downloaded else "no"
         record["filename"]   = filename
-        time.sleep(0.5)   # polite delay between downloads
+        time.sleep(0.1)   # polite delay between downloads
 
     # 4. Write CSV
     write_csv(all_records, CSV_OUTPUT)

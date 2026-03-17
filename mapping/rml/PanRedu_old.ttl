@@ -1,0 +1,603 @@
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#LS_PanRedu> a rml:LogicalSource ;
+  rml:source [
+    a sd:DatasetSpecification ;
+    sd:name "pan_redu" ;
+  ] ;
+  rml:referenceFormulation rml:DataFrame .
+
+# <#URI_Investigation>
+#   rml:template "http://metaboKG.com/data/run/investigation_{ATTRIBUTE_DatasetAccession}" .
+
+<#URI_Study>
+  rml:template "http://metaboKG.com/data/run/study_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+  rml:class SIO:001066.
+
+<#URI_Source>
+  rml:template "http://metaboKG.com/data/run/source_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+  rml:class SIO:010000.
+
+<#URI_Study_Design>
+    rml:template "http://metaboKG.com/data/run/study_design_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+    rml:class SIO:001041.
+
+<#URI_Sample>
+  rml:template "http://metaboKG.com/data/run/sample_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+  rml:class  SIO:001050.
+
+<#URI_Assay>
+  rml:template "http://metaboKG.com/data/run/assay_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+  rml:class SIO:001007.
+
+<#URI_Protocol>
+  rml:template "http://metaboKG.com/data/run/protocol_{ATTRIBUTE_DatasetAccession}_{protocol_key}" ;
+  rml:class SIO:001043 .
+
+# <#URI_Hardware>
+#   rml:template "http://metaboKG.com/data/run/hardware_{row_id}_{ATTRIBUTE_DatasetAccession}" .
+
+# <#URI_Technology>
+#   rml:template "http://metaboKG.com/data/run/technology_{MassSpectrometer}" .
+
+# <#URI_Measurement>
+#   rml:template "http://metaboKG.com/data/run/measurement_{filename}" .
+
+# <#URI_Data>
+#   rml:template "http://metaboKG.com/data/run/data_{filename}" .
+
+<#Map_Study> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Study> ;
+
+  # ATTRIBUTE_DatasetAccession  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000671 ;
+    rml:objectMap [
+      rml:reference "ATTRIBUTE_DatasetAccession" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # DataSource  →  is described by (SIO:000629)
+  rml:predicateObjectMap [
+    rml:predicate rpov:atLocation ;
+    rml:objectMap [
+      rml:reference "DataSource" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # study  --has part-->  source
+  rml:predicateObjectMap [
+    rml:predicate SIO:000028 ;
+    rml:objectMap <#URI_Source>
+  ] ;
+
+  # study  --has part-->  assay
+  rml:predicateObjectMap [
+    rml:predicate SIO:000028 ;
+    rml:objectMap <#URI_Assay>
+  ] ;
+
+    # sample  --has part-->  protocol_collection
+  rml:predicateObjectMap [
+    rml:predicate SIO:000028 ;
+    rml:objectMap <#URI_Protocol>
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000028 ;
+    rml:objectMap <#URI_Study_Design>
+  ] .
+
+<#Map_Source> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Source> ;
+
+  # SubjectIdentifierAsRecorded  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "SubjectIdentifierAsRecorded" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # UniqueSubjectID  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "UniqueSubjectID" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # NCBITaxonomy  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "NCBITaxonomy" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # NCBIRank  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIRank" ;
+  #     rml:termType  rml:IRI
+  #   ]
+  # ] ;
+
+  # # NCBIDivision  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIDivision" ;
+  #     rml:termType  rml:IRI
+  #   ]
+  # ] ;
+
+  # # NCBIKingdom  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIKingdom" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBIPhylum  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIPhylum" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBIClass  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIClass" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBIOrder  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIOrder" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBIFamily  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIFamily" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBIGenus  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBIGenus" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # NCBISpecies  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "NCBISpecies" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # Country  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "Country" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # # HumanPopulationDensity  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "HumanPopulationDensity" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # LatitudeandLongitude  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "LatitudeandLongitude" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # DepthorAltitudeMeters  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "DepthorAltitudeMeters" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # ENVOEnvironmentBiomeIndex  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "ENVOEnvironmentBiomeIndex" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # ENVOEnvironmentMaterialIndex  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "ENVOEnvironmentMaterialIndex" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # source  --has part-->  sample
+  rml:predicateObjectMap [
+    rml:predicate SIO:000028 ;
+    rml:objectMap <#URI_Sample>
+  ] .
+
+<#URI_Age>
+  rml:template "http://metaboKG.com/data/run/age_{row_id}_{ATTRIBUTE_DatasetAccession}_{AgeInYears}" ;
+  rml:class SIO:001013.
+
+<#Map_age> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Age> ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:value ;
+    rml:objectMap [
+      rml:reference "AgeInYears" ;
+      rml:datatype  xsd:float
+    ]
+  ] .
+
+<#Map_Sample> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Sample> ;
+
+  # qiita_sample_name  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "qiita_sample_name" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # SampleType  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "SampleType" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # SampleTypeSub1  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "SampleTypeSub1" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # AgeInYears  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap <#URI_Age>
+  ] ;
+
+  # BiologicalSex  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "BiologicalSex" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # LifeStage  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "LifeStage" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # UBERONBodyPartName  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "UBERONBodyPartName" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # UBERONOntologyIndex  →  has identifier
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000364 ;
+  #   rml:objectMap [
+  #     rml:reference "UBERONOntologyIndex" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # TermsofPosition  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "TermsofPosition" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # HealthStatus  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "HealthStatus" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom ;
+    rml:objectMap <#URI_Source>
+  ] ;
+
+  # # DOIDCommonName  →  has attribute
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008 ;
+  #   rml:objectMap [
+  #     rml:reference "DOIDCommonName" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # DOIDOntologyIndex  →  has identifier
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000364 ;
+  #   rml:objectMap [
+  #     rml:reference "DOIDOntologyIndex" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # # ComorbidityListDOIDIndex  →  has identifier
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000364 ;
+  #   rml:objectMap [
+  #     rml:reference "ComorbidityListDOIDIndex" ;
+  #     rml:datatype  xsd:string
+  #   ]
+  # ] ;
+
+  # SampleCollectionDateandTime  →  has attribute
+  .
+
+<#Map_Study_Design> a rml:Triples;
+    rml:logicalSource <#LS_PanRedu> ;
+    rml:subjectMap   <#URI_Study_Design> ;
+
+    rml:predicateObjectMap [
+      rml:predicate SIO:000229 ;
+      rml:objectMap [
+        rml:reference "SampleCollectionMethod" ;
+        rml:termType  rml:IRI
+      ]
+    ];
+    
+    # SampleExtractionMethod  →  has value
+    rml:predicateObjectMap [
+        rml:predicate SIO:000229 ;
+        rml:objectMap [
+          rml:reference "SampleExtractionMethod" ;
+          rml:termType  rml:IRI
+        ]
+    ] ;
+
+    # InternalStandardsUsed  →  has attribute
+    rml:predicateObjectMap [
+        rml:predicate SIO:000008 ;
+        rml:objectMap [
+          rml:reference "InternalStandardsUsed" ;
+          rml:termType  rml:IRI
+        ]
+    ] ;
+    rml:predicateObjectMap [
+      rml:predicate SIO:000008 ;
+      rml:objectMap [
+        rml:reference "SampleCollectionDateandTime" ;
+        rml:datatype  xsd:dateTime
+      ]
+  ] .
+
+<#Map_Protocol> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Protocol> ;
+
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label ;
+    rml:objectMap [
+      rml:template "Protocol {ATTRIBUTE_DatasetAccession}" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # MassSpectrometer  →  has identifier (instrument model name)
+  rml:predicateObjectMap [
+    rml:predicate SIO:000364 ;
+    rml:objectMap [
+      rml:reference "MassSpectrometer" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # IonizationSourceAndPolarity  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "IonizationSourceAndPolarity" ;
+      rml:termType  rml:IRI
+    ]
+  ] ;
+
+  # classification  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "classification" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # ChromatographyAndPhase  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "ChromatographyAndPhase" ;
+      rml:termType  rml:IRI
+    ]
+  ] .
+
+# <#Map_Hardware> a rml:TriplesMap ;
+#   rml:logicalSource <#LS_PanRedu> ;
+#   rml:subjectMap   <#URI_Hardware> ;
+
+#   # MassSpectrometer  →  has identifier (instrument model name)
+#   rml:predicateObjectMap [
+#     rml:predicate SIO:000364 ;
+#     rml:objectMap [
+#       rml:reference "MassSpectrometer" ;
+#       rml:termType  rml:IRI
+#     ]
+#   ] ;
+
+#   # IonizationSourceAndPolarity  →  has attribute
+#   rml:predicateObjectMap [
+#     rml:predicate SIO:000008 ;
+#     rml:objectMap [
+#       rml:reference "IonizationSourceAndPolarity" ;
+#       rml:termType  rml:IRI
+#     ]
+#   ] ;
+
+#   # ChromatographyAndPhase  →  has attribute
+#   rml:predicateObjectMap [
+#     rml:predicate SIO:000008 ;
+#     rml:objectMap [
+#       rml:reference "ChromatographyAndPhase" ;
+#       rml:termType  rml:IRI
+#     ]
+#   ] .
+
+<#Map_Assay> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_Assay> ;
+
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Assay {row_id} {ATTRIBUTE_DatasetAccession}" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # filename  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate prov:atLocation ;
+    rml:objectMap [
+      rml:reference "filename" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  # YearOfAnalysis  →  has attribute (SIO:000008)
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "YearOfAnalysis" ;
+      rml:datatype  xsd:gYear
+    ]
+  ] ;
+
+  # USI  →  has identifier
+  rml:predicateObjectMap [
+    rml:predicate SIO:000671 ;
+    rml:objectMap <#URI_USI>
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:used ;
+    rml:objectMap <#URI_Protocol>
+  ] ;
+  
+  # MS2spectra_count  →  has attribute
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap [
+      rml:reference "MS2spectra_count" ;
+      rml:datatype  xsd:integer
+    ]
+  ] .
+
+<#URI_USI>
+  rml:template "http://metaboKG.com/data/run/USI_{row_id}_{ATTRIBUTE_DatasetAccession}" ;
+  rml:class MS:1003203.
+
+<#Map_USI> a rml:TriplesMap ;
+  rml:logicalSource <#LS_PanRedu> ;
+  rml:subjectMap   <#URI_USI> ;
+
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "USI {row_id} {ATTRIBUTE_DatasetAccession}" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:value ;
+    rml:objectMap [
+      rml:reference "USI" ;
+      rml:datatype  xsd:string
+    ]
+  ] .
