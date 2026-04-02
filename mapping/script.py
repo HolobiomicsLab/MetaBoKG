@@ -448,7 +448,7 @@ def isatab_to_dfs(isatab_path: str, data_id: str) -> dict[str, dict]:
     with open(isatab_path) as fp:
         investigation = isatab.load(fp)
 
-    isa_dict: dict = investigation.to_dict(True)  # type: ignore
+    isa_dict: dict = investigation.to_ld()  # type: ignore
 
     """tmp_dir = os.path.join("mapping", "tmp")
     os.makedirs(tmp_dir, exist_ok=True)
@@ -498,32 +498,46 @@ def pan_redu_gnps(redu_path:str, mp_paths:list[str], data_id:str):
 def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t',nrows=2000)
+    df = pd.read_csv(redu_path, sep='\t',nrows=2000, na_values='missing value')
 
-    df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
-    df['NCBITaxonomy'] = df['NCBITaxonomy'].replace('http://purl.obolibrary.org/obo/NCBITaxon_missing value','http://purl.obolibrary.org/obo/NCBITaxon_131567')
+    #df.dropna(axis=1,how='all',inplace=True)
+
+    """df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
+
     df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1]
     df['MassSpectrometer'] = df['MassSpectrometer'].str.replace('MS:', namespaces['MS'])
 
     for col, mapping in panredu_map.items():
-        df[col] = df[col].map(mapping)
+        df[col] = df[col].map(mapping)"""
+    
 
-    df["data_id"] = data_id
-    df["row_id"] = pd.Series(range(1, len(df) + 1))
+    df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1]
+
+    #df["data_id"] = data_id
+    #df["row_id"] = pd.Series(range(1, len(df) + 1))
+
+    nodes_values = {
+        'iri_source' : ['NCBITaxonomy','Country','ENVOEnvironmentBiomeIndex','ENVOEnvironmentMaterialIndex','BiologicalSex','LifeStage','HealthStatus','AgeInYears'],
+        'iri_protocol' : ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase","SampleCollectionDateandTime","SampleExtractionMethod","InternalStandardsUsed","classification"]
+    }
+
+    for key,value in nodes_values.items():
+        #df[key] = df[value].fillna("").astype(str).agg("_".join, axis=1)
+        df[key] = df[value].apply(lambda x: '_'.join(x.dropna().astype(str)), axis=1)
 
     # Build a stable key for each unique protocol combination per dataset.
     # Rows sharing the same (dataset, MassSpectrometer, IonizationSourceAndPolarity,
     # ChromatographyAndPhase) will produce the same protocol_key → same URI in RML.
     # If ALL protocol fields are empty/null, protocol_key is set to None so morph-KGC
     # skips the template entirely and does not create the Protocol node.
-    protocol_value_cols = ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase"]
-    protocol_cols = ["ATTRIBUTE_DatasetAccession"] + protocol_value_cols
+    # protocol_value_cols = ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase"]
+    # protocol_cols = ["ATTRIBUTE_DatasetAccession"] + protocol_value_cols
 
-    all_na_mask = df[protocol_value_cols].isna().all(axis=1)
-    key_strings = df[protocol_cols].fillna("").astype(str).agg("_".join, axis=1)
-    hashes = pd.util.hash_pandas_object(key_strings, index=False) % (10**10)
-    # Where all value cols were NaN keep pd.NA; elsewhere store the compact hash.
-    df["protocol_key"] = hashes.where(~all_na_mask).astype("Int64")
+    # all_na_mask = df[protocol_value_cols].isna().all(axis=1)
+    # key_strings = df[protocol_cols].fillna("").astype(str).agg("_".join, axis=1)
+    # hashes = pd.util.hash_pandas_object(key_strings, index=False) % (10**10)
+    # # Where all value cols were NaN keep pd.NA; elsewhere store the compact hash.
+    # df["protocol_key"] = hashes.where(~all_na_mask).astype("Int64")
 
     #validator(df, 'run')
 

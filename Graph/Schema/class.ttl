@@ -12,8 +12,9 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @base <http://metaboKG.com/schema/class/> .
+
 <Blank> a MS:1000548,
         owl:NamedIndividual ;
     rdfs:label "Blank" ;
@@ -298,4 +299,12 @@ NCIT:C25150 rdfs:subClassOf [
     rdfs:label "inconclusive (limited MS2)";
     rdfs:subClassOf MS:1003213.
 
+
+CHEBI:46787 owl:hasKey (SIO:000369).
+
+SIO:010427 owl:hasKey (SIO:000008 SIO:000300).
+
+SIO:010000 owl:hasKey (SIO:000008).
+
+NCIT:C210102 owl:hasKey (rdfs:label).
 

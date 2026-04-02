@@ -12,6 +12,8 @@
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
 @prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 
 <#MoleculeAnnotation> rml:class class:MolecularAnnotation;
   rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
@@ -371,10 +373,6 @@
     rml:predicate prov:had_member;
     rml:objectMap <#SME_Chemical_Formula_URI_2>, <#SME_Smiles_URI_2>, <#SME_InChI_URI_2>, <#SME_Adduct_Form_URI_2>, <#SME_Charge_URI_2>, <#SME_Theoretical_MZ_URI_2>, <#SME_Rank_URI_2>, <#Reliability_URI_2> ;
   ].
-
-
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dct: <http://purl.org/dc/terms/> .
 
 <#Result_file_source> a rml:LogicalSource;
   rml:source [

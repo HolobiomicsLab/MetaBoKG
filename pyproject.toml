@@ -16,4 +16,6 @@ dependencies = [
     "docling>=2.69.1",
     "sparqlwrapper>=2.0.0",
     "matplotlib>=3.9.4",
+    "fuzzywuzzy>=0.18.0",
+    "python-levenshtein>=0.27.1",
 ]

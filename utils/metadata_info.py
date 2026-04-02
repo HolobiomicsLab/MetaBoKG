@@ -2,17 +2,76 @@ import pandas as pd
 import xml.etree.ElementTree as ET
 import re
 
-def read_metadata(file:str):
-    df = pd.read_csv(file, sep='\t')
+def read_metadata(file: str, check_variation_by: str | list[str] | None = None):
+    """
+    Read a metadata TSV file into a DataFrame.
 
-    print(f"Metadata dataframe has {len(df)} rows")
+    Parameters
+    ----------
+    file : str
+        Path to the tab-separated metadata file.
+    check_variation_by : str | list[str] | None
+        Column name(s) to use as the grouping key. When provided, the function
+        reports, for every other column, whether its values are constant or
+        change across rows that share the same value(s) of the reference
+        column(s).
+
+    Returns
+    -------
+    pd.DataFrame
+        The full metadata dataframe.
+    """
+    df = pd.read_csv(file, sep='\t',na_values='missing value')
+
+    #df.dropna(axis=1,how='all',inplace=True)
+
+    print(f"Metadata dataframe has {len(df.groupby('ATTRIBUTE_DatasetAccession'))} studies and {len(df)} files")
     #print(f'Column {df.loc[0, :]}')
 
-    for col in ['NCBITaxonomy','classification']:
+    for col in ['IonizationSourceAndPolarity']:
         print(f"{col} values: {df[col].unique()}")
+
+
+    #df[df['IonizationSourceAndPolarity'] == 'electrospray ionization (alternating)'].to_csv('alternating_ionization.csv', index=False)
 
     # no_organism = df[df['NCBITaxonomy'] == 'missing value' && df['NCBITaxonomy'] == 'missing value']
     # no_organism.to_csv('no_organism.csv',index=False)
+
+    if check_variation_by is not None:
+        group_cols = [check_variation_by] if isinstance(check_variation_by, str) else list(check_variation_by)
+
+        missing = [c for c in group_cols if c not in df.columns]
+        if missing:
+            raise ValueError(f"check_variation_by column(s) not found in dataframe: {missing}")
+
+        columns_to_check = [c for c in df.columns if c not in group_cols]
+        grouped = df.groupby(group_cols)
+
+        nunique = grouped[columns_to_check].nunique()
+        varying_cols = [(col, int((nunique[col] > 1).sum())) for col in columns_to_check if nunique[col].max() > 1]
+        constant_cols = [col for col in columns_to_check if nunique[col].max() <= 1]
+
+        biome_col = 'SampleType'
+        if biome_col in columns_to_check:
+            varying_groups = nunique[biome_col][nunique[biome_col] > 1].index
+            print(f"{varying_groups=}")
+            if len(varying_groups) > 0:
+                out_path = f'{biome_col}_varying_groups.csv'
+                grouped.get_group(varying_groups[0]).to_csv(out_path,index=False)
+                #df[df[group_cols[0]].isin(varying_groups) if len(group_cols) == 1
+                #   else df[group_cols].apply(tuple, axis=1).isin(set(varying_groups.tolist()))
+                #   ].groupby(group_cols).first().reset_index().to_csv(out_path, index=False)
+                print(f"Saved first occurrence of {len(varying_groups)} groups where '{biome_col}' is not unique to '{out_path}'")
+
+        print(f"\n--- Variation report grouped by {group_cols} ---")
+        print(f"\nColumns that VARY within at least one group ({len(varying_cols)}):")
+        for col, n in sorted(varying_cols, key=lambda x: -x[1]):
+            print(f"    {col}: changes in {n} group(s)")
+
+        print(f"\nColumns that are CONSTANT within every group ({len(constant_cols)}):")
+        for col in constant_cols:
+            print(f"    {col}")
+        print("---")
 
     return df
     #df.loc[1000:2000,:].to_csv('metadata_part_0.csv', index=False)
@@ -201,7 +260,7 @@ def count_missing_values(df: pd.DataFrame, output_file: str = "missing_values.cs
 
 
 if __name__ == "__main__":
-    metdata_file = "/home/matthieu/Téléchargements/all_sampleinformation.tsv"
+    metdata_file = "test/data/redu_metadata.tsv"
     metadata_df = read_metadata(metdata_file)
 
     #missing_df = count_missing_values(metadata_df, output_file="missing_values.csv")
@@ -209,7 +268,7 @@ if __name__ == "__main__":
 
     identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
 
-    id_df = metabolite_propagation([identification_path])
+    #id_df = metabolite_propagation([identification_path])
 
     #summary = 'data_retriever/papers_summary_FBMN.csv'
     #metadata_df = read_summary(summary,metadata_df,id_df)

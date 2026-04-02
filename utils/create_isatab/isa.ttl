@@ -1,0 +1,728 @@
+@base <http://metaboKG.com/data/run/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sio: <http://semanticscience.org/ontology/sio.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#investigation/28d24612-993d-4e23-972b-f48674885cbd> a sio:Q170584 ;
+    sio:000028 <#study/102a0d46-ffeb-476e-8279-2bfa1664dc00>,
+        ""^^sio:000136 ;
+    sio:000060 <#comment/41fc9f2d-07db-4311-9a27-a75d73a1efcb>,
+        <#comment/7c5f4360-5347-4a35-b5de-631c3b7e575c>,
+        <#comment/91abd237-ae9a-4f98-8020-2f982beaa30d>,
+        ""^^sio:000185 ;
+    sio:000628 <#ontology_source/09bd1103-7912-46ab-bf29-dada65721539>,
+        <#ontology_source/21b8183d-1fb9-4db5-b0e4-43b54d27fa36>,
+        <#ontology_source/51209059-e880-41a0-99e3-10b83b243a59>,
+        <#ontology_source/65dc1197-5a5c-448f-ba40-a18b2fc924a2>,
+        <#ontology_source/7c77fc95-35c1-4f02-a17a-6d23c92beba9>,
+        <#ontology_source/826115d1-e416-4c22-b912-07487a11a991>,
+        <#ontology_source/a88dd141-5606-4bbe-91a0-ade0c5da93f2>,
+        <#ontology_source/b83d2673-3660-42aa-8aa0-0efcf5263dc0>,
+        <#ontology_source/c534384f-246b-4dfd-9afb-3feae59d0760>,
+        <#ontology_source/e213d864-0d2f-4022-80ef-e61dc93b217c>,
+        <#ontology_source/e511c681-95f2-4129-8d83-14c9fbd58a1f>,
+        <#ontology_source/e55ca0ce-cb6b-4954-9410-8d6c985959c8>,
+        <#ontology_source/e703e226-ac86-41dc-a560-aa493b696b52> ;
+    sio:000671 <MSV000089817> ;
+    sio:001083 ""^^xsd:date ;
+    sio:001314 ""^^xsd:date .
+
+<#assay/f36ba38a-971a-4745-9b3d-b81d87127015> a sio:001007 ;
+    sio:000008 <#characteristic_category/3331d5ea-8008-4076-900f-2f5fd21bd941>,
+        "a_MSV000089817_metabolite_profiling_mass_spectrometry.txt"^^sio:000396 ;
+    sio:000029 <#data_file/9b1df882-cee3-4e1f-b01f-909d2033538f> ;
+    sio:000139 "Q Exactive"^^sio:000956 ;
+    sio:000221 <#ontology_annotation/3095290d-671f-495c-a7e6-cc15e0eb3270>,
+        <#ontology_annotation/60bcbdd5-8217-4e1a-9533-0f39353bcf08> ;
+    sio:000223 <#ontology_annotation/4447e182-f3c4-4dbd-a1fa-74d89ae4ab7c>,
+        <#ontology_annotation/d3ceb03f-72e8-4696-8674-ac7314bfb2c2> ;
+    sio:000230 <#sample/7d048126-f5d4-453a-8a12-f8a4d340c434> ;
+    sio:000974 <#process/359ec116-ac87-433d-9690-af1ca78075a9>,
+        <#process/57978b64-1462-4f63-b50c-e58d6054c41c>,
+        <#process/751f5d28-951e-4d8e-9aa3-314df01df4f5>,
+        <#process/7eea3d94-2556-4967-9f0b-918021a93054>,
+        <#process/ae26757e-c9d2-4fc1-9802-47b08df06376> .
+
+<#characteristic/4bef5f42-4630-4c4d-be21-45c20ebd404a> a sio:000070 ;
+    sio:000300 ""^^xsd:string ;
+    sio:000552 <#characteristic_category/0c6f5ffa-e3f7-4727-8dd0-01a904f51f05> .
+
+<#characteristic/f240727f-7782-4a5a-9f97-1cfc488afd97> a sio:000070 ;
+    sio:000300 ""^^xsd:string ;
+    sio:000552 <#characteristic_category/78f93061-7112-4ff6-a688-ee87d3c05640> .
+
+<#characteristic/f270850b-f781-4709-a2b1-5bc23c9ce387> a sio:000070 ;
+    sio:000300 ""^^xsd:string ;
+    sio:000552 <#characteristic_category/99f02420-31fb-48e1-94df-7fb7ebc4ae4c> .
+
+<#characteristic_category/3331d5ea-8008-4076-900f-2f5fd21bd941> a sio:000614 ;
+    sio:000223 <#ontology_annotation/3331d5ea-8008-4076-900f-2f5fd21bd941> .
+
+<#comment/41fc9f2d-07db-4311-9a27-a75d73a1efcb> a sio:001167 ;
+    sio:000008 "Created With Tool"^^sio:000116 ;
+    sio:000300 "mzml2isa 1.1.1"^^xsd:string .
+
+<#comment/7c5f4360-5347-4a35-b5de-631c3b7e575c> a sio:001167 ;
+    sio:000008 "Last Opened With Configuration"^^sio:000116 ;
+    sio:000300 ""^^xsd:string .
+
+<#comment/91abd237-ae9a-4f98-8020-2f982beaa30d> a sio:001167 ;
+    sio:000008 "Created With Configuration"^^sio:000116 ;
+    sio:000300 ""^^xsd:string .
+
+<#ontology_annotation/02185558-cdcc-42fd-88d3-9467c1f98f6f> a sio:001166 ;
+    sio:000028 "orbitrap"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000484"^^sio:000115 .
+
+<#ontology_annotation/0308574b-2f30-4f93-9488-a9a132fab536> a sio:001166 ;
+    sio:000028 "Data transformation"^^rdfs:label ;
+    sio:000253 "OBI"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/OBI_0200000"^^sio:000115 .
+
+<#ontology_annotation/08eaccf9-c140-4512-b322-225815bfd74f> a sio:001166 ;
+    sio:000028 "SHA-1"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000569"^^sio:000115 .
+
+<#ontology_annotation/0ac5793a-39a8-4544-a806-086c5d88fd89> a sio:001166 ;
+    sio:000028 "Scan m/z range"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/0c6f5ffa-e3f7-4727-8dd0-01a904f51f05> a sio:001166 ;
+    sio:000028 "Organism"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/15b339f5-0376-47a2-883a-ec4f45e876b5> a sio:001166 ;
+    sio:000028 "Detector mode"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/1e1b3c7d-55bf-44bd-907c-18b68867eec5> a sio:001166 ;
+    sio:000028 "Thermo Fisher Scientific instrument model"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000483"^^sio:000115 .
+
+<#ontology_annotation/27baffc5-2f22-45ed-a772-97e9825d6216> a sio:001166 ;
+    sio:000028 "Instrument"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/2d476cdf-c96a-47d2-8ac4-c41cdd185112> a sio:001166 ;
+    sio:000028 "Instrument serial number"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/2f59f338-ce97-4373-8d7d-ac162057fa20> a sio:001166 ;
+    sio:000028 "Derivatization"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/3331d5ea-8008-4076-900f-2f5fd21bd941> a sio:001166 ;
+    sio:000028 "Label"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/3ed73197-48a6-4c86-a6a2-1a8f7c44b347> a sio:001166 ;
+    sio:000028 "inductive detector"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000624"^^sio:000115 .
+
+<#ontology_annotation/4447e182-f3c4-4dbd-a1fa-74d89ae4ab7c> a sio:001166 ;
+    sio:000028 "mass spectrometry"^^rdfs:label ;
+    sio:000253 "OBI"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/OBI_0000470"^^sio:000115 .
+
+<#ontology_annotation/4bad6951-8bc5-4aa8-bef0-d9225172522e> a sio:001166 ;
+    sio:000028 "Data file checksum type"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/52e72953-7a17-48c0-955e-77730fec7127> a sio:001166 ;
+    sio:000028 "Spectrum representation"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/5316dc40-1ea4-4fdf-ab57-99c6346def20> a sio:001166 ;
+    sio:000028 "Mass spectrometry"^^rdfs:label ;
+    sio:000253 "NCIT"^^sio:001391 ;
+    sio:000671 "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17156"^^sio:000115 .
+
+<#ontology_annotation/539412c0-20e8-49c8-ab40-9527b248e01c> a sio:001166 ;
+    sio:000028 "Q Exactive"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1001911"^^sio:000115 .
+
+<#ontology_annotation/5651c108-3678-465e-b90b-c9e631be9669> a sio:001166 ;
+    sio:000028 "Number of scans"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/5cc71392-6238-4c38-9600-f495f680b828> a sio:001166 ;
+    sio:000028 "Column model"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/5e037a54-a2e7-4ba8-afa7-0c01cf6b4cca> a sio:001166 ;
+    sio:000028 "Data file content"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/5f1a9e97-0967-4e7c-86dd-4c46924a361f> a sio:001166 ;
+    sio:000028 "Raw data file format"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/6a7fee26-c931-4e44-a9ff-0c85c10813df> a sio:001166 ;
+    sio:000028 "Post Extraction"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/6e5f6f46-736d-4dcb-ae4c-1c430ea4715b> a sio:001166 ;
+    sio:000028 "Instrument software version"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/70a1ef25-8373-4f45-b6b2-54caf6be6119> a sio:001166 ;
+    sio:000028 "Extraction"^^rdfs:label ;
+    sio:000253 "NCIT"^^sio:001391 ;
+    sio:000671 "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C61575"^^sio:000115 .
+
+<#ontology_annotation/7239f6ae-8554-4db8-a10e-bdc27e91c64c> a sio:001166 ;
+    sio:000028 "Time range"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/73ee3680-968a-45bc-8160-8d54e8d4073f> a sio:001166 ;
+    sio:000028 "Raw data file checksum value"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/77d463aa-3e07-41d3-a4df-730991981c1b> a sio:001166 ;
+    sio:000028 "Scan polarity"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/78f93061-7112-4ff6-a688-ee87d3c05640> a sio:001166 ;
+    sio:000028 "Variant"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/7992d581-e000-4b37-a631-79d792aadc54> a sio:001166 ;
+    sio:000028 "Thermo RAW format"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000563"^^sio:000115 .
+
+<#ontology_annotation/8119ed43-5fd7-4acb-b5c8-5c322d3d6dc0> a sio:001166 ;
+    sio:000028 "Data Transformation software version"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/818dc26c-5018-4b6e-ae8b-6f443dadc089> a sio:001166 ;
+    sio:000028 "Chromatography Instrument"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/88c3dc70-8bfa-4777-890f-51ed06cb8795> a sio:001166 ;
+    sio:000028 "ProteoWizard software"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000615"^^sio:000115 .
+
+<#ontology_annotation/8aa3378d-890e-4a7a-b328-6208c1e63723> a sio:001166 ;
+    sio:000028 "Thermo nativeID format"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000768"^^sio:000115 .
+
+<#ontology_annotation/99a34eb2-a035-46f2-9ca9-f7f09a6433fb> a sio:001166 ;
+    sio:000028 "Xcalibur"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000532"^^sio:000115 .
+
+<#ontology_annotation/99f02420-31fb-48e1-94df-7fb7ebc4ae4c> a sio:001166 ;
+    sio:000028 "Organism part"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/9aa999f8-5540-48b5-9c00-2aa1deeb40ff> a sio:001166 ;
+    sio:000028 ""^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/a329ca82-6dc0-4aa5-bcaf-1d7a7ac6e836> a sio:001166 ;
+    sio:000028 "Detector"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/a5693dd3-c945-42db-ac64-52033d887d29> a sio:001166 ;
+    sio:000028 "Instrument manufacturer"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/a5f92e25-6993-49e7-8c2d-2d467eeca88e> a sio:001166 ;
+    sio:000028 "Native spectrum identifier format"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/a81d087f-012c-4fd3-b86b-899ed306ebe9> a sio:001166 ;
+    sio:000028 "MS1 spectrum"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000579"^^sio:000115 .
+
+<#ontology_annotation/bd373933-cb72-4bdb-a277-a5a9645c388d> a sio:001166 ;
+    sio:000028 "Inlet type"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/c38be0e0-f1fe-41c2-8f47-3ca6e3cf83eb> a sio:001166 ;
+    sio:000028 ""^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/c8885ebd-a830-4e2e-bd7a-b3b0b279f83b> a sio:001166 ;
+    sio:000028 "electrospray ionization"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000073"^^sio:000115 .
+
+<#ontology_annotation/ca527581-a116-4c24-9620-18102bff114c> a sio:001166 ;
+    sio:000028 "Chromatography"^^rdfs:label ;
+    sio:000253 "NCIT"^^sio:001391 ;
+    sio:000671 "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16431"^^sio:000115 .
+
+<#ontology_annotation/cb3c84c8-75aa-41a7-9d9b-18b8d9df9376> a sio:001166 ;
+    sio:000028 "electrospray inlet"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000057"^^sio:000115 .
+
+<#ontology_annotation/cbaadc7b-f2f4-4f01-94e7-a9d06a6e6a09> a sio:001166 ;
+    sio:000028 "Mass analyzer"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/cd83b976-878d-4dff-81f7-47b4837369d5> a sio:001166 ;
+    sio:000028 "Sample collection"^^rdfs:label ;
+    sio:000253 "CRISP"^^sio:001391 ;
+    sio:000671 "http://purl.bioontology.org/ontology/CRISP/4009-0034"^^sio:000115 .
+
+<#ontology_annotation/d3ceb03f-72e8-4696-8674-ac7314bfb2c2> a sio:001166 ;
+    sio:000028 "metabolite profiling"^^rdfs:label ;
+    sio:000253 "OBI"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/OBI_0000366"^^sio:000115 .
+
+<#ontology_annotation/e0e78f79-10cb-4ed7-b079-0842e47f1d45> a sio:001166 ;
+    sio:000028 "Metabolite identification"^^rdfs:label ;
+    sio:000253 "MI"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MI_2131"^^sio:000115 .
+
+<#ontology_annotation/e27c7198-fa57-4229-b0a3-c6e37bcd3b80> a sio:001166 ;
+    sio:000028 "Ion source"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/f07213b3-5af7-4c69-8d27-7c788048550a> a sio:001166 ;
+    sio:000028 "Instrument software"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/f1b5f196-632b-4c7c-a178-53f28019c598> a sio:001166 ;
+    sio:000028 "Data Transformation software"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_annotation/f96b9f1f-e5c0-4e98-a3ec-16f70af77cfb> a sio:001166 ;
+    sio:000028 "Column type"^^rdfs:label ;
+    sio:000253 ""^^sio:001391 ;
+    sio:000671 ""^^sio:000115 .
+
+<#ontology_source/09bd1103-7912-46ab-bf29-dada65721539> a sio:001391 ;
+    sio:000008 "PRO"^^sio:000116 ;
+    sio:000028 "Publishing Roles Ontology"^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:001277 "http://purl.org/spar/pro"^^sio:000396 .
+
+<#ontology_source/21b8183d-1fb9-4db5-b0e4-43b54d27fa36> a sio:001391 ;
+    sio:000008 "CRISP"^^sio:000116 ;
+    sio:000028 "Computer Retrieval of Information on Scientific Projects Thesaurus"^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:001277 "http://purl.bioontology.org/ontology/CRISP"^^sio:000396 .
+
+<#ontology_source/51209059-e880-41a0-99e3-10b83b243a59> a sio:001391 ;
+    sio:000008 "OBI"^^sio:000116 ;
+    sio:000028 "Ontology for Biomedical Investigations"^^sio:000136 ;
+    sio:000205 "25"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/OBI"^^sio:000396 .
+
+<#ontology_source/65dc1197-5a5c-448f-ba40-a18b2fc924a2> a sio:001391 ;
+    sio:000008 "MI"^^sio:000116 ;
+    sio:000028 "PSI Molecular Interactions"^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:001277 "http://purl.obolibrary.org/obo/mi.owl"^^sio:000396 .
+
+<#ontology_source/7c77fc95-35c1-4f02-a17a-6d23c92beba9> a sio:001391 ;
+    sio:000008 "PSO"^^sio:000116 ;
+    sio:000028 "Publishing Status Ontology"^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:001277 "http://purl.org/spar/pso"^^sio:000396 .
+
+<#ontology_source/826115d1-e416-4c22-b912-07487a11a991> a sio:001391 ;
+    sio:000008 "UO"^^sio:000116 ;
+    sio:000028 "Units of Measurement Ontology"^^sio:000136 ;
+    sio:000205 "43"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/UO"^^sio:000396 .
+
+<#ontology_source/a88dd141-5606-4bbe-91a0-ade0c5da93f2> a sio:001391 ;
+    sio:000008 "NCIT"^^sio:000116 ;
+    sio:000028 "National Cancer Institute Thesaurus"^^sio:000136 ;
+    sio:000205 "40"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/NCIT"^^sio:000396 .
+
+<#ontology_source/b83d2673-3660-42aa-8aa0-0efcf5263dc0> a sio:001391 ;
+    sio:000008 "CSEO"^^sio:000116 ;
+    sio:000028 "Cigarette Smoke Exposure Ontology"^^sio:000136 ;
+    sio:000205 "2"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/CSEO"^^sio:000396 .
+
+<#ontology_source/c534384f-246b-4dfd-9afb-3feae59d0760> a sio:001391 ;
+    sio:000008 "BTO"^^sio:000116 ;
+    sio:000028 "BRENDA Tissue and Enzyme Source Ontology"^^sio:000136 ;
+    sio:000205 "26"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/BTO"^^sio:000396 .
+
+<#ontology_source/e213d864-0d2f-4022-80ef-e61dc93b217c> a sio:001391 ;
+    sio:000008 "CHMO"^^sio:000116 ;
+    sio:000028 "Chemical Methods Ontology"^^sio:000136 ;
+    sio:000205 "16"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/CHMO"^^sio:000396 .
+
+<#ontology_source/e511c681-95f2-4129-8d83-14c9fbd58a1f> a sio:001391 ;
+    sio:000008 "NCBITAXON"^^sio:000116 ;
+    sio:000028 "National Center for Biotechnology Information (NCBI) Organismal Classification"^^sio:000136 ;
+    sio:000205 "4"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/NCBITAXON"^^sio:000396 .
+
+<#ontology_source/e55ca0ce-cb6b-4954-9410-8d6c985959c8> a sio:001391 ;
+    sio:000008 "MS"^^sio:000116 ;
+    sio:000028 "Mass Spectrometry Ontology"^^sio:000136 ;
+    sio:000205 "103"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/MS"^^sio:000396 .
+
+<#ontology_source/e703e226-ac86-41dc-a560-aa493b696b52> a sio:001391 ;
+    sio:000008 "EFO"^^sio:000116 ;
+    sio:000028 "Experimental Factor Ontology"^^sio:000136 ;
+    sio:000205 "132"^^sio:000186 ;
+    sio:001277 "http://data.bioontology.org/ontologies/EFO"^^sio:000396 .
+
+<#process/c3630b9a-ca55-4985-ac6c-1d986936d13b> a sio:000006 ;
+    sio:000008 "process-0-Sample collection"^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/fbfe72c0-1a8d-472c-9269-a8756071c3e1> ;
+    sio:000229 <#sample/7d048126-f5d4-453a-8a12-f8a4d340c434> ;
+    sio:000230 <#source/ce48d822-276d-42ed-9023-7400d71b6477> ;
+    sio:000687 ""^^xsd:date .
+
+<#protocol_parameter/1272ba08-d6b7-4fdb-81f5-2715c8d979d0> a sio:000144 ;
+    sio:000008 <#ontology_annotation/6e5f6f46-736d-4dcb-ae4c-1c430ea4715b> .
+
+<#protocol_parameter/18fa2378-6211-45a1-98de-f063208b9d22> a sio:000144 ;
+    sio:000008 <#ontology_annotation/73ee3680-968a-45bc-8160-8d54e8d4073f> .
+
+<#protocol_parameter/211bb910-75be-4a29-9a3d-a023205c50b1> a sio:000144 ;
+    sio:000008 <#ontology_annotation/9aa999f8-5540-48b5-9c00-2aa1deeb40ff> .
+
+<#protocol_parameter/33d74968-2261-4a0e-988c-30b14fa02eaf> a sio:000144 ;
+    sio:000008 <#ontology_annotation/c38be0e0-f1fe-41c2-8f47-3ca6e3cf83eb> .
+
+<#study/102a0d46-ffeb-476e-8279-2bfa1664dc00> a sio:001066 ;
+    sio:000008 <#characteristic_category/0c6f5ffa-e3f7-4727-8dd0-01a904f51f05>,
+        <#characteristic_category/78f93061-7112-4ff6-a688-ee87d3c05640>,
+        <#characteristic_category/99f02420-31fb-48e1-94df-7fb7ebc4ae4c>,
+        "s_MSV000089817.txt"^^sio:000396 ;
+    sio:000028 ""^^sio:000136 ;
+    sio:000060 ""^^sio:000185 ;
+    sio:000230 <#sample/7d048126-f5d4-453a-8a12-f8a4d340c434>,
+        <#source/ce48d822-276d-42ed-9023-7400d71b6477> ;
+    sio:000277 <#protocol/22e75acf-b8e1-4117-8f9c-afbfd3772532>,
+        <#protocol/40ea32ec-8c53-49d7-88d2-2d425d8c1ae3>,
+        <#protocol/6dceeab0-e382-4524-9519-a25b12ffc0e2>,
+        <#protocol/726a3062-405a-4a19-9e2c-d2bfb12915aa>,
+        <#protocol/fa931e04-6356-4774-834e-2d72aac9af80>,
+        <#protocol/fbfe72c0-1a8d-472c-9269-a8756071c3e1> ;
+    sio:000338 <#assay/f36ba38a-971a-4745-9b3d-b81d87127015> ;
+    sio:000671 <MSV000089817> ;
+    sio:000974 <#process/c3630b9a-ca55-4985-ac6c-1d986936d13b> ;
+    sio:001083 ""^^xsd:date ;
+    sio:001314 ""^^xsd:date .
+
+<#characteristic_category/0c6f5ffa-e3f7-4727-8dd0-01a904f51f05> a sio:000614 ;
+    sio:000223 <#ontology_annotation/0c6f5ffa-e3f7-4727-8dd0-01a904f51f05> .
+
+<#characteristic_category/78f93061-7112-4ff6-a688-ee87d3c05640> a sio:000614 ;
+    sio:000223 <#ontology_annotation/78f93061-7112-4ff6-a688-ee87d3c05640> .
+
+<#characteristic_category/99f02420-31fb-48e1-94df-7fb7ebc4ae4c> a sio:000614 ;
+    sio:000223 <#ontology_annotation/99f02420-31fb-48e1-94df-7fb7ebc4ae4c> .
+
+<#ontology_annotation/3095290d-671f-495c-a7e6-cc15e0eb3270> a sio:001166 ;
+    sio:000028 "minute"^^rdfs:label ;
+    sio:000253 "UO"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/UO_0000031"^^sio:000115 .
+
+<#ontology_annotation/60bcbdd5-8217-4e1a-9533-0f39353bcf08> a sio:001166 ;
+    sio:000028 "m/z"^^rdfs:label ;
+    sio:000253 "MS"^^sio:001391 ;
+    sio:000671 "http://purl.obolibrary.org/obo/MS_1000040"^^sio:000115 .
+
+<#process/359ec116-ac87-433d-9690-af1ca78075a9> a sio:000006 ;
+    sio:000008 "process-0-Extraction"^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/fa931e04-6356-4774-834e-2d72aac9af80> ;
+    sio:000230 <#sample/7d048126-f5d4-453a-8a12-f8a4d340c434> ;
+    sio:000248 <#process/7eea3d94-2556-4967-9f0b-918021a93054> ;
+    sio:000552 [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/c6fc37da-5fae-4ce0-9249-c342b16a7b3b> ],
+        [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/21203279-ec62-4709-8b52-a3446c42aca3> ] ;
+    sio:000687 ""^^xsd:date .
+
+<#process/751f5d28-951e-4d8e-9aa3-314df01df4f5> a sio:000006 ;
+    sio:000008 "Conversion to mzML"^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/22e75acf-b8e1-4117-8f9c-afbfd3772532> ;
+    sio:000230 <#data_file/9b1df882-cee3-4e1f-b01f-909d2033538f> ;
+    sio:000249 <#process/57978b64-1462-4f63-b50c-e58d6054c41c> ;
+    sio:000552 [ sio:000300 "3.0.20287"^^xsd:string ;
+            sio:000552 <#protocol_parameter/dd4bba81-d2db-41ab-8c7f-334ecc52bc06> ],
+        [ sio:000300 <#ontology_annotation/88c3dc70-8bfa-4777-890f-51ed06cb8795> ;
+            sio:000552 <#protocol_parameter/970e2805-2378-4c0c-8aed-f9e067cceba0> ] ;
+    sio:000687 ""^^xsd:date .
+
+<#protocol/22e75acf-b8e1-4117-8f9c-afbfd3772532> a sio:001043 ;
+    sio:000008 "Metabolite identification"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/970e2805-2378-4c0c-8aed-f9e067cceba0>,
+        <#protocol_parameter/dd4bba81-d2db-41ab-8c7f-334ecc52bc06>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/e0e78f79-10cb-4ed7-b079-0842e47f1d45> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol/40ea32ec-8c53-49d7-88d2-2d425d8c1ae3> a sio:001043 ;
+    sio:000008 "Chromatography"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/10dcdb99-f7d2-4a84-8158-f4cc82326e9b>,
+        <#protocol_parameter/4f19dfe6-0614-4a71-81c8-1e5cbc1cbbc6>,
+        <#protocol_parameter/c60959f1-25ae-4c8d-9bfc-36662a50f54a>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/ca527581-a116-4c24-9620-18102bff114c> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol/6dceeab0-e382-4524-9519-a25b12ffc0e2> a sio:001043 ;
+    sio:000008 "Mass spectrometry"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/00cb5b73-d5a5-48b3-adcf-48433a2505b9>,
+        <#protocol_parameter/0d6d73cf-4dba-45ad-af3f-517c6130d09d>,
+        <#protocol_parameter/1272ba08-d6b7-4fdb-81f5-2715c8d979d0>,
+        <#protocol_parameter/18fa2378-6211-45a1-98de-f063208b9d22>,
+        <#protocol_parameter/22b074c3-554c-4845-bfca-aa39ed0019c0>,
+        <#protocol_parameter/2e311460-de61-4a20-a17a-492eee30c542>,
+        <#protocol_parameter/4a225658-1987-4561-9a26-24cf3b62f1f5>,
+        <#protocol_parameter/69e42174-65bc-4117-ae86-c5b36122a6a3>,
+        <#protocol_parameter/6ac57221-c884-4345-9c14-1047c30c4fca>,
+        <#protocol_parameter/6c6517e5-6630-4024-8205-d7196f56c1bb>,
+        <#protocol_parameter/81ce5c7a-c0cd-438e-98e7-44df1aee6e77>,
+        <#protocol_parameter/92541184-95a8-46aa-85ed-57adc68159e2>,
+        <#protocol_parameter/b31debec-3e35-4636-a5b2-f989c8e6641b>,
+        <#protocol_parameter/bd4dc099-8755-4d67-b778-110643b01fb4>,
+        <#protocol_parameter/cf33298f-ff2a-4f6a-87a0-2d3415fe2ecd>,
+        <#protocol_parameter/d0b05798-ebb9-4e8c-894c-55bbd34d8f3e>,
+        <#protocol_parameter/d30b8d5a-4f42-4272-8528-041444c703fb>,
+        <#protocol_parameter/d41e110b-0ccb-46ea-a7a5-01934bffe46f>,
+        <#protocol_parameter/ee49875c-bb2b-40b7-b0f3-9a2e9f788714>,
+        <#protocol_parameter/ffb9b978-59f0-48a5-af1a-3b900ce5687c>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/5316dc40-1ea4-4fdf-ab57-99c6346def20> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol/726a3062-405a-4a19-9e2c-d2bfb12915aa> a sio:001043 ;
+    sio:000008 "Data transformation"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/211bb910-75be-4a29-9a3d-a023205c50b1>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/0308574b-2f30-4f93-9488-a9a132fab536> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol/fa931e04-6356-4774-834e-2d72aac9af80> a sio:001043 ;
+    sio:000008 "Extraction"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/21203279-ec62-4709-8b52-a3446c42aca3>,
+        <#protocol_parameter/c6fc37da-5fae-4ce0-9249-c342b16a7b3b>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/70a1ef25-8373-4f45-b6b2-54caf6be6119> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol/fbfe72c0-1a8d-472c-9269-a8756071c3e1> a sio:001043 ;
+    sio:000008 "Sample collection"^^sio:000116 ;
+    sio:000028 <#protocol_parameter/33d74968-2261-4a0e-988c-30b14fa02eaf>,
+        ""^^sio:000136 ;
+    sio:000205 ""^^sio:000186 ;
+    sio:000223 <#ontology_annotation/cd83b976-878d-4dff-81f7-47b4837369d5> ;
+    sio:000673 ""^^sio:000811 .
+
+<#protocol_parameter/00cb5b73-d5a5-48b3-adcf-48433a2505b9> a sio:000144 ;
+    sio:000008 <#ontology_annotation/5f1a9e97-0967-4e7c-86dd-4c46924a361f> .
+
+<#protocol_parameter/0d6d73cf-4dba-45ad-af3f-517c6130d09d> a sio:000144 ;
+    sio:000008 <#ontology_annotation/a5693dd3-c945-42db-ac64-52033d887d29> .
+
+<#protocol_parameter/10dcdb99-f7d2-4a84-8158-f4cc82326e9b> a sio:000144 ;
+    sio:000008 <#ontology_annotation/f96b9f1f-e5c0-4e98-a3ec-16f70af77cfb> .
+
+<#protocol_parameter/21203279-ec62-4709-8b52-a3446c42aca3> a sio:000144 ;
+    sio:000008 <#ontology_annotation/2f59f338-ce97-4373-8d7d-ac162057fa20> .
+
+<#protocol_parameter/22b074c3-554c-4845-bfca-aa39ed0019c0> a sio:000144 ;
+    sio:000008 <#ontology_annotation/77d463aa-3e07-41d3-a4df-730991981c1b> .
+
+<#protocol_parameter/2e311460-de61-4a20-a17a-492eee30c542> a sio:000144 ;
+    sio:000008 <#ontology_annotation/4bad6951-8bc5-4aa8-bef0-d9225172522e> .
+
+<#protocol_parameter/4a225658-1987-4561-9a26-24cf3b62f1f5> a sio:000144 ;
+    sio:000008 <#ontology_annotation/a329ca82-6dc0-4aa5-bcaf-1d7a7ac6e836> .
+
+<#protocol_parameter/4f19dfe6-0614-4a71-81c8-1e5cbc1cbbc6> a sio:000144 ;
+    sio:000008 <#ontology_annotation/5cc71392-6238-4c38-9600-f495f680b828> .
+
+<#protocol_parameter/69e42174-65bc-4117-ae86-c5b36122a6a3> a sio:000144 ;
+    sio:000008 <#ontology_annotation/52e72953-7a17-48c0-955e-77730fec7127> .
+
+<#protocol_parameter/6ac57221-c884-4345-9c14-1047c30c4fca> a sio:000144 ;
+    sio:000008 <#ontology_annotation/7239f6ae-8554-4db8-a10e-bdc27e91c64c> .
+
+<#protocol_parameter/6c6517e5-6630-4024-8205-d7196f56c1bb> a sio:000144 ;
+    sio:000008 <#ontology_annotation/0ac5793a-39a8-4544-a806-086c5d88fd89> .
+
+<#protocol_parameter/81ce5c7a-c0cd-438e-98e7-44df1aee6e77> a sio:000144 ;
+    sio:000008 <#ontology_annotation/15b339f5-0376-47a2-883a-ec4f45e876b5> .
+
+<#protocol_parameter/92541184-95a8-46aa-85ed-57adc68159e2> a sio:000144 ;
+    sio:000008 <#ontology_annotation/e27c7198-fa57-4229-b0a3-c6e37bcd3b80> .
+
+<#protocol_parameter/970e2805-2378-4c0c-8aed-f9e067cceba0> a sio:000144 ;
+    sio:000008 <#ontology_annotation/f1b5f196-632b-4c7c-a178-53f28019c598> .
+
+<#protocol_parameter/b31debec-3e35-4636-a5b2-f989c8e6641b> a sio:000144 ;
+    sio:000008 <#ontology_annotation/f07213b3-5af7-4c69-8d27-7c788048550a> .
+
+<#protocol_parameter/bd4dc099-8755-4d67-b778-110643b01fb4> a sio:000144 ;
+    sio:000008 <#ontology_annotation/cbaadc7b-f2f4-4f01-94e7-a9d06a6e6a09> .
+
+<#protocol_parameter/c60959f1-25ae-4c8d-9bfc-36662a50f54a> a sio:000144 ;
+    sio:000008 <#ontology_annotation/818dc26c-5018-4b6e-ae8b-6f443dadc089> .
+
+<#protocol_parameter/c6fc37da-5fae-4ce0-9249-c342b16a7b3b> a sio:000144 ;
+    sio:000008 <#ontology_annotation/6a7fee26-c931-4e44-a9ff-0c85c10813df> .
+
+<#protocol_parameter/cf33298f-ff2a-4f6a-87a0-2d3415fe2ecd> a sio:000144 ;
+    sio:000008 <#ontology_annotation/5651c108-3678-465e-b90b-c9e631be9669> .
+
+<#protocol_parameter/d0b05798-ebb9-4e8c-894c-55bbd34d8f3e> a sio:000144 ;
+    sio:000008 <#ontology_annotation/a5f92e25-6993-49e7-8c2d-2d467eeca88e> .
+
+<#protocol_parameter/d30b8d5a-4f42-4272-8528-041444c703fb> a sio:000144 ;
+    sio:000008 <#ontology_annotation/5e037a54-a2e7-4ba8-afa7-0c01cf6b4cca> .
+
+<#protocol_parameter/d41e110b-0ccb-46ea-a7a5-01934bffe46f> a sio:000144 ;
+    sio:000008 <#ontology_annotation/27baffc5-2f22-45ed-a772-97e9825d6216> .
+
+<#protocol_parameter/dd4bba81-d2db-41ab-8c7f-334ecc52bc06> a sio:000144 ;
+    sio:000008 <#ontology_annotation/8119ed43-5fd7-4acb-b5c8-5c322d3d6dc0> .
+
+<#protocol_parameter/ee49875c-bb2b-40b7-b0f3-9a2e9f788714> a sio:000144 ;
+    sio:000008 <#ontology_annotation/2d476cdf-c96a-47d2-8ac4-c41cdd185112> .
+
+<#protocol_parameter/ffb9b978-59f0-48a5-af1a-3b900ce5687c> a sio:000144 ;
+    sio:000008 <#ontology_annotation/bd373933-cb72-4bdb-a277-a5a9645c388d> .
+
+<#data_file/9b1df882-cee3-4e1f-b01f-909d2033538f> a sio:000396 ;
+    sio:000008 "PLT3_TSA_A1.mzML"^^sio:000116 ;
+    sio:000223 "Derived Spectral Data File"^^sio:000004 .
+
+<#process/57978b64-1462-4f63-b50c-e58d6054c41c> a sio:000006 ;
+    sio:000008 ""^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/726a3062-405a-4a19-9e2c-d2bfb12915aa> ;
+    sio:000229 <#data_file/9b1df882-cee3-4e1f-b01f-909d2033538f> ;
+    sio:000248 <#process/751f5d28-951e-4d8e-9aa3-314df01df4f5> ;
+    sio:000249 <#process/ae26757e-c9d2-4fc1-9802-47b08df06376> ;
+    sio:000687 ""^^xsd:date .
+
+<#process/7eea3d94-2556-4967-9f0b-918021a93054> a sio:000006 ;
+    sio:000008 "process-0-Chromatography"^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/40ea32ec-8c53-49d7-88d2-2d425d8c1ae3> ;
+    sio:000248 <#process/ae26757e-c9d2-4fc1-9802-47b08df06376> ;
+    sio:000249 <#process/359ec116-ac87-433d-9690-af1ca78075a9> ;
+    sio:000552 [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/10dcdb99-f7d2-4a84-8158-f4cc82326e9b> ],
+        [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/4f19dfe6-0614-4a71-81c8-1e5cbc1cbbc6> ],
+        [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/c60959f1-25ae-4c8d-9bfc-36662a50f54a> ] ;
+    sio:000687 ""^^xsd:date .
+
+<#process/ae26757e-c9d2-4fc1-9802-47b08df06376> a sio:000006 ;
+    sio:000008 "PLT3_TSA_A1"^^sio:000116 ;
+    sio:000139 ""^^sio:000498 ;
+    sio:000214 <#protocol/6dceeab0-e382-4524-9519-a25b12ffc0e2> ;
+    sio:000248 <#process/57978b64-1462-4f63-b50c-e58d6054c41c> ;
+    sio:000249 <#process/7eea3d94-2556-4967-9f0b-918021a93054> ;
+    sio:000552 [ sio:000221 <#ontology_annotation/3095290d-671f-495c-a7e6-cc15e0eb3270> ;
+            sio:000300 "N/A"^^xsd:string ;
+            sio:000552 <#protocol_parameter/6ac57221-c884-4345-9c14-1047c30c4fca> ],
+        [ sio:000300 "Exactive Series slot #1"^^xsd:string ;
+            sio:000552 <#protocol_parameter/ee49875c-bb2b-40b7-b0f3-9a2e9f788714> ],
+        [ sio:000300 <#ontology_annotation/1e1b3c7d-55bf-44bd-907c-18b68867eec5> ;
+            sio:000552 <#protocol_parameter/0d6d73cf-4dba-45ad-af3f-517c6130d09d> ],
+        [ sio:000300 <#ontology_annotation/8aa3378d-890e-4a7a-b328-6208c1e63723> ;
+            sio:000552 <#protocol_parameter/d0b05798-ebb9-4e8c-894c-55bbd34d8f3e> ],
+        [ sio:000300 <#ontology_annotation/a81d087f-012c-4fd3-b86b-899ed306ebe9> ;
+            sio:000552 <#protocol_parameter/d30b8d5a-4f42-4272-8528-041444c703fb> ],
+        [ sio:000300 <#ontology_annotation/cb3c84c8-75aa-41a7-9d9b-18b8d9df9376> ;
+            sio:000552 <#protocol_parameter/ffb9b978-59f0-48a5-af1a-3b900ce5687c> ],
+        [ sio:000300 <#ontology_annotation/08eaccf9-c140-4512-b322-225815bfd74f> ;
+            sio:000552 <#protocol_parameter/2e311460-de61-4a20-a17a-492eee30c542> ],
+        [ sio:000221 <#ontology_annotation/60bcbdd5-8217-4e1a-9533-0f39353bcf08> ;
+            sio:000300 "N/A"^^xsd:string ;
+            sio:000552 <#protocol_parameter/6c6517e5-6630-4024-8205-d7196f56c1bb> ],
+        [ sio:000300 "positive scan"^^xsd:string ;
+            sio:000552 <#protocol_parameter/22b074c3-554c-4845-bfca-aa39ed0019c0> ],
+        [ sio:000300 <#ontology_annotation/c8885ebd-a830-4e2e-bd7a-b3b0b279f83b> ;
+            sio:000552 <#protocol_parameter/92541184-95a8-46aa-85ed-57adc68159e2> ],
+        [ sio:000300 <#ontology_annotation/3ed73197-48a6-4c86-a6a2-1a8f7c44b347> ;
+            sio:000552 <#protocol_parameter/4a225658-1987-4561-9a26-24cf3b62f1f5> ],
+        [ sio:000300 <#ontology_annotation/7992d581-e000-4b37-a631-79d792aadc54> ;
+            sio:000552 <#protocol_parameter/00cb5b73-d5a5-48b3-adcf-48433a2505b9> ],
+        [ sio:000300 "4486"^^xsd:string ;
+            sio:000552 <#protocol_parameter/cf33298f-ff2a-4f6a-87a0-2d3415fe2ecd> ],
+        [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/81ce5c7a-c0cd-438e-98e7-44df1aee6e77> ],
+        [ sio:000300 <#ontology_annotation/539412c0-20e8-49c8-ab40-9527b248e01c> ;
+            sio:000552 <#protocol_parameter/d41e110b-0ccb-46ea-a7a5-01934bffe46f> ],
+        [ sio:000300 <#ontology_annotation/02185558-cdcc-42fd-88d3-9467c1f98f6f> ;
+            sio:000552 <#protocol_parameter/bd4dc099-8755-4d67-b778-110643b01fb4> ],
+        [ sio:000300 <#ontology_annotation/99a34eb2-a035-46f2-9ca9-f7f09a6433fb> ;
+            sio:000552 <#protocol_parameter/b31debec-3e35-4636-a5b2-f989c8e6641b> ],
+        [ sio:000300 ""^^xsd:string ;
+            sio:000552 <#protocol_parameter/69e42174-65bc-4117-ae86-c5b36122a6a3> ] ;
+    sio:000687 ""^^xsd:date .
+
+<#source/ce48d822-276d-42ed-9023-7400d71b6477> a sio:001050 ;
+    sio:000008 "PLT3_TSA_A1"^^sio:000116 ;
+    sio:000223 <#characteristic/4bef5f42-4630-4c4d-be21-45c20ebd404a>,
+        <#characteristic/f240727f-7782-4a5a-9f97-1cfc488afd97>,
+        <#characteristic/f270850b-f781-4709-a2b1-5bc23c9ce387> .
+
+<#sample/7d048126-f5d4-453a-8a12-f8a4d340c434> a sio:010412 ;
+    sio:000008 "PLT3_TSA_A1"^^sio:000116 ;
+    sio:000244 <#source/ce48d822-276d-42ed-9023-7400d71b6477> .
+

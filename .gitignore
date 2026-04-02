@@ -15,7 +15,9 @@ error.log
 data_retriever/papers
 data_retriever/papers_md
 Ontology
-data_retriever
 gnps_downloads
 merge.csv
 mapping/csv_output
+mapping/kg
+*.csv
+uv.lock

@@ -23,7 +23,8 @@ namespaces = {
     "EFO": "http://www.ebi.ac.uk/efo/EFO_",
     "CHEBI": "http://purl.obolibrary.org/obo/CHEBI_",
     "NCBITaxon": "http://purl.obolibrary.org/obo/NCBITaxon_",
-    "NCBITaxRank": "http://purl.obolibrary.org/obo/TAXRANK_"
+    "NCBITaxRank": "http://purl.obolibrary.org/obo/TAXRANK_",
+    "ENVO": "http://purl.obolibrary.org/obo/ENVO_"
 }
 
 
