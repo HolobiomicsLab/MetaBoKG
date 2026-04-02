@@ -24,7 +24,8 @@ namespaces = {
     "CHEBI": "http://purl.obolibrary.org/obo/CHEBI_",
     "NCBITaxon": "http://purl.obolibrary.org/obo/NCBITaxon_",
     "NCBITaxRank": "http://purl.obolibrary.org/obo/TAXRANK_",
-    "ENVO": "http://purl.obolibrary.org/obo/ENVO_"
+    "ENVO": "http://purl.obolibrary.org/obo/ENVO_",
+    "CID": "https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID",
 }
 
 
@@ -40,14 +41,13 @@ panredu_map = {
         "female": "http://semanticscience.org/resource/SIO_010052",
         "male": "http://semanticscience.org/resource/SIO_010048",
     },
-    
-    'LifeStage': {
-        'Adolescence (8 yrs < x <= 18 yrs)': 'http://purl.obolibrary.org/obo/NCIT_C39298',
-        'Early Childhood (2 yrs < x <=8 yrs)':'http://purl.obolibrary.org/obo/NCIT_C89346',
-        'Early Adulthood (18 yrs < x <= 45 yrs)':'http://metaboKG.com/schema/class/Later_adulthood',
-        'Infancy (<2 yrs)':'http://purl.obolibrary.org/obo/NCIT_C89346',
-        'Later Adulthood (>65 yrs)':'http://metaboKG.com/schema/class/Later_adulthood',
-        'Middle Adulthood (45 yrs < x <= 65 yrs)':'http://metaboKG.com/schema/class/Middle_adulthood'
+    "LifeStage": {
+        "Adolescence (8 yrs < x <= 18 yrs)": "http://purl.obolibrary.org/obo/NCIT_C39298",
+        "Early Childhood (2 yrs < x <=8 yrs)": "http://purl.obolibrary.org/obo/NCIT_C89346",
+        "Early Adulthood (18 yrs < x <= 45 yrs)": "http://metaboKG.com/schema/class/Later_adulthood",
+        "Infancy (<2 yrs)": "http://purl.obolibrary.org/obo/NCIT_C89346",
+        "Later Adulthood (>65 yrs)": "http://metaboKG.com/schema/class/Later_adulthood",
+        "Middle Adulthood (45 yrs < x <= 65 yrs)": "http://metaboKG.com/schema/class/Middle_adulthood",
     },
     "HealthStatus": {
         "acute illness": "http://metaboKG.com/schema/class/AcuteIllness",
@@ -416,6 +416,18 @@ panredu_map = {
         "electrospray ionization (negative)": "http://purl.obolibrary.org/obo/CHMO_0002464",
         "electrospray ionization (positive)": "http://purl.obolibrary.org/obo/CHMO_0002463",
     },
+    "Polarity": {
+        "negative": "MS:1000076",
+        "positive": "MS:1000077",
+        "alternating": "MS:1002833",
+    },
+    "IonizationSource": {
+        "atmospheric pressure chemical ionization": "MS:1000070",
+        "atmospheric pressure photoionization": "MS:1000382",
+        "electron ionization": "MS:1000389",
+        "electrospray ionization": "MS:1000073",
+        "unknown": "MS:1000008",
+    },
     "ChromatographyAndPhase": {
         "2D:HILIC and reverse phase (C18)": "http://metaboKG.com/schema/class/HILIC_2D_RPLC",
         "gas chromatography (DB-5)": "http://purl.obolibrary.org/obo/CHMO_0001002",
@@ -431,28 +443,28 @@ panredu_map = {
         "reverse phase (polar-C18)": "http://purl.obolibrary.org/obo/CHMO_0002302",
     },
     "InternalStandardsUsed": {
-        "1,2-diheptadecanoyl-sn-glycero-3-phosphocholine": "CHEBI:140861",
-        "1-O-hexadecyl-2-acetyl-snglycero-3-phosphocholine": "CHEBI:44811",
-        "Sulfadimethoxine-d6": "CID:71312411",
-        "amitryptiline": "CHEBI:2666",
-        "fluconazole": "CHEBI:46081",
-        "ampicillin": "CHEBI:28971",
-        "biochanin A": "CHEBI:17574",
-        "biotin": "CHEBI:15956",
-        "caffeine": "CHEBI:27732",
-        "andrographolide": "CHEBI:65408",
-        "sambunigrin": "CHEBI:27761",
-        "cholic_acid-d4": "CID:163323603",
-        "lithocholic_acid-d4": "CHEBI:192785",
-        "cocaine-d3": "CID:71314969",
-        "cocaine": "CHEBI:27958",
-        "coumarin-314": "CHEBI:51940",
-        "decahydroquinoline": "CHEBI:47009",
-        "ribitol": "CHEBI:15963",
-        "sulfachloropyridazine": "CHEBI:59057",
-        "sulfadimethoxine": "CHEBI:32161",
-        "sulfamethazine": "CHEBI:102265",
-        "sulfamethizole": "CHEBI:9331",
+        "1,2-diheptadecanoyl-sn-glycero-3-phosphocholine": "http://purl.obolibrary.org/obo/CHEBI_140861",
+        "1-O-hexadecyl-2-acetyl-snglycero-3-phosphocholine": "http://purl.obolibrary.org/obo/CHEBI_44811",
+        "Sulfadimethoxine-d6": "https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID71312411",
+        "amitryptiline": "http://purl.obolibrary.org/obo/CHEBI_2666",
+        "fluconazole": "http://purl.obolibrary.org/obo/CHEBI_46081",
+        "ampicillin": "http://purl.obolibrary.org/obo/CHEBI_28971",
+        "biochanin A": "http://purl.obolibrary.org/obo/CHEBI_17574",
+        "biotin": "http://purl.obolibrary.org/obo/CHEBI_15956",
+        "caffeine": "http://purl.obolibrary.org/obo/CHEBI_27732",
+        "andrographolide": "http://purl.obolibrary.org/obo/CHEBI_65408",
+        "sambunigrin": "http://purl.obolibrary.org/obo/CHEBI_27761",
+        "cholic_acid-d4": "https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID163323603",
+        "lithocholic_acid-d4": "http://purl.obolibrary.org/obo/CHEBI_192785",
+        "cocaine-d3": "https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID71314969",
+        "cocaine": "http://purl.obolibrary.org/obo/CHEBI_27958",
+        "coumarin-314": "http://purl.obolibrary.org/obo/CHEBI_51940",
+        "decahydroquinoline": "http://purl.obolibrary.org/obo/CHEBI_47009",
+        "ribitol": "http://purl.obolibrary.org/obo/CHEBI_15963",
+        "sulfachloropyridazine": "http://purl.obolibrary.org/obo/CHEBI_59057",
+        "sulfadimethoxine": "http://purl.obolibrary.org/obo/CHEBI_32161",
+        "sulfamethazine": "http://purl.obolibrary.org/obo/CHEBI_102265",
+        "sulfamethizole": "http://purl.obolibrary.org/obo/CHEBI_9331",
     },
     "NCBIRank": {
         "biotype": "http://purl.obolibrary.org/obo/TAXRANK_0001008",
@@ -521,9 +533,9 @@ panredu_map = {
         "NORMAN": "http://metaboKG.com/schema/class/NORMAN_repo",
     },
     "classification": {
-        'DDA' :'http://purl.obolibrary.org/obo/MS_1003221',
-        'DIA-SWATH' :'http://purl.obolibrary.org/obo/MS_1003224',
-    }
+        "DDA": "http://purl.obolibrary.org/obo/MS_1003221",
+        "DIA-SWATH": "http://purl.obolibrary.org/obo/MS_1003224",
+    },
 }
 
 

@@ -23,28 +23,28 @@ mappings:
         - [func:frag, $(iri)]
     po:
       - [a, owl:NamedIndividual]
-      - [a, SIO:010000]
-      - [SIO:000008, $(NCBITaxonomy)~iri]
-      - p: SIO:000008
+      #- [a, SIO:010000]
+      - [a, $(NCBITaxonomy)~iri]
+      - p: SIO:000068
         o:
           type: iri
           function: func:pan_mapping
           pms:
             - [func:value, $(Country)]
             - [func:column, Country]
-      - p: SIO:000008
+      - p: SIO:000068
         o:
           type: iri
           function: func:prefix_solver
           pms:
             - [grel:valueParameter, $(ENVOEnvironmentBiomeIndex)]
-      - p: SIO:000008
+      - p: SIO:000068
         o:
           type: iri
           function: func:prefix_solver
           pms:
             - [grel:valueParameter, $(ENVOEnvironmentMaterialIndex)]
-      - p: SIO:000008
+      - p: SIO:000217
         o:
           type: iri
           function: func:pan_mapping

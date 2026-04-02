@@ -498,7 +498,7 @@ def pan_redu_gnps(redu_path:str, mp_paths:list[str], data_id:str):
 def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t',nrows=2000, na_values='missing value')
+    df = pd.read_csv(redu_path, sep='\t',nrows=10, na_values='missing value')
 
     #df.dropna(axis=1,how='all',inplace=True)
 
@@ -511,7 +511,11 @@ def pan_redu_to_dfs(redu_path: str, data_id: str) -> dict[str, pd.DataFrame]:
         df[col] = df[col].map(mapping)"""
     
 
-    df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1]
+    df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1].fillna('MS:1000463')
+
+    df['Polarity'] = df['IonizationSourceAndPolarity'].str.extract(r'\((.*?)\)')
+
+    df['IonizationSource'] = df['IonizationSourceAndPolarity'].str.replace(r'\s*\(.*?\)', '', regex=True).fillna('unknown')
 
     #df["data_id"] = data_id
     #df["row_id"] = pd.Series(range(1, len(df) + 1))

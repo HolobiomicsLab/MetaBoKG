@@ -3,7 +3,7 @@ import os
 import morph_kgc
 import pandas as pd
 from rdflib import Graph
-from utils.config import bind_graph
+from utils.config import bind_graph,namespaces
 
 def read_metadata(file: str,path:str):
     df = pd.read_csv(file, sep='\t', na_values='missing value')
@@ -16,7 +16,8 @@ def read_metadata(file: str,path:str):
     df.loc[:,'iri'] = df.apply(
     lambda x: '_'.join(x.dropna().astype(str)), axis=1)
 
-    df['NCBITaxonomy'] = 'http://purl.obolibrary.org/obo/NCBITaxon_' + df['NCBITaxonomy'].str.split('|').str[0]
+    df['NCBITaxonomy'] = namespaces['NCBITaxon']  + df['NCBITaxonomy'].str.split('|').str[0]
+    df['NCBITaxonomy'] = namespaces['NCBITaxon']  + df['NCBITaxonomy'].fillna('131567')
 
     df.to_csv(f'{path}/sub_metadata.csv',index=False)
 

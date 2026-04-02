@@ -34,8 +34,8 @@ def read_metadata(file: str, check_variation_by: str | list[str] | None = None):
 
     #df[df['IonizationSourceAndPolarity'] == 'electrospray ionization (alternating)'].to_csv('alternating_ionization.csv', index=False)
 
-    # no_organism = df[df['NCBITaxonomy'] == 'missing value' && df['NCBITaxonomy'] == 'missing value']
-    # no_organism.to_csv('no_organism.csv',index=False)
+    #no_organism = df[df['NCBITaxonomy'].isna()]
+    #no_organism.to_csv('no_organism.csv',index=False)
 
     if check_variation_by is not None:
         group_cols = [check_variation_by] if isinstance(check_variation_by, str) else list(check_variation_by)

@@ -1,6 +1,16 @@
 from urllib.parse import quote
+#from test.rml_fno import udf
 from utils.config import namespaces, panredu_map
-from hashlib import md5
+#from hashlib import md5
+
+udf_dict = {}
+def udf(fun_id, **params):
+    def wrapper(funct):
+        udf_dict[fun_id] = {}
+        udf_dict[fun_id]['function'] = funct
+        udf_dict[fun_id]['parameters'] = params
+        return funct
+    return wrapper
 
 @udf(
     fun_id="http://metaboKG.com/schema/function/encode_uri",
@@ -10,13 +20,13 @@ def encode_uri(data:str):
     """Create URIs by appending URL-encoded values to base URL."""
     return 'http://'+quote(data[7:], encoding='utf-8')
 
-@udf(
-    fun_id="http://metaboKG.com/schema/function/hashMd5Iri",
-    prefix="http://metaboKG.com/schema/function/prefix",
-    data="http://metaboKG.com/schema/function/data",
-)
-def hash_md5_iri(prefix:str, data:str):
-    return prefix+md5(data.encode()).hexdigest()
+# @udf(
+#     fun_id="http://metaboKG.com/schema/function/hashMd5Iri",
+#     prefix="http://metaboKG.com/schema/function/prefix",
+#     data="http://metaboKG.com/schema/function/data",
+# )
+# def hash_md5_iri(prefix:str, data:str):
+#     return prefix+md5(data.encode()).hexdigest()
 
 @udf(
     fun_id="http://metaboKG.com/schema/function/safe_uri",
@@ -41,6 +51,11 @@ def prefix_solver(uri:str):
     value="http://metaboKG.com/schema/function/value",
     column="http://metaboKG.com/schema/function/column",
 )
-def pan_mapping(value:str,column:str):
-    r = panredu_map[column][value]
+def pan_mapping(value:str |list[str],column:str):
+    #print(f'{value=}')
+
+    if isinstance(value, list):
+        r = [panredu_map[column][v] for v in value]
+    else:
+        r = panredu_map[column][value]
     return r

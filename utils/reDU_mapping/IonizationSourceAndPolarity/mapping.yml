@@ -1,0 +1,89 @@
+prefixes:
+  SIO: 'http://semanticscience.org/resource/SIO_'
+  owl: 'http://www.w3.org/2002/07/owl#'
+  rdfs: 'http://www.w3.org/2000/01/rdf-schema#'
+  xsd: 'http://www.w3.org/2001/XMLSchema#'
+  class: 'http://metaboKG.com/schema/class/'
+  grel: "http://users.ugent.be/~bjdmeest/function/grel.ttl#"
+  func: 'http://metaboKG.com/schema/function/'
+  prov: 'http://www.w3.org/ns/prov#'
+
+sources:
+  source: [sub_metadata.csv~csv]
+
+mappings:
+  sampletype:
+    sources:
+      - source
+
+    s:
+      function: func:safe_uri
+      pms:
+        - [func:prefix, http://metaboKG.com/schema/class/organism_]
+        - [func:frag, $(IonizationSourceAndPolarity)]
+    po:
+      - [a, owl:NamedIndividual]
+      #- [a, SIO:010000]
+      - [a, $(NCBITaxonomy)~iri]
+      - p: SIO:000068
+        o:
+          type: iri
+          function: func:pan_mapping
+          pms:
+            - [func:value, $(IonizationSource)]
+            - [func:column, IonizationSource]
+      - p: SIO:000068
+        o:
+          type: iri
+          function: func:prefix_solver
+          pms:
+            - [grel:valueParameter, $(ENVOEnvironmentBiomeIndex)]
+      - p: SIO:000068
+        o:
+          type: iri
+          function: func:prefix_solver
+          pms:
+            - [grel:valueParameter, $(ENVOEnvironmentMaterialIndex)]
+      - p: SIO:000217
+        o:
+          type: iri
+          function: func:pan_mapping
+          pms:
+            - [func:value, $(BiologicalSex)]
+            - [func:column, BiologicalSex]
+      - p: SIO:000008
+        o:
+          type: iri
+          function: func:pan_mapping
+          pms:
+            - [func:value, $(LifeStage)]
+            - [func:column, LifeStage]
+      - p: SIO:000008
+        o:
+          type: iri
+          function: func:pan_mapping
+          pms:
+            - [func:value, $(HealthStatus)]
+            - [func:column, HealthStatus]
+      - p: SIO:000008
+        o:
+        - mapping: age
+          condition:
+            function: equal
+            pms:
+              - [str1, $(AgeInYears)]
+              - [str2, $(AgeInYears)]
+
+  
+  age:
+    sources:
+      - source
+    
+    s: 
+      function: func:safe_uri
+      pms:
+        - [func:prefix, http://metaboKG.com/schema/class/organism_age_]
+        - [func:frag, $(AgeInYears)]
+    po:
+      - [a, SIO:001013]
+      - [prov:value, $(AgeInYears),xsd:decimal]
