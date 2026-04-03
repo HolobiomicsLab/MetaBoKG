@@ -21,3 +21,4 @@ mapping/csv_output
 mapping/kg
 *.csv
 uv.lock
+.roo

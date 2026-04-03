@@ -35,7 +35,8 @@ def encode_uri(data:str):
 )
 def safe_uri(prefix:str,frag:str):
     if prefix == 'http://metaboKG.com/schema/class/sampletype_sub_':
-        print(f'frag = {frag} | {"".join(c if c.isascii() and c.isalnum() else "_" for c in frag)}')
+        #print(f'frag = {frag} | {"".join(c if c.isascii() and c.isalnum() else "_" for c in frag)}')
+        pass
     return prefix + ''.join(c if c.isascii() and c.isalnum() else '_' for c in frag)
 
 @udf(
@@ -43,6 +44,7 @@ def safe_uri(prefix:str,frag:str):
     uri="http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParameter",
 )
 def prefix_solver(uri:str):
+    #print(f'{uri=}')
     base, frag = uri.split(':')
     return namespaces[base] + frag
 

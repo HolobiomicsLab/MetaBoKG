@@ -1,4 +1,5 @@
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix AFO: <ttp://purl.allotrope.org/ontologies/role#AFRL_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -11,74 +12,106 @@
 @prefix func: <http://metaboKG.com/schema/function/>.
 @prefix morph: <https://github.com/morph-kgc/morph-kgc/function/built-in.ttl#>.
 
-<#LS_PanRedu> a rml:LogicalSource ;
+<LS_PanRedu> a rml:LogicalSource ;
   rml:source [
     a sd:DatasetSpecification ;
     sd:name "pan_redu" ;
   ] ;
   rml:referenceFormulation rml:DataFrame .
 
-<#URI_Study>
+<URI_Study>
   rml:template "http://metaboKG.com/data/run/study_{ATTRIBUTE_DatasetAccession}" ;
   rml:class SIO:001066.
 
-<#URI_Source>
+<URI_Source>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/schema/class/organism_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "iri_source"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] .
+
+<URI_Sample>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/run/sample_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "USI"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class SIO:001050 .
+
+<URI_SampleCollectionMethod>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:pan_mapping ;
+    rml:input [
+      rml:inputValueMap [
+        rml:reference "SampleCollectionMethod"
+      ] ;
+      rml:parameter func:value ;
+    ], [
+      rml:inputValueMap [
+        rml:template "SampleCollectionMethod"
+      ] ;
+      rml:parameter func:column ;
+    ]
+  ] .
+
+<URI_SampleExtractionMethod>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:pan_mapping ;
+    rml:input [
+      rml:inputValueMap [
+        rml:reference "SampleExtractionMethod"
+      ] ;
+      rml:parameter func:value ;
+    ], [
+      rml:inputValueMap [
+        rml:template "SampleExtractionMethod"
+      ] ;
+      rml:parameter func:column ;
+    ]
+  ] .
+
+<URI_Assay>
   rml:termType rml:IRI;
   rml:functionExecution [
     rml:function func:safe_uri;
     rml:input [
       rml:inputValueMap [ 
-        rml:template "http://metaboKG.com/schema/class/organism_"
+        rml:template "http://metaboKG.com/data/run/assay_"
       ];
       rml:parameter func:prefix;
     ],
     [
       rml:inputValueMap [
-        rml:reference "iri_source"
+        rml:template "{ATTRIBUTE_DatasetAccession}_{iri_protocol}"
       ];
       rml:parameter func:frag;
     ]
-  ].
-
-<#URI_Sample>
-  rml:termType rml:IRI;
-    rml:functionExecution [
-      rml:function func:safe_uri;
-      rml:input [
-        rml:inputValueMap [ 
-          rml:template "http://metaboKG.com/data/run/sample_"
-        ];
-        rml:parameter func:prefix;
-      ],
-      [
-        rml:inputValueMap [
-          rml:reference "USI"
-        ];
-        rml:parameter func:frag;
-      ]
-    ];
-  rml:class  SIO:001050.
-
-<#URI_Assay>
-  rml:termType rml:IRI;
-    rml:functionExecution [
-      rml:function func:safe_uri;
-      rml:input [
-        rml:inputValueMap [ 
-          rml:template "http://metaboKG.com/data/run/assay_"
-        ];
-        rml:parameter func:prefix;
-      ],
-      [
-        rml:inputValueMap [
-          rml:template "{ATTRIBUTE_DatasetAccession}_{iri_protocol}"
-        ];
-        rml:parameter func:frag;
-      ]
-    ];
+  ];
   rml:class SIO:001007.
 
-<#URI_Protocol>
+<URI_Protocol>
   rml:termType rml:IRI;
   rml:functionExecution [
     rml:function func:safe_uri;
@@ -96,7 +129,7 @@
   ];
   rml:class SIO:001043 .
 
-<#URI_USI>
+<URI_USI>
   rml:termType rml:IRI;
     rml:functionExecution [
       rml:function func:safe_uri;
@@ -115,7 +148,7 @@
     ];
   rml:class MS:1003203.
 
-<#URI_MassSpectrometer>
+<URI_MassSpectrometer>
   rml:termType rml:IRI;
   rml:functionExecution [
     rml:function func:safe_uri;
@@ -126,18 +159,33 @@
       rml:parameter func:prefix;
     ], [
       rml:inputValueMap [
-        rml:reference "MassSpectrometer"
-      ];
-      rml:inputValueMap [
-        rml:template "{ATTRIBUTE_DatasetAccession}_{iri_protocol}"
+        rml:reference "USI"
       ];
       rml:parameter func:frag;
     ]
   ].
 
-<#Map_Study> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_Study> ;
+<URI_InternalStandard>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/run/internal_standard_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{ATTRIBUTE_DatasetAccession}_{iri_protocol}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class AFO:0000432 .
+
+<Map_Study> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_Study> ;
 
   rml:predicateObjectMap [
     rml:predicate SIO:000671 ;
@@ -158,8 +206,7 @@
             rml:reference "DataSource"
           ] ;
           rml:parameter func:value ;
-        ],
-        [
+        ], [
           rml:inputValueMap [
             rml:template "DataSource"
           ] ;
@@ -171,26 +218,26 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000028 ;
-    rml:objectMap <#URI_Source>
+    rml:objectMap <URI_Source>
   ] ;
 
   rml:predicateObjectMap [
     rml:predicate SIO:000028 ;
-    rml:objectMap <#URI_Assay>
+    rml:objectMap <URI_Assay>
   ] ;
 
   rml:predicateObjectMap [
     rml:predicate SIO:000028 ;
-    rml:objectMap <#URI_Protocol>
+    rml:objectMap <URI_Protocol>
   ] .
 
-<#Map_Sample> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_Sample> ;
+<Map_Sample> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_Sample> ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000671 ;
-    rml:objectMap <#URI_USI>
+    rml:predicate prov:atLocation ;
+    rml:objectMap <URI_USI>
   ] ;
 
   rml:predicateObjectMap [
@@ -237,8 +284,13 @@
 
   rml:predicateObjectMap [
     rml:predicate prov:wasDerivedFrom ;
-    rml:objectMap <#URI_Source>
-  ];
+    rml:objectMap <URI_Source>
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy ;
+    rml:objectMap <URI_SampleExtractionMethod>
+  ] ;
   
   rml:predicateObjectMap [
     rml:predicate SIO:000008 ;
@@ -246,23 +298,11 @@
       rml:reference "YearOfAnalysis" ;
       rml:datatype  xsd:gYear
     ]
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap [
-      rml:reference "MS2spectra_count" ;
-      rml:datatype  xsd:integer
-    ]
-  ] ;
-    
-  rml:predicateObjectMap [
-    rml:predicate prov:used ;
-    rml:objectMap <#URI_Sample>
   ] .
 
-<#Map_MassSpectrometer> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_MassSpectrometer> ;
+<Map_MassSpectrometer> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_MassSpectrometer> ;
   
   rml:predicateObjectMap [
     rml:predicate rdf:type ;
@@ -291,8 +331,7 @@
             rml:reference "Polarity"
           ] ;
           rml:parameter func:value ;
-        ],
-        [
+        ], [
           rml:inputValueMap [
             rml:template "Polarity"
           ] ;
@@ -313,8 +352,7 @@
             rml:reference "IonizationSource"
           ] ;
           rml:parameter func:value ;
-        ],
-        [
+        ], [
           rml:inputValueMap [
             rml:template "IonizationSource"
           ] ;
@@ -324,9 +362,9 @@
     ]
   ] .
 
-<#Map_Protocol> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_Protocol> ;
+<Map_Protocol> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_Protocol> ;
 
   rml:predicateObjectMap [
     rml:predicate rdfs:label ;
@@ -338,18 +376,7 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008 ;
-    rml:objectMap [
-      rml:termType rml:IRI ;
-      rml:functionExecution [
-        rml:function func:prefix_solver ;
-        rml:input [
-          rml:inputValueMap [
-            rml:reference "MassSpectrometer"
-          ] ;
-          rml:parameter grel:valueParameter;
-        ]
-      ]
-    ]
+    rml:objectMap <URI_MassSpectrometer>
   ] ;
 
   rml:predicateObjectMap [
@@ -363,8 +390,7 @@
             rml:reference "ChromatographyAndPhase"
           ] ;
           rml:parameter func:value ;
-        ],
-        [
+        ], [
           rml:inputValueMap [
             rml:template "ChromatographyAndPhase"
           ] ;
@@ -375,25 +401,8 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap [
-      rml:termType rml:IRI ;
-      rml:functionExecution [
-        rml:function func:pan_mapping ;
-        rml:input [
-          rml:inputValueMap [
-            rml:reference "SampleCollectionMethod"
-          ] ;
-          rml:parameter func:value ;
-        ],
-        [
-          rml:inputValueMap [
-            rml:template "SampleCollectionMethod"
-          ] ;
-          rml:parameter func:column ;
-        ]
-      ]
-    ]
+    rml:predicate SIO:000671 ;
+    rml:objectMap <URI_SampleCollectionMethod>
   ] ;
 
   rml:predicateObjectMap [
@@ -406,28 +415,65 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008 ;
+    rml:objectMap <URI_SampleExtractionMethod>
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
+    rml:objectMap <URI_InternalStandard>
+  ] ;
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008 ;
     rml:objectMap [
-      rml:termType rml:IRI ;
-      rml:functionExecution [
-        rml:function func:pan_mapping ;
-        rml:input [
-          rml:inputValueMap [
-            rml:reference "SampleExtractionMethod"
-          ] ;
-          rml:parameter func:value ;
-        ],
-        [
-          rml:inputValueMap [
-            rml:template "SampleExtractionMethod"
-          ] ;
-          rml:parameter func:column ;
-        ]
-      ]
+      rml:reference "classification" ;
+      rml:datatype  xsd:string
+    ]
+  ] .
+
+<Map_Assay> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_Assay> ;
+
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Assay {ATTRIBUTE_DatasetAccession}" ;
+      rml:datatype  xsd:string
     ]
   ] ;
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008 ;
+    rml:objectMap <URI_Protocol>
+  ].
+
+  
+
+<Map_SampleCollectionMethod> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_SampleCollectionMethod> ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:used ;
+    rml:objectMap <URI_Source>
+  ] .
+
+<Map_SampleExtractionMethod> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_SampleExtractionMethod> ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:wasInformedBy ;
+    rml:objectMap <URI_SampleCollectionMethod>
+  ] .
+
+<Map_InternalStandard> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_InternalStandard> ;
+
+  rml:predicateObjectMap [
+    rml:predicate prov:value ;
     rml:objectMap [
       rml:termType rml:IRI ;
       rml:functionExecution [
@@ -441,8 +487,7 @@
                   rml:reference "InternalStandardsUsed"
                 ] ;
                 rml:parameter grel:valueParameter ;
-              ],
-              [
+              ], [
                 rml:inputValueMap [
                   rml:template ";"
                 ] ;
@@ -451,8 +496,7 @@
             ]
           ] ;
           rml:parameter func:value ;
-        ],
-        [
+        ], [
           rml:inputValueMap [
             rml:template "InternalStandardsUsed"
           ] ;
@@ -460,38 +504,11 @@
         ]
       ]
     ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap [
-      rml:reference "classification" ;
-      rml:datatype  xsd:string
-    ]
   ] .
 
-<#Map_Assay> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_Assay> ;
-
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:template "Assay {ATTRIBUTE_DatasetAccession}" ;
-      rml:datatype  xsd:string
-    ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap <#URI_Protocol>
-  ].
-
-  
-
-<#Map_USI> a rml:TriplesMap ;
-  rml:logicalSource <#LS_PanRedu> ;
-  rml:subjectMap   <#URI_USI> ;
+<Map_USI> a rml:TriplesMap ;
+  rml:logicalSource <LS_PanRedu> ;
+  rml:subjectMap   <URI_USI> ;
 
   rml:predicateObjectMap [
     rml:predicate prov:value ;
