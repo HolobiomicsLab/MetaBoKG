@@ -110,8 +110,7 @@
         <selected_ion_mz_1> ;
     oboInOwl:id 9 ;
     prov:wasAttributedTo scanData:Mass_spectrometer_1 ;
-    prov:wasDerivedFrom featData:FT00019_1,
-        runData:Sample_1 ;
+    prov:wasDerivedFrom featData:FT00019_1, <mass_spectrum_1_1>;
     prov:wasGeneratedBy scanData:scan_1_2_1 ;
     prov:atLocation sourceData:20230711_mzML_file .
 

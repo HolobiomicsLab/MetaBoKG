@@ -131,21 +131,21 @@
 
 <URI_USI>
   rml:termType rml:IRI;
-    rml:functionExecution [
-      rml:function func:safe_uri;
-      rml:input [
-        rml:inputValueMap [ 
-          rml:template "http://metaboKG.com/data/run/USI_"
-        ];
-        rml:parameter func:prefix;
-      ],
-      [
-        rml:inputValueMap [
-          rml:reference "USI"
-        ];
-        rml:parameter func:frag;
-      ]
-    ];
+  rml:functionExecution [
+    rml:function func:safe_uri;
+    rml:input [
+      rml:inputValueMap [ 
+        rml:template "http://metaboKG.com/data/run/USI_"
+      ];
+      rml:parameter func:prefix;
+    ],
+    [
+      rml:inputValueMap [
+        rml:reference "USI"
+      ];
+      rml:parameter func:frag;
+    ]
+  ];
   rml:class MS:1003203.
 
 <URI_MassSpectrometer>
@@ -224,11 +224,6 @@
   rml:predicateObjectMap [
     rml:predicate SIO:000028 ;
     rml:objectMap <URI_Assay>
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000028 ;
-    rml:objectMap <URI_Protocol>
   ] .
 
 <Map_Sample> a rml:TriplesMap ;

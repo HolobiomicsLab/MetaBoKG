@@ -406,20 +406,24 @@ panredu_map = {
         "urine, NOS": "http://metaboKG.com/schema/class/urine%2C%20NOS",
         "urine, spot": "http://metaboKG.com/schema/class/urine%2C%20spot",
     },
-    "IonizationSourceAndPolarity": {
-        "atmospheric pressure chemical ionization (negative)": "http://purl.obolibrary.org/obo/CHMO_0002762",
-        "atmospheric pressure chemical ionization (positive)": "http://purl.obolibrary.org/obo/CHMO_0002763",  # To ASK
-        "atmospheric pressure photoionization (negative)": "http://metaboKG.com/schema/class/NegativeAPPIMS",
-        "atmospheric pressure photoionization (positive)": "http://metaboKG.com/schema/class/PositiveAPPIMS",
-        "electron ionization": "http://purl.obolibrary.org/obo/CHMO_0001659",
-        "electrospray ionization (alternating)": "http://metaboKG.com/schema/class/AlternatingESI",
-        "electrospray ionization (negative)": "http://purl.obolibrary.org/obo/CHMO_0002464",
-        "electrospray ionization (positive)": "http://purl.obolibrary.org/obo/CHMO_0002463",
-    },
+    # "IonizationSourceAndPolarity": {
+    #     "atmospheric pressure chemical ionization (negative)": "http://purl.obolibrary.org/obo/CHMO_0002762",
+    #     "atmospheric pressure chemical ionization (positive)": "http://purl.obolibrary.org/obo/CHMO_0002763",  # To ASK
+    #     "atmospheric pressure photoionization (negative)": "http://metaboKG.com/schema/class/NegativeAPPIMS",
+    #     "atmospheric pressure photoionization (positive)": "http://metaboKG.com/schema/class/PositiveAPPIMS",
+    #     "electron ionization": "http://purl.obolibrary.org/obo/CHMO_0001659",
+    #     "electrospray ionization (alternating)": "http://metaboKG.com/schema/class/AlternatingESI",
+    #     "electrospray ionization (negative)": "http://purl.obolibrary.org/obo/CHMO_0002464",
+    #     "electrospray ionization (positive)": "http://purl.obolibrary.org/obo/CHMO_0002463",
+    # },
     "Polarity": {
         "negative": "http://purl.obolibrary.org/obo/MS_1000076",
         "positive": "http://purl.obolibrary.org/obo/MS_1000077",
         "alternating": "http://purl.obolibrary.org/obo/MS_1002833",
+    },
+    "IonMode": {
+        "Negative": "http://purl.obolibrary.org/obo/MS_1000076",
+        "Positive": "http://purl.obolibrary.org/obo/MS_1000077",
     },
     "IonizationSource": {
         "atmospheric pressure chemical ionization": "http://purl.obolibrary.org/obo/MS_1000070",
