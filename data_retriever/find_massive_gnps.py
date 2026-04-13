@@ -1,6 +1,6 @@
 """
-Script to find GNPS task IDs and Zenodo record IDs in PDF/TXT papers located
-in the data_retriever/papers/ directory.
+Script to find GNPS task IDs, Zenodo record IDs, and MassIVE accessions in
+PDF/TXT papers located in the data_retriever/papers/ directory.
 
 Uses docling with ThreadedPdfPipelineOptions for fast PDF conversion.
 Saves converted papers as markdown in data_retriever/papers_md/.
@@ -9,6 +9,7 @@ Updates data_retriever/papers_summary.csv with columns:
   - gnps_task_ids : pipe-separated list of unique GNPS 32-char task IDs found
   - gnps_methods  : pipe-separated list of detection methods used (aligned with gnps_task_ids)
   - zenodo_ids    : pipe-separated list of unique Zenodo record IDs found, or empty
+  - MASSIVE       : pipe-separated list of unique MassIVE accessions (e.g. MSV000087728)
 
 GNPS detection is performed by four ordered methods from hex_finder.py:
   1. regex_strict      – full canonical URL with task=<hex32>
@@ -62,7 +63,7 @@ _HEX32_FULL = re.compile(r'^[a-f0-9]{32}$', re.IGNORECASE)
 _GNPS_METHODS = [regex_strict, regex_task_id, regex_domain_near, fuzzy_domain]
 
 # ---------------------------------------------------------------------------
-# Zenodo patterns
+# Zenodo & MassIVE patterns
 # ---------------------------------------------------------------------------
 
 # Zenodo record IDs — three forms, each tolerant of spaces between characters
@@ -88,6 +89,14 @@ RE_ZENODO = re.compile(
 
 CONTEXT_WINDOW = 120  # characters on each side of a match
 
+# MassIVE accessions: MSV followed by 9 digits, tolerant of spaced OCR artifacts.
+# Uses negative lookbehind to avoid consuming preceding alphanumerics and
+# negative lookahead to avoid an extra digit.
+RE_MASSIVE = re.compile(
+    r"(?<![A-Z0-9])M\s*S\s*V\s*\d(?:\s*\d){8}(?!\d)",
+    re.IGNORECASE,
+)
+
 
 def extract_zenodo_id(raw: str) -> Optional[str]:
     """
@@ -98,6 +107,12 @@ def extract_zenodo_id(raw: str) -> Optional[str]:
     normalised = re.sub(r"\s+", "", raw)
     m = re.search(r"(\d+)\s*$", normalised)
     return m.group(1) if m else None
+
+
+def extract_massive_id(raw: str) -> Optional[str]:
+    """Normalise spaced MassIVE accession text to canonical MSV#########."""
+    normalised = re.sub(r"\s+", "", raw).upper()
+    return normalised if re.fullmatch(r"MSV\d{9}", normalised) else None
 
 
 def get_context(text: str, match: re.Match, window: int = CONTEXT_WINDOW) -> str:
@@ -129,17 +144,25 @@ class GnpsTaskHit:
 
 
 @dataclass
+class MassiveMatch:
+    matched_text: str
+    context: str
+    page: Optional[int]
+
+
+@dataclass
 class PaperResult:
     filename: str
     path: str
     converted: bool = False
     gnps_hits: list[GnpsTaskHit] = field(default_factory=list)
     zenodo_matches: list[ZenodoMatch] = field(default_factory=list)
+    massive_matches: list[MassiveMatch] = field(default_factory=list)
     error: Optional[str] = None
 
     @property
     def has_matches(self) -> bool:
-        return bool(self.gnps_hits) or bool(self.zenodo_matches)
+        return bool(self.gnps_hits) or bool(self.zenodo_matches) or bool(self.massive_matches)
 
     # ── GNPS ──────────────────────────────────────────────────────────────────
 
@@ -199,6 +222,25 @@ class PaperResult:
         """Pipe-separated string of unique Zenodo record IDs (for CSV storage)."""
         return " | ".join(self.all_zenodo_ids)
 
+    # ── MassIVE ───────────────────────────────────────────────────────────────
+
+    @property
+    def all_massive_ids(self) -> list[str]:
+        """Return all unique MassIVE accessions (MSV#########) found in the paper."""
+        seen: set[str] = set()
+        ids: list[str] = []
+        for m in self.massive_matches:
+            mid = extract_massive_id(m.matched_text)
+            if mid and mid not in seen:
+                seen.add(mid)
+                ids.append(mid)
+        return ids
+
+    @property
+    def massive_ids_str(self) -> str:
+        """Pipe-separated string of unique MassIVE accessions (for CSV storage)."""
+        return " | ".join(self.all_massive_ids)
+
 
 # ---------------------------------------------------------------------------
 # GNPS task detection on text
@@ -250,6 +292,11 @@ def find_gnps_tasks_in_text(text: str, workers: int = 4) -> list[GnpsTaskHit]:
     return hits
 
 
+def find_massive_in_text(text: str) -> list[MassiveMatch]:
+    """Find MassIVE accessions in raw text (no threading needed)."""
+    return search_massive(text, page_num=None)
+
+
 # ---------------------------------------------------------------------------
 # Zenodo search
 # ---------------------------------------------------------------------------
@@ -263,6 +310,22 @@ def search_zenodo(text: str, page_num: Optional[int]) -> list[ZenodoMatch]:
         if key not in seen:
             seen.add(key)
             found.append(ZenodoMatch(
+                matched_text=m.group(),
+                context=get_context(text, m),
+                page=page_num,
+            ))
+    return found
+
+
+def search_massive(text: str, page_num: Optional[int]) -> list[MassiveMatch]:
+    """Search a text block for MassIVE accessions (MSV#########)."""
+    found: list[MassiveMatch] = []
+    seen: set[str] = set()
+    for m in RE_MASSIVE.finditer(text):
+        key = m.group().lower()
+        if key not in seen:
+            seen.add(key)
+            found.append(MassiveMatch(
                 matched_text=m.group(),
                 context=get_context(text, m),
                 page=page_num,
@@ -307,14 +370,16 @@ def _process_text(text: str, result: PaperResult, workers: int = 4) -> None:
     """
     Apply all detectors to ``text`` and accumulate results into ``result``.
 
-    GNPS task detection and Zenodo search run concurrently.
+    GNPS task detection, Zenodo search, and MassIVE search run concurrently.
     ``workers`` is forwarded to :func:`find_gnps_tasks_in_text`.
     """
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        future_gnps   = pool.submit(find_gnps_tasks_in_text, text, workers)
-        future_zenodo = pool.submit(search_zenodo, text, None)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        future_gnps    = pool.submit(find_gnps_tasks_in_text, text, workers)
+        future_zenodo  = pool.submit(search_zenodo, text, None)
+        future_massive = pool.submit(search_massive, text, None)
         result.gnps_hits.extend(future_gnps.result())
         result.zenodo_matches.extend(future_zenodo.result())
+        result.massive_matches.extend(future_massive.result())
 
 
 def process_pdf(
@@ -398,7 +463,7 @@ def process_txt(txt_path: Path, md_dir: Path, *, workers: int = 4) -> PaperResul
 # CSV update helper
 # ---------------------------------------------------------------------------
 
-CSV_NEW_COLS = ["converted", "gnps_task_ids", "gnps_methods", "zenodo_ids"]
+CSV_NEW_COLS = ["converted", "gnps_task_ids", "gnps_methods", "zenodo_ids", "MASSIVE"]
 
 
 def update_csv(csv_path: Path, results: list[PaperResult]) -> None:
@@ -446,6 +511,7 @@ def update_csv(csv_path: Path, results: list[PaperResult]) -> None:
             row["gnps_task_ids"] = res.gnps_task_ids_str
             row["gnps_methods"] = res.gnps_methods_str
             row["zenodo_ids"] = res.zenodo_ids_str
+            row["MASSIVE"] = res.massive_ids_str
         else:
             for col in CSV_NEW_COLS:
                 row.setdefault(col, "")
@@ -491,6 +557,12 @@ def print_summary(results: list[PaperResult]) -> None:
                     page_str = f"p.{zm.page:>3}" if zm.page is not None else "p.???"
                     print(f"    • {page_str}  {zm.matched_text}")
                     print(f"           …{zm.context}…")
+            if result.massive_matches:
+                print(f"  [MASSIVE]  ({len(result.all_massive_ids)} unique accession(s))")
+                for mm in result.massive_matches:
+                    page_str = f"p.{mm.page:>3}" if mm.page is not None else "p.???"
+                    print(f"    • {page_str}  {mm.matched_text}")
+                    print(f"           …{mm.context}…")
 
     if papers_with_errors:
         print(f"\n{'─' * 70}")
@@ -678,6 +750,7 @@ def main() -> None:
                 "gnps_task_ids": r.all_gnps_task_ids,
                 "gnps_methods": r.all_gnps_methods,
                 "zenodo_ids": r.all_zenodo_ids,
+                "massive_ids": r.all_massive_ids,
                 "error": r.error,
                 "gnps_hits": [
                     {"task_id": h.task_id, "method": h.method, "context": h.context}
@@ -686,6 +759,10 @@ def main() -> None:
                 "zenodo_matches": [
                     {"matched_text": z.matched_text, "context": z.context, "page": z.page}
                     for z in r.zenodo_matches
+                ],
+                "massive_matches": [
+                    {"matched_text": m.matched_text, "context": m.context, "page": m.page}
+                    for m in r.massive_matches
                 ],
             }
             for r in results_to_report

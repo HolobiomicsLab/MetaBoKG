@@ -58,9 +58,6 @@ def read_metadata(file: str, check_variation_by: str | list[str] | None = None):
             if len(varying_groups) > 0:
                 out_path = f'{biome_col}_varying_groups.csv'
                 grouped.get_group(varying_groups[0]).to_csv(out_path,index=False)
-                #df[df[group_cols[0]].isin(varying_groups) if len(group_cols) == 1
-                #   else df[group_cols].apply(tuple, axis=1).isin(set(varying_groups.tolist()))
-                #   ].groupby(group_cols).first().reset_index().to_csv(out_path, index=False)
                 print(f"Saved first occurrence of {len(varying_groups)} groups where '{biome_col}' is not unique to '{out_path}'")
 
         print(f"\n--- Variation report grouped by {group_cols} ---")
@@ -72,52 +69,6 @@ def read_metadata(file: str, check_variation_by: str | list[str] | None = None):
         for col in constant_cols:
             print(f"    {col}")
         print("---")
-
-    return df
-    #df.loc[1000:2000,:].to_csv('metadata_part_0.csv', index=False)
-
-    
-    
-    
-
-    print('Column with data:')
-    for col in df.columns:
-        if len(df[col].unique()) > 1:
-            print(f'    {col}')
-    
-    return
-
-    group_col = ['filename']
-    columns_to_check = [col for col in df.columns if col != group_col]
-
-    grouped = df.groupby(group_col)
-
-    for col in columns_to_check:
-        nunique_per_group = grouped[col].transform('nunique')
-        
-        mask = (nunique_per_group < 3) & (nunique_per_group > 0)
-        
-        if mask.all():
-            groups_with_variation = df.loc[mask, group_col].unique()
-            print(f"Study col {col}: {len(groups_with_variation)} groups have 2 unique values")
-    return
-    grouped = df.groupby(['ATTRIBUTE_DatasetAccession'])
-
-    for col in df.columns:
-        # Check if values are constant within each group
-        #nunique = grouped[col].nunique()
-
-        groups_with_variation = grouped.filter(lambda x: x[col].nunique() < 3)
-        if len(groups_with_variation) > 1:
-            print(f'study col {col=}')
-        #groups_with_variation.to_csv(f'metadata_part_{col}.csv', index=False)
-        """if len(nunique) > 1:
-            grouped[nunique.index].to_csv('metadata_part_0.csv',index=False)
-            break"""
-
-            #print(f'{col=} non unique for dataset {nunique.index}')
-
-    
 
     return df
 
@@ -134,9 +85,6 @@ def read_summary(file:str,metadata_df,id_df):
     id_df = id_df.rename({'MASSIVEID':'massive_datasets'})
     id_df['title'] = 'identification_part_0'
     print(f'len id_df {len(id_df)}')
-    #summary_df = pd.concat([summary_df,id_df], ignore_index=True)
-    #print(f'len summary {len(summary_df)}')
-    
 
     id_df['filepath'] = id_df['full_CCMS_path'].str.split('/').str[1:].str.join('/')
     print(f'id_df data {id_df.loc[0, :]}')
@@ -164,18 +112,6 @@ def metabolite_propagation(folders: list[str]):
 
         df['local_file'] = df['SpectrumFile'].str.replace('temp/','', regex=False)
 
-        #mzXML_ex = df[df['full_CCMS_path'] == 'MSV000078552/ccms_peak/Bacillus/Bacillus_GP24.mzXML']
-        #print(f'Bacillus_GP24.mzXML {len(mzXML_ex)} hits')
-        #df['filename'] = df['filename'].str.split('/').str[-2:].str.join('/')
-
-        #print(f'MP data {df.loc[0, :]}')
-        #all_dataframes.append(df)
-
-        #df_identifications = pd.concat(all_dataframes, ignore_index=True)
-
-        #print(f"Identification df has {len(df_identifications)} rows")
-        #print(f'Metabolite columns {df_identifications.columns}')
-
         upload_mappings = []
         xml_file = f'{folder}params.xml'
         tree = ET.parse(xml_file)
@@ -184,29 +120,23 @@ def metabolite_propagation(folders: list[str]):
             if param.get('name') == 'upload_file_mapping':
                 upload_mappings.append(param.text)
         
-        # Extract MASSIVEID and filename from each mapping
         data = []
         for mapping in upload_mappings:
-            # Split the mapping into local filename and full path
             local_file, full_path = mapping.split('|')
             
-            # Extract MASSIVEID from the full path
-            # Pattern: MSVXXXXX/...
             match = re.search(r'(MSV\d+)', full_path)
             if match:
                 massive_id = match.group(1)
                 #filename = full_path
                 data.append({'MASSIVEID': massive_id, 'local_file':local_file})
     
-        # Create DataFrame
         params_df = pd.DataFrame(data)
 
         df_identifications = pd.merge(df,params_df, on='local_file')
         all_dataframes.append(df_identifications)
+
     df = pd.concat(all_dataframes)
     return df
-
-    #return df_identifications
 
 def link_df (identi, metadata):
     for id in range(len(identi)):
@@ -219,6 +149,128 @@ def link_df (identi, metadata):
         print(f"{massiveID}: {len(sub_df)}")
 
         #sub_df.to_csv(f'metadata_{massiveID}')
+
+def compare_csv_files(
+    files: list[str]
+) -> dict:
+    """
+    Read multiple CSV files and report column differences.
+
+    Two kinds of differences are detected:
+
+    * **Structural** – a column exists in some files but not others.
+    * **Value** – a column is present in every file but its set of unique
+      values, or the number of rows, differs across files.
+
+    Parameters
+    ----------
+    files : list[str]
+        Paths to the CSV files to compare.
+
+    Returns
+    -------
+    dict with keys:
+        ``"dataframes"``
+            Mapping ``{file_path: pd.DataFrame}`` for all loaded files.
+        ``"structural_diff"``
+            Mapping ``{column: {"present": [...], "absent": [...]}}`` for
+            columns that do not appear in every file.
+        ``"value_diff"``
+            Mapping ``{column: {file_path: {"n_rows": int, "unique_values": set}}}``
+            for columns present in all files where the unique values or row
+            counts differ.
+        ``"identical"``
+            List of column names present in every file with identical unique
+            values (and equal row counts).
+    """
+    if len(files) < 2:
+        raise ValueError("At least two files are required for comparison.")
+
+    # ------------------------------------------------------------------
+    # 1. Load all files
+    # ------------------------------------------------------------------
+    dataframes: dict[str, pd.DataFrame] = {}
+    for path in files:
+        print(f"Loading '{path}'...")
+        dataframes[path] = pd.read_csv(path,sep=',')
+        print(f"  Loaded '{path}': {dataframes[path].shape[0]} rows × {dataframes[path].shape[1]} columns")
+
+    all_columns: set[str] = set().union(*(df.columns for df in dataframes.values()))
+    common_columns: set[str] = set.intersection(*(set(df.columns) for df in dataframes.values()))
+
+    # ------------------------------------------------------------------
+    # 2. Structural differences (column presence)
+    # ------------------------------------------------------------------
+    structural_diff: dict[str, dict] = {}
+    for col in sorted(all_columns - common_columns):
+        present = [p for p, df in dataframes.items() if col in df.columns]
+        absent = [p for p, df in dataframes.items() if col not in df.columns]
+        structural_diff[col] = {"present": present, "absent": absent}
+
+    # ------------------------------------------------------------------
+    # 3. Value differences among common columns
+    # ------------------------------------------------------------------
+    value_diff: dict[str, dict] = {}
+    identical: list[str] = []
+
+    for col in sorted(common_columns):
+        col_info: dict[str, dict] = {}
+        for path, df in dataframes.items():
+            col_info[path] = {
+                "n_rows": len(df),
+                "unique_values": set(df[col].dropna().unique()),
+            }
+
+        # Check whether all files share the same unique values AND row count
+        first = next(iter(col_info.values()))
+        differs = any(
+            info["unique_values"] != first["unique_values"]
+            or info["n_rows"] != first["n_rows"]
+            for info in col_info.values()
+        )
+        if differs:
+            value_diff[col] = col_info
+        else:
+            identical.append(col)
+
+    # ------------------------------------------------------------------
+    # 4. Summary report
+    # ------------------------------------------------------------------
+    print(f"\n{'='*60}")
+    print(f"Compared {len(files)} file(s) | {len(all_columns)} total columns")
+    print(f"{'='*60}")
+
+    if structural_diff:
+        print(f"\n[STRUCTURAL] {len(structural_diff)} column(s) missing in at least one file:")
+        for col, info in structural_diff.items():
+            absent_names = ", ".join(info["absent"])
+            print(f"  '{col}' — absent in: {absent_names}")
+    else:
+        print("\n[STRUCTURAL] All files share the same column names.")
+
+    if value_diff:
+        print(f"\n[VALUE DIFF] {len(value_diff)} common column(s) differ across files:")
+        for col, info in value_diff.items():
+            row_counts = {p: v["n_rows"] for p, v in info.items()}
+            n_unique = {p: len(v["unique_values"]) for p, v in info.items()}
+            unique_counts_str = ", ".join(f"'{p}': {n}" for p, n in n_unique.items())
+            row_counts_str = ", ".join(f"'{p}': {n}" for p, n in row_counts.items())
+            print(f"  '{col}'")
+            print(f"      rows        → {row_counts_str}")
+            print(f"      unique vals → {unique_counts_str}")
+    else:
+        print("\n[VALUE DIFF] No value differences in common columns.")
+
+    print(f"\n[IDENTICAL]  {len(identical)} column(s) are identical across all files.")
+    print(f"{'='*60}\n")
+
+    return {
+        "dataframes": dataframes,
+        "structural_diff": structural_diff,
+        "value_diff": value_diff,
+        "identical": identical,
+    }
+
 
 def count_missing_values(df: pd.DataFrame, output_file: str = "missing_values.csv") -> pd.DataFrame:
     """
@@ -261,12 +313,16 @@ def count_missing_values(df: pd.DataFrame, output_file: str = "missing_values.cs
 
 if __name__ == "__main__":
     metdata_file = "test/data/redu_metadata.tsv"
-    metadata_df = read_metadata(metdata_file)
+    # metadata_df = read_metadata(metdata_file)
 
     #missing_df = count_missing_values(metadata_df, output_file="missing_values.csv")
     #print(missing_df.to_string(index=False))
 
-    identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
+    # identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
+
+    folder = '/media/matthieu/Philips/gnps_jobs/41695706/500b1aa4a504494bb6c9092068ed60d2'
+    files = [f'{folder}/quantification_table_reformatted/0babbf999ed949f9bc1154b051d7f0e2.csv', f'{folder}/quantification_table/quantification_table-00000.csv']
+    compare_csv_files(files)
 
     #id_df = metabolite_propagation([identification_path])
 

@@ -30,6 +30,11 @@
     rdfs:label "Sample" ;
     rdfs:comment "The actual experimental material" .
 
+<LibrarySpecrumQuality> a owl:Class ;
+    rdfs:label "Library spectrum quality" ;
+    rdfs:comment "A class representing the quality of a library spectrum, which can be used to assess the reliability of spectral annotations. Gold, Silver, and Bronze are commonly used categories to indicate the confidence level of spectral matches." ;
+    rdfs:subClassOf MS:1003234 .
+
 <CSI_FingerID_score> a owl:Class ;
     rdfs:label "CSI:FingerID Score" ;
     rdfs:comment "A class representing the confidence score assigned by the CSI:FingerID tool for molecular structure prediction." ;
@@ -40,9 +45,9 @@
     rdfs:comment "A class representing the confidence score assigned by the Canopus tool for chemical classification." ;
     rdfs:subClassOf MS:1002888 .
 
-<ChemicalTaxonAnnotation> a owl:Class ;
-    rdfs:label "Chemical Taxon Annotation" ;
-    rdfs:comment "A class representing the classification of chemical entities into taxonomic categories based on their structural or spectral characteristics." ;
+<ChemicalClassAnnotation> a owl:Class ;
+    rdfs:label "Chemical Class Annotation" ;
+    rdfs:comment "A class representing the classification of chemical entities into classes based on their structural or spectral characteristics." ;
     rdfs:subClassOf <SpectrumAnnotation> ;
     skos:exactMatch emi:ChemicalTaxonAnnotation .
 

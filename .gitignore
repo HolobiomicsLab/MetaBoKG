@@ -22,3 +22,5 @@ mapping/kg
 *.csv
 uv.lock
 .roo
+data_retriever/gnps_jobs
+data_retriever/tmp_zip

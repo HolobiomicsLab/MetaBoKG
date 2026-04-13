@@ -431,6 +431,8 @@ panredu_map = {
         "electron ionization": "http://purl.obolibrary.org/obo/MS_1000389",
         "electrospray ionization": "http://purl.obolibrary.org/obo/MS_1000073",
         "unknown": "http://purl.obolibrary.org/obo/MS_1000008",
+        'LC-ESI': "http://purl.obolibrary.org/obo/MS_1000389",
+        'ESI': "http://purl.obolibrary.org/obo/MS_1000389",
     },
     "ChromatographyAndPhase": {
         "2D:HILIC and reverse phase (C18)": "http://metaboKG.com/schema/class/HILIC_2D_RPLC",
