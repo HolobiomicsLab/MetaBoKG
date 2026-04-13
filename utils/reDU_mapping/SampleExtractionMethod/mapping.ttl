@@ -9,6 +9,7 @@
 @prefix func: <http://metaboKG.com/schema/function/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
 @prefix chebi: <http://purl.obolibrary.org/obo/CHEBI_> .
+
 <ExtractionMethodSource> a rml:LogicalSource ;
     rml:query """
         WITH solutions AS (
@@ -29,18 +30,22 @@
 <ExtractionMethod_Uri>
     rml:termType rml:IRI;
     rml:functionExecution [
-      rml:function func:encode_uri;
+      rml:function func:safe_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/schema/class/{term}" ];
-        rml:parameter grel:valueParameter;
-      ]
+        rml:inputValueMap [
+            rml:template "http://metaboKG.com/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+        ], [
+            rml:inputValueMap [rml:reference "term" ] ;
+            rml:parameter func:frag ;
+        ]
     ];
     rml:class chebi:46787 ;
     rml:class owl:NamedIndividual .
 
 <ExtractionMethod> a rml:TriplesMap ;
     rml:logicalSource <ExtractionMethodSource>;
-
     rml:subjectMap <ExtractionMethod_Uri>;
 
     rml:predicateObjectMap [
@@ -70,15 +75,19 @@
         ]
     ] .
 
-
 <ComponentMapping_Uri>
     rml:termType rml:IRI;
     rml:functionExecution [
-      rml:function func:encode_uri;
+      rml:function func:safe_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/schema/class/{term}_{class}" ];
-        rml:parameter grel:valueParameter;
-      ]
+        rml:inputValueMap [
+            rml:template "http://metaboKG.com/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+            ], [
+            rml:inputValueMap [rml:template "{term}_{class}" ] ;
+            rml:parameter func:frag ;
+        ]
     ];
     rml:class sio:010427 .
 
@@ -94,7 +103,6 @@
 
 <ComponentMapping> a rml:TriplesMap ;
     rml:logicalSource <ExtractionMethodSource>;
-
     rml:subjectMap <ComponentMapping_Uri> ;
 
     rml:predicateObjectMap [

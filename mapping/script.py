@@ -2,6 +2,7 @@ import json
 import re
 import sys
 import morph_kgc
+import numpy as np
 from pyteomics import mztab
 import pandas as pd
 import os
@@ -9,7 +10,7 @@ from isatools import isatab
 from rdflib import Graph
 import xml.etree.ElementTree as ET
 
-from utils.config import bind_graph, validator, panredu_map, namespaces
+from utils.config import bind_graph
 
 #MS = "http://purl.obolibrary.org/obo/MS_"
 #PROP = "http://metaboKG.com/schema/property/"
@@ -389,12 +390,30 @@ def maf_to_dfs(maf_file: str, data_id: str) -> dict[str, pd.DataFrame]:
 
 
 def gnps_to_dfs(file: str, data_id: str) -> dict[str, pd.DataFrame]:
-    df = pd.read_csv(file, sep="\t", nrows=100000)
-    df["data_id"] = data_id
-    df.rename(columns={"#Scan#": "scan"}, inplace=True)
+    df = pd.read_csv(file, sep="\t", nrows=10, na_values=['', ' '])
 
-    if 'molecular_formula' not in df.columns:
-        df['molecular_formula'] = None
+    df.rename(columns={"#Scan#": "scan"}, inplace=True)
+    
+    df["dataset"] = df['full_CCMS_path'].str.split('/').str[0]
+    df["featureID"] = df['scan']
+    df["processingID"] = 'XCMS0'
+
+    df['Chromatography'] = np.where(df['Ion_Source'].str.contains('-'), 
+                                df['Ion_Source'].str.split('-').str[0], 
+                                '')
+    df['Ion_Source'] = df['Ion_Source'].str.split('-').str[-1]
+
+    if 'mgf' in df['SpectrumFile'][0]: # FBMN
+        df['SearchType'] = 'FBMN'
+        df["AnnotationID"] = df['SearchType'] + '0'
+    else: # Molecular network
+        df['SearchType'] = 'MolecularNetowrking'
+        df["AnnotationID"] = df['SearchType'] + '0'
+
+    
+
+    #if 'molecular_formula' not in df.columns:
+    #    df['molecular_formula'] = None
 
     return {"gnps_data": df}
 

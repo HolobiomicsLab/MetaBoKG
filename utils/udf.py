@@ -44,7 +44,7 @@ def safe_uri(prefix:str,frag:str):
     uri="http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParameter",
 )
 def prefix_solver(uri:str):
-    #print(f'{uri=}')
+    print(f'{uri=}')
     base, frag = uri.split(':')
     return namespaces[base] + frag
 
@@ -54,10 +54,15 @@ def prefix_solver(uri:str):
     column="http://metaboKG.com/schema/function/column",
 )
 def pan_mapping(value:str |list[str],column:str):
-    #print(f'{value=}')
+    # print(f'{column=} {value=}')
+
+    if column == 'IonizationSource' and (value == 'Positive' or value == 'Negative' or value == "positive" or value == "negative"):
+        return None
 
     if isinstance(value, list):
         r = [panredu_map[column][v] for v in value]
     else:
+        if column == 'IonMode':
+            value = value.capitalize()
         r = panredu_map[column][value]
     return r

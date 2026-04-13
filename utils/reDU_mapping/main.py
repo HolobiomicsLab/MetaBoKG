@@ -10,7 +10,7 @@ def mapping_create_and_run(template: str, dfs: dict[str, pd.DataFrame] | None):
     config = f"""
     [CONFIGURATION]
     # INPUT
-    na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul,missing value,not specified
+    na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul,missing value,not specified,,
 
     udfs=utils/udf.py
     

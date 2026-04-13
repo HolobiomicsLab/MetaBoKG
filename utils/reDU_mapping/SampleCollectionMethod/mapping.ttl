@@ -25,17 +25,21 @@
 <CollectionMethod_Uri>
     rml:termType rml:IRI;
     rml:functionExecution [
-      rml:function func:encode_uri;
+      rml:function func:safe_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/schema/class/{term}" ];
-        rml:parameter grel:valueParameter;
-      ]
+        rml:inputValueMap [
+            rml:template "http://metaboKG.com/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+        ], [
+            rml:inputValueMap [rml:reference "term" ] ;
+            rml:parameter func:frag ;
+        ]
     ];
     rml:class owl:NamedIndividual .
 
 <CollectionMethod> a rml:TriplesMap ;
     rml:logicalSource <CollectionMethodSource>;
-
     rml:subjectMap <CollectionMethod_Uri> ;
 
     rml:predicateObjectMap [

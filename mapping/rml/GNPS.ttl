@@ -14,10 +14,11 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <http://metaboKG.com/schema/function/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
 
 <Feature_Key> rml:template "{dataset}_{processingID}_{featureID}". # dataset to extract from full_CCMS_path
 
-<Spectrum_Key> rml:reference "{full_CCMS_path}_{scan}".
+<Spectrum_Key> rml:template "{full_CCMS_path}_{scan}".
 
 <Processing_Key> rml:template "{full_CCMS_path}_{scan}_{processingID}".
 
@@ -115,7 +116,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/tic_"
+        rml:template "http://metaboKG.com/data/feature/tic_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -260,15 +261,15 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/source/search_"
+        rml:template "http://metaboKG.com/data/annotation/search_"
       ] ;
       rml:parameter func:prefix ;
     ], [
-      rml:inputValueMap <Annotation_Key>;
+      rml:inputValueMap <Search_Key>;
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class MS:1001080. # search type
+  rml:class class:MolecularNetowrking. # search type
 
 <#GNPS_MQScore_URI>
   rml:termType rml:IRI ;
@@ -334,13 +335,13 @@
   ] ;
   rml:class MS:1001976.
 
-  <#Library_Spectrum_URI>
+<#Library_Spectrum_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/library_spectrum_"
+        rml:template "http://metaboKG.com/schema/class/library_spectrum_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -369,18 +370,18 @@
     ]
   ].
 
-<#GNPS_Instrument_URI>
+<#GNPS_Instrument_URI> # Need to map to a class or/and create one if doesn't exist
   rml:termType rml:IRI ;
   rml:functionExecution [
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/instrument_GNPS_"
+        rml:template "http://metaboKG.com/schema/class/instrument_GNPS_"
       ] ;
       rml:parameter func:prefix ;
     ], [
       rml:inputValueMap [
-        rml:reference "instrument"
+        rml:reference "Instrument"
       ] ;
       rml:parameter func:frag ;
     ]
@@ -393,7 +394,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/adduct_form_"
+        rml:template "http://metaboKG.com/schema/class/adduct_form_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -411,7 +412,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/precursor_mz_"
+        rml:template "http://metaboKG.com/schema/class/precursor_mz_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -429,7 +430,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/exact_mass_"
+        rml:template "http://metaboKG.com/schema/class/exact_mass_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -447,7 +448,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/charge_"
+        rml:template "http://metaboKG.com/schema/class/charge_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -465,7 +466,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/class/CAS_"
+        rml:template "http://metaboKG.com/schema/class/CAS_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -483,7 +484,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/smiles_"
+        rml:template "http://metaboKG.com/schema/class/smiles_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -501,7 +502,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/inchi_"
+        rml:template "http://metaboKG.com/schema/class/inchi_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -519,7 +520,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/library_class_"
+        rml:template "http://metaboKG.com/schema/class/library_class_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -537,7 +538,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/library_name_"
+        rml:template "http://metaboKG.com/schema/class/library_name_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -555,7 +556,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/inchikey_"
+        rml:template "http://metaboKG.com/schema/class/inchikey_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -1045,7 +1046,7 @@
     rml:predicate prov:value;
     rml:objectMap [
       rml:reference "CAS_Number";
-      rml:datatype xsd:integer
+      rml:datatype xsd:string
     ];
   ].
 

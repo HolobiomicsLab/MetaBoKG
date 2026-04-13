@@ -176,6 +176,16 @@
     rdfs:comment "matchms is a Python library for processing and comparing mass spectrometry data, particularly MS/MS spectra." ;
     rdfs:subClassOf MS:1001456 .
 
+<MolecularNetowrking> a owl:Class ;
+    rdfs:label "Molecular Networking" ;
+    rdfs:comment "A molecular networking is a computational approach used in GNPS workflow to group and visualize related spectra based on their similarity, often used to identify and annotate compounds in complex mixtures." ;
+    rdfs:subClassOf MS:1001080 .
+
+<FBMN> a owl:Class ;
+    rdfs:label "Feature-Based Molecular Networking" ;
+    rdfs:comment "Feature-Based Molecular Networking (FBMN) is a specific type of molecular networking that focuses on grouping features (detected peaks) based on their MS/MS spectral similarity, allowing for more accurate annotation and visualization of complex datasets." ;
+    rdfs:subClassOf MS:1001080 .
+
 <MedianAbsoluteMassError> a owl:Class ;
     rdfs:label "Median Absolute Mass Error" ;
     rdfs:comment "A class representing the median absolute mass error calculated for a set of mass spectrometry data." ;
