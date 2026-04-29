@@ -1,0 +1,34 @@
+prefixes:
+  SIO: 'http://semanticscience.org/resource/SIO_'
+  AFO: 'http://purl.allotrope.org/ontologies/role#AFRL_'
+  owl: 'http://www.w3.org/2002/07/owl#'
+  rdfs: 'http://www.w3.org/2000/01/rdf-schema#'
+  xsd: 'http://www.w3.org/2001/XMLSchema#'
+  class: 'http://metaboKG.com/schema/class/'
+  grel: "http://users.ugent.be/~bjdmeest/function/grel.ttl#"
+  func: 'http://metaboKG.com/schema/function/'
+  prov: 'http://www.w3.org/ns/prov#'
+
+sources:
+  source: [sub_metadata.csv~csv]
+
+mappings:
+  sampletype:
+    sources:
+      - source
+
+    s:
+      function: func:safe_uri
+      pms:
+        - [func:prefix, http://metaboKG.com/schema/class/internal_standard_]
+        - [func:frag, $(term)]
+    po:
+      - [a, owl:NamedIndividual]
+      - [a, AFO:0000432~iri]
+      - [rdfs:label, $(term)]
+      - p: rdf:type
+        o:
+          type: iri
+          function: func:prefix_solver
+          pms:
+            - [grel:valueParameter, $(uri)]

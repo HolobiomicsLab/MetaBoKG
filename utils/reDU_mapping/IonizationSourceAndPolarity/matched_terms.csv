@@ -1,28 +1,9 @@
-term,uri,uri_1,label_1,uri_2,label_2
-"1,2-diheptadecanoyl-sn-glycero-3-phosphocholine",CHEBI:140861,CHEBI:140861,PC(17:0/17:0),CHEBI:57643,"1,2-diacyl-sn-glycero-3-phosphocholine"
-1-O-hexadecyl-2-acetyl-snglycero-3-phosphocholine,CHEBI:44811,CHEBI:44811,2-O-acetyl-1-O-hexadecyl-sn-glycero-3-phosphocholine,CHEBI:64593,lysophosphatidylcholine O-16:0
-Sulfadimethoxine-d6,CID:71312411,CHEBI:193039,benzene-d6,CHEBI:78217,acetone d6
-amitryptiline,CHEBI:2666,null,null,null,null
-amitryptiline;fluconazole,CHEBI:2666;CHEBI:46081,null;CHEBI:46081,null;fluconazole,null;CHEBI:66806,null;oceanalin A
-ampicillin,CHEBI:28971,CHEBI:28971,ampicillin,CHEBI:8255,pivampicillin
-biochanin A,CHEBI:17574,CHEBI:17574,biochanin A,CHEBI:58194,biochanin A(1-)
-biotin,CHEBI:15956,CHEBI:15956,biotin,CHEBI:57586,biotinate
-caffeine;andrographolide,CHEBI:27732;CHEBI:65408,CHEBI:27732;CHEBI:65408,caffeine;andrographolide,CHEBI:32140;null,sodium caffeine benzoate;null
-caffeine;sambunigrin,CHEBI:27732;CHEBI:27761,CHEBI:27732;CHEBI:27761,caffeine;(S)-prunasin,CHEBI:32140;null,sodium caffeine benzoate;null
-cholic_acid-d4;lithocholic_acid-d4,CID:163323603;CHEBI:192785,CHEBI:141028;CHEBI:141028,d4-trimethyl silyl propionic acid;d4-trimethyl silyl propionic acid,CHEBI:64119;CHEBI:64119,(S)-(-)-sulpiride;(S)-(-)-sulpiride
-cocaine-d3,CID:71314969,CHEBI:61181,d3-PMMA polymer,CHEBI:80252,Cocaine- and Amphetamine- regulated transcript (1-39)
-cocaine;cocaine-d3,CHEBI:27958;CID:71314969,CHEBI:27958;CHEBI:61181,cocaine;d3-PMMA polymer,CHEBI:60056;CHEBI:80252,cocaine(1+);Cocaine- and Amphetamine- regulated transcript (1-39)
-coumarin-314,CHEBI:51940,CHEBI:64461,bicoumarin,CHEBI:85128,aminocoumarin
-decahydroquinoline,CHEBI:47009,CHEBI:47009,decahydroquinoline alkaloid,null,null
-"deuterated betaine lipid {1,2-dipalmitoyl-sn-glycero-3-O-40-[N,N,N-trimethyl(d9)]-homoserine",null,CHEBI:40265,"1,2-di-O-palmitoyl-sn-glycero-3-phosphocholine",CHEBI:57643,"1,2-diacyl-sn-glycero-3-phosphocholine"
-fluconazole,CHEBI:46081,CHEBI:46081,fluconazole,CHEBI:66806,oceanalin A
-none,null,CHEBI:64496,lysophosphatidylcholine O-16:0/0:0,null,null
-ribitol,CHEBI:15963,CHEBI:15963,ribitol,CHEBI:26554,ribitol phosphate
-sulfachloropyridazine,CHEBI:59057,CHEBI:59057,sulfachloropyridazine,null,null
-sulfadimethoxine,CHEBI:32161,CHEBI:32161,sulfadimethoxine,CHEBI:83456,N(4)-acetylsulfadimethoxine
-sulfadimethoxine;sulfachloropyridazine,CHEBI:32161;CHEBI:59057,CHEBI:32161;CHEBI:59057,sulfadimethoxine;sulfachloropyridazine,CHEBI:83456;null,N(4)-acetylsulfadimethoxine;null
-sulfamethazine,CHEBI:102265,CHEBI:102265,sulfamethazine,CHEBI:83457,N(4)-acetylsulfamethazine
-sulfamethazine;sulfadimethoxine,CHEBI:102265;CHEBI:32161,CHEBI:102265;CHEBI:32161,sulfamethazine;sulfadimethoxine,CHEBI:83457;CHEBI:83456,N(4)-acetylsulfamethazine;N(4)-acetylsulfadimethoxine
-sulfamethizole,CHEBI:9331,CHEBI:9331,sulfamethizole,null,null
-sulfamethizole;sulfachloropyridazine,CHEBI:9331;CHEBI:59057,CHEBI:9331;CHEBI:59057,sulfamethizole;sulfachloropyridazine,null;null,null;null
-sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline,CHEBI:9331;CHEBI:59057;CHEBI:32161;CHEBI:102265;CHEBI:51940;CHEBI:2666,CHEBI:9331;CHEBI:59057;CHEBI:32161;CHEBI:102265;CHEBI:64461;null,sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;bicoumarin;null,null;null;CHEBI:83456;CHEBI:83457;CHEBI:85128;null,null;null;N(4)-acetylsulfadimethoxine;N(4)-acetylsulfamethazine;aminocoumarin;null
+term,uri
+atmospheric pressure chemical ionization (negative),MS:1000070
+atmospheric pressure chemical ionization (positive),MS:1000071
+atmospheric pressure photoionization (negative),MS:1000382
+atmospheric pressure photoionization (positive),MS:1000383
+electron ionization,MS:1000389
+electrospray ionization (alternating),MS:1000073
+electrospray ionization (negative),MS:1000074
+electrospray ionization (positive),MS:1000075

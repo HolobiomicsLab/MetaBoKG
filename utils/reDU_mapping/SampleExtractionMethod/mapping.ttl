@@ -57,7 +57,7 @@
     ] ;
 
     rml:predicateObjectMap [
-        rml:predicate sio:000369 ;
+        rml:predicate sio:000369 ; # has component part
         rml:objectMap [
             rml:parentTriplesMap <ComponentMapping>;
             rml:joinCondition [
@@ -89,7 +89,7 @@
             rml:parameter func:frag ;
         ]
     ];
-    rml:class sio:010427 .
+    rml:class sio:010427 . # liquid solution component
 
 <ComponentMapping_class>
     rml:termType rml:IRI;
@@ -117,3 +117,20 @@
             rml:datatype xsd:string
         ]
     ] .
+
+<ComponentMapping_Uri>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:safe_uri;
+      rml:input [
+        rml:inputValueMap [
+            rml:template "http://metaboKG.com/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+            ], [
+            rml:inputValueMap [rml:template "{term}_{class}" ] ;
+            rml:parameter func:frag ;
+        ]
+    ];
+    rml:class sio:001088 .
+

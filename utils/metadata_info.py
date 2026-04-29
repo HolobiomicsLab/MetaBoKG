@@ -311,23 +311,226 @@ def count_missing_values(df: pd.DataFrame, output_file: str = "missing_values.cs
     return missing_df
 
 
+def compare_assay_definitions(
+    metadata_file: str,
+    output_file: str = "assay_comparison.txt"
+) -> dict:
+    """
+    Compare the number of assays according to different definitions:
+    
+    1. **MS Runs**: Number of unique mzML files (one run on MS instrument)
+    2. **mzTab Assays**: Application of a measurement about a sample through MS,
+       potentially grouping multiple ms_runs (e.g., when sample is fractionated)
+    3. **Wikipedia Assays**: Unique analytical method/procedure combinations
+       (grouped by analytical parameters defining the method)
+    
+    Parameters
+    ----------
+    metadata_file : str
+        Path to the ReDU metadata TSV file.
+    output_file : str
+        Path to save the comparison report.
+    
+    Returns
+    -------
+    dict
+        Contains counts and details for each definition:
+        - 'ms_runs': number of unique files
+        - 'mztab_assays': number of mzTab assay instances
+        - 'wikipedia_assays': number of unique analytical methods
+        - 'wikipedia_assay_groups': DataFrame with method details
+    """
+    # Read metadata
+    df = pd.read_csv(metadata_file, sep='\t', na_values='missing value')
+    
+    # 1. MS Runs
+    # Each mzML file represents one run on an MS instrument
+    # In mzTab: ms_run = one run on MS instrument (e.g., by LC-MS, GC-MS, DIMS)
+    ms_runs = df['filename'].nunique()
+    num_studies = df['ATTRIBUTE_DatasetAccession'].nunique()
+    
+    # 2. mzTab Assays
+    # In mzTab: Assay = application of a measurement about the sample (through MS)
+    # Key insight: Same sample + different protocol = different assays
+    # Typically 1 assay = 1 ms_run, BUT assay can group multiple ms_runs
+    # when sample is fractionated (different fractions run to increase coverage)
+    # Group by: study + sample + measurement method/protocol
+    
+    # Assay grouping: sample identity + analytical method applied
+    assay_grouping_cols = [
+        'ATTRIBUTE_DatasetAccession',      # Study
+        'NCBITaxonomy',                 # Sample
+        'SampleExtractionMethod',          # Protocol: extraction
+        'InternalStandardsUsed',
+        'MassSpectrometer',                # Protocol: instrument
+        'IonizationSourceAndPolarity',     # Protocol: ionization
+        'ChromatographyAndPhase'           # Protocol: separation
+    ]
+    
+    # Count unique assays (unique sample + protocol combinations)
+    mztab_assays_df = df.groupby(assay_grouping_cols, dropna=False).agg({
+        'filename': 'count'  # number of ms_runs per assay
+    }).reset_index()
+    #mztab_assays_df.columns = ['study', 'sample', 'extraction', 'instrument','ionization', 'chromatography', 'num_ms_runs']
+    
+    mztab_assays = len(mztab_assays_df)
+    
+    # Find assays with multiple ms_runs (fractionated or technical replicates)
+    #multi_run_assays = mztab_assays_df[mztab_assays_df['num_ms_runs'] > 1]
+    #num_multi_run = len(multi_run_assays)
+    #total_ms_runs_in_multi = multi_run_assays['num_ms_runs'].sum() if num_multi_run > 0 else 0
+    
+    # 3. Wikipedia Assays
+    # Unique analytical method/procedure combinations
+    # Group by parameters that define the analytical method:
+    # - Sample preparation (extraction method, internal standards)
+    # - Instrument (mass spectrometer type)
+    # - Ionization (source and polarity)
+    # - Separation (chromatography type and phase)
+    
+    method_columns = [
+        'ATTRIBUTE_DatasetAccession',      # Study
+        'SampleExtractionMethod',
+        'InternalStandardsUsed',
+        'MassSpectrometer',
+        'IonizationSourceAndPolarity',
+        'ChromatographyAndPhase'
+    ]
+    
+    # Count unique combinations of these analytical parameters
+    wikipedia_assay_groups = df.groupby(method_columns, dropna=False).agg({
+        'filename': 'count',
+    }).reset_index()
+    
+    #wikipedia_assay_groups.columns = list(method_columns) + ['num_files', 'num_studies']
+    #wikipedia_assay_groups = wikipedia_assay_groups.sort_values('num_files', ascending=False)
+    
+    wikipedia_assays = len(wikipedia_assay_groups)
+    
+    # Calculate ratios
+    ratio_mztab_to_wikipedia = mztab_assays / wikipedia_assays if wikipedia_assays > 0 else 0
+    ratio_ms_runs_to_mztab = ms_runs / mztab_assays if mztab_assays > 0 else 0
+    ratio_ms_runs_to_wikipedia = ms_runs / wikipedia_assays if wikipedia_assays > 0 else 0
+    
+    # Generate report
+    report = []
+    report.append("=" * 80)
+    report.append("ASSAY DEFINITION COMPARISON")
+    report.append("=" * 80)
+    report.append("")
+    report.append(f"Dataset: {metadata_file}")
+    report.append(f"Total studies (MassIVE IDs): {num_studies}")
+    report.append("")
+    report.append("-" * 80)
+    report.append("1. MS RUNS")
+    report.append("-" * 80)
+    report.append(f"   Definition: One run on an MS instrument")
+    report.append(f"   Count:      {ms_runs:,} unique mzML files")
+    report.append(f"   Meaning:    Each file = one physical run (LC-MS, GC-MS, DIMS, etc.)")
+    report.append(f"   mzTab:      Corresponds to 'ms_run' element")
+    report.append("")
+    report.append("-" * 80)
+    report.append("2. mzTab ASSAYS")
+    report.append("-" * 80)
+    report.append(f"   Definition: Application of a measurement about a sample through MS")
+    report.append(f"   Count:      {mztab_assays:,} unique assays")
+    report.append(f"   Meaning:    Each assay = one sample measured with one protocol")
+    report.append(f"               Same sample + different protocol = different assays")
+    report.append(f"               Typically 1 assay = 1 ms_run")
+    report.append(f"               BUT can group multiple ms_runs when sample is fractionated")
+    report.append(f"   Grouping:   By study + sample + analytical method")
+    report.append(f"               (extraction, instrument, ionization, chromatography)")
+    report.append("")
+    report.append(f"   Note:       In this dataset, all assays map 1:1 to ms_runs")
+    report.append("")
+    report.append("-" * 80)
+    report.append("3. WIKIPEDIA ASSAYS (Analytical Methods)")
+    report.append("-" * 80)
+    report.append(f"   Definition: Unique reusable analytical method/procedure combinations per study")
+    report.append(f"   Count:      {wikipedia_assays:,} unique methods")
+    report.append(f"   Meaning:    Each method = unique combination of:")
+    report.append(f"               - Sample extraction method")
+    report.append(f"               - Internal standards used")
+    report.append(f"               - Mass spectrometer type")
+    report.append(f"               - Ionization source and polarity")
+    report.append(f"               - Chromatography and phase")
+    report.append("")
+    report.append("-" * 80)
+    report.append("RELATIONSHIP")
+    report.append("-" * 80)
+    report.append(f"   One Wikipedia Assay (method) is used in:")
+    report.append(f"   - Average: {ratio_mztab_to_wikipedia:.1f} mzTab Assays (sample measurements)")
+    report.append(f"   - Average: {ratio_ms_runs_to_wikipedia:.1f} MS Runs (instrument executions)")
+    report.append("")
+    report.append(f"   One mzTab Assay (sample measurement) produces:")
+    report.append(f"   - Average: {ratio_ms_runs_to_mztab:.1f} MS Runs")
+    report.append("")
+    report.append(f"   Hierarchy:")
+    report.append(f"   {wikipedia_assays} analytical methods (Wikipedia)")
+    report.append(f"   → applied to {mztab_assays:,} samples (mzTab Assays)")
+    report.append(f"   → producing {ms_runs:,} data files (MS Runs)")
+    
+    report.append("\n" + "=" * 80)
+    
+    # Save report
+    report_text = "\n".join(report)
+    with open(output_file, 'w') as f:
+        f.write(report_text)
+    
+    print(report_text)
+    print(f"\nReport saved to '{output_file}'")
+    
+    # Save detailed method table
+    csv_output = output_file.replace('.txt', '_methods.csv')
+    wikipedia_assay_groups.to_csv(csv_output, index=False)
+    print(f"Detailed method table saved to '{csv_output}'")
+    
+    return {
+        'ms_runs': ms_runs,
+        'mztab_assays': mztab_assays,
+        'mztab_assays_details': mztab_assays_df,
+        'wikipedia_assays': wikipedia_assays,
+        'wikipedia_assay_groups': wikipedia_assay_groups,
+        'num_studies': num_studies,
+        'ratio_mztab_to_wikipedia': ratio_mztab_to_wikipedia,
+        'ratio_ms_runs_to_mztab': ratio_ms_runs_to_mztab,
+        'ratio_ms_runs_to_wikipedia': ratio_ms_runs_to_wikipedia
+    }
+
+
 if __name__ == "__main__":
     metdata_file = "test/data/redu_metadata.tsv"
+    
+    # Example 1: Compare assay definitions
+    # Uncomment to run the assay comparison analysis:
+    results = compare_assay_definitions(metdata_file, output_file="utils/assay_comparison.txt")
+    # print(f"\nSummary:")
+    # print(f"  MS Runs: {results['ms_runs']:,}")
+    # print(f"  mzTab Assays: {results['mztab_assays']:,}")
+    # print(f"  Wikipedia Assays (Methods): {results['wikipedia_assays']:,}")
+    
+    # Example 2: Read metadata with variation checking
     # metadata_df = read_metadata(metdata_file)
 
-    #missing_df = count_missing_values(metadata_df, output_file="missing_values.csv")
-    #print(missing_df.to_string(index=False))
+    # Example 3: Count missing values
+    # missing_df = count_missing_values(metadata_df, output_file="missing_values.csv")
+    # print(missing_df.to_string(index=False))
 
+    # Example 4: Metabolite propagation
     # identification_path = "test/data/ProteoSAFe-MOLECULAR-LIBRARYSEARCH-V2-308b3393-download_all_identifications/"
+    # id_df = metabolite_propagation([identification_path])
 
-    folder = '/media/matthieu/Philips/gnps_jobs/41695706/500b1aa4a504494bb6c9092068ed60d2'
-    files = [f'{folder}/quantification_table_reformatted/0babbf999ed949f9bc1154b051d7f0e2.csv', f'{folder}/quantification_table/quantification_table-00000.csv']
-    compare_csv_files(files)
+    # Example 5: Compare CSV files
+    # folder = '/media/matthieu/Philips/gnps_jobs/41695706/500b1aa4a504494bb6c9092068ed60d2'
+    # files = [f'{folder}/quantification_table_reformatted/0babbf999ed949f9bc1154b051d7f0e2.csv', 
+    #          f'{folder}/quantification_table/quantification_table-00000.csv']
+    # compare_csv_files(files)
 
-    #id_df = metabolite_propagation([identification_path])
+    # Example 6: Read summary
+    # summary = 'data_retriever/papers_summary_FBMN.csv'
+    # metadata_df = read_summary(summary,metadata_df,id_df)
 
-    #summary = 'data_retriever/papers_summary_FBMN.csv'
-    #metadata_df = read_summary(summary,metadata_df,id_df)
-
+    # Example 7: Link dataframes
+    # link_df = link_df(id_df,metadata_df)
     
-    #link_df = link_df(id_df,metadata_df)
+    pass

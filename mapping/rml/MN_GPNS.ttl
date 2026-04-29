@@ -1,0 +1,212 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_>.
+@prefix EMI: <https://purl.org/emi#>.
+@prefix NPC: <https://w3id.org/emi/npc#>.
+@prefix CHEMONTID: <https://purl.org/classyfire#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <http://metaboKG.com/schema/function/>.
+@prefix prop: <http://metaboKG.com/schema/property/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+
+<MS2_Spectrum_Key> rml:template "{dataset}_{ms_run}_{scan}".
+
+#################################################################
+# GNPS - Global Natural Products Social Molecular Networking
+#################################################################
+
+<#MS2_Spectrum_GNPS>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/spectrum_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MS2_Spectrum_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000580. # MSn spectrum
+
+<#GNPS_Charge_MS2_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/charge_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MS2_Spectrum_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000041.
+
+<#GNPS_MZ_Precursor_MS2_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/mz_precursor_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MS2_Spectrum_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1002234.
+
+<#GNPS_RT_Precursor_MS2_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/rt_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MS2_Spectrum_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000894.
+
+<#GNPS_MZ_Precursor_MS2_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/charge_"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MS2_Spectrum_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1002234.
+
+#################################################################
+# Spectrum (Query Mass Spectrum)
+#################################################################
+
+<#GNPS_Spectrum_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#MS2_Spectrum_GNPS>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Spectrum {scan}";
+      rml:datatype xsd:string
+    ];
+  ];
+
+  rml:predicateObjectMap [
+    rml:predicate prov:atLocation;
+    rml:objectMap [
+      rml:template "{full_CCMS_path}:{scan}";
+      rml:datatype xsd:string
+    ];
+  ];
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008;
+    rml:objectMap [
+      rml:constant class:ms_level_1;
+    ], <#GNPS_Charge_MS2_URI>;
+  ].
+
+<#GNPS_Charge_MS2_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Charge_MS2_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Charge state {SpectrumID}_{scan}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "SpecCharge";
+      rml:datatype xsd:integer
+    ];
+  ].
+
+<#GNPS_RT_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_RT_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Retention time GNPS {featureID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "RT_Query";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#GNPS_TIC_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_TIC_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Total Ion Current GNPS {featureID}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "TIC_Query";
+      rml:datatype xsd:double
+    ];
+  ].
+
+
+<#GNPS_USI_Mapping_Spectrum> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <MS2_Spectrum_Key>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "USI spectrum {dataset}_{ms_run}_{scan}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:dataset;
+    rml:objectMap [ rml:reference "dataset"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:run;
+    rml:objectMap [ rml:reference "ms_run"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:scan;
+    rml:objectMap [ rml:reference "scan"; rml:datatype xsd:string ];
+  ].

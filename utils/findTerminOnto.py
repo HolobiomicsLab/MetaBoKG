@@ -73,7 +73,7 @@ OLS_DEFAULT_FIELDS = [
 
 # Matches ratio/concentration patterns like "(1:1)", "(2:1:0.5)", "(80:20, v/v)"
 _CONCENTRATION_RE = re.compile(
-    r"\s*\(\w+\)",
+    r"\s*\(.+\)",
     re.IGNORECASE,
 )
 
@@ -146,6 +146,7 @@ def _search_ols(
 # Main processing function
 # ---------------------------------------------------------------------------
 
+separator = ';'
 comma_skip = True
 def process(
     terms_csv: str,
@@ -181,7 +182,7 @@ def process(
 
     expanded: list[tuple[str, list[list[str]]]] = []
     for cell in raw_cells:
-        semi_terms = [t.strip() for t in cell.split(";") if t.strip()]
+        semi_terms = [t.strip() for t in cell.split(separator) if t.strip()]
         groups: list[list[str]] = []
         for st in semi_terms:
             qt = _strip_concentration(st)
@@ -258,8 +259,8 @@ def process(
 
             row: dict = {"term": cell}
             for k, (uri_col, label_col) in enumerate(zip(uri_columns, label_columns)):
-                row[uri_col]   = ";".join(cell_uris[k])
-                row[label_col] = ";".join(cell_labels[k])
+                row[uri_col]   = separator.join(cell_uris[k])
+                row[label_col] = separator.join(cell_labels[k])
             rows_out.append(row)
 
     # -- Save ----------------------------------------------------------------

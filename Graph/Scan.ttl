@@ -39,8 +39,9 @@
     rdfs:label "scan 1" ;
     oboInOwl:id 107 ;
     prov:used <filter_string_1_1_1>,
-        <preset_config_1_1_1>,
-        <scan_window_1_1_1_1> ;
+        <preset_config_1_1_1>, 
+        <window_lower_limit_mz_1_1_1_1>,
+        <window_upper_limit_mz_1_1_1_1>;
     prov:wasAssociatedWith <Mass_spectrometer_1> ;
     prov:atLocation sourceData:20230711_mzML_file ;
     prov:wasInformedBy runData:run_1 .
@@ -50,7 +51,8 @@
     oboInOwl:id 107 ;
     prov:used <filter_string_1_2_1>,
         <preset_config_1_2_1>,
-        <scan_window_1_1_2_1> ;
+        <window_lower_limit_mz_1_1_2_1>,
+        <window_upper_limit_mz_1_1_2_1> ;
     prov:wasAssociatedWith <Mass_spectrometer_1> ;
     prov:atLocation sourceData:20230711_mzML_file ;
     prov:wasInformedBy <activation_1>,
@@ -84,16 +86,6 @@
 <filter_string_1_1_1> a MS:1000512 ;
     rdfs:label "scan 1 filter string" ;
     prov:value "FTMS + p ESI Full ms [150.0000-1500.0000]" .
-
-<scan_window_1_1_1_1> a MS:1000549 ;
-    rdfs:label "scan window" ;
-    prop:used <window_lower_limit_mz_1_1_1_1>,
-        <window_upper_limit_mz_1_1_1_1> .
-
-<scan_window_1_1_2_1> a MS:1000549 ;
-    rdfs:label "scan window from scan 2" ;
-    prov:used <window_lower_limit_mz_1_1_2_1>,
-        <window_upper_limit_mz_1_1_2_1> .
 
 <preset_config_1_1_1> a MS:1000616 ;
     rdfs:label "scan 1 preset scan configuration" ;

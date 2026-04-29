@@ -2,7 +2,7 @@ import argparse
 import os
 import sys
 
-from mapping.script import process_file
+from mapping.old.script2 import process_file
 
 
 def parse_args() -> argparse.Namespace:

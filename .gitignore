@@ -24,3 +24,10 @@ uv.lock
 .roo
 data_retriever/gnps_jobs
 data_retriever/tmp_zip
+data_retriever/mtbls_study
+data_retriever/mw_study
+paper
+*.md
+!README.md
+*.drawio
+*.txt

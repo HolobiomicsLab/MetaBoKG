@@ -68,7 +68,13 @@
 
 <Feature> a owl:Class ;
     rdfs:label "Feature" ;
-    rdfs:comment "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity." .
+    rdfs:comment "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity." ;
+    rdfs:subClassOf MS:1001129 .
+
+<FeatureAbundance> a owl:Class ;
+    rdfs:label "Feature Abundance" ;
+    rdfs:comment "A class representing the abundance of a feature, typically measured as intensity or area under the curve in mass spectrometry data." ;
+    rdfs:subClassOf <Feature> .
 
 <AlignedRT> a owl:Class;
     rdfs:label "Aligned retention time";
@@ -95,6 +101,11 @@
     rdfs:comment "A class representing the annotation of molecular entities based on spectral data." ;
     rdfs:subClassOf <SpectrumAnnotation> ;
     skos:closeMatch emi:StructuralAnnotation .
+
+<UAI> a owl:Class ;
+    rdfs:label "Universal Annotation Identifier" ;
+    rdfs:comment "A class representing a universal identifier for molecular annotation entities across workflows." ;
+    rdfs:subClassOf SIO:000115 .
 
 <Run> a owl:Class ;
     rdfs:label "Run" ;
@@ -223,6 +234,24 @@
     rdfs:label "End m/z" ;
     rdfs:comment "A class representing the end mass-to-charge ratio (m/z) of a chromatographic peak in mass spectrometry data." ;
     rdfs:subClassOf MSIO:0000186,AFO:0001180 .
+
+<SumMS2TotalIonCurrent> a owl:Class ;
+    rdfs:label "Sum MS2 Total Ion Current" ;
+    rdfs:comment "A class representing the sum of the total ion current (TIC) from MS2 spectra associated with a feature or MS1 peaks." ;
+    rdfs:subClassOf MS:1000285 .
+
+<CentroidedPeak> a owl:Class ; # Pending PSI-MS validation
+    rdfs:label "Centroided Peak" ;
+    rdfs:comment "A peak represented as a single discrete data point defined by a distinct m/z value and a corresponding intensity value." ;
+    rdfs:subClassOf MS:1003908 .
+
+<ms_level_1> a owl:NamedIndividual ;
+    rdfs:label "MS level 1" ;
+    rdfs:subClassOf MS:1000511 .
+
+<ms_level_2> a owl:NamedIndividual ;
+    rdfs:label "MS level 2" ;
+    rdfs:subClassOf MS:1000511 .
 
 MS:1000615 a owl:NamedIndividual .
 

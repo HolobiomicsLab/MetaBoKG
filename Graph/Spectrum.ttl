@@ -51,14 +51,6 @@
     rdfs:label "base peak intensity 1.2" ;
     prov:value 7.932436e+05 .
 
-<ms_level_1> a MS:1000511 ;
-    rdfs:label "ms level 1" ;
-    prov:value 1 .
-
-<ms_level_2> a MS:1000511 ;
-    rdfs:label "ms level 2" ;
-    prov:value 2 .
-
 <highest_observed_mz_1_1> a MS:1000527 ;
     rdfs:label "highest observed 1.1" ;
     prov:value 1011.025939941406 .
@@ -78,7 +70,7 @@
 <mass_spectrum_1_1> a MS:1000579 ;
     rdfs:label "mass spectrum 1.1" ;
     SIO:000673 <USI_1_1> ;
-    SIO:000008 <ms_level_1>,
+    SIO:000008 class:ms_level_1,
         <total_ion_current_1_1>,
         MS:1000127,
         MS:1000129,
@@ -96,7 +88,7 @@
 <mass_spectrum_1_2> a MS:1000580,
         prov:Entity ;
     rdfs:label "mass spectrum 1.2" ;
-    SIO:000008 <ms_level_2>,
+    SIO:000008 class:ms_level_2,
         <total_ion_current_1_2>,
         MS:1000127,
         MS:1000129 ;
