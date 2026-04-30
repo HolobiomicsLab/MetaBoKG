@@ -892,7 +892,7 @@
     rml:predicate prov:value;
     rml:objectMap [
       rml:reference "LibraryQualityString";
-      rml:datatype xsd:integer
+      rml:datatype xsd:string
     ];
   ].
 

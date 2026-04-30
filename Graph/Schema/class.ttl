@@ -339,8 +339,20 @@ NCIT:C25150 rdfs:subClassOf [
     rdfs:subClassOf MS:1000878;
     rdfs:seeAlso <https://qiita.ucsd.edu/>.
 
-<inconclusive> a owl:Class;
+<inconclusiveMS2> a owl:NamedIndividual;
     rdfs:label "inconclusive (limited MS2)";
+    rdfs:subClassOf MS:1003213.
+
+<inconclusive> a owl:NamedIndividual;
+    rdfs:label "Inconclusive (Can be DDA or DIA-SWATH)";
+    rdfs:subClassOf MS:1003213.
+
+<Unclassified> a owl:NamedIndividual;
+    rdfs:label "Unclassified";
+    rdfs:subClassOf MS:1003213.
+
+<NO_MS2> a owl:NamedIndividual;
+    rdfs:label "NO_MS2";
     rdfs:subClassOf MS:1003213.
 
 

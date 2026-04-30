@@ -20,193 +20,206 @@
 <MS2_Spectrum_Key> rml:template "{dataset}_{ms_run}_{scan}".
 
 #################################################################
+# Logical Source
+#################################################################
+
+<#Cluster_Info_LogicalSource> a rml:LogicalSource;
+  rml:source [
+    a sd:DatasetSpecification;
+    sd:name "cluster_info";
+  ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
 # GNPS - Global Natural Products Social Molecular Networking
 #################################################################
 
-<#MS2_Spectrum_GNPS>
+<#Spectrum_Cluster_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri ;
+    rml:function func:safe_uri_random ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/spectrum_"
+        rml:template "http://metaboKG.com/data/spectrum/spec_cluster_"
       ] ;
       rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <MS2_Spectrum_Key>;
-      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1003265. # MSn spectrum
+
+<#MSn_Spectrum_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri_random ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/spectrum_msn_"
+      ] ;
+      rml:parameter func:prefix ;
     ]
   ] ;
   rml:class MS:1000580. # MSn spectrum
 
-<#GNPS_Charge_MS2_URI>
+<#RT_Precursor_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/charge_"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <MS2_Spectrum_Key>;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class MS:1000041.
-
-<#GNPS_MZ_Precursor_MS2_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:safe_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/mz_precursor_"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <MS2_Spectrum_Key>;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class MS:1002234.
-
-<#GNPS_RT_Precursor_MS2_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:safe_uri ;
+    rml:function func:safe_uri_random ;
     rml:input [
       rml:inputValueMap [
         rml:template "http://metaboKG.com/data/spectrum/rt_"
       ] ;
       rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <MS2_Spectrum_Key>;
-      rml:parameter func:frag ;
     ]
   ] ;
   rml:class MS:1000894.
 
-<#GNPS_MZ_Precursor_MS2_URI>
+<#MZ_Precursor_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri ;
+    rml:function func:safe_uri_random ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/mz_precursor_"
+      ] ;
+      rml:parameter func:prefix ;
+    ]
+  ] ;
+  rml:class MS:1002234.
+
+<#Charge_MSn_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri_random ;
     rml:input [
       rml:inputValueMap [
         rml:template "http://metaboKG.com/data/spectrum/charge_"
       ] ;
       rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <MS2_Spectrum_Key>;
-      rml:parameter func:frag ;
     ]
   ] ;
-  rml:class MS:1002234.
+  rml:class MS:1000041.
+
+<#PrecIntensity_MSn_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri_random ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "http://metaboKG.com/data/spectrum/prec_intensity_"
+      ] ;
+      rml:parameter func:prefix ;
+    ]
+  ] ;
+  rml:class MS:1003085.
 
 #################################################################
-# Spectrum (Query Mass Spectrum)
+# Mapping
 #################################################################
 
-<#GNPS_Spectrum_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <#MS2_Spectrum_GNPS>;
+<#Spectrum_Cluster_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#Spectrum_Cluster_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Spectrum {scan}";
+      rml:template "Spectrum cluster {#ClusterIdx}";
       rml:datatype xsd:string
     ];
   ];
-
   rml:predicateObjectMap [
-    rml:predicate prov:atLocation;
-    rml:objectMap [
-      rml:template "{full_CCMS_path}:{scan}";
-      rml:datatype xsd:string
-    ];
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MSn_Spectrum_URI>;
   ];
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000008;
-    rml:objectMap [
-      rml:constant class:ms_level_1;
-    ], <#GNPS_Charge_MS2_URI>;
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#Charge_MSn_URI>, <#PrecIntensity_MSn_URI>;
+  ];
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000011; # has property
+    rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
   ].
 
-<#GNPS_Charge_MS2_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <#GNPS_Charge_MS2_URI>;
+<#MSn_Spectrum_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#MSn_Spectrum_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Charge state {SpectrumID}_{scan}";
+      rml:template "MSn spectrum {#Filename}_{#SpecIdx}";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#Charge_MSn_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#Charge_MSn_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:template "Charge state {#ClusterIdx}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [
-      rml:reference "SpecCharge";
+      rml:reference "#Charge";
       rml:datatype xsd:integer
     ];
   ].
 
-<#GNPS_RT_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <#GNPS_RT_URI>;
+<#PrecIntensity_MSn_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#PrecIntensity_MSn_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Retention time GNPS {featureID}";
+      rml:template "Precursor intensity {#ClusterIdx}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [
-      rml:reference "RT_Query";
+      rml:reference "#PrecIntensity";
       rml:datatype xsd:double
     ];
   ].
 
-<#GNPS_TIC_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <#GNPS_TIC_URI>;
+<#RT_Precursor_MSn_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#RT_Precursor_MSn_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Total Ion Current GNPS {featureID}";
+      rml:template "Retention time {#ClusterIdx}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [
-      rml:reference "TIC_Query";
+      rml:reference "#RetTime";
       rml:datatype xsd:double
     ];
   ].
 
-
-<#GNPS_USI_Mapping_Spectrum> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <MS2_Spectrum_Key>;
+<#MZ_Precursor_MSn_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:subjectMap <#MZ_Precursor_MSn_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "USI spectrum {dataset}_{ms_run}_{scan}";
+      rml:template "Selected precursor m/z {#ClusterIdx}";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:dataset;
-    rml:objectMap [ rml:reference "dataset"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:run;
-    rml:objectMap [ rml:reference "ms_run"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prop:scan;
-    rml:objectMap [ rml:reference "scan"; rml:datatype xsd:string ];
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "#ParentMass";
+      rml:datatype xsd:double
+    ];
   ].

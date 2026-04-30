@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+import glob
 import json
 import sys
 import morph_kgc
@@ -7,13 +8,16 @@ import pandas as pd
 import os
 from pathlib import Path
 
+
 from utils.config import bind_graph
+import xml.etree.ElementTree as ET
+
 
 #MS = "http://purl.obolibrary.org/obo/MS_"
 #PROP = "http://metaboKG.com/schema/property/"
 MAPPING_FOLDER = "mapping/rml/"
 
-LOGS_LEVEL = "NOTSET"
+LOGS_LEVEL = "WARNING"
 
 GNPS_JOBS_DIR = Path("data_retriever/gnps_jobs")
 MTBLS_DIR = Path("data_retriever/mtbls_study")
@@ -36,7 +40,7 @@ class Metadata:
 def pan_redu_to_dfs(redu_path: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
     print(f"Parsing Pan-ReDu file: {redu_path}")
 
-    df = pd.read_csv(redu_path, sep='\t',nrows=10, na_values='missing value')
+    df = pd.read_csv(redu_path, sep='\t',nrows=3, na_values='missing value')
     
     df['MassSpectrometer'] = df['MassSpectrometer'].str.split('|').str[1].fillna('MS:1000463')
     df['Polarity'] = df['IonizationSourceAndPolarity'].str.extract(r'\((.*?)\)')
@@ -44,7 +48,7 @@ def pan_redu_to_dfs(redu_path: str, id_meta: Metadata) -> dict[str, pd.DataFrame
 
     nodes_values = {
         'iri_source' : ['NCBITaxonomy','Country','ENVOEnvironmentBiomeIndex','ENVOEnvironmentMaterialIndex','BiologicalSex','LifeStage','HealthStatus','AgeInYears'],
-        'iri_protocol' : ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase","SampleCollectionDateandTime","SampleExtractionMethod","InternalStandardsUsed","classification"]
+        # 'iri_protocol' : ["MassSpectrometer", "IonizationSourceAndPolarity", "ChromatographyAndPhase","SampleCollectionDateandTime","SampleExtractionMethod","InternalStandardsUsed","classification"]
     }
 
     for key,value in nodes_values.items():
@@ -52,7 +56,7 @@ def pan_redu_to_dfs(redu_path: str, id_meta: Metadata) -> dict[str, pd.DataFrame
 
     return {"pan_redu": df}
 
-def gnps_to_dfs(file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
+def gnps_to_dfs(file: str, id_meta: Metadata) -> tuple[dict[str, pd.DataFrame | dict],"FULL_GNPS.ttl"]:
     df = pd.read_csv(file, sep="\t", nrows=10, na_values=['', ' '])
 
     df.rename(columns={"#Scan#": "scan"}, inplace=True)
@@ -68,26 +72,66 @@ def gnps_to_dfs(file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
         df["dataset"] = df['full_CCMS_path'].str[0]
         df["ms_run"] = df['full_CCMS_path'].str[-1]
 
+    if 'NumberHits' not in df.columns:
+        df['NumberHits'] = 1
+
+    if 'npclassifier_class' not in df.columns:
+        df['npclassifier_class'] = None
+        df['npclassifier_superclass'] = None
+        df['class'] = None
+        df['npclassifier_pathway'] = None
+        df['subclass'] = None
+        df['class'] = None
+        df['superclass'] = None
+        df['InChIKey'] = None
+
     df['Chromatography'] = np.where(df['Ion_Source'].str.contains('-'), 
                                 df['Ion_Source'].str.split('-').str[0], 
                                 '')
     df['Ion_Source'] = df['Ion_Source'].str.split('-').str[-1]
 
+
+    merge_mapping = open(f"{MAPPING_FOLDER}GNPS.ttl").read() + '\n'
     if 'mgf' in df['SpectrumFile'][0]: # FBMN
         df['SearchType'] = 'FBMN'
         df["AnnotationID"] = df['SearchType'] + '0'
+        
+        merge_mapping += open(f"{MAPPING_FOLDER}FBMN_GPNS.ttl").read()
     else: # Molecular network
+        
         df['SearchType'] = 'MolecularNetowrking'
         df["AnnotationID"] = df['SearchType'] + '0'
+        merge_mapping += open(f"{MAPPING_FOLDER}MN_GPNS.ttl").read()
+
+        
+        if id_meta.origin == "remote":
+            cluster_info_folder = Path(file).parent / "clusterinfo"
+            cluster_info_file = next(cluster_info_folder.glob("*.clusterinfo"))
+            cluster_df = pd.read_csv(cluster_info_file, sep="\t")
+
+        
+
 
     if id_meta.origin == "remote":
-        params_path = Path(file).parent.parent / "params.xml"
-    else:
         params_path = Path(file).parent / "params.xml"
-    if params_path.is_file():
-        print(f"Found params.xml at {params_path}")
+        tree = ET.parse(params_path)
+        root = tree.getroot()
 
-    return {"gnps_data": df}
+        # Find first upload_file_mapping element
+        first_mapping = root.find(".//parameter[@name='upload_file_mapping']")
+
+        if first_mapping is not None:
+            df['full_CCMS_path'] = first_mapping.text.split('|')[-1]
+            df["dataset"] = df['full_CCMS_path'].str.split('/').str[0]
+            df["ms_run"] = df['full_CCMS_path'].str[-1]
+
+
+
+    
+    with open(f"{MAPPING_FOLDER}FULL_GNPS.ttl", 'w') as f:
+        f.write(merge_mapping)
+
+    return {"gnps_data": df, 'cluster_info':cluster_df}, "FULL_GNPS.ttl"
 
 def maf_to_dfs(maf_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
     df = pd.read_csv(maf_file, sep="\t")
@@ -147,7 +191,7 @@ def mapping_create_and_run(
 def router(file, id_meta: Metadata):
     repo = id_meta.repo
     if repo == "GNPS":
-        return gnps_to_dfs(file, id_meta), "GNPS.ttl"
+        return gnps_to_dfs(file, id_meta)
     elif repo == "REDU":
         return pan_redu_to_dfs(file, id_meta), "PanRedu.ttl"
     elif repo == "MW":
@@ -187,12 +231,13 @@ def iterate_local_sources(
     materialize: bool = True,
     save: bool = True,
     rewrite: bool = False,
-    origin: str = "local",
+    origin: str = "remote",
 ):
     processed_files: list[str] = []
 
     repositories = [
-        {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/*.tsv"},
+        #{"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/*.tsv"},
+        {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "28710400/*/*.tsv"},
         {"repo": "MTBLS", "root": MTBLS_DIR, "pattern": "*/*maf.tsv"},
         {"repo": "MW", "root": MW_DIR, "pattern": "*/*.json"},
     ]
@@ -226,5 +271,5 @@ def metadata_source():
 if __name__ == "__main__":
     # Iterate over local GNPS, MTBLS, and MW repositories.
     # Example: python mapping/script.py
-    metadata_source()
-    #iterate_local_sources()
+    #metadata_source()
+    iterate_local_sources()

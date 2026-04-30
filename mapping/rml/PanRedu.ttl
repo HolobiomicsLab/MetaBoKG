@@ -3,7 +3,6 @@
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix class: <http://metaboKG.com/schema/class/> .
 @prefix prop: <http://metaboKG.com/schema/property/> .
-@prefix MBS: <http://metaboKG.com/schema/property/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -128,25 +127,6 @@
     ]
   ] .
 
-<URI_USI>
-  rml:termType rml:IRI;
-  rml:functionExecution [
-    rml:function func:safe_uri;
-    rml:input [
-      rml:inputValueMap [ 
-        rml:template "http://metaboKG.com/data/usi/panredu_"
-      ];
-      rml:parameter func:prefix;
-    ],
-    [
-      rml:inputValueMap [
-        rml:template "{ATTRIBUTE_DatasetAccession}_{ATTRIBUTE_FileAccession}_{ATTRIBUTE_Scan}_{PROCESSING_ID}_{ANNOTATION_ID}_{NUMBER_HITS}"
-      ];
-      rml:parameter func:frag;
-    ]
-  ];
-  rml:class class:USI.
-
 <URI_MassSpectrometer>
   rml:termType rml:IRI;
   rml:functionExecution [
@@ -174,7 +154,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/annotation/uai_mn_"
+        rml:template "http://metaboKG.com/data/source/uai_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -192,7 +172,7 @@
     rml:function func:safe_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/source/annotation_file_"
+        rml:template "http://metaboKG.com/data/source/collection_"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -400,23 +380,25 @@
           rml:parameter func:column ;
         ]
       ]
-    ]
-  ] ;
-
-  
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap [
+    ], [
+      rml:termType rml:IRI ;
+      rml:functionExecution [
+        rml:function func:pan_mapping ;
+        rml:input [
+          rml:inputValueMap [
+            rml:reference "classification"
+          ] ;
+          rml:parameter func:value ;
+        ], [
+          rml:inputValueMap [
+            rml:template "classification"
+          ] ;
+          rml:parameter func:column ;
+        ]
+      ]
+    ], [
       rml:reference "SampleCollectionDateandTime" ;
       rml:datatype  xsd:dateTime
-    ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008 ;
-    rml:objectMap [
-      rml:reference "classification" ;
-      rml:datatype  xsd:string
     ]
   ] .
 
@@ -495,12 +477,12 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate MBS:mzml ;
+    rml:predicate prop:collectionID ;
     rml:objectMap <URI_CollectionID>
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate MBS:collectionID ;
+    rml:predicate prop:mzml ;
     rml:objectMap <URI_mzmlFile>
   ] .
 
@@ -511,7 +493,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label ;
     rml:objectMap [
-      rml:template "Collection ID {USI}" ;
+      rml:template "Collection ID {ATTRIBUTE_DatasetAccession}" ;
       rml:datatype xsd:string
     ]
   ] ;
@@ -535,7 +517,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label ;
     rml:objectMap [
-      rml:template "Collection ID {USI}" ;
+      rml:template "Collection ID {filename}" ;
       rml:datatype xsd:string
     ]
   ] ;
@@ -543,6 +525,7 @@
   rml:predicateObjectMap [
     rml:predicate dct:title ;
     rml:objectMap [ 
-      rml:reference "ATTRIBUTE_DatasetAccession" ; rml:datatype xsd:string 
+      rml:reference "filename" ; 
+      rml:datatype xsd:string 
     ]
   ] .
