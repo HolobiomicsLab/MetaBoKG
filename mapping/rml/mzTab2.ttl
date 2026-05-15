@@ -1,7 +1,7 @@
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
-@prefix class: <http://metaboKG.com/schema/class/> .
-@prefix func: <http://metaboKG.com/schema/function/> .
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -16,13 +16,13 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 <#MoleculeAnnotation> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/molecule_annotation_{data_id}_{SML_ID}".
 
 <#Feature_Entity> rml:class class:Feature;
-  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{SMF_ID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/feature_{data_id}_{SMF_ID}".
 
 <#Spectrum_Entity> rml:class MS:1000579; # mass spectrum
-  rml:template "http://metaboKG.com/data/spectrum/spectrum_{data_id}_{SME_ID}_{ms_run}_{scan}".
+  rml:template "https://ns.inria.fr/metaboKG/data/spectrum/spectrum_{data_id}_{SME_ID}_{ms_run}_{scan}".
 
 
 #################################################################
@@ -100,7 +100,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/adduct_ion_{data_id}_{SMF_ID}_{adduct_ion}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/adduct_ion_{data_id}_{SMF_ID}_{adduct_ion}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -130,7 +130,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/isotopomer_{data_id}_{SMF_ID}_{isotopomer}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/isotopomer_{data_id}_{SMF_ID}_{isotopomer}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -159,7 +159,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/exp_mass_to_charge_{data_id}_{SMF_ID}_{exp_mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/exp_mass_to_charge_{data_id}_{SMF_ID}_{exp_mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -187,7 +187,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_{data_id}_{SMF_ID}_{charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/charge_{data_id}_{SMF_ID}_{charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -223,7 +223,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_{data_id}_{SMF_ID}_{retention_time_in_seconds}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/retention_time_{data_id}_{SMF_ID}_{retention_time_in_seconds}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -250,7 +250,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_start_{data_id}_{SMF_ID}_{retention_time_in_seconds_start}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/retention_time_start_{data_id}_{SMF_ID}_{retention_time_in_seconds_start}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -277,7 +277,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_end_{data_id}_{SMF_ID}_{retention_time_in_seconds_end}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/retention_time_end_{data_id}_{SMF_ID}_{retention_time_in_seconds_end}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -342,7 +342,7 @@
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
   rml:subjectMap [
     rml:class MS:1001405; # identification result
-  rml:template "http://metaboKG.com/data/annotation/result_{data_id}_{SME_ID}"
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/result_{data_id}_{SME_ID}"
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -386,17 +386,17 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/source/result_file_{id}_{file}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/source/result_file_{id}_{file}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
     rml:class dcat:Distribution.
 
 <#Result_file_Software_URI>  rml:class class:Software;
-  rml:template "http://metaboKG.com/data/source/software_{id}_{software}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/software_{id}_{software}".
 
 <#Result_file_Dataset_URI>  rml:class dcat:Dataset;
-  rml:template "http://metaboKG.com/data/source/dataset_{id}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/dataset_{id}".
 
 <#Result_file_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Result_file_source>;
@@ -485,7 +485,7 @@
   rml:referenceFormulation rml:DataFrame.
 
 <#Catalog_Dataset_URI>  rml:class dcat:Dataset;
-  rml:template "http://metaboKG.com/data/source/catalog_{id}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/catalog_{id}".
 
 <#Catalog_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Catalog_source>;
@@ -538,7 +538,7 @@
   ].
 
 <#Search_Mapping_URI>  rml:class MS:1001080; #search type
-  rml:template "http://metaboKG.com/data/source/search_{data_id}_{identification_method}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/search_{data_id}_{identification_method}".
 
 <#Search_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
@@ -571,7 +571,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_{data_id}_{SME_ID}_{chemical_formula}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/chemical_formula_{data_id}_{SME_ID}_{chemical_formula}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -597,7 +597,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_{data_id}_{SME_ID}_{smiles}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/smiles_{data_id}_{SME_ID}_{smiles}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -623,7 +623,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_{data_id}_{SME_ID}_{inchi}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/inchi_{data_id}_{SME_ID}_{inchi}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -649,14 +649,14 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/derivatized_form_{data_id}_{SME_ID}_{derivatized_form}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/derivatized_form_{data_id}_{SME_ID}_{derivatized_form}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
     rml:class MSIO:0000111.
 
 <#AdductAnnotation_URI> rml:class MS:1000353;
-  rml:template "http://metaboKG.com/data/annotation/adduct_annotation_{data_id}_{SME_ID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_annotation_{data_id}_{SME_ID}".
 
 <#SME_Adduct_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Small_Molecule_Evidence_Source>;
@@ -693,7 +693,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_ion_{data_id}_{SME_ID}_{adduct_ion}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_ion_{data_id}_{SME_ID}_{adduct_ion}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -722,7 +722,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_{data_id}_{SME_ID}_{exp_mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/exp_mass_to_charge_{data_id}_{SME_ID}_{exp_mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -751,7 +751,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_{data_id}_{SME_ID}_{charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/charge_{data_id}_{SME_ID}_{charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -780,7 +780,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/theoretical_mass_to_charge_{data_id}_{SME_ID}_{theoretical_mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/theoretical_mass_to_charge_{data_id}_{SME_ID}_{theoretical_mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -809,7 +809,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/theoretical_neutral_mass_{data_id}_{SME_ID}_{theoretical_neutral_mass}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/theoretical_neutral_mass_{data_id}_{SME_ID}_{theoretical_neutral_mass}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -835,7 +835,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/rank_{data_id}_{SME_ID}_{rank}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/rank_{data_id}_{SME_ID}_{rank}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -864,7 +864,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/reliability_{data_id}_{SML_ID}_{reliability}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/reliability_{data_id}_{SML_ID}_{reliability}" ];
         rml:parameter grel:valueParameter;
       ]
     ];

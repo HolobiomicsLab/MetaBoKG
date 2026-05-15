@@ -28,7 +28,7 @@ def process(
     input_csv = 'matched_terms.csv'
     name = 'kg.ttl'
     kg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
-    base = "http://metaboKG.com/data/annotation/"
+    base = "https://ns.inria.fr/metaboKG/data/annotation/"
     
     params = [
         (None, 'SampleCollectionMethod'),

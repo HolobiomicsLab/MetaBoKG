@@ -41,7 +41,7 @@ from string import Template
 # ---------------------------------------------------------------------------
 
 DEFAULT_CSV = Path(__file__).parent / "papers_summary.csv"
-DEFAULT_OUTPUT_DIR = Path(__file__).parent / "gnps_downloads"
+DEFAULT_OUTPUT_DIR = Path(__file__).parent / "gnps_jobs"
 GNPS_VERSION_DEFAULT = 2  # Set to 1 for old GNPS, 2 for new GNPS (gnps2.org)
 
 
@@ -65,7 +65,7 @@ def build_gnps_config(version: int) -> GNPSConfig:
             jobs_downloaded_col=f"gnps_jobs_downloaded_{default_view}",
             base=base,
             endpoint_template=Template(
-                f"{base}/DownloadResult?view={default_view}&task=$task_id"
+                f"{base}/DownloadResult?task=$task_id&view={default_view}"
             ),
             http_method="post",
             task_param=None,
@@ -148,12 +148,12 @@ def download_task(
         return True
     
     archive_suffix = ".zip" if archive_format == "zip" else ".tar"
-    archive_path = Path("tmp_zip") / f"{task_id}{archive_suffix}"
+    archive_path = Path("data_retriever/tmp_zip") / f"{task_id}{archive_suffix}"
 
     try:
         request_kwargs = {
             "headers": HEADERS,
-            "timeout": 20,
+            "timeout": 200,
             "stream": True,
         }
         if http_method == "post":
@@ -163,8 +163,10 @@ def download_task(
             request_kwargs["params"] = request_params or {}
             request_func = requests.get
 
+        
         resp = request_func(download_url, **request_kwargs)
         if resp.status_code != 200:
+            #print(f'{download_url=}')
             tqdm.write(f"  [FAIL]  {task_id}  HTTP {resp.status_code}")
             return False
         

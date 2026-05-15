@@ -1,12 +1,12 @@
-@prefix : <http://metaboKG.com/> .
+@prefix : <https://ns.inria.fr/metaboKG/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@base <http://metaboKG.com/> .
+@base <https://ns.inria.fr/metaboKG/> .
 
-<http://metaboKG.com/> rdf:type owl:Ontology ;
+<https://ns.inria.fr/metaboKG/> rdf:type owl:Ontology ;
                         owl:versionIRI <file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> ;
                         <http://purl.org/dc/terms/abstract> "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en ;
                         <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0001-6711-6719> ;
@@ -16,7 +16,7 @@
                         <http://purl.org/dc/terms/source> <https://www.w3.org/TR/prov-o> ;
                         <http://purl.org/dc/terms/title> "MetaboKG Ontology"@en ;
                         <http://purl.org/vocab/vann/preferredNamespacePrefix> "metabo" ;
-                        <http://purl.org/vocab/vann/preferredNamespaceUri> "http://metaboKG.com/schema/" ;
+                        <http://purl.org/vocab/vann/preferredNamespaceUri> "https://ns.inria.fr/metaboKG/schema/" ;
                         <http://schema.org/codeRepository> "https://github.com/Mattheex/MetaBoKG"^^xsd:anyURI ;
                         <http://schema.org/image> "MetaboKG.drawio.svg"^^xsd:anyURI ;
                         rdfs:label "MetaboKG Ontology"@en ;
@@ -94,8 +94,8 @@ xsd:date rdf:type rdfs:Datatype .
 #    Object Properties
 #################################################################
 
-###  http://metaboKG.com/schema/property/used
-<http://metaboKG.com/schema/property/used> rdf:type owl:ObjectProperty ;
+###  https://ns.inria.fr/metaboKG/schema/property/used
+<https://ns.inria.fr/metaboKG/schema/property/used> rdf:type owl:ObjectProperty ;
                                            rdfs:domain <http://purl.obolibrary.org/obo/MS_1000547> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000549> ;
                                            rdfs:range <http://purl.obolibrary.org/obo/MS_1000500> ,
@@ -104,8 +104,8 @@ xsd:date rdf:type rdfs:Datatype .
                                                       <http://purl.obolibrary.org/obo/MS_1000549> .
 
 
-###  http://metaboKG.com/schema/property/was_generated_by_activation
-<http://metaboKG.com/schema/property/was_generated_by_activation> rdf:type owl:ObjectProperty ;
+###  https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> rdf:type owl:ObjectProperty ;
                                                                   rdfs:domain <http://purl.obolibrary.org/obo/MS_1000045> ,
                                                                               <http://purl.obolibrary.org/obo/MS_1000510> ;
                                                                   rdfs:range <http://purl.obolibrary.org/obo/MS_1000044> ,
@@ -115,20 +115,20 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000001
 <http://semanticscience.org/resource/SIO_000001> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                             <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/CorrelationGroup> ,
-                                                             <http://metaboKG.com/schema/class/EndMZ> ,
-                                                             <http://metaboKG.com/schema/class/EndRetentionTime> ,
-                                                             <http://metaboKG.com/schema/class/Feature> ,
-                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                             <http://metaboKG.com/schema/class/MQScore> ,
-                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
-                                                             <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/Run> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/StartMZ> ,
-                                                             <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/EndMZ> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/StartMZ> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> ,
                                                              <http://purl.obolibrary.org/obo/MSIO_0000186> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000042> ,
@@ -185,23 +185,23 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1003303> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003304> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003403> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/CF_Class> ,
-                                                            <http://metaboKG.com/schema/class/CF_Subclass> ,
-                                                            <http://metaboKG.com/schema/class/CF_Superclass> ,
-                                                            <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                            <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/CorrelationGroup> ,
-                                                            <http://metaboKG.com/schema/class/EndMZ> ,
-                                                            <http://metaboKG.com/schema/class/EndRetentionTime> ,
-                                                            <http://metaboKG.com/schema/class/Feature> ,
-                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                            <http://metaboKG.com/schema/class/MQScore> ,
-                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
-                                                            <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/Run> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/StartMZ> ,
-                                                            <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/CF_Class> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/EndMZ> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/StartMZ> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> ,
                                                             <http://purl.obolibrary.org/obo/MSIO_0000186> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000042> ,
@@ -266,10 +266,10 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000008
 <http://semanticscience.org/resource/SIO_000008> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
-                                                             <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/Run> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000353> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000524> ,
@@ -279,13 +279,13 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1000859> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000881> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003055> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/EndMZ> ,
-                                                            <http://metaboKG.com/schema/class/EndRetentionTime> ,
-                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/StartMZ> ,
-                                                            <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/EndMZ> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/StartMZ> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> ,
                                                             <http://purl.obolibrary.org/obo/MSIO_0000186> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000042> ,
@@ -339,13 +339,13 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000011
 <http://semanticscience.org/resource/SIO_000011> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/EndMZ> ,
-                                                             <http://metaboKG.com/schema/class/EndRetentionTime> ,
-                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/StartMZ> ,
-                                                             <http://metaboKG.com/schema/class/StartRententionTime> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/EndMZ> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/StartMZ> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> ,
                                                              <http://purl.obolibrary.org/obo/MSIO_0000186> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000042> ,
@@ -394,10 +394,10 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1003243> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003295> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003403> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/Feature> ,
-                                                            <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/Run> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
@@ -412,9 +412,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000212
 <http://semanticscience.org/resource/SIO_000212> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                             <http://metaboKG.com/schema/class/MQScore> ,
-                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                              <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -422,14 +422,14 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1002888> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003303> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003304> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
                                                  rdfs:label "is referred to by"@en .
 
 
 ###  http://semanticscience.org/resource/SIO_000223
 <http://semanticscience.org/resource/SIO_000223> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000524> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000559> ,
@@ -488,7 +488,7 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1003064> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003208> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003295> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000524> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000559> ,
@@ -499,9 +499,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000252
 <http://semanticscience.org/resource/SIO_000252> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                             <http://metaboKG.com/schema/class/MQScore> ,
-                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                              <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -509,16 +509,16 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1002888> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003303> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003304> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
                                                  rdfs:label "is referenced by"@en .
 
 
 ###  http://semanticscience.org/resource/SIO_000254
 <http://semanticscience.org/resource/SIO_000254> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000353> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000859> ,
                                                              <http://purl.obolibrary.org/obo/MS_1000864> ,
@@ -536,18 +536,18 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1003033> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003055> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003403> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
                                                  rdfs:label "is annotation of"@en .
 
 
 ###  http://semanticscience.org/resource/SIO_000255
 <http://semanticscience.org/resource/SIO_000255> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/InChIKey2D> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000353> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000859> ,
                                                             <http://purl.obolibrary.org/obo/MS_1000864> ,
@@ -570,14 +570,14 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000628
 <http://semanticscience.org/resource/SIO_000628> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/CF_Class> ,
-                                                            <http://metaboKG.com/schema/class/CF_Subclass> ,
-                                                            <http://metaboKG.com/schema/class/CF_Superclass> ,
-                                                            <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                            <http://metaboKG.com/schema/class/MQScore> ,
-                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/CF_Class> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -593,11 +593,11 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000631
 <http://semanticscience.org/resource/SIO_000631> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                            <http://metaboKG.com/schema/class/MQScore> ,
-                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -654,11 +654,11 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000772
 <http://semanticscience.org/resource/SIO_000772> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                             <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                            <http://metaboKG.com/schema/class/MQScore> ,
-                                                            <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                             <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                             <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -671,9 +671,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://semanticscience.org/resource/SIO_000773
 <http://semanticscience.org/resource/SIO_000773> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Canopus_score> ,
-                                                             <http://metaboKG.com/schema/class/MQScore> ,
-                                                             <http://metaboKG.com/schema/class/MS2Query_score> ,
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                             <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
                                                              <http://purl.obolibrary.org/obo/MS_1001405> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002687> ,
                                                              <http://purl.obolibrary.org/obo/MS_1002693> ,
@@ -681,21 +681,21 @@ xsd:date rdf:type rdfs:Datatype .
                                                              <http://purl.obolibrary.org/obo/MS_1002888> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003303> ,
                                                              <http://purl.obolibrary.org/obo/MS_1003304> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                            <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                            <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
                                                  rdfs:label "is evidence for"@en .
 
 
 ###  http://semanticscience.org/resource/SIO_001403
 <http://semanticscience.org/resource/SIO_001403> rdf:type owl:ObjectProperty ;
-                                                 rdfs:domain <http://metaboKG.com/schema/class/Feature> ;
-                                                 rdfs:range <http://metaboKG.com/schema/class/CorrelationGroup> ;
+                                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Feature> ;
+                                                 rdfs:range <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> ;
                                                  rdfs:label "is associated with"@en .
 
 
 ###  http://www.w3.org/ns/prov#atLocation
 <http://www.w3.org/ns/prov#atLocation> rdf:type owl:ObjectProperty ;
-                                       rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                       rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000441> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000524> ,
@@ -723,9 +723,9 @@ xsd:date rdf:type rdfs:Datatype .
                                                   <http://purl.obolibrary.org/obo/MS_1001031> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001080> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001249> ;
-                                      rdfs:range <http://metaboKG.com/schema/class/Feature> ,
-                                                 <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                 <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                      rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                 <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                 <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                  <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                  <http://purl.obolibrary.org/obo/MS_1000042> ,
                                                  <http://purl.obolibrary.org/obo/MS_1000294> ,
@@ -749,18 +749,18 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://www.w3.org/ns/prov#had_member
 <http://www.w3.org/ns/prov#had_member> rdf:type owl:ObjectProperty ;
                                        rdfs:domain <http://purl.obolibrary.org/obo/MS_1001405> ;
-                                       rdfs:range <http://metaboKG.com/schema/class/AnnotationRank> ,
-                                                  <http://metaboKG.com/schema/class/CSI_FingerID_score> ,
-                                                  <http://metaboKG.com/schema/class/Confidence_score_approximate> ,
-                                                  <http://metaboKG.com/schema/class/Confidence_score_exact> ,
-                                                  <http://metaboKG.com/schema/class/MQScore> ,
-                                                  <http://metaboKG.com/schema/class/MS2Query_score> ,
-                                                  <http://metaboKG.com/schema/class/MedianAbsoluteMassError> ,
-                                                  <http://metaboKG.com/schema/class/MedianMassError> ,
-                                                  <http://metaboKG.com/schema/class/PrecursorMzDifference> ,
-                                                  <http://metaboKG.com/schema/class/Sirius_score> ,
-                                                  <http://metaboKG.com/schema/class/Tree_score> ,
-                                                  <http://metaboKG.com/schema/class/Zodiac_score> ,
+                                       rdfs:range <https://ns.inria.fr/metaboKG/schema/class/AnnotationRank> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/MQScore> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/MedianMassError> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Sirius_score> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Tree_score> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Zodiac_score> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001129> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001138> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001184> ,
@@ -797,20 +797,20 @@ xsd:date rdf:type rdfs:Datatype .
                                                   <http://purl.obolibrary.org/obo/MS_1001807> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001808> ,
                                                   <http://purl.obolibrary.org/obo/MS_1001809> ;
-                                      rdfs:range <http://metaboKG.com/schema/class/Run> .
+                                      rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Run> .
 
 
 ###  http://www.w3.org/ns/prov#hasPrimarySource
 <http://www.w3.org/ns/prov#hasPrimarySource> rdf:type owl:ObjectProperty ;
-                                             rdfs:domain <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                         <http://metaboKG.com/schema/class/SpectrumAnnotation> ;
+                                             rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                         <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ;
                                              rdfs:range <http://purl.obolibrary.org/obo/MS_1001405> .
 
 
 ###  http://www.w3.org/ns/prov#influenced
 <http://www.w3.org/ns/prov#influenced> rdf:type owl:ObjectProperty ;
-                                       rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
-                                                   <http://metaboKG.com/schema/class/Run> ,
+                                       rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                   <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000016> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000035> ,
                                                    <http://purl.obolibrary.org/obo/MS_1000044> ,
@@ -851,11 +851,11 @@ xsd:date rdf:type rdfs:Datatype .
                                                    <http://purl.obolibrary.org/obo/MS_1002693> ,
                                                    <http://purl.obolibrary.org/obo/MS_1002694> ,
                                                    <http://www.w3.org/ns/dcat#Distribution> ;
-                                       rdfs:range <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                  <http://metaboKG.com/schema/class/Feature> ,
-                                                  <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                  <http://metaboKG.com/schema/class/Run> ,
-                                                  <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                       rdfs:range <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                  <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                   <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                   <http://purl.obolibrary.org/obo/MS_1000042> ,
                                                   <http://purl.obolibrary.org/obo/MS_1000044> ,
@@ -888,7 +888,7 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/ns/prov#used
 <http://www.w3.org/ns/prov#used> rdf:type owl:ObjectProperty ;
-                                 rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                 rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                              <http://purl.obolibrary.org/obo/MS_1000044> ,
                                              <http://purl.obolibrary.org/obo/MS_1000133> ,
                                              <http://purl.obolibrary.org/obo/MS_1000422> ,
@@ -928,7 +928,7 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/ns/prov#wasAssociatedWith
 <http://www.w3.org/ns/prov#wasAssociatedWith> rdf:type owl:ObjectProperty ;
-                                              rdfs:domain <http://metaboKG.com/schema/class/Run> ,
+                                              rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                                           <http://purl.obolibrary.org/obo/MS_1000044> ,
                                                           <http://purl.obolibrary.org/obo/MS_1000133> ,
                                                           <http://purl.obolibrary.org/obo/MS_1000422> ,
@@ -961,10 +961,10 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/ns/prov#wasDerivedFrom
 <http://www.w3.org/ns/prov#wasDerivedFrom> rdf:type owl:ObjectProperty ;
-                                           rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                       <http://metaboKG.com/schema/class/Feature> ,
-                                                       <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                       <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                           rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000455> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000499> ,
@@ -978,7 +978,7 @@ xsd:date rdf:type rdfs:Datatype .
                                                        <http://purl.obolibrary.org/obo/MS_1003208> ,
                                                        <http://purl.obolibrary.org/obo/MS_1003295> ,
                                                        <http://www.w3.org/ns/dcat#Distribution> ;
-                                           rdfs:range <http://metaboKG.com/schema/class/Feature> ,
+                                           rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
                                                       <http://purl.obolibrary.org/obo/MS_1000294> ,
                                                       <http://purl.obolibrary.org/obo/MS_1000455> ,
                                                       <http://purl.obolibrary.org/obo/MS_1000457> ,
@@ -994,9 +994,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/ns/prov#wasGeneratedBy
 <http://www.w3.org/ns/prov#wasGeneratedBy> rdf:type owl:ObjectProperty ;
-                                           rdfs:domain <http://metaboKG.com/schema/class/Feature> ,
-                                                       <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                       <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                           rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000042> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000294> ,
@@ -1029,11 +1029,11 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/ns/prov#wasInfluencedBy
 <http://www.w3.org/ns/prov#wasInfluencedBy> rdf:type owl:ObjectProperty ;
-                                            rdfs:domain <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> ,
-                                                        <http://metaboKG.com/schema/class/Feature> ,
-                                                        <http://metaboKG.com/schema/class/MolecularAnnotation> ,
-                                                        <http://metaboKG.com/schema/class/Run> ,
-                                                        <http://metaboKG.com/schema/class/SpectrumAnnotation> ,
+                                            rdfs:domain <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> ,
+                                                        <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                        <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> ,
+                                                        <https://ns.inria.fr/metaboKG/schema/class/Run> ,
+                                                        <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> ,
                                                         <http://purl.obolibrary.org/obo/MS_1000041> ,
                                                         <http://purl.obolibrary.org/obo/MS_1000042> ,
                                                         <http://purl.obolibrary.org/obo/MS_1000044> ,
@@ -1061,8 +1061,8 @@ xsd:date rdf:type rdfs:Datatype .
                                                         <http://purl.obolibrary.org/obo/MS_1003208> ,
                                                         <http://purl.obolibrary.org/obo/MS_1003295> ,
                                                         <http://www.w3.org/ns/dcat#Distribution> ;
-                                            rdfs:range <http://metaboKG.com/schema/class/Feature> ,
-                                                       <http://metaboKG.com/schema/class/Run> ,
+                                            rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Feature> ,
+                                                       <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000016> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000035> ,
                                                        <http://purl.obolibrary.org/obo/MS_1000044> ,
@@ -1112,7 +1112,7 @@ xsd:date rdf:type rdfs:Datatype .
                                                       <http://purl.obolibrary.org/obo/MS_1000133> ,
                                                       <http://purl.obolibrary.org/obo/MS_1000422> ,
                                                       <http://purl.obolibrary.org/obo/MS_1000441> ;
-                                          rdfs:range <http://metaboKG.com/schema/class/Run> ,
+                                          rdfs:range <https://ns.inria.fr/metaboKG/schema/class/Run> ,
                                                      <http://purl.obolibrary.org/obo/MS_1000044> ,
                                                      <http://purl.obolibrary.org/obo/MS_1000133> ,
                                                      <http://purl.obolibrary.org/obo/MS_1000422> ,
@@ -1124,138 +1124,138 @@ xsd:date rdf:type rdfs:Datatype .
 #    Classes
 #################################################################
 
-###  http://metaboKG.com/schema/class/AnnotationRank
-<http://metaboKG.com/schema/class/AnnotationRank> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/AnnotationRank
+<https://ns.inria.fr/metaboKG/schema/class/AnnotationRank> rdf:type owl:Class ;
                                                   rdfs:label "Annotation Rank" .
 
 
-###  http://metaboKG.com/schema/class/CF_Class
-<http://metaboKG.com/schema/class/CF_Class> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/CF_Class
+<https://ns.inria.fr/metaboKG/schema/class/CF_Class> rdf:type owl:Class ;
                                             rdfs:label "Classyfire Class" .
 
 
-###  http://metaboKG.com/schema/class/CF_Subclass
-<http://metaboKG.com/schema/class/CF_Subclass> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/CF_Subclass
+<https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> rdf:type owl:Class ;
                                                rdfs:label "Classyfire Subclass" .
 
 
-###  http://metaboKG.com/schema/class/CF_Superclass
-<http://metaboKG.com/schema/class/CF_Superclass> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/CF_Superclass
+<https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> rdf:type owl:Class ;
                                                  rdfs:label "Classyfire Superclass" .
 
 
-###  http://metaboKG.com/schema/class/CSI_FingerID_score
-<http://metaboKG.com/schema/class/CSI_FingerID_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score
+<https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score> rdf:type owl:Class ;
                                                       rdfs:label "CSI:FingerID Score" .
 
 
-###  http://metaboKG.com/schema/class/Canopus_score
-<http://metaboKG.com/schema/class/Canopus_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Canopus_score
+<https://ns.inria.fr/metaboKG/schema/class/Canopus_score> rdf:type owl:Class ;
                                                  rdfs:label "Canopus score" .
 
 
-###  http://metaboKG.com/schema/class/ChemicalTaxonAnnotation
-<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> rdf:type owl:Class ;
                                                            rdfs:label "Chemical Taxon Annotation" .
 
 
-###  http://metaboKG.com/schema/class/Confidence_score_approximate
-<http://metaboKG.com/schema/class/Confidence_score_approximate> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate> rdf:type owl:Class ;
                                                                 rdfs:label "Confidence Score Approximate" .
 
 
-###  http://metaboKG.com/schema/class/Confidence_score_exact
-<http://metaboKG.com/schema/class/Confidence_score_exact> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact> rdf:type owl:Class ;
                                                           rdfs:label "Confidence Score Exact" .
 
 
-###  http://metaboKG.com/schema/class/CorrelationGroup
-<http://metaboKG.com/schema/class/CorrelationGroup> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup
+<https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> rdf:type owl:Class ;
                                                     rdfs:label "Correlation Group" .
 
 
-###  http://metaboKG.com/schema/class/EndMZ
-<http://metaboKG.com/schema/class/EndMZ> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/EndMZ
+<https://ns.inria.fr/metaboKG/schema/class/EndMZ> rdf:type owl:Class ;
                                          rdfs:label "End m/z" .
 
 
-###  http://metaboKG.com/schema/class/EndRetentionTime
-<http://metaboKG.com/schema/class/EndRetentionTime> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime
+<https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> rdf:type owl:Class ;
                                                     rdfs:label "End Retention Time" .
 
 
-###  http://metaboKG.com/schema/class/Feature
-<http://metaboKG.com/schema/class/Feature> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Feature
+<https://ns.inria.fr/metaboKG/schema/class/Feature> rdf:type owl:Class ;
                                            rdfs:label "Feature" .
 
 
-###  http://metaboKG.com/schema/class/InChIKey2D
-<http://metaboKG.com/schema/class/InChIKey2D> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/InChIKey2D
+<https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> rdf:type owl:Class ;
                                               rdfs:label "InChIKey 2D" .
 
 
-###  http://metaboKG.com/schema/class/MQScore
-<http://metaboKG.com/schema/class/MQScore> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/MQScore
+<https://ns.inria.fr/metaboKG/schema/class/MQScore> rdf:type owl:Class ;
                                            rdfs:label "MQ Score" .
 
 
-###  http://metaboKG.com/schema/class/MS2Query_score
-<http://metaboKG.com/schema/class/MS2Query_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/MS2Query_score
+<https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> rdf:type owl:Class ;
                                                   rdfs:label "MS2Query Score" .
 
 
-###  http://metaboKG.com/schema/class/MedianAbsoluteMassError
-<http://metaboKG.com/schema/class/MedianAbsoluteMassError> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError
+<https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError> rdf:type owl:Class ;
                                                            rdfs:label "Median Absolute Mass Error" .
 
 
-###  http://metaboKG.com/schema/class/MedianMassError
-<http://metaboKG.com/schema/class/MedianMassError> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/MedianMassError
+<https://ns.inria.fr/metaboKG/schema/class/MedianMassError> rdf:type owl:Class ;
                                                    rdfs:label "Median Mass Error" .
 
 
-###  http://metaboKG.com/schema/class/MolecularAnnotation
-<http://metaboKG.com/schema/class/MolecularAnnotation> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> rdf:type owl:Class ;
                                                        rdfs:label "Molecular Annotation" .
 
 
-###  http://metaboKG.com/schema/class/PrecursorMzDifference
-<http://metaboKG.com/schema/class/PrecursorMzDifference> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference
+<https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference> rdf:type owl:Class ;
                                                          rdfs:label "Precursor m/z Difference" .
 
 
-###  http://metaboKG.com/schema/class/Run
-<http://metaboKG.com/schema/class/Run> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Run
+<https://ns.inria.fr/metaboKG/schema/class/Run> rdf:type owl:Class ;
                                        rdfs:label "Run" .
 
 
-###  http://metaboKG.com/schema/class/Sirius_score
-<http://metaboKG.com/schema/class/Sirius_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Sirius_score
+<https://ns.inria.fr/metaboKG/schema/class/Sirius_score> rdf:type owl:Class ;
                                                 rdfs:label "Sirius Score" .
 
 
-###  http://metaboKG.com/schema/class/SpectrumAnnotation
-<http://metaboKG.com/schema/class/SpectrumAnnotation> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> rdf:type owl:Class ;
                                                       rdfs:label "Spectrum Annotation" .
 
 
-###  http://metaboKG.com/schema/class/StartMZ
-<http://metaboKG.com/schema/class/StartMZ> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/StartMZ
+<https://ns.inria.fr/metaboKG/schema/class/StartMZ> rdf:type owl:Class ;
                                            rdfs:label "Start m/z" .
 
 
-###  http://metaboKG.com/schema/class/StartRententionTime
-<http://metaboKG.com/schema/class/StartRententionTime> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/StartRententionTime
+<https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> rdf:type owl:Class ;
                                                        rdfs:label "Start Retention Time" .
 
 
-###  http://metaboKG.com/schema/class/Tree_score
-<http://metaboKG.com/schema/class/Tree_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Tree_score
+<https://ns.inria.fr/metaboKG/schema/class/Tree_score> rdf:type owl:Class ;
                                               rdfs:label "Tree Score" .
 
 
-###  http://metaboKG.com/schema/class/Zodiac_score
-<http://metaboKG.com/schema/class/Zodiac_score> rdf:type owl:Class ;
+###  https://ns.inria.fr/metaboKG/schema/class/Zodiac_score
+<https://ns.inria.fr/metaboKG/schema/class/Zodiac_score> rdf:type owl:Class ;
                                                 rdfs:label "Zodiac Score" .
 
 
@@ -1829,23 +1829,23 @@ xsd:date rdf:type rdfs:Datatype .
 #    Individuals
 #################################################################
 
-###  http://metaboKG.com/schema/class/Blank
-<http://metaboKG.com/schema/class/Blank> rdf:type owl:NamedIndividual ;
+###  https://ns.inria.fr/metaboKG/schema/class/Blank
+<https://ns.inria.fr/metaboKG/schema/class/Blank> rdf:type owl:NamedIndividual ;
                                          rdfs:label "Blank" .
 
 
-###  http://metaboKG.com/schema/class/GNPS
-<http://metaboKG.com/schema/class/GNPS> rdf:type owl:NamedIndividual ;
+###  https://ns.inria.fr/metaboKG/schema/class/GNPS
+<https://ns.inria.fr/metaboKG/schema/class/GNPS> rdf:type owl:NamedIndividual ;
                                         rdfs:label "GNPS" .
 
 
-###  http://metaboKG.com/schema/class/SIRIUS
-<http://metaboKG.com/schema/class/SIRIUS> rdf:type owl:NamedIndividual ;
+###  https://ns.inria.fr/metaboKG/schema/class/SIRIUS
+<https://ns.inria.fr/metaboKG/schema/class/SIRIUS> rdf:type owl:NamedIndividual ;
                                           rdfs:label "SIRIUS" .
 
 
-###  http://metaboKG.com/schema/class/matchms
-<http://metaboKG.com/schema/class/matchms> rdf:type owl:NamedIndividual ;
+###  https://ns.inria.fr/metaboKG/schema/class/matchms
+<https://ns.inria.fr/metaboKG/schema/class/matchms> rdf:type owl:NamedIndividual ;
                                            rdfs:label "matchms" .
 
 

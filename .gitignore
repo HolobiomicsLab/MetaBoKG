@@ -4,7 +4,7 @@ CAMERA
 .venv
 Graph/old
 mapping/old
-mapping/massive-ftp.ucsd.edu
+mapping/kg
 test/rml_fno
 test/multiple_source
 test
@@ -31,3 +31,7 @@ paper
 !README.md
 *.drawio
 *.txt
+data_retriever2
+utils/create_isatab
+.env
+mapping/.loaded_files.json

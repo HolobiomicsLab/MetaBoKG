@@ -1,18 +1,18 @@
-<http://metaboKG.com/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<http://metaboKG.com/> <http://www.w3.org/2002/07/owl#versionIRI> <file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> .
-<http://metaboKG.com/> <http://purl.org/dc/terms/abstract> "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en .
-<http://metaboKG.com/> <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0001-6711-6719> .
-<http://metaboKG.com/> <http://purl.org/dc/terms/created> "2026-01-12"^^<http://www.w3.org/2001/XMLSchema#date> .
-<http://metaboKG.com/> <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0002-7384-5376> .
-<http://metaboKG.com/> <http://purl.org/dc/terms/description> "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."@en .
-<http://metaboKG.com/> <http://purl.org/dc/terms/source> <https://www.w3.org/TR/prov-o> .
-<http://metaboKG.com/> <http://purl.org/dc/terms/title> "MetaboKG Ontology"@en .
-<http://metaboKG.com/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "metabo" .
-<http://metaboKG.com/> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://metaboKG.com/schema/" .
-<http://metaboKG.com/> <http://schema.org/codeRepository> "https://github.com/Mattheex/MetaBoKG"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
-<http://metaboKG.com/> <http://schema.org/image> "MetaboKG.drawio.svg"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
-<http://metaboKG.com/> <http://www.w3.org/2000/01/rdf-schema#label> "MetaboKG Ontology"@en .
-<http://metaboKG.com/> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+<https://ns.inria.fr/metaboKG/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://ns.inria.fr/metaboKG/> <http://www.w3.org/2002/07/owl#versionIRI> <file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0> .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/abstract> "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices."@en .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0001-6711-6719> .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/created> "2026-01-12"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0002-7384-5376> .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/description> "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."@en .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/source> <https://www.w3.org/TR/prov-o> .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/dc/terms/title> "MetaboKG Ontology"@en .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "metabo" .
+<https://ns.inria.fr/metaboKG/> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://ns.inria.fr/metaboKG/schema/" .
+<https://ns.inria.fr/metaboKG/> <http://schema.org/codeRepository> "https://github.com/Mattheex/MetaBoKG"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+<https://ns.inria.fr/metaboKG/> <http://schema.org/image> "MetaboKG.drawio.svg"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+<https://ns.inria.fr/metaboKG/> <http://www.w3.org/2000/01/rdf-schema#label> "MetaboKG Ontology"@en .
+<https://ns.inria.fr/metaboKG/> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
 # 
 # 
 # #################################################################
@@ -85,39 +85,39 @@
 # #################################################################
 # 
 # 
-# http://metaboKG.com/schema/property/used
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000500> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000501> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
-<http://metaboKG.com/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
+# https://ns.inria.fr/metaboKG/schema/property/used
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000547> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000549> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000500> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000501> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000547> .
+<https://ns.inria.fr/metaboKG/schema/property/used> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000549> .
 # 
-# http://metaboKG.com/schema/property/was_generated_by_activation
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000045> .
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000510> .
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
-<http://metaboKG.com/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
+# https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000045> .
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000510> .
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
+<https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
 # 
 # http://semanticscience.org/resource/SIO_000001
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/CorrelationGroup> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndMZ> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndRetentionTime> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartMZ> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MSIO_0000186> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
@@ -174,23 +174,23 @@
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Class> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Subclass> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Superclass> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CorrelationGroup> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndMZ> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndRetentionTime> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartMZ> .
-<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Class> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MSIO_0000186> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://semanticscience.org/resource/SIO_000001> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
@@ -254,10 +254,10 @@
 # 
 # http://semanticscience.org/resource/SIO_000008
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
@@ -267,13 +267,13 @@
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000881> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndMZ> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/EndRetentionTime> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartMZ> .
-<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MSIO_0000186> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
@@ -326,13 +326,13 @@
 # 
 # http://semanticscience.org/resource/SIO_000011
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndMZ> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/EndRetentionTime> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartMZ> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/StartRententionTime> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/EndMZ> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/StartMZ> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MSIO_0000186> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
@@ -381,10 +381,10 @@
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003243> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
-<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
 <http://semanticscience.org/resource/SIO_000011> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
@@ -398,9 +398,9 @@
 # 
 # http://semanticscience.org/resource/SIO_000212
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -408,13 +408,13 @@
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
-<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000212> <http://www.w3.org/2000/01/rdf-schema#label> "is referred to by"@en .
 # 
 # http://semanticscience.org/resource/SIO_000223
 <http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
 <http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
 <http://semanticscience.org/resource/SIO_000223> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000559> .
@@ -472,7 +472,7 @@
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003064> .
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
-<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000524> .
 <http://semanticscience.org/resource/SIO_000224> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000559> .
@@ -482,9 +482,9 @@
 # 
 # http://semanticscience.org/resource/SIO_000252
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -492,15 +492,15 @@
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
-<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000252> <http://www.w3.org/2000/01/rdf-schema#label> "is referenced by"@en .
 # 
 # http://semanticscience.org/resource/SIO_000254
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000353> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000859> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000864> .
@@ -518,17 +518,17 @@
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003033> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003055> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003403> .
-<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000254> <http://www.w3.org/2000/01/rdf-schema#label> "is annotation of"@en .
 # 
 # http://semanticscience.org/resource/SIO_000255
 <http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/InChIKey2D> .
-<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> .
+<http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000353> .
 <http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000859> .
 <http://semanticscience.org/resource/SIO_000255> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000864> .
@@ -550,14 +550,14 @@
 # 
 # http://semanticscience.org/resource/SIO_000628
 <http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Class> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Subclass> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CF_Superclass> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Class> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000628> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -572,11 +572,11 @@
 # 
 # http://semanticscience.org/resource/SIO_000631
 <http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000631> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -628,11 +628,11 @@
 # 
 # http://semanticscience.org/resource/SIO_000772
 <http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
-<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000772> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -644,9 +644,9 @@
 # 
 # http://semanticscience.org/resource/SIO_000773
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Canopus_score> .
-<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MQScore> .
-<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MS2Query_score> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Canopus_score> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002687> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
@@ -654,19 +654,19 @@
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002888> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003303> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003304> .
-<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://semanticscience.org/resource/SIO_000773> <http://www.w3.org/2000/01/rdf-schema#label> "is evidence for"@en .
 # 
 # http://semanticscience.org/resource/SIO_001403
 <http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CorrelationGroup> .
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> .
 <http://semanticscience.org/resource/SIO_001403> <http://www.w3.org/2000/01/rdf-schema#label> "is associated with"@en .
 # 
 # http://www.w3.org/ns/prov#atLocation
 <http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
 <http://www.w3.org/ns/prov#atLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000524> .
@@ -693,9 +693,9 @@
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001031> .
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001080> .
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001249> .
-<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
 <http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
@@ -718,18 +718,18 @@
 # http://www.w3.org/ns/prov#had_member
 <http://www.w3.org/ns/prov#had_member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/AnnotationRank> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/CSI_FingerID_score> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Confidence_score_approximate> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Confidence_score_exact> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MQScore> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MS2Query_score> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MedianAbsoluteMassError> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MedianMassError> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/PrecursorMzDifference> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Sirius_score> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Tree_score> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Zodiac_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/AnnotationRank> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MQScore> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MedianMassError> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Sirius_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Tree_score> .
+<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Zodiac_score> .
 <http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001129> .
 <http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001138> .
 <http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001184> .
@@ -765,18 +765,18 @@
 <http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001807> .
 <http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001808> .
 <http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001809> .
-<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#hasMember> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 # 
 # http://www.w3.org/ns/prov#hasPrimarySource
 <http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
 # 
 # http://www.w3.org/ns/prov#influenced
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000016> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000035> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
@@ -817,11 +817,11 @@
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002693> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1002694> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
-<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000042> .
 <http://www.w3.org/ns/prov#influenced> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
@@ -853,7 +853,7 @@
 # 
 # http://www.w3.org/ns/prov#used
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
@@ -892,7 +892,7 @@
 # 
 # http://www.w3.org/ns/prov#wasAssociatedWith
 <http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
 <http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
 <http://www.w3.org/ns/prov#wasAssociatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
@@ -923,10 +923,10 @@
 # 
 # http://www.w3.org/ns/prov#wasDerivedFrom
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000455> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000499> .
@@ -940,7 +940,7 @@
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
-<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000294> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000455> .
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000457> .
@@ -955,9 +955,9 @@
 # 
 # http://www.w3.org/ns/prov#wasGeneratedBy
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000294> .
@@ -989,11 +989,11 @@
 # 
 # http://www.w3.org/ns/prov#wasInfluencedBy
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/Run> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://metaboKG.com/schema/class/SpectrumAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000041> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000042> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000044> .
@@ -1021,8 +1021,8 @@
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003208> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1003295> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Feature> .
-<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Feature> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000016> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000035> .
 <http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
@@ -1071,7 +1071,7 @@
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000133> .
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000422> .
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1000441> .
-<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://metaboKG.com/schema/class/Run> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/class/Run> .
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000044> .
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000133> .
 <http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1000422> .
@@ -1087,113 +1087,113 @@
 # #################################################################
 # 
 # 
-# http://metaboKG.com/schema/class/AnnotationRank
-<http://metaboKG.com/schema/class/AnnotationRank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/AnnotationRank> <http://www.w3.org/2000/01/rdf-schema#label> "Annotation Rank" .
+# https://ns.inria.fr/metaboKG/schema/class/AnnotationRank
+<https://ns.inria.fr/metaboKG/schema/class/AnnotationRank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/AnnotationRank> <http://www.w3.org/2000/01/rdf-schema#label> "Annotation Rank" .
 # 
-# http://metaboKG.com/schema/class/CF_Class
-<http://metaboKG.com/schema/class/CF_Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/CF_Class> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Class" .
+# https://ns.inria.fr/metaboKG/schema/class/CF_Class
+<https://ns.inria.fr/metaboKG/schema/class/CF_Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/CF_Class> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Class" .
 # 
-# http://metaboKG.com/schema/class/CF_Subclass
-<http://metaboKG.com/schema/class/CF_Subclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/CF_Subclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Subclass" .
+# https://ns.inria.fr/metaboKG/schema/class/CF_Subclass
+<https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/CF_Subclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Subclass" .
 # 
-# http://metaboKG.com/schema/class/CF_Superclass
-<http://metaboKG.com/schema/class/CF_Superclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/CF_Superclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Superclass" .
+# https://ns.inria.fr/metaboKG/schema/class/CF_Superclass
+<https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/CF_Superclass> <http://www.w3.org/2000/01/rdf-schema#label> "Classyfire Superclass" .
 # 
-# http://metaboKG.com/schema/class/CSI_FingerID_score
-<http://metaboKG.com/schema/class/CSI_FingerID_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/CSI_FingerID_score> <http://www.w3.org/2000/01/rdf-schema#label> "CSI:FingerID Score" .
+# https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score
+<https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score> <http://www.w3.org/2000/01/rdf-schema#label> "CSI:FingerID Score" .
 # 
-# http://metaboKG.com/schema/class/Canopus_score
-<http://metaboKG.com/schema/class/Canopus_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Canopus_score> <http://www.w3.org/2000/01/rdf-schema#label> "Canopus score" .
+# https://ns.inria.fr/metaboKG/schema/class/Canopus_score
+<https://ns.inria.fr/metaboKG/schema/class/Canopus_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Canopus_score> <http://www.w3.org/2000/01/rdf-schema#label> "Canopus score" .
 # 
-# http://metaboKG.com/schema/class/ChemicalTaxonAnnotation
-<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Chemical Taxon Annotation" .
+# https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Chemical Taxon Annotation" .
 # 
-# http://metaboKG.com/schema/class/Confidence_score_approximate
-<http://metaboKG.com/schema/class/Confidence_score_approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Confidence_score_approximate> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Approximate" .
+# https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Approximate" .
 # 
-# http://metaboKG.com/schema/class/Confidence_score_exact
-<http://metaboKG.com/schema/class/Confidence_score_exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Confidence_score_exact> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Exact" .
+# https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact> <http://www.w3.org/2000/01/rdf-schema#label> "Confidence Score Exact" .
 # 
-# http://metaboKG.com/schema/class/CorrelationGroup
-<http://metaboKG.com/schema/class/CorrelationGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/CorrelationGroup> <http://www.w3.org/2000/01/rdf-schema#label> "Correlation Group" .
+# https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup
+<https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup> <http://www.w3.org/2000/01/rdf-schema#label> "Correlation Group" .
 # 
-# http://metaboKG.com/schema/class/EndMZ
-<http://metaboKG.com/schema/class/EndMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/EndMZ> <http://www.w3.org/2000/01/rdf-schema#label> "End m/z" .
+# https://ns.inria.fr/metaboKG/schema/class/EndMZ
+<https://ns.inria.fr/metaboKG/schema/class/EndMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/EndMZ> <http://www.w3.org/2000/01/rdf-schema#label> "End m/z" .
 # 
-# http://metaboKG.com/schema/class/EndRetentionTime
-<http://metaboKG.com/schema/class/EndRetentionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/EndRetentionTime> <http://www.w3.org/2000/01/rdf-schema#label> "End Retention Time" .
+# https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime
+<https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime> <http://www.w3.org/2000/01/rdf-schema#label> "End Retention Time" .
 # 
-# http://metaboKG.com/schema/class/Feature
-<http://metaboKG.com/schema/class/Feature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Feature> <http://www.w3.org/2000/01/rdf-schema#label> "Feature" .
+# https://ns.inria.fr/metaboKG/schema/class/Feature
+<https://ns.inria.fr/metaboKG/schema/class/Feature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Feature> <http://www.w3.org/2000/01/rdf-schema#label> "Feature" .
 # 
-# http://metaboKG.com/schema/class/InChIKey2D
-<http://metaboKG.com/schema/class/InChIKey2D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/InChIKey2D> <http://www.w3.org/2000/01/rdf-schema#label> "InChIKey 2D" .
+# https://ns.inria.fr/metaboKG/schema/class/InChIKey2D
+<https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/InChIKey2D> <http://www.w3.org/2000/01/rdf-schema#label> "InChIKey 2D" .
 # 
-# http://metaboKG.com/schema/class/MQScore
-<http://metaboKG.com/schema/class/MQScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/MQScore> <http://www.w3.org/2000/01/rdf-schema#label> "MQ Score" .
+# https://ns.inria.fr/metaboKG/schema/class/MQScore
+<https://ns.inria.fr/metaboKG/schema/class/MQScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/MQScore> <http://www.w3.org/2000/01/rdf-schema#label> "MQ Score" .
 # 
-# http://metaboKG.com/schema/class/MS2Query_score
-<http://metaboKG.com/schema/class/MS2Query_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/MS2Query_score> <http://www.w3.org/2000/01/rdf-schema#label> "MS2Query Score" .
+# https://ns.inria.fr/metaboKG/schema/class/MS2Query_score
+<https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/MS2Query_score> <http://www.w3.org/2000/01/rdf-schema#label> "MS2Query Score" .
 # 
-# http://metaboKG.com/schema/class/MedianAbsoluteMassError
-<http://metaboKG.com/schema/class/MedianAbsoluteMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/MedianAbsoluteMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Absolute Mass Error" .
+# https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError
+<https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Absolute Mass Error" .
 # 
-# http://metaboKG.com/schema/class/MedianMassError
-<http://metaboKG.com/schema/class/MedianMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/MedianMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Mass Error" .
+# https://ns.inria.fr/metaboKG/schema/class/MedianMassError
+<https://ns.inria.fr/metaboKG/schema/class/MedianMassError> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/MedianMassError> <http://www.w3.org/2000/01/rdf-schema#label> "Median Mass Error" .
 # 
-# http://metaboKG.com/schema/class/MolecularAnnotation
-<http://metaboKG.com/schema/class/MolecularAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/MolecularAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Molecular Annotation" .
+# https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Molecular Annotation" .
 # 
-# http://metaboKG.com/schema/class/PrecursorMzDifference
-<http://metaboKG.com/schema/class/PrecursorMzDifference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/PrecursorMzDifference> <http://www.w3.org/2000/01/rdf-schema#label> "Precursor m/z Difference" .
+# https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference
+<https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference> <http://www.w3.org/2000/01/rdf-schema#label> "Precursor m/z Difference" .
 # 
-# http://metaboKG.com/schema/class/Run
-<http://metaboKG.com/schema/class/Run> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Run> <http://www.w3.org/2000/01/rdf-schema#label> "Run" .
+# https://ns.inria.fr/metaboKG/schema/class/Run
+<https://ns.inria.fr/metaboKG/schema/class/Run> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Run> <http://www.w3.org/2000/01/rdf-schema#label> "Run" .
 # 
-# http://metaboKG.com/schema/class/Sirius_score
-<http://metaboKG.com/schema/class/Sirius_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Sirius_score> <http://www.w3.org/2000/01/rdf-schema#label> "Sirius Score" .
+# https://ns.inria.fr/metaboKG/schema/class/Sirius_score
+<https://ns.inria.fr/metaboKG/schema/class/Sirius_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Sirius_score> <http://www.w3.org/2000/01/rdf-schema#label> "Sirius Score" .
 # 
-# http://metaboKG.com/schema/class/SpectrumAnnotation
-<http://metaboKG.com/schema/class/SpectrumAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/SpectrumAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Spectrum Annotation" .
+# https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation
+<https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation> <http://www.w3.org/2000/01/rdf-schema#label> "Spectrum Annotation" .
 # 
-# http://metaboKG.com/schema/class/StartMZ
-<http://metaboKG.com/schema/class/StartMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/StartMZ> <http://www.w3.org/2000/01/rdf-schema#label> "Start m/z" .
+# https://ns.inria.fr/metaboKG/schema/class/StartMZ
+<https://ns.inria.fr/metaboKG/schema/class/StartMZ> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/StartMZ> <http://www.w3.org/2000/01/rdf-schema#label> "Start m/z" .
 # 
-# http://metaboKG.com/schema/class/StartRententionTime
-<http://metaboKG.com/schema/class/StartRententionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/StartRententionTime> <http://www.w3.org/2000/01/rdf-schema#label> "Start Retention Time" .
+# https://ns.inria.fr/metaboKG/schema/class/StartRententionTime
+<https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/StartRententionTime> <http://www.w3.org/2000/01/rdf-schema#label> "Start Retention Time" .
 # 
-# http://metaboKG.com/schema/class/Tree_score
-<http://metaboKG.com/schema/class/Tree_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Tree_score> <http://www.w3.org/2000/01/rdf-schema#label> "Tree Score" .
+# https://ns.inria.fr/metaboKG/schema/class/Tree_score
+<https://ns.inria.fr/metaboKG/schema/class/Tree_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Tree_score> <http://www.w3.org/2000/01/rdf-schema#label> "Tree Score" .
 # 
-# http://metaboKG.com/schema/class/Zodiac_score
-<http://metaboKG.com/schema/class/Zodiac_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://metaboKG.com/schema/class/Zodiac_score> <http://www.w3.org/2000/01/rdf-schema#label> "Zodiac Score" .
+# https://ns.inria.fr/metaboKG/schema/class/Zodiac_score
+<https://ns.inria.fr/metaboKG/schema/class/Zodiac_score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://ns.inria.fr/metaboKG/schema/class/Zodiac_score> <http://www.w3.org/2000/01/rdf-schema#label> "Zodiac Score" .
 # 
 # http://purl.obolibrary.org/obo/MSIO_0000186
 <http://purl.obolibrary.org/obo/MSIO_0000186> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1659,21 +1659,21 @@
 # #################################################################
 # 
 # 
-# http://metaboKG.com/schema/class/Blank
-<http://metaboKG.com/schema/class/Blank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-<http://metaboKG.com/schema/class/Blank> <http://www.w3.org/2000/01/rdf-schema#label> "Blank" .
+# https://ns.inria.fr/metaboKG/schema/class/Blank
+<https://ns.inria.fr/metaboKG/schema/class/Blank> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://ns.inria.fr/metaboKG/schema/class/Blank> <http://www.w3.org/2000/01/rdf-schema#label> "Blank" .
 # 
-# http://metaboKG.com/schema/class/GNPS
-<http://metaboKG.com/schema/class/GNPS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-<http://metaboKG.com/schema/class/GNPS> <http://www.w3.org/2000/01/rdf-schema#label> "GNPS" .
+# https://ns.inria.fr/metaboKG/schema/class/GNPS
+<https://ns.inria.fr/metaboKG/schema/class/GNPS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://ns.inria.fr/metaboKG/schema/class/GNPS> <http://www.w3.org/2000/01/rdf-schema#label> "GNPS" .
 # 
-# http://metaboKG.com/schema/class/SIRIUS
-<http://metaboKG.com/schema/class/SIRIUS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-<http://metaboKG.com/schema/class/SIRIUS> <http://www.w3.org/2000/01/rdf-schema#label> "SIRIUS" .
+# https://ns.inria.fr/metaboKG/schema/class/SIRIUS
+<https://ns.inria.fr/metaboKG/schema/class/SIRIUS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://ns.inria.fr/metaboKG/schema/class/SIRIUS> <http://www.w3.org/2000/01/rdf-schema#label> "SIRIUS" .
 # 
-# http://metaboKG.com/schema/class/matchms
-<http://metaboKG.com/schema/class/matchms> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-<http://metaboKG.com/schema/class/matchms> <http://www.w3.org/2000/01/rdf-schema#label> "matchms" .
+# https://ns.inria.fr/metaboKG/schema/class/matchms
+<https://ns.inria.fr/metaboKG/schema/class/matchms> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://ns.inria.fr/metaboKG/schema/class/matchms> <http://www.w3.org/2000/01/rdf-schema#label> "matchms" .
 # 
 # http://purl.obolibrary.org/obo/MS_1000544
 <http://purl.obolibrary.org/obo/MS_1000544> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .

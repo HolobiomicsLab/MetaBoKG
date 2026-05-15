@@ -13,11 +13,11 @@ from rdflib import Graph, RDFS
 
 
 MAIN_CLASS: dict[str, str] = {
-    "run":        "http://metaboKG.com/schema/class/Run",
+    "run":        "https://ns.inria.fr/metaboKG/schema/class/Run",
     "spectrum":   "http://purl.obolibrary.org/obo/MS_1000294",
     "scan":       "http://purl.obolibrary.org/obo/MS_1000441",
-    "feature":    "http://metaboKG.com/schema/class/Feature",
-    "annotation": "http://metaboKG.com/schema/class/MolecularAnnotation",  
+    "feature":    "https://ns.inria.fr/metaboKG/schema/class/Feature",
+    "annotation": "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation",  
     "results":"http://purl.obolibrary.org/obo/MS_1001405"
 }
 
@@ -27,15 +27,15 @@ CLASS_REMAP: dict[str, str] = {
     "http://purl.obolibrary.org/obo/MS_1000579": "http://purl.obolibrary.org/obo/MS_1000294",   # MS1 spectrum → mass spectrum
     "http://purl.obolibrary.org/obo/MS_1000580": "http://purl.obolibrary.org/obo/MS_1000294",   # MSn spectrum → mass spectrum
     # All subclasses of MS:1002888 (confidence scores) → MS:1002888
-    "http://metaboKG.com/schema/class/CSI_FingerID_score":          "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Canopus_score":               "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Confidence_score_approximate": "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Confidence_score_exact":      "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/MQScore":                     "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/MS2Query_score":              "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Sirius_score":                "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Tree_score":                  "http://purl.obolibrary.org/obo/MS_1002888",
-    "http://metaboKG.com/schema/class/Zodiac_score":                "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score":          "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Canopus_score":               "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate": "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact":      "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/MQScore":                     "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score":              "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Sirius_score":                "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Tree_score":                  "http://purl.obolibrary.org/obo/MS_1002888",
+    "https://ns.inria.fr/metaboKG/schema/class/Zodiac_score":                "http://purl.obolibrary.org/obo/MS_1002888",
 }
 
 # Build the list of main class URIs
@@ -55,7 +55,7 @@ PREFIX MS:   <http://purl.obolibrary.org/obo/MS_>
 PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX MSIO: <http://purl.obolibrary.org/obo/MSIO_>
-PREFIX :     <http://metaboKG.com/ontology#>
+PREFIX :     <https://ns.inria.fr/metaboKG/ontology#>
 
 CONSTRUCT {{
     ?sClass ?p ?oClass .
@@ -69,14 +69,14 @@ CONSTRUCT {{
 WHERE {{
     ?s ?p ?obj .
     ?s a ?sClass .
-    FILTER STRSTARTS(STR(?s), "http://metaboKG.com/data/")
+    FILTER STRSTARTS(STR(?s), "https://ns.inria.fr/metaboKG/data/")
     FILTER (!STRSTARTS(STR(?sClass), "http://www.w3.org/ns/prov#"))
 
     ?sClass rdfs:label ?sLabel .
     OPTIONAL {{ ?p rdfs:label ?pLabel }}
 
     {{
-        FILTER STRSTARTS(STR(?obj), "http://metaboKG.com/data/")
+        FILTER STRSTARTS(STR(?obj), "https://ns.inria.fr/metaboKG/data/")
         ?obj a ?oClass .
         FILTER (!STRSTARTS(STR(?oClass), "http://www.w3.org/ns/prov#"))
         ?oClass rdfs:label ?oLabel .
@@ -106,7 +106,7 @@ REMAP_LABELS: dict[str, str] = {
 # Maps class URI → canonical type name.  Used when instances live under a
 # different /data/{type}/ prefix than the group they belong to.
 CLASS_TYPE_OVERRIDE: dict[str, str] = {
-    "http://metaboKG.com/schema/class/Run": "run",
+    "https://ns.inria.fr/metaboKG/schema/class/Run": "run",
 
 }
 
@@ -193,7 +193,7 @@ def run_construct(g: Graph) -> Graph:
 def _detect_type(construct_g: Graph, class_uri: str) -> str:
     """Detect the data-type of a class from its rdfs:seeAlso instance URIs.
 
-    The instance URIs follow the pattern http://metaboKG.com/data/{type}/…
+    The instance URIs follow the pattern https://ns.inria.fr/metaboKG/data/{type}/…
     We pick the most frequent type among all seeAlso values.
     Falls back to CLASS_TYPE_OVERRIDE when the heuristic gives 'unknown'.
     """
@@ -302,11 +302,11 @@ def _edge_color(prop_uri: str, prop_idx: dict[str, int]) -> str:
 # Each group can have one or more "main" classes that are placed outside the
 # satellite grid.  They are also used for inter-group edge filtering.
 MAIN_CLASS: dict[str, str] = {
-    "run":        "http://metaboKG.com/schema/class/Run",
+    "run":        "https://ns.inria.fr/metaboKG/schema/class/Run",
     "spectrum":   "http://purl.obolibrary.org/obo/MS_1000294",
     "scan":       "http://purl.obolibrary.org/obo/MS_1000441",
-    "feature":    "http://metaboKG.com/schema/class/Feature",
-    "annotation": "http://metaboKG.com/schema/class/MolecularAnnotation",  
+    "feature":    "https://ns.inria.fr/metaboKG/schema/class/Feature",
+    "annotation": "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation",  
     "results":"http://purl.obolibrary.org/obo/MS_1001405"
 }
 

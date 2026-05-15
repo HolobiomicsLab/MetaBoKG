@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="http://metaboKG.com/"
-     xml:base="http://metaboKG.com/"
+<rdf:RDF xmlns="https://ns.inria.fr/metaboKG/"
+     xml:base="https://ns.inria.fr/metaboKG/"
      xmlns:org="http://www.w3.org/ns/org#"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -11,7 +11,7 @@
      xmlns:vann="http://purl.org/vocab/vann/"
      xmlns:terms="http://purl.org/dc/terms/"
      xmlns:schema="http://schema.org/">
-    <owl:Ontology rdf:about="http://metaboKG.com/">
+    <owl:Ontology rdf:about="https://ns.inria.fr/metaboKG/">
         <owl:versionIRI rdf:resource="file:/home/matthieu/Documents/ICN/MetaBoKG/1.0.0"/>
         <terms:abstract xml:lang="en">MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices.</terms:abstract>
         <terms:contributor rdf:resource="https://orcid.org/0000-0001-6711-6719"/>
@@ -21,7 +21,7 @@
         <terms:source rdf:resource="https://www.w3.org/TR/prov-o"/>
         <terms:title xml:lang="en">MetaboKG Ontology</terms:title>
         <vann:preferredNamespacePrefix>metabo</vann:preferredNamespacePrefix>
-        <vann:preferredNamespaceUri>http://metaboKG.com/schema/</vann:preferredNamespaceUri>
+        <vann:preferredNamespaceUri>https://ns.inria.fr/metaboKG/schema/</vann:preferredNamespaceUri>
         <schema:codeRepository rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://github.com/Mattheex/MetaBoKG</schema:codeRepository>
         <schema:image rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">MetaboKG.drawio.svg</schema:image>
         <rdfs:label xml:lang="en">MetaboKG Ontology</rdfs:label>
@@ -171,10 +171,10 @@
     
 
 
-    <!-- http://metaboKG.com/schema/property/used -->
+    <!-- https://ns.inria.fr/metaboKG/schema/property/used -->
 
 
-    <owl:ObjectProperty rdf:about="http://metaboKG.com/schema/property/used">
+    <owl:ObjectProperty rdf:about="https://ns.inria.fr/metaboKG/schema/property/used">
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000547"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000549"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000500"/>
@@ -185,10 +185,10 @@
     
 
 
-    <!-- http://metaboKG.com/schema/property/was_generated_by_activation -->
+    <!-- https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation -->
 
 
-    <owl:ObjectProperty rdf:about="http://metaboKG.com/schema/property/was_generated_by_activation">
+    <owl:ObjectProperty rdf:about="https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation">
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000045"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000510"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
@@ -202,20 +202,20 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000001">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/CorrelationGroup"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/EndMZ"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/EndRetentionTime"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/StartMZ"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/StartRententionTime"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndMZ"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartMZ"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MSIO_0000186"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
@@ -272,23 +272,23 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003303"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003304"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003403"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Class"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Subclass"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Superclass"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CorrelationGroup"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/EndMZ"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/EndRetentionTime"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/StartMZ"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/StartRententionTime"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Class"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Subclass"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Superclass"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndMZ"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartMZ"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MSIO_0000186"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
@@ -357,10 +357,10 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000008">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000353"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000524"/>
@@ -370,13 +370,13 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000859"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000881"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003055"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/EndMZ"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/EndRetentionTime"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/StartMZ"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/StartRententionTime"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndMZ"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartMZ"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MSIO_0000186"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
@@ -434,13 +434,13 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000011">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/EndMZ"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/EndRetentionTime"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/StartMZ"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/StartRententionTime"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndMZ"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartMZ"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MSIO_0000186"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
@@ -489,10 +489,10 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003243"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003295"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003403"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000353"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000524"/>
@@ -511,9 +511,9 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000212">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -521,8 +521,8 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002888"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003303"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003304"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:label xml:lang="en">is referred to by</rdfs:label>
     </owl:ObjectProperty>
     
@@ -532,7 +532,7 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000223">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000524"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000559"/>
@@ -595,7 +595,7 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003064"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003208"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003295"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000524"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000559"/>
@@ -610,9 +610,9 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000252">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -620,8 +620,8 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002888"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003303"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003304"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:label xml:lang="en">is referenced by</rdfs:label>
     </owl:ObjectProperty>
     
@@ -631,9 +631,9 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000254">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000353"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000859"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000864"/>
@@ -651,8 +651,8 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003033"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003055"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003403"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:label xml:lang="en">is annotation of</rdfs:label>
     </owl:ObjectProperty>
     
@@ -662,11 +662,11 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000255">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/InChIKey2D"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000353"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000859"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000864"/>
@@ -693,14 +693,14 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000628">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Class"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Subclass"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CF_Superclass"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Class"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Subclass"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CF_Superclass"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -720,11 +720,11 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000631">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -801,11 +801,11 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000772">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -822,9 +822,9 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_000773">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Canopus_score"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Canopus_score"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002687"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
@@ -832,8 +832,8 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002888"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003303"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003304"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:label xml:lang="en">is evidence for</rdfs:label>
     </owl:ObjectProperty>
     
@@ -843,8 +843,8 @@
 
 
     <owl:ObjectProperty rdf:about="http://semanticscience.org/resource/SIO_001403">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CorrelationGroup"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"/>
         <rdfs:label xml:lang="en">is associated with</rdfs:label>
     </owl:ObjectProperty>
     
@@ -854,7 +854,7 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#atLocation">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000441"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000524"/>
@@ -886,9 +886,9 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001031"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001080"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001249"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
@@ -916,18 +916,18 @@
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#had_member">
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/AnnotationRank"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/CSI_FingerID_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Confidence_score_approximate"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Confidence_score_exact"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MQScore"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MS2Query_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MedianAbsoluteMassError"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MedianMassError"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/PrecursorMzDifference"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Sirius_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Tree_score"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Zodiac_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/AnnotationRank"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MQScore"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MedianMassError"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Sirius_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Tree_score"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Zodiac_score"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001129"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001138"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001184"/>
@@ -968,7 +968,7 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001807"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001808"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001809"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
     </owl:ObjectProperty>
     
 
@@ -977,8 +977,8 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#hasPrimarySource">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
     </owl:ObjectProperty>
     
@@ -988,8 +988,8 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#influenced">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000016"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000035"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
@@ -1030,11 +1030,11 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002693"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1002694"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
@@ -1071,7 +1071,7 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#used">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000133"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000422"/>
@@ -1115,7 +1115,7 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasAssociatedWith">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000133"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000422"/>
@@ -1156,10 +1156,10 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000455"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000499"/>
@@ -1173,7 +1173,7 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003208"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003295"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000455"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000457"/>
@@ -1193,9 +1193,9 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasGeneratedBy">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000294"/>
@@ -1232,11 +1232,11 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasInfluencedBy">
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/MolecularAnnotation"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/Run"/>
-        <rdfs:domain rdf:resource="http://metaboKG.com/schema/class/SpectrumAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
+        <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000041"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000042"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
@@ -1264,8 +1264,8 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003208"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1003295"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Feature"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Feature"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000016"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000035"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
@@ -1319,7 +1319,7 @@
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000133"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000422"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000441"/>
-        <rdfs:range rdf:resource="http://metaboKG.com/schema/class/Run"/>
+        <rdfs:range rdf:resource="https://ns.inria.fr/metaboKG/schema/class/Run"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000044"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000133"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1000422"/>
@@ -1341,244 +1341,244 @@
     
 
 
-    <!-- http://metaboKG.com/schema/class/AnnotationRank -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/AnnotationRank -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/AnnotationRank">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/AnnotationRank">
         <rdfs:label>Annotation Rank</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/CF_Class -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/CF_Class -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/CF_Class">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/CF_Class">
         <rdfs:label>Classyfire Class</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/CF_Subclass -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/CF_Subclass -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/CF_Subclass">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/CF_Subclass">
         <rdfs:label>Classyfire Subclass</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/CF_Superclass -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/CF_Superclass -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/CF_Superclass">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/CF_Superclass">
         <rdfs:label>Classyfire Superclass</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/CSI_FingerID_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/CSI_FingerID_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score">
         <rdfs:label>CSI:FingerID Score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Canopus_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Canopus_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Canopus_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Canopus_score">
         <rdfs:label>Canopus score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/ChemicalTaxonAnnotation -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/ChemicalTaxonAnnotation">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation">
         <rdfs:label>Chemical Taxon Annotation</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Confidence_score_approximate -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Confidence_score_approximate">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate">
         <rdfs:label>Confidence Score Approximate</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Confidence_score_exact -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Confidence_score_exact">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact">
         <rdfs:label>Confidence Score Exact</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/CorrelationGroup -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/CorrelationGroup">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup">
         <rdfs:label>Correlation Group</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/EndMZ -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/EndMZ -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/EndMZ">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/EndMZ">
         <rdfs:label>End m/z</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/EndRetentionTime -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/EndRetentionTime">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime">
         <rdfs:label>End Retention Time</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Feature -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Feature -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Feature">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Feature">
         <rdfs:label>Feature</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/InChIKey2D -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/InChIKey2D -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/InChIKey2D">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/InChIKey2D">
         <rdfs:label>InChIKey 2D</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/MQScore -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/MQScore -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/MQScore">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/MQScore">
         <rdfs:label>MQ Score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/MS2Query_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/MS2Query_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/MS2Query_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/MS2Query_score">
         <rdfs:label>MS2Query Score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/MedianAbsoluteMassError -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/MedianAbsoluteMassError">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError">
         <rdfs:label>Median Absolute Mass Error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/MedianMassError -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/MedianMassError -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/MedianMassError">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/MedianMassError">
         <rdfs:label>Median Mass Error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/MolecularAnnotation -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/MolecularAnnotation">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation">
         <rdfs:label>Molecular Annotation</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/PrecursorMzDifference -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/PrecursorMzDifference">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference">
         <rdfs:label>Precursor m/z Difference</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Run -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Run -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Run">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Run">
         <rdfs:label>Run</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Sirius_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Sirius_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Sirius_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Sirius_score">
         <rdfs:label>Sirius Score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/SpectrumAnnotation -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/SpectrumAnnotation">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation">
         <rdfs:label>Spectrum Annotation</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/StartMZ -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/StartMZ -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/StartMZ">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/StartMZ">
         <rdfs:label>Start m/z</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/StartRententionTime -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/StartRententionTime -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/StartRententionTime">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/StartRententionTime">
         <rdfs:label>Start Retention Time</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Tree_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Tree_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Tree_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Tree_score">
         <rdfs:label>Tree Score</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://metaboKG.com/schema/class/Zodiac_score -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Zodiac_score -->
 
 
-    <owl:Class rdf:about="http://metaboKG.com/schema/class/Zodiac_score">
+    <owl:Class rdf:about="https://ns.inria.fr/metaboKG/schema/class/Zodiac_score">
         <rdfs:label>Zodiac Score</rdfs:label>
     </owl:Class>
     
@@ -2605,37 +2605,37 @@
     
 
 
-    <!-- http://metaboKG.com/schema/class/Blank -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/Blank -->
 
 
-    <owl:NamedIndividual rdf:about="http://metaboKG.com/schema/class/Blank">
+    <owl:NamedIndividual rdf:about="https://ns.inria.fr/metaboKG/schema/class/Blank">
         <rdfs:label>Blank</rdfs:label>
     </owl:NamedIndividual>
     
 
 
-    <!-- http://metaboKG.com/schema/class/GNPS -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/GNPS -->
 
 
-    <owl:NamedIndividual rdf:about="http://metaboKG.com/schema/class/GNPS">
+    <owl:NamedIndividual rdf:about="https://ns.inria.fr/metaboKG/schema/class/GNPS">
         <rdfs:label>GNPS</rdfs:label>
     </owl:NamedIndividual>
     
 
 
-    <!-- http://metaboKG.com/schema/class/SIRIUS -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/SIRIUS -->
 
 
-    <owl:NamedIndividual rdf:about="http://metaboKG.com/schema/class/SIRIUS">
+    <owl:NamedIndividual rdf:about="https://ns.inria.fr/metaboKG/schema/class/SIRIUS">
         <rdfs:label>SIRIUS</rdfs:label>
     </owl:NamedIndividual>
     
 
 
-    <!-- http://metaboKG.com/schema/class/matchms -->
+    <!-- https://ns.inria.fr/metaboKG/schema/class/matchms -->
 
 
-    <owl:NamedIndividual rdf:about="http://metaboKG.com/schema/class/matchms">
+    <owl:NamedIndividual rdf:about="https://ns.inria.fr/metaboKG/schema/class/matchms">
         <rdfs:label>matchms</rdfs:label>
     </owl:NamedIndividual>
     

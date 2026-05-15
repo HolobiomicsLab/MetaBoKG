@@ -39,7 +39,7 @@ SPARQL_CHECK_UAI = prepareQuery(
 
 SPARQL_CANONICAL = """
     PREFIX dct: <http://purl.org/dc/terms/>
-    PREFIX class: <http://metaboKG.com/schema/class/>
+    PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
 
     SELECT ?title ?type (MIN(STR(?id)) AS ?canonStr)
         WHERE {

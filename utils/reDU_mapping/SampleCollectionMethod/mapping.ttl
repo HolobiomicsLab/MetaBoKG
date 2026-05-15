@@ -1,4 +1,4 @@
-@prefix func: <http://metaboKG.com/schema/function/> .
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -28,7 +28,7 @@
       rml:function func:safe_uri;
       rml:input [
         rml:inputValueMap [
-            rml:template "http://metaboKG.com/schema/class/"
+            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
         ] ;
         rml:parameter func:prefix ;
         ], [

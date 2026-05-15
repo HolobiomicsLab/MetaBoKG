@@ -1,8 +1,8 @@
-@base <http://metaboKG.com/data/class/> .
+@base <https://ns.inria.fr/metaboKG/data/class/> .
 @prefix AFO: <http://purl.allotrope.org/ontologies/role#AFRL_> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CID: <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID> .
-@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 

@@ -29,7 +29,7 @@ def convert_isatab(folder, out_folder, study_id, metadata_dict):
 
 
 def convert_turtle(isatab_path, out_ttl):
-    BASE = "http://metaboKG.com/data/run/"
+    BASE = "https://ns.inria.fr/metaboKG/data/run/"
 
     context.set_context(vocab="sio", prepend_url=BASE, include_contexts=True)
 

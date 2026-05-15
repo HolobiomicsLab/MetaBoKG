@@ -2,11 +2,11 @@
   "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
   "header" : {
     "languages" : [ "cs", "ar", "ja", "el", "en", "it", "fr", "da", "es", "undefined" ],
-    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://purl.obolibrary.org/obo", "http://www.w3.org/2000/01/rdf-schema", "http://metaboKG.com/schema/class", "http://www.w3.org/ns/prov", "http://metaboKG.com/schema/property", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/dcat", "http://xmlns.com/foaf/0.1", "https://w3id.org/emi/npc", "http://semanticscience.org/resource" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://purl.obolibrary.org/obo", "http://www.w3.org/2000/01/rdf-schema", "https://ns.inria.fr/metaboKG/schema/class", "http://www.w3.org/ns/prov", "https://ns.inria.fr/metaboKG/schema/property", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/dcat", "http://xmlns.com/foaf/0.1", "https://w3id.org/emi/npc", "http://semanticscience.org/resource" ],
     "title" : {
       "en" : "MetaboKG Ontology"
     },
-    "iri" : "http://metaboKG.com/",
+    "iri" : "https://ns.inria.fr/metaboKG/",
     "version" : "1.0.0",
     "author" : [ "https://orcid.org/0000-0002-7384-5376" ],
     "description" : {
@@ -61,7 +61,7 @@
       "preferredNamespaceUri" : [ {
         "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
-        "value" : "http://metaboKG.com/schema/",
+        "value" : "https://ns.inria.fr/metaboKG/schema/",
         "type" : "label"
       } ],
       "abstract" : [ {
@@ -701,8 +701,8 @@
     "attributes" : [ "external" ],
     "id" : "1"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/StartMZ",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "StartMZ",
@@ -751,8 +751,8 @@
     "attributes" : [ "external" ],
     "id" : "15"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "ChemicalTaxonAnnotation",
@@ -889,8 +889,8 @@
     "attributes" : [ "external" ],
     "id" : "12"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/MQScore",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MQScore",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "MQScore",
@@ -899,8 +899,8 @@
     "attributes" : [ "external" ],
     "id" : "43"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/SpectrumAnnotation",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "SpectrumAnnotation",
@@ -919,8 +919,8 @@
     "attributes" : [ "external" ],
     "id" : "45"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/EndRetentionTime",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "EndRetentionTime",
@@ -949,8 +949,8 @@
     "attributes" : [ "external" ],
     "id" : "48"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/PrecursorMzDifference",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "PrecursorMzDifference",
@@ -969,8 +969,8 @@
     "attributes" : [ "external" ],
     "id" : "53"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/CF_Class",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Class",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "CF_Class",
@@ -1039,8 +1039,8 @@
     "attributes" : [ "external" ],
     "id" : "66"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/AnnotationRank",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/AnnotationRank",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "AnnotationRank",
@@ -1049,8 +1049,8 @@
     "attributes" : [ "external" ],
     "id" : "82"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Confidence_score_approximate",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Confidence_score_approximate",
@@ -1059,8 +1059,8 @@
     "attributes" : [ "external" ],
     "id" : "83"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Sirius_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Sirius_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Sirius_score",
@@ -1129,8 +1129,8 @@
     "attributes" : [ "external" ],
     "id" : "93"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Tree_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Tree_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Tree_score",
@@ -1219,8 +1219,8 @@
     "attributes" : [ "external" ],
     "id" : "102"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/CF_Superclass",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Superclass",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "CF_Superclass",
@@ -1239,8 +1239,8 @@
     "attributes" : [ "external" ],
     "id" : "107"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/MedianMassError",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MedianMassError",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "MedianMassError",
@@ -1259,8 +1259,8 @@
     "attributes" : [ "external" ],
     "id" : "109"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Canopus_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Canopus_score",
@@ -1299,8 +1299,8 @@
     "attributes" : [ "external" ],
     "id" : "116"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/MolecularAnnotation",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "MolecularAnnotation",
@@ -1319,8 +1319,8 @@
     "attributes" : [ "external" ],
     "id" : "118"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/MS2Query_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "MS2Query_score",
@@ -1379,8 +1379,8 @@
     "attributes" : [ "external" ],
     "id" : "130"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/StartRententionTime",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "StartRententionTime",
@@ -1404,8 +1404,8 @@
     "attributes" : [ "anonymous", "union" ],
     "id" : "5"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/CF_Subclass",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Subclass",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "CF_Subclass",
@@ -1444,8 +1444,8 @@
     "attributes" : [ "external" ],
     "id" : "136"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/MedianAbsoluteMassError",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "MedianAbsoluteMassError",
@@ -1624,8 +1624,8 @@
     "attributes" : [ "external" ],
     "id" : "161"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/CorrelationGroup",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "CorrelationGroup",
@@ -1644,8 +1644,8 @@
     "attributes" : [ "external" ],
     "id" : "140"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Zodiac_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Zodiac_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Zodiac_score",
@@ -1959,8 +1959,8 @@
     "attributes" : [ "anonymous", "union" ],
     "id" : "112"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Run",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Run",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Run",
@@ -2074,8 +2074,8 @@
     "attributes" : [ "external" ],
     "id" : "201"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/CSI_FingerID_score",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "CSI_FingerID_score",
@@ -2144,8 +2144,8 @@
     "attributes" : [ "external" ],
     "id" : "165"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Feature",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Feature",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Feature",
@@ -2214,8 +2214,8 @@
     "attributes" : [ "anonymous", "union" ],
     "id" : "223"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/EndMZ",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "EndMZ",
@@ -2269,8 +2269,8 @@
     "attributes" : [ "external" ],
     "id" : "174"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/Confidence_score_exact",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "Confidence_score_exact",
@@ -2379,8 +2379,8 @@
     "attributes" : [ "external" ],
     "id" : "194"
   }, {
-    "iri" : "http://metaboKG.com/schema/class/InChIKey2D",
-    "baseIri" : "http://metaboKG.com/schema/class",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
     "instances" : 0,
     "label" : {
       "IRI-based" : "InChIKey2D",
@@ -2577,8 +2577,8 @@
     "attributes" : [ "external", "object" ],
     "id" : "40"
   }, {
-    "iri" : "http://metaboKG.com/schema/property/was_generated_by_activation",
-    "baseIri" : "http://metaboKG.com/schema/property",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/property",
     "range" : "52",
     "label" : {
       "IRI-based" : "was_generated_by_activation"
@@ -2587,8 +2587,8 @@
     "attributes" : [ "external", "object" ],
     "id" : "50"
   }, {
-    "iri" : "http://metaboKG.com/schema/property/used",
-    "baseIri" : "http://metaboKG.com/schema/property",
+    "iri" : "https://ns.inria.fr/metaboKG/schema/property/used",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/property",
     "range" : "57",
     "label" : {
       "IRI-based" : "used"

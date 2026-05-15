@@ -1,4 +1,4 @@
-@base <http://metaboKG.com/data/annotation/> .
+@base <https://ns.inria.fr/metaboKG/data/annotation/> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
 @prefix EFO: <http://www.ebi.ac.uk/efo/EFO_> .
@@ -6,7 +6,7 @@
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
-@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

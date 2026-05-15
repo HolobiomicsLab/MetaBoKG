@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
@@ -9,20 +9,20 @@
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
 
 #################################################################
 # MAF (LC-MS) - Aligned with mzTab structure
 #################################################################
 
 <#MoleculeAnnotation_MAF> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_maf_{data_id}_{SML_ID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/molecule_annotation_maf_{data_id}_{SML_ID}".
 
 <#Result_Mapping_MAF> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
   rml:subjectMap [
     rml:class MS:1001405; # identification result
-    rml:template "http://metaboKG.com/data/annotation/result_maf_{data_id}_{SML_ID}"
+    rml:template "https://ns.inria.fr/metaboKG/data/annotation/result_maf_{data_id}_{SML_ID}"
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -42,7 +42,7 @@
   ].
 
 <#Search_Mapping_URI_MAF> rml:class MS:1001080; #search type
-  rml:template "http://metaboKG.com/data/source/search_maf_{data_id}_{search_engine}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/search_maf_{data_id}_{search_engine}".
 
 <#Search_Mapping_MAF> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
@@ -87,7 +87,7 @@
   ].
 
 <#AdductAnnotation_URI> rml:class MS:1000353;
-  rml:template "http://metaboKG.com/data/annotation/adduct_annotation_{data_id}_{SML_ID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_annotation_{data_id}_{SML_ID}".
 
 <#MAF_Adduct_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MAF_LogicalSource>;
@@ -124,7 +124,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_ion_{data_id}_{SML_ID}_{modifications}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_ion_{data_id}_{SML_ID}_{modifications}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -150,7 +150,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_maf_{data_id}_{SML_ID}_{chemical_formula}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/chemical_formula_maf_{data_id}_{SML_ID}_{chemical_formula}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -176,7 +176,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_maf_{data_id}_{SML_ID}_{smiles}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/smiles_maf_{data_id}_{SML_ID}_{smiles}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -202,7 +202,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_maf_{data_id}_{SML_ID}_{inchi}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/inchi_maf_{data_id}_{SML_ID}_{inchi}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -231,7 +231,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/charge_maf_{data_id}_{SML_ID}_{charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/charge_maf_{data_id}_{SML_ID}_{charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -260,7 +260,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_maf_{data_id}_{SML_ID}_{mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/exp_mass_to_charge_maf_{data_id}_{SML_ID}_{mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -289,7 +289,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/retention_time_maf_{data_id}_{SML_ID}_{retention_time}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/retention_time_maf_{data_id}_{SML_ID}_{retention_time}" ];
         rml:parameter grel:valueParameter;
       ]
     ];

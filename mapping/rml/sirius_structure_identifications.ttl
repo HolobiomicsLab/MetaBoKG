@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix BAO: <http://www.bioassayontology.org/bao#>.
@@ -9,7 +9,7 @@
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
 
 #################################################################
 # SIRIUS — structure_identifications.tsv
@@ -22,16 +22,16 @@
 #################################################################
 
 <#Feature_SIRIUS_S> rml:class class:Feature;
-  rml:template "http://metaboKG.com/data/feature/feature_{data_id}_{alignedFeatureId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/feature_{data_id}_{alignedFeatureId}".
 
 <#StructureAnnotation_URI> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/structure_annotation_{data_id}_{formulaId}_{structurePerIdRank}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/structure_annotation_{data_id}_{formulaId}_{structurePerIdRank}".
 
 <#Structure_Result_URI> rml:class MS:1001405;
-  rml:template "http://metaboKG.com/data/results/sirius_structure_result_{data_id}_{formulaId}_{structurePerIdRank}".
+  rml:template "https://ns.inria.fr/metaboKG/data/results/sirius_structure_result_{data_id}_{formulaId}_{structurePerIdRank}".
 
 <#CSIFingerID_Search_URI> rml:class MS:1001080;
-  rml:template "http://metaboKG.com/data/source/search_csi_fingerid_{data_id}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/search_csi_fingerid_{data_id}".
 
 #################################################################
 # Logical Source
@@ -136,7 +136,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/molecular_formula_structure_sirius_{data_id}_{formulaId}_{molecularFormula}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/molecular_formula_structure_sirius_{data_id}_{formulaId}_{molecularFormula}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -159,7 +159,7 @@
 #################################################################
 
 <#Structure_Adduct_URI> rml:class MS:1000353;
-  rml:template "http://metaboKG.com/data/annotation/adduct_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}".
 
 <#Structure_Adduct_Mapping> a rml:TriplesMap;
   rml:logicalSource <#StructureIdent_Source>;
@@ -178,7 +178,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/adduct_form_structure_sirius_{data_id}_{formulaId}_{adduct}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_form_structure_sirius_{data_id}_{formulaId}_{adduct}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -201,7 +201,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/ion_mass_structure_sirius_{data_id}_{formulaId}_{ionMass}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/ion_mass_structure_sirius_{data_id}_{formulaId}_{ionMass}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -228,7 +228,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_structure_sirius_{data_id}_{formulaId}_{smiles}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/smiles_structure_sirius_{data_id}_{formulaId}_{smiles}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -255,7 +255,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchi_structure_sirius_{data_id}_{formulaId}_{InChI}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/inchi_structure_sirius_{data_id}_{formulaId}_{InChI}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -282,7 +282,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey2d_structure_sirius_{data_id}_{formulaId}_{InChIkey2D}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/inchikey2d_structure_sirius_{data_id}_{formulaId}_{InChIkey2D}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -309,7 +309,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/xlogp_structure_sirius_{data_id}_{formulaId}_{xlogp}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/xlogp_structure_sirius_{data_id}_{formulaId}_{xlogp}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -336,7 +336,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/csi_fingerid_score_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/csi_fingerid_score_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -363,7 +363,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/confidence_exact_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/confidence_exact_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -390,7 +390,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/confidence_approx_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/confidence_approx_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -417,7 +417,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/zodiac_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/zodiac_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -444,7 +444,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/sirius_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/sirius_score_structure_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -471,7 +471,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/structure_rank_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/structure_rank_sirius_{data_id}_{formulaId}_{structurePerIdRank}" ];
       rml:parameter grel:valueParameter
     ]
   ];

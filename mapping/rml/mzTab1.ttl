@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix prov: <http://www.w3.org/ns/prov#>.
@@ -7,7 +7,7 @@
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
 @prefix AFO: <http://purl.allotrope.org/ontologies/result#>.
@@ -17,14 +17,14 @@
 # Molecular Annotation (main entity)
 #################################################################
 <#MoleculeAnnotation_mzTab1_Subject> a rml:SubjectMap;
-  rml:template "http://metaboKG.com/data/annotation/molecule_annotation_mztab1_{data_id}_{SML_ID}";
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/molecule_annotation_mztab1_{data_id}_{SML_ID}";
   rml:class class:MolecularAnnotation.
 
 #################################################################
 # Feature Entity (for mzTab1 features)
 #################################################################
 <#Feature_Entity_mzTab1_Subject> a rml:SubjectMap;
-  rml:template "http://metaboKG.com/data/feature/feature_mztab1_{data_id}_{SML_ID}";
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/feature_mztab1_{data_id}_{SML_ID}";
   rml:class class:Feature.
 
 #################################################################
@@ -112,7 +112,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_formula_mztab1_{data_id}_{SML_ID}_{chemical_formula}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/chemical_formula_mztab1_{data_id}_{SML_ID}_{chemical_formula}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -142,7 +142,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/smiles_mztab1_{data_id}_{SML_ID}_{smiles}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/smiles_mztab1_{data_id}_{SML_ID}_{smiles}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -172,7 +172,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/inchikey_mztab1_{data_id}_{SML_ID}_{inchi_key}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/inchikey_mztab1_{data_id}_{SML_ID}_{inchi_key}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -202,7 +202,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/chemical_name_mztab1_{data_id}_{SML_ID}_{description}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/chemical_name_mztab1_{data_id}_{SML_ID}_{description}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -235,7 +235,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/charge_mztab1_{data_id}_{SML_ID}_{charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/charge_mztab1_{data_id}_{SML_ID}_{charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -268,7 +268,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/exp_mass_to_charge_mztab1_{data_id}_{SML_ID}_{exp_mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/exp_mass_to_charge_mztab1_{data_id}_{SML_ID}_{exp_mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -297,7 +297,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/theoretical_mass_to_charge_{data_id}_{SML_ID}_{calc_mass_to_charge}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/theoretical_mass_to_charge_{data_id}_{SML_ID}_{calc_mass_to_charge}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -330,7 +330,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/feature/retention_time_mztab1_{data_id}_{SML_ID}_{retention_time}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/retention_time_mztab1_{data_id}_{SML_ID}_{retention_time}" ];
         rml:parameter grel:valueParameter;
       ]
     ];
@@ -344,7 +344,7 @@
   rml:logicalSource <#MzTab1_Main_Source>;
   rml:subjectMap [
     rml:class MS:1001405; # identification result
-    rml:template "http://metaboKG.com/data/annotation/result_mztab1_{data_id}_{SML_ID}"
+    rml:template "https://ns.inria.fr/metaboKG/data/annotation/result_mztab1_{data_id}_{SML_ID}"
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -368,7 +368,7 @@
 
 <#MzTab1_Search_Mapping_URI>  
   rml:class MS:1001080; #search type
-  rml:template "http://metaboKG.com/data/source/search_mztab1_{data_id}_{search_engine}".
+  rml:template "https://ns.inria.fr/metaboKG/data/source/search_mztab1_{data_id}_{search_engine}".
 
 <#MzTab1_Search_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MzTab1_Main_Source>;
@@ -404,7 +404,7 @@
     rml:functionExecution [
       rml:function func:encode_uri;
       rml:input [
-        rml:inputValueMap [ rml:template "http://metaboKG.com/data/annotation/reliability_{data_id}_{SML_ID}_{reliability}" ];
+        rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/reliability_{data_id}_{SML_ID}_{reliability}" ];
         rml:parameter grel:valueParameter;
       ]
     ];

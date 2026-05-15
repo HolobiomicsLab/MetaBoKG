@@ -50,7 +50,7 @@ from docling.datamodel.pipeline_options import ThreadedPdfPipelineOptions
 from docling.document_converter import DocumentConverter, PdfFormatOption
 
 # Import hex detection methods (no LLM used)
-from hex_finder import (
+from data_retriever.hex_finder import (
     regex_strict,
     regex_task_id,
     regex_domain_near,

@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
@@ -13,22 +13,27 @@
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
-@prefix prop: <http://metaboKG.com/schema/property/>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
+@prefix prop: <https://ns.inria.fr/metaboKG/schema/property/>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix dct: <http://purl.org/dc/terms/>.
 
-<MS2_Spectrum_Key> rml:template "{dataset}_{ms_run}_{scan}".
+<Info_Unique_Key> rml:template "{task_id}_{#Filename}_{#SpecIdx}".
+
+<Summary_Unique_Key> rml:template "{task_id}_{cluster index}".
 
 #################################################################
 # Logical Source
 #################################################################
 
 <#Cluster_Info_LogicalSource> a rml:LogicalSource;
-  rml:source [
-    a sd:DatasetSpecification;
-    sd:name "cluster_info";
-  ];
-  rml:referenceFormulation rml:DataFrame.
+  rml:source "mapping/tmp/cluster_info.csv";
+  rml:referenceFormulation rml:CSV .
+
+<#Cluster_Summary_LogicalSource> a rml:LogicalSource;
+  rml:source "mapping/tmp/cluster_summary.csv";
+  rml:referenceFormulation rml:CSV .
 
 #################################################################
 # GNPS - Global Natural Products Social Molecular Networking
@@ -37,38 +42,91 @@
 <#Spectrum_Cluster_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri_random ;
+    rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/spec_cluster_"
+        rml:template "https://ns.inria.fr/metaboKG/data/spectrum-cluster/"
       ] ;
       rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <Summary_Unique_Key> ;
+      rml:parameter func:frag ;
     ]
   ] ;
-  rml:class MS:1003265. # MSn spectrum
+  rml:class MS:1003265. # Spectrum cluster
+
+<#Charge_Cluster_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/charge-state/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "precursor charge"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000041.
+
+<#MZ_Precursor_Cluster_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/precursor-mz/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "parent mass"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1002234.
 
 <#MSn_Spectrum_URI>
   rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:safe_uri_random ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/spectrum_msn_"
-      ] ;
-      rml:parameter func:prefix ;
-    ]
-  ] ;
-  rml:class MS:1000580. # MSn spectrum
+  rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{task_id}_{#Filename}_{#SpecIdx}" ;
+  rml:class MS:1000580.
+
+# <#MSn_Spectrum_URI>
+#   rml:termType rml:IRI ;
+#   rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{#Filename}_{#SpecIdx}";
+#   # rml:functionExecution [
+#   #   rml:function func:shortuuid_uri ;
+#   #   rml:input [
+#   #     rml:inputValueMap [
+#   #       rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/"
+#   #     ] ;
+#   #     rml:parameter func:prefix ;
+#   #   ], [
+#   #     rml:inputValueMap <MN_Unique_Key> ;
+#   #     rml:parameter func:frag ;
+#   #   ]
+#   # ] ;
+#   rml:class MS:1000580. # MSn spectrum
 
 <#RT_Precursor_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri_random ;
+    rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/rt_"
+        rml:template "https://ns.inria.fr/metaboKG/data/retention-time/"
       ] ;
       rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "#RetTime"
+      ] ;
+      rml:parameter func:frag ;
     ]
   ] ;
   rml:class MS:1000894.
@@ -76,12 +134,17 @@
 <#MZ_Precursor_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri_random ;
+    rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/mz_precursor_"
+        rml:template "https://ns.inria.fr/metaboKG/data/precursor-mz/"
       ] ;
       rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "#ParentMass"
+      ] ;
+      rml:parameter func:frag ;
     ]
   ] ;
   rml:class MS:1002234.
@@ -89,12 +152,17 @@
 <#Charge_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri_random ;
+    rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/charge_"
+        rml:template "https://ns.inria.fr/metaboKG/data/charge-state/"
       ] ;
       rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "#Charge"
+      ] ;
+      rml:parameter func:frag ;
     ]
   ] ;
   rml:class MS:1000041.
@@ -102,12 +170,17 @@
 <#PrecIntensity_MSn_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:safe_uri_random ;
+    rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "http://metaboKG.com/data/spectrum/prec_intensity_"
+        rml:template "https://ns.inria.fr/metaboKG/data/precursor-intensity/"
       ] ;
       rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "#PrecIntensity"
+      ] ;
+      rml:parameter func:frag ;
     ]
   ] ;
   rml:class MS:1003085.
@@ -116,30 +189,81 @@
 # Mapping
 #################################################################
 
+#################################################################
+# Cluster
+#################################################################
+
 <#Spectrum_Cluster_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:logicalSource <#Cluster_Summary_LogicalSource>;
   rml:subjectMap <#Spectrum_Cluster_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Spectrum cluster {#ClusterIdx}";
+      rml:constant "Spectrum cluster";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:wasDerivedFrom;
-    rml:objectMap <#MSn_Spectrum_URI>;
+    rml:objectMap [
+      rml:parentTriplesMap <#MSn_Spectrum_Mapping>;
+      rml:joinCondition [
+        rml:child "cluster index";
+        rml:parent "#ClusterIdx";
+      ];
+    ];
   ];
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008; # has attribute
-    rml:objectMap <#Charge_MSn_URI>, <#PrecIntensity_MSn_URI>;
+    rml:objectMap <#Charge_Cluster_URI>;
   ];
 
   rml:predicateObjectMap [
     rml:predicate SIO:000011; # has property
-    rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
+    rml:objectMap <#MZ_Precursor_Cluster_URI>;
   ].
+
+<#Charge_Cluster_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Summary_LogicalSource>;
+  rml:subjectMap <#Charge_Cluster_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Charge state";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "precursor charge";
+      rml:datatype xsd:integer
+    ];
+  ].
+
+<#MZ_Precursor_Cluster_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Summary_LogicalSource>;
+  rml:subjectMap <#MZ_Precursor_Cluster_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Selected precursor m/z";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "parent mass";
+      rml:datatype xsd:double
+    ];
+  ].
+
+#################################################################
+# MS2 Spectrum
+#################################################################
+
 
 <#MSn_Spectrum_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Cluster_Info_LogicalSource>;
@@ -147,9 +271,13 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "MSn spectrum {#Filename}_{#SpecIdx}";
+      rml:constant "MSn spectrum";
       rml:datatype xsd:string
     ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000011; # has property
+    rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
   ].
 
 <#Charge_MSn_Mapping> a rml:TriplesMap;
@@ -158,7 +286,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Charge state {#ClusterIdx}";
+      rml:constant "Charge state";
       rml:datatype xsd:string
     ];
   ];
@@ -176,7 +304,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Precursor intensity {#ClusterIdx}";
+      rml:constant "Precursor intensity";
       rml:datatype xsd:string
     ];
   ];
@@ -194,7 +322,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Retention time {#ClusterIdx}";
+      rml:constant "Retention time";
       rml:datatype xsd:string
     ];
   ];
@@ -212,7 +340,7 @@
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:template "Selected precursor m/z {#ClusterIdx}";
+      rml:constant "Selected precursor m/z";
       rml:datatype xsd:string
     ];
   ];
@@ -221,5 +349,102 @@
     rml:objectMap [
       rml:reference "#ParentMass";
       rml:datatype xsd:double
+    ];
+  ].
+
+#################################################################
+# Other
+#################################################################
+
+<#GNPS_Search_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/search/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <GNPS_Unique_Key>;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class class:MolecularNetworking. # search type
+
+
+<#GNPS_CollectionID_URI>
+  rml:termType rml:IRI ;
+  rml:template "https://ns.inria.fr/metaboKG/data/collection/{collectionID}" ;
+  # rml:functionExecution [
+  #   rml:function func:shortuuid_uri ;
+  #   rml:input [
+  #     rml:inputValueMap [
+  #       rml:template "https://ns.inria.fr/metaboKG/data/collection/"
+  #     ] ;
+  #     rml:parameter func:prefix ;
+  #   ], [
+  #     rml:inputValueMap [ 
+  #       rml:reference "collectionID"
+  #     ] ;
+  #     rml:parameter func:frag ;
+  #   ]
+  # ] ;
+  rml:class dcat:Dataset, MS:1000878.
+
+# <#GNPS_mzMLFile_URI>
+#   rml:termType rml:IRI ;
+#   rml:template "https://ns.inria.fr/metaboKG/data/collection/{mzml}" ;
+#   rml:functionExecution [
+#     rml:function func:shortuuid_uri ;
+#     rml:input [
+#       rml:inputValueMap [
+#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
+#       ] ;
+#       rml:parameter func:prefix ;
+#     ], [
+#       rml:inputValueMap [ 
+#         rml:reference "mzml"
+#       ] ;
+#       rml:parameter func:frag ;
+#     ]
+#   ] ;
+#   rml:class dcat:Distribution, MS:1003083.
+
+<#GNPS_CollectionID_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Sources_LogicalSource>;
+  rml:subjectMap <#GNPS_CollectionID_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Collection ID";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [ rml:reference "collectionID"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:distribution;
+    rml:objectMap <#GNPS_mzMLFile_URI>;
+  ].
+
+#################################################################
+# UAI nodes (per annotation)
+#################################################################
+
+<#GNPS_UAI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Sources_LogicalSource>;
+  rml:subjectMap <#GNPS_UAI_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prop:collectionID;
+    rml:objectMap <#GNPS_CollectionID_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:scan;
+    rml:objectMap [
+      rml:reference "id"; 
+      rml:datatype xsd:integer
     ];
   ].

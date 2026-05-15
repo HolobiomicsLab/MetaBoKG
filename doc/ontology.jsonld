@@ -1,5 +1,5 @@
 [ {
-  "@id" : "http://metaboKG.com/",
+  "@id" : "https://ns.inria.fr/metaboKG/",
   "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
   "http://purl.org/dc/terms/abstract" : [ {
     "@language" : "en",
@@ -30,7 +30,7 @@
     "@value" : "metabo"
   } ],
   "http://purl.org/vocab/vann/preferredNamespaceUri" : [ {
-    "@value" : "http://metaboKG.com/schema/"
+    "@value" : "https://ns.inria.fr/metaboKG/schema/"
   } ],
   "http://schema.org/codeRepository" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#anyURI",
@@ -51,193 +51,193 @@
     "@value" : "1.0.0"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/AnnotationRank",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/AnnotationRank",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Annotation Rank"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Blank",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Blank",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Blank"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/CF_Class",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Class",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Classyfire Class"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/CF_Subclass",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Subclass",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Classyfire Subclass"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/CF_Superclass",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Superclass",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Classyfire Superclass"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/CSI_FingerID_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "CSI:FingerID Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Canopus_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Canopus score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Chemical Taxon Annotation"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Confidence_score_approximate",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Confidence Score Approximate"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Confidence_score_exact",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Confidence Score Exact"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/CorrelationGroup",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Correlation Group"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/EndMZ",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "End m/z"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/EndRetentionTime",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "End Retention Time"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Feature",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Feature"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/GNPS",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/GNPS",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "GNPS"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/InChIKey2D",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "InChIKey 2D"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/MQScore",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "MQ Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/MS2Query_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "MS2Query Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/MedianAbsoluteMassError",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Median Absolute Mass Error"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/MedianMassError",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/MedianMassError",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Median Mass Error"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Molecular Annotation"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/PrecursorMzDifference",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Precursor m/z Difference"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Run",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Run"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/SIRIUS",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/SIRIUS",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "SIRIUS"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Sirius_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Sirius_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Sirius Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Spectrum Annotation"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/StartMZ",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Start m/z"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/StartRententionTime",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Start Retention Time"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Tree_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Tree_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Tree Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/Zodiac_score",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/Zodiac_score",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Zodiac Score"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/class/matchms",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/class/matchms",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "matchms"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/property/used",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/property/used",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000547"
@@ -254,7 +254,7 @@
     "@id" : "http://purl.obolibrary.org/obo/MS_1000549"
   } ]
 }, {
-  "@id" : "http://metaboKG.com/schema/property/was_generated_by_activation",
+  "@id" : "https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000045"
@@ -959,33 +959,33 @@
   "@id" : "http://semanticscience.org/resource/SIO_000001",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CorrelationGroup"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndRetentionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartRententionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MSIO_0000186"
   }, {
@@ -1104,39 +1104,39 @@
     "@value" : "is related to"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/CF_Class"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Class"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CF_Subclass"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Subclass"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CF_Superclass"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Superclass"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CorrelationGroup"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndRetentionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartRententionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MSIO_0000186"
   }, {
@@ -1260,13 +1260,13 @@
   "@id" : "http://semanticscience.org/resource/SIO_000008",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -1291,19 +1291,19 @@
     "@value" : "has attribute"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndRetentionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartRententionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MSIO_0000186"
   }, {
@@ -1405,19 +1405,19 @@
   "@id" : "http://semanticscience.org/resource/SIO_000011",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/EndRetentionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartMZ"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/StartRententionTime"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MSIO_0000186"
   }, {
@@ -1520,13 +1520,13 @@
     "@value" : "is attribute of"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -1550,11 +1550,11 @@
   "@id" : "http://semanticscience.org/resource/SIO_000212",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -1575,15 +1575,15 @@
     "@value" : "is referred to by"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ]
 }, {
   "@id" : "http://semanticscience.org/resource/SIO_000223",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -1705,7 +1705,7 @@
     "@value" : "is property of"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -1721,11 +1721,11 @@
   "@id" : "http://semanticscience.org/resource/SIO_000252",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -1746,19 +1746,19 @@
     "@value" : "is referenced by"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ]
 }, {
   "@id" : "http://semanticscience.org/resource/SIO_000254",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000353"
   }, {
@@ -1799,28 +1799,28 @@
     "@value" : "is annotation of"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ]
 }, {
   "@id" : "http://semanticscience.org/resource/SIO_000255",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
     "@value" : "has annotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/InChIKey2D"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000353"
   }, {
@@ -1860,26 +1860,26 @@
   "@id" : "http://semanticscience.org/resource/SIO_000628",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
     "@value" : "refers to"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/CF_Class"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Class"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CF_Subclass"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Subclass"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CF_Superclass"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CF_Superclass"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -1905,20 +1905,20 @@
   "@id" : "http://semanticscience.org/resource/SIO_000631",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
     "@value" : "references"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -2022,20 +2022,20 @@
   "@id" : "http://semanticscience.org/resource/SIO_000772",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
     "@value" : "has evidence"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -2055,11 +2055,11 @@
   "@id" : "http://semanticscience.org/resource/SIO_000773",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Canopus_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   }, {
@@ -2080,22 +2080,22 @@
     "@value" : "is evidence for"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ]
 }, {
   "@id" : "http://semanticscience.org/resource/SIO_001403",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
     "@value" : "is associated with"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/CorrelationGroup"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup"
   } ]
 }, {
   "@id" : "http://www.w3.org/2001/XMLSchema#date",
@@ -2150,7 +2150,7 @@
   "@id" : "http://www.w3.org/ns/prov#atLocation",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -2208,11 +2208,11 @@
     "@value" : "generated"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000041"
   }, {
@@ -2255,29 +2255,29 @@
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/AnnotationRank"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/AnnotationRank"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/CSI_FingerID_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Confidence_score_approximate"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Confidence_score_exact"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MQScore"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MQScore"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MS2Query_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MedianAbsoluteMassError"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MedianMassError"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MedianMassError"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/PrecursorMzDifference"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Sirius_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Sirius_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Tree_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Tree_score"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Zodiac_score"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Zodiac_score"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001129"
   }, {
@@ -2348,15 +2348,15 @@
     "@id" : "http://purl.obolibrary.org/obo/MS_1001809"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   } ]
 }, {
   "@id" : "http://www.w3.org/ns/prov#hasPrimarySource",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
@@ -2365,9 +2365,9 @@
   "@id" : "http://www.w3.org/ns/prov#influenced",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000016"
   }, {
@@ -2453,15 +2453,15 @@
     "@value" : "influenced"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000041"
   }, {
@@ -2521,7 +2521,7 @@
   "@id" : "http://www.w3.org/ns/prov#used",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000044"
   }, {
@@ -2599,7 +2599,7 @@
   "@id" : "http://www.w3.org/ns/prov#wasAssociatedWith",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000044"
   }, {
@@ -2661,13 +2661,13 @@
   "@id" : "http://www.w3.org/ns/prov#wasDerivedFrom",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -2699,7 +2699,7 @@
     "@value" : "wasDerivedFrom"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000294"
   }, {
@@ -2725,11 +2725,11 @@
   "@id" : "http://www.w3.org/ns/prov#wasGeneratedBy",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000041"
   }, {
@@ -2793,15 +2793,15 @@
   "@id" : "http://www.w3.org/ns/prov#wasInfluencedBy",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://metaboKG.com/schema/class/ChemicalTaxonAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/MolecularAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/SpectrumAnnotation"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000041"
   }, {
@@ -2861,9 +2861,9 @@
     "@value" : "wasInfluencedBy"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Feature"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Feature"
   }, {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000016"
   }, {
@@ -2961,7 +2961,7 @@
     "@value" : "wasInformedBy"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://metaboKG.com/schema/class/Run"
+    "@id" : "https://ns.inria.fr/metaboKG/schema/class/Run"
   }, {
     "@id" : "http://purl.obolibrary.org/obo/MS_1000044"
   }, {

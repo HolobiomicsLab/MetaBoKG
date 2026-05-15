@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <http://metaboKG.com/schema/class/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix npc: <https://w3id.org/emi/npc#>.
@@ -8,7 +8,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@prefix func: <http://metaboKG.com/schema/function/>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
 
 #################################################################
 # SIRIUS — canopus_structure_summary.tsv
@@ -29,10 +29,10 @@
 #################################################################
 
 <#CanopusStructure_Annotation_URI> rml:class class:MolecularAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/canopus_structure_annotation_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/canopus_structure_annotation_{data_id}_{formulaId}".
 
 <#CanopusStructure_Result_URI> rml:class MS:1001405;
-  rml:template "http://metaboKG.com/data/results/canopus_structure_result_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/results/canopus_structure_result_{data_id}_{formulaId}".
 
 #################################################################
 # Logical Source
@@ -89,7 +89,7 @@
 #################################################################
 
 <#NPC_Pathway_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/npc_pathway_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/npc_pathway_canopus_structure_{data_id}_{formulaId}".
 
 <#NPC_Pathway_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -112,7 +112,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_pathway_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/npc_pathway_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -135,7 +135,7 @@
 #################################################################
 
 <#NPC_Superclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/npc_superclass_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/npc_superclass_canopus_structure_{data_id}_{formulaId}".
 
 <#NPC_Superclass_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -158,7 +158,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/npc_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -181,7 +181,7 @@
 #################################################################
 
 <#NPC_Class_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/npc_class_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/npc_class_canopus_structure_{data_id}_{formulaId}".
 
 <#NPC_Class_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -204,7 +204,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/npc_class_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/npc_class_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -227,7 +227,7 @@
 #################################################################
 
 <#CF_Superclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/cf_superclass_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/cf_superclass_canopus_structure_{data_id}_{formulaId}".
 
 <#CF_Superclass_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -250,7 +250,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/cf_superclass_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -273,7 +273,7 @@
 #################################################################
 
 <#CF_Class_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/cf_class_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/cf_class_canopus_structure_{data_id}_{formulaId}".
 
 <#CF_Class_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -296,7 +296,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_class_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/cf_class_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -319,7 +319,7 @@
 #################################################################
 
 <#CF_Subclass_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/cf_subclass_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/cf_subclass_canopus_structure_{data_id}_{formulaId}".
 
 <#CF_Subclass_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -342,7 +342,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_subclass_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/cf_subclass_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];
@@ -365,7 +365,7 @@
 #################################################################
 
 <#CF_MostSpecific_SAnnot_URI> rml:class class:ChemicalTaxonAnnotation;
-  rml:template "http://metaboKG.com/data/annotation/cf_most_specific_canopus_structure_{data_id}_{formulaId}".
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/cf_most_specific_canopus_structure_{data_id}_{formulaId}".
 
 <#CF_MostSpecific_SAnnot_Mapping> a rml:TriplesMap;
   rml:logicalSource <#CanopusStructure_Source>;
@@ -388,7 +388,7 @@
   rml:functionExecution [
     rml:function func:encode_uri;
     rml:input [
-      rml:inputValueMap [ rml:template "http://metaboKG.com/data/results/cf_most_specific_prob_canopus_structure_{data_id}_{formulaId}" ];
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/cf_most_specific_prob_canopus_structure_{data_id}_{formulaId}" ];
       rml:parameter grel:valueParameter
     ]
   ];

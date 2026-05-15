@@ -170,7 +170,7 @@ def process(
     mixture components) the URIs and labels for each position are joined with ";".
     """
     # -- Read terms ----------------------------------------------------------
-    terms_df = pd.read_csv(terms_csv, skiprows=1)
+    terms_df = pd.read_csv(terms_csv) # skiprows=1
     if term_column not in terms_df.columns:
         available = ", ".join(terms_df.columns.tolist())
         sys.exit(

@@ -11,10 +11,10 @@
   rml:referenceFormulation rml:DataFrame.
 
 <#Spectrum_GNPS> 
-  rml:template "http://metaboKG.com/data/spectrum/spectrum_{SpectrumID}".
+  rml:template "https://ns.inria.fr/metaboKG/data/spectrum/spectrum_{SpectrumID}".
 
 <#URI_Assay>
-  rml:template "http://metaboKG.com/data/run/assay_{row_id}_{ATTRIBUTE_DatasetAccession}" .
+  rml:template "https://ns.inria.fr/metaboKG/data/run/assay_{row_id}_{ATTRIBUTE_DatasetAccession}" .
 
 <#PanRedu_GNPS_Mapping> a rml:TriplesMap;
   rml:logicalSource <#PanRedu_GNPS_LogicalSource>;

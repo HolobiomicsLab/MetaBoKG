@@ -4,11 +4,15 @@ import morph_kgc
 import pandas as pd
 from rdflib import Graph
 from utils.config import bind_graph,namespaces
+from utils.reDU_mapping.config_json import json_for_config
 
 def read_metadata(file: str,path:str):
-    df = pd.read_csv(file, sep='\t', na_values='missing value')
 
     columns = ['NCBITaxonomy','Country','ENVOEnvironmentBiomeIndex','ENVOEnvironmentMaterialIndex','BiologicalSex','LifeStage','HealthStatus','AgeInYears']
+
+    df = pd.read_csv(file, sep='\t', na_values='missing value', usecols=columns)
+
+    #columns = ['NCBITaxonomy','Country','ENVOEnvironmentBiomeIndex','ENVOEnvironmentMaterialIndex','BiologicalSex','LifeStage','HealthStatus','AgeInYears']
     df = df[columns]
 
     df.dropna(how='all',inplace=True)
@@ -16,8 +20,10 @@ def read_metadata(file: str,path:str):
     df.loc[:,'iri'] = df.apply(
     lambda x: '_'.join(x.dropna().astype(str)), axis=1)
 
+
+    df['NCBITaxonomy'] = df['NCBITaxonomy'].fillna('131567')
     df['NCBITaxonomy'] = namespaces['NCBITaxon']  + df['NCBITaxonomy'].str.split('|').str[0]
-    df['NCBITaxonomy'] = namespaces['NCBITaxon']  + df['NCBITaxonomy'].fillna('131567')
+    
 
     df.to_csv(f'{path}/sub_metadata.csv',index=False)
 
@@ -43,7 +49,7 @@ def process():
     input_csv = 'test/data/redu_metadata.tsv'
     name = 'kg.ttl'
     path = os.path.dirname(__file__)
-    base = "http://metaboKG.com/data/class/"
+    base = "https://ns.inria.fr/metaboKG/data/class/"
     
     print(path)
     g = Graph()
@@ -71,6 +77,8 @@ def process():
     saved = (sub_metadata_row - individual)/sub_metadata_row * 100 # 98.4%
 
     print(f'Saved {saved:.1f}% of original dataset')
+
+    json_for_config(path)
 
 if __name__ == "__main__":
     process()

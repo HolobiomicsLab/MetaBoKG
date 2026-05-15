@@ -1,4 +1,4 @@
-@base <http://metaboKG.com/data/run/> .
+@base <https://ns.inria.fr/metaboKG/data/run/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sio: <http://semanticscience.org/ontology/sio.owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

@@ -30,9 +30,12 @@ def json_for_config(folder):
         result[str(row.label)] = str(row.uri)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
-
     OUTPUT_PATH = f"{folder}/mapped.json"
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
 
     print(f"\nSaved to {OUTPUT_PATH}")
+
+if __name__ == "__main__":
+    folder = "utils/reDU_mapping/organism"
+    json_for_config(folder)

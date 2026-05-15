@@ -52,7 +52,7 @@ def process():
     #input_csv = 'test/data/redu_metadata.tsv'
     name = 'kg.ttl'
     path = os.path.dirname(__file__)
-    base = "http://metaboKG.com/data/class/"
+    base = "https://ns.inria.fr/metaboKG/data/class/"
 
     folder = Path('utils/reDU_mapping/InternalStandardsUsed/')
     input_file = folder / 'matched_terms.csv'

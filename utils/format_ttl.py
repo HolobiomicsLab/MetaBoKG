@@ -23,11 +23,11 @@ def infer_base_iri(path: str) -> str | None:
 
     Rules (in priority order):
     - If 'mapping' is a substring of the path (case-insensitive):
-        http://metaboKG.com/mapping/
+        https://ns.inria.fr/metaboKG/mapping/
     - Graph/Schema/*.ttl:
-        http://metaboKG.com/schema/<name>/
+        https://ns.inria.fr/metaboKG/schema/<name>/
     - Graph/*.ttl:
-        http://metaboKG.com/data/<name>/
+        https://ns.inria.fr/metaboKG/data/<name>/
 
     If no rule matches, returns None.
     """
@@ -39,15 +39,15 @@ def infer_base_iri(path: str) -> str | None:
     rel_path_norm = rel_path.replace(os.sep, "/")
 
     if "mapping" in rel_path_norm.lower():
-        return "http://metaboKG.com/mapping/"
+        return "https://ns.inria.fr/metaboKG/mapping/"
 
     filename = os.path.basename(path)
     name = os.path.splitext(filename)[0].lower()
 
     if rel_path_norm.startswith("Graph/Schema/"):
-        return f"http://metaboKG.com/schema/{name}/"
+        return f"https://ns.inria.fr/metaboKG/schema/{name}/"
     if rel_path_norm.startswith("Graph/"):
-        return f"http://metaboKG.com/data/{name}/"
+        return f"https://ns.inria.fr/metaboKG/data/{name}/"
     return None
 
 def format_ttl_file(path):

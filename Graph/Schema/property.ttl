@@ -109,20 +109,20 @@ _:n9f6e8aec5b3f4a40a8f212dd0ae38de5b7 a owl:Class ;
     rdfs:subPropertyOf prov:wasDerivedFrom ;
     owl:inverseOf <has_annotation> .
 
-<scanID> a owl:DatatypeProperty ;
-    rdfs:label "scan ID" ;
+<scan> a owl:DatatypeProperty ;
+    rdfs:label "scan" ;
     rdfs:comment "A property linking a universal annotation identifier to its scan identifier." ;
     rdfs:domain class:UAI ;
     rdfs:range xsd:string .
 
-<featureID> a owl:DatatypeProperty ;
-    rdfs:label "feature ID" ;
+<feature> a owl:DatatypeProperty ;
+    rdfs:label "feature" ;
     rdfs:comment "A property linking a universal annotation identifier to its feature identifier." ;
     rdfs:domain class:UAI ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:integer .
 
-<hit> a owl:DatatypeProperty ;
-    rdfs:label "hit number" ;
+<hits> a owl:DatatypeProperty ;
+    rdfs:label "hits" ;
     rdfs:comment "A property linking a universal annotation identifier to its hit count." ;
     rdfs:domain class:UAI ;
     rdfs:range xsd:integer .
