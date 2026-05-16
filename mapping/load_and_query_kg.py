@@ -29,7 +29,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-import pandas as pd
+#import pandas as pd
 import requests
 from rdflib import Graph as RDFGraph
 from tqdm import tqdm
@@ -491,11 +491,11 @@ def main() -> int:
         source_files: list[Path] = []
         source_files += sorted(SCHEMA_DIR.glob("*.ttl"))
         source_files += [Path("mapping/kg/redu_metadata.ttl")]
-        for _, row in pd.read_csv("test/data/metadata_with_links.csv").iterrows():
-            path = KG_DIR / f"{row['pmid']}_{row['task_id']}.ttl"
-            if path.exists():
-                source_files.append(path)
-            #source_files += sorted(KG_DIR.glob("*.ttl"))
+        # for _, row in pd.read_csv("test/data/metadata_with_links.csv").iterrows():
+        #     path = KG_DIR / f"{row['pmid']}_{row['task_id']}.ttl"
+        #     if path.exists():
+        #         source_files.append(path)
+        source_files += sorted(KG_DIR.glob("*.ttl"))
         
         for p in ONTOLOGY_FILES:
             if p.exists():
@@ -588,7 +588,7 @@ def main() -> int:
                         state["source_files"][path] = fingerprints[path]
                         save_state(state)
 
-                BATCH_SIZE = 15
+                BATCH_SIZE = 20
                 completed = 0
                 with tqdm(
                     total=len(to_upload),

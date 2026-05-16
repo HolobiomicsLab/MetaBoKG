@@ -10,7 +10,7 @@ The MetaBoKG project includes the following core components:
 
 2. **RDF Graph Generation**: Tools to convert metabolomics data from standard formats (MzTab and MGF files) into RDF graphs that align with the ontology. The RDF graphs enable advanced querying, data interoperability, and integration with other datasets and ontologies.
 
-3. **Web-Based Platform (Future Development)**: A Dockerized platform hosting a web interface that interacts with a Jena-based RDF database. This platform will allow users to upload MzTab and MGF files, automatically converting them into RDF graphs and storing them in the database.
+3. **RDF Store**: A Dockerized OpenLink Virtuoso instance for storing the generated RDF graphs and serving a SPARQL endpoint.
 
 ## Components
 
@@ -20,73 +20,140 @@ The ontology is under development and is specifically designed for metabolomics 
 
 ### 2. Python Scripts for RDF Conversion
 
-Python scripts are being developed to convert data from MzTab and MGF files into RDF graphs that adhere to the metabolomic ontology. These scripts will be able to:
-- Parse MzTab and MGF files.
+Python scripts convert metabolomics data into RDF graphs that adhere to the metabolomic ontology, using morph-kgc with RML mappings. They:
+
+- Parse source files (GNPS job exports, ReDU metadata).
 - Map parsed data to ontology terms.
-- Generate RDF triples and populate an RDF graph.
+- Generate RDF triples and populate per-job knowledge graphs.
 
-### 3. Dockerized Web Platform (Upcoming)
+### 3. Dockerized RDF Store
 
-The planned platform will be packaged as a Docker container, containing:
-- **A web interface**: To allow users to upload MzTab and MGF files, configure graph settings, and visualize data.
-- **RDF storage and querying**: A backend that communicates with a Jena database for RDF data storage and SPARQL querying.
-- **RESTful API**: Enabling programmatic access to the platform for integration with other tools.
+OpenLink Virtuoso 7 is run via `docker-compose.virtuoso.yml`. It mounts the materialized TTLs, project schema, and external ontologies, and exposes a SPARQL endpoint at `http://localhost:8890/sparql`.
 
 ## Future Roadmap
 
 - **Complete Ontology Development**: Finalize the metabolomic ontology for efficient representation of metabolomics data.
-- **Develop and Test RDF Conversion Scripts**: Ensure reliable parsing of MzTab and MGF files and accurate RDF graph generation.
-- **Dockerize the Platform**: Set up a Docker container that includes the web interface and necessary dependencies.
-- **Integrate with Jena Database**: Connect the platform’s backend to a Jena database for RDF storage and SPARQL querying.
-- **Build Web Interface**: Develop a user-friendly web interface for data upload, graph generation, and visualization.
+- **Map MetaboLights (MTBLS) studies**: Extend the RML mappings to ingest MTBLS MzTab files into the knowledge graph.
+- **Map Metabolomics Workbench (MW) studies**: Extend the RML mappings to ingest MW analyses into the knowledge graph.
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Docker** (for running the platform, in future versions)
-- **Python 3.8+** (for RDF conversion scripts)
-- **Apache Jena** (for RDF storage and SPARQL querying)
+- **Docker** (to run the Virtuoso RDF store)
+- **Python 3.8+** (for the RDF conversion scripts)
+- **uv** (Python package manager — install from <https://docs.astral.sh/uv/>)
 
 ### Setup Instructions
 
-Since the Dockerized platform and web interface are still in development, users can start by working with the Python scripts and ontology files.
-
 1. **Clone the Repository**:
+
    ```bash
    git clone https://github.com/yourusername/MetaBoKG.git
    cd MetaBoKG
    ```
 
 2. **Install Python Dependencies**:
+
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
-3. **Run RDF Conversion Scripts**:
-    - Update `config.yaml` (or equivalent configuration file) with paths to your MzTab and MGF files.
-    - Run the script:
-      ```bash
-      python convert_to_rdf.py
-      ```
+3. **Run the RDF Conversion Script**:
+
+   ```bash
+   uv run python mapping/script.py
+   ```
+
+   Materialized graphs are written under `mapping/kg/`.
 
 4. **Serve the ontology locally** (optional):
-    - From the repository root, start a simple HTTP server:
-      ```bash
-      python3 -m http.server 8000
-      ```
-    - Open `http://localhost:8000/` in your browser to browse ontology and graph files.
 
-### Usage (Planned for Future Versions)
+   From the repository root:
 
-The future web platform will allow users to:
-- Upload metabolomics data files (MzTab, MGF).
-- Convert data into RDF graphs stored in the Jena database.
-- Perform SPARQL queries and visualize results through the web interface.
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+   Then open <http://localhost:8000/> to browse ontology and graph files.
+
+## Running Virtuoso for SPARQL
+
+The repo ships a `docker-compose.virtuoso.yml` that runs OpenLink Virtuoso 7 and mounts the three RDF directories of the project read-only.
+
+| Host                | Container    | Contents                                                          |
+|---------------------|--------------|-------------------------------------------------------------------|
+| `mapping/kg/`       | `/data`      | morph-kgc materialized TTLs (one per GNPS job, MTBLS, MW, ReDU)   |
+| `Graph/Schema/`     | `/schema`    | Project schema (`class.ttl`, `property.ttl`, reDU mappings, ...)  |
+| `Ontology/`         | `/ontology`  | External ontologies (`sio.owl`, `envo.owl`, `ncbitaxon.owl`, ...) |
+
+### 1. Start the container
+
+```bash
+docker compose -f docker-compose.virtuoso.yml up -d
+```
+
+The SPARQL endpoint is at <http://localhost:8890/sparql>, ISQL on port 1111. State persists in the `virtuoso-db` named volume.
+
+### 2. Load TTL / OWL after running morph-kgc
+
+After `python mapping/script.py` regenerates files under `mapping/kg/`, queue all three directories into named graphs and run the loader:
+
+```bash
+docker exec -i metabokg-virtuoso isql 1111 dba dba <<'SQL'
+ld_dir('/data',     '*.ttl', 'https://ns.inria.fr/metaboKG/graph/main');
+ld_dir('/schema',   '*.ttl', 'https://ns.inria.fr/metaboKG/graph/schema');
+ld_dir('/ontology', '*.ttl', 'https://ns.inria.fr/metaboKG/graph/ontology');
+ld_dir('/ontology', '*.owl', 'https://ns.inria.fr/metaboKG/graph/ontology');
+rdf_loader_run();
+checkpoint;
+SELECT ll_state, count(*) FROM DB.DBA.LOAD_LIST GROUP BY ll_state;
+SQL
+```
+
+Notes:
+
+- `.obo` files (e.g. `Ontology/classyfire.obo`) are not RDF and must be converted to Turtle/OWL first.
+- `rdf_loader_run()` blocks until all queued files complete — for the full GNPS set expect several minutes. Don't Ctrl-C; to watch progress, open a second ISQL session and re-run the `SELECT ll_state, count(*) ...` query.
+- States in `DB.DBA.LOAD_LIST`: `0` queued, `1` in progress, `2` loaded. To reset rows stuck at `1` after an aborted run: `UPDATE DB.DBA.LOAD_LIST SET ll_state = 0, ll_started = NULL WHERE ll_state = 1;`.
+
+### 3. Re-load after a fresh materialization
+
+`ld_dir` does not deduplicate against previous loads. To rebuild only the data graph (keeping schema/ontology in place):
+
+```bash
+docker exec -i metabokg-virtuoso isql 1111 dba dba <<'SQL'
+SPARQL CLEAR GRAPH <https://ns.inria.fr/metaboKG/graph/main>;
+DELETE FROM DB.DBA.LOAD_LIST WHERE ll_graph = 'https://ns.inria.fr/metaboKG/graph/main';
+ld_dir('/data', '*.ttl', 'https://ns.inria.fr/metaboKG/graph/main');
+rdf_loader_run();
+checkpoint;
+SQL
+```
+
+To wipe everything and start fresh: `docker compose -f docker-compose.virtuoso.yml down -v && docker compose -f docker-compose.virtuoso.yml up -d`.
+
+### 4. Query
+
+```bash
+FUSEKI_URL=http://localhost:8890 python test/query_metabokg.py
+```
+
+The script POSTs to `$FUSEKI_URL/sparql` — the env var name is a Fuseki holdover; it works against any SPARQL endpoint.
+
+### Editing mounts on an existing volume
+
+Virtuoso generates `virtuoso.ini` from env vars **only on first boot** and reads it from the persistent `/database` volume on every subsequent start. If you add a new mount after the volume already exists, `DirsAllowed` won't pick it up. Patch the ini in place:
+
+```bash
+docker exec metabokg-virtuoso sh -c \
+  "sed -i 's|^DirsAllowed.*|DirsAllowed = ., /opt/virtuoso-opensource/share/virtuoso/vad, /data, /schema, /ontology|' /database/virtuoso.ini"
+docker restart metabokg-virtuoso
+```
 
 ## Contributing
 
-Contributions are welcome! If you’d like to contribute to the ontology, Python scripts, or future web platform, please open a pull request or start a discussion in the repository.
+Contributions are welcome! If you’d like to contribute to the ontology, Python scripts, or RML mappings, please open a pull request or start a discussion in the repository.
 
 ## License
 

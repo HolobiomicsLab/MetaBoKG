@@ -312,7 +312,7 @@
 
   rml:predicateObjectMap [
     rml:predicate prov:hadPlan ;
-    rml:objectMap <URI_SampleExtractionMethod>, <URI_SampleCollectionMethod>
+    rml:objectMap <URI_Protocol>
   ] .
 
 <Map_Protocol> a rml:TriplesMap ;
@@ -415,6 +415,14 @@
 <Map_MassSpectrometer> a rml:TriplesMap ;
   rml:logicalSource <LS_PanRedu> ;
   rml:subjectMap   <URI_MassSpectrometer> ;
+
+  rml:predicateObjectMap [
+    rml:predicate rdf:label ;
+    rml:objectMap [
+      rml:constant "Mass Spectrometer" ;
+      rml:datatype  xsd:string
+    ]
+  ] ;
   
   rml:predicateObjectMap [
     rml:predicate rdf:type ;

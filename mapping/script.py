@@ -1,7 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 import gc
-import glob
 import json
 import resource
 import shutil
@@ -12,8 +11,9 @@ import numpy as np
 import pandas as pd
 import os
 from pathlib import Path
-
 from tqdm import tqdm
+from utils.config import bind_graph
+import xml.etree.ElementTree as ET
 
 
 def _raise_fd_limit() -> None:
@@ -43,12 +43,6 @@ def _set_stage(file_id: str | None, stage: str | None) -> None:
     else:
         _PBAR.set_postfix_str(f"{file_id}[{stage}]", refresh=True)
 
-from utils.config import bind_graph
-import xml.etree.ElementTree as ET
-
-
-# MS = "http://purl.obolibrary.org/obo/MS_"
-# PROP = "https://ns.inria.fr/metaboKG/schema/property/"
 MAPPING_FOLDER = "mapping/rml/"
 
 LOGS_LEVEL = "WARNING"
@@ -136,6 +130,7 @@ def pan_redu_to_dfs(
     df = pd.read_csv(redu_path, sep="\t", na_values="missing value")
 
     df = df[df["ATTRIBUTE_DatasetAccession"].str.startswith("MSV")]
+    df['filename'] = df['filename'].str.split("/").str[-1]
 
     df["MassSpectrometer"] = (
         df["MassSpectrometer"].astype(str).str.split("|").str[1].fillna("MS:1000463")
@@ -173,7 +168,6 @@ def pan_redu_to_dfs(
 
 
 GNPS_OPTIONAL_COLUMNS = [
-    "NumberHits",
     "superclass",
     "class",
     "subclass",
@@ -184,7 +178,6 @@ GNPS_OPTIONAL_COLUMNS = [
     "MZErrorPPM",
     "SharedPeaks",
     "MassDiff",
-    "SpectrumID",
     "Compound_Name",
     "Pubmed_ID",
     "IonMode",
@@ -201,6 +194,24 @@ GNPS_OPTIONAL_COLUMNS = [
     "Organism",
     "InChIKey",
 ]
+
+# Headers in FBMN quantification CSVs that are NOT per-sample abundance.
+# Anything else (and not an "Unnamed: N" artefact) is treated as a sample column.
+GNPS_NON_ABUNDANCE_COLS = {
+    "row ID", "row m/z", "row retention time",
+    "correlation group ID", "annotation network number",
+    "auto MS2 verify", "best ion", "identified by n=",
+    "neutral M mass", "partners",
+    "row CCS", "row ion mobility", "row ion mobility unit",
+    "Compound", "Adducts", "Formula", "Score", "Fragmentation Score",
+    "Mass Error (ppm)", "Isotope Similarity", "Retention Time (min)",
+    "Chromatographic peak width (min)", "Identifications",
+    "Anova (p)", "q Value", "Max Fold Change",
+    "Highest Mean", "Lowest Mean", "Maximum Abundance", "Minimum CV%",
+    "Accepted Compound ID", "Compound Link", "Isotope Distribution",
+    "Molecular Formula", "Neutral mass", "Retention Time Error (mins)",
+    "Low abundant", "Charge",
+}
 
 
 def _first_file(folder: Path, suffixes: set[str]) -> Path | None:
@@ -241,6 +252,9 @@ def _annotate_gnps_df(df: pd.DataFrame, task_id: str) -> None:
     for col in GNPS_OPTIONAL_COLUMNS:
         if col not in df.columns:
             df[col] = None
+    
+    if 'NumberHits' not in df.columns:
+        df['NumberHits'] = 1
 
     if not df["Ion_Source"].isnull().all():
         df["Chromatography"] = np.where(
@@ -260,6 +274,10 @@ def gnps_to_dfs(
         merge_mapping = f.read() + "\n"
 
     df = pd.read_csv(file, sep="\t", na_values=["", " ", "N/A"])
+
+    if "#Scan#" not in df.columns:
+        raise ValueError(f"#Scan# column is required for {id_meta}")
+    
     task_id = id_meta.file.parent.name
     _annotate_gnps_df(df, task_id)
 
@@ -269,9 +287,6 @@ def gnps_to_dfs(
         return {"gnps_data": df}, "FULL_GNPS.ttl"
 
     is_mn = "METABOLOMICS-SNETS" in str(id_meta.file)
-    workflow = "Molecular Network" if is_mn else "Feature Based Molecular Networking"
-    if "#Scan#" not in df.columns:
-        raise ValueError(f"#Scan# column is required for {workflow} ({id_meta})")
 
     job_folder = Path(file).parent
     summary_folder = job_folder / (
@@ -355,14 +370,15 @@ def gnps_to_dfs(
         }, template
 
     quant_el = params_root.find(".//parameter[@name='QUANT_TABLE_SOURCE']")
-    summary_df["software"] = quant_el.text if quant_el is not None else None
-    #summary_df['SumPeakIntensity'].fillna(summary_df['SumPeakArea'], inplace=True)
+    software_name = quant_el.text if quant_el is not None else None
+    summary_df["software"] = software_name
+
+    if 'SumPeakIntensity' not in summary_df.columns:
+        summary_df['SumPeakIntensity'] = summary_df['sum(precursor intensity)']
 
     ft = params_root.find(".//parameter[@name='quantification_table']")
     feature_table = ft.text[2:] if ft is not None and ft.text is not None else None
 
-    # print(secondary_df.head(10))
-    # print(secondary_df.empty)
     abundance_df = secondary_df
     if abundance_df.empty:
         sources_df = df[["#Scan#"]].copy()
@@ -378,8 +394,20 @@ def gnps_to_dfs(
         abundance_df = pd.DataFrame(columns=["row ID", "row m/z", "row retention time", "mzml","abundance"])
         
     else:
-        abundance_df.dropna(inplace=True, axis=1, how="all")
-        abundance_df = abundance_df[["row ID", "row m/z", "row retention time"]]
+        cols = abundance_df.columns.to_series()
+        keep_mask = (
+            ~cols.isin(GNPS_NON_ABUNDANCE_COLS)
+            & ~cols.str.match(r'^Unnamed:\s*\d+$')
+        )
+        abundance_cols = abundance_df.columns[keep_mask].tolist()
+        id_cols = ['row ID', 'row m/z', 'row retention time']
+        if len(abundance_cols) == 0:
+            raise ValueError(f"No abundance columns found in {id_meta}")
+
+        abundance_df = abundance_df[[c for c in id_cols if c in abundance_df.columns] + abundance_cols]
+        abundance_df.columns = abundance_df.columns.str.replace(
+            r'\s*Peak (?:area|height)\s*$', '', regex=True
+        ).str.strip()
         abundance_df = abundance_df.melt(
             id_vars=["row ID", "row m/z", "row retention time"],
             var_name="mzml",
@@ -387,9 +415,6 @@ def gnps_to_dfs(
         )
         abundance_df["abundance"] = pd.to_numeric(abundance_df["abundance"], errors="raise")
         abundance_df = abundance_df[abundance_df["abundance"] > 0]
-        abundance_df["mzml"] = (
-            abundance_df["mzml"].str.replace("Peak area", "", regex=False).str.strip()
-        )
 
         sources_df = _build_sources(
             abundance_df[["row ID", "mzml"]],
@@ -405,6 +430,7 @@ def gnps_to_dfs(
             abundance_df = pd.DataFrame(columns=abundance_df.columns)
 
     abundance_df["task_id"] = task_id
+    abundance_df["software"] = software_name
     template = _write_full_gnps_mapping(merge_mapping, "FBMN_GNPS.ttl")
     return {
         "gnps_data": df,
@@ -637,7 +663,5 @@ def metadata_source():
 
 
 if __name__ == "__main__":
-    # Iterate over local GNPS, MTBLS, and MW repositories.
-    # Example: python mapping/script.py
-    #metadata_source()
-    iterate_local_sources(rewrite=False)
+    metadata_source()
+    #iterate_local_sources(rewrite=False)

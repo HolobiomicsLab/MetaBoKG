@@ -46,35 +46,37 @@
 #################################################################
 
 <#FBMN_Consensus_Spectrum_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/consensus-spectrum/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <Cluster_Unique_Key> ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
+  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{cluster index}" ;
+  # rml:termType rml:IRI ;
+  # rml:functionExecution [
+  #   rml:function func:shortuuid_uri ;
+  #   rml:input [
+  #     rml:inputValueMap [
+  #       rml:template "https://ns.inria.fr/metaboKG/data/consensus-spectrum/"
+  #     ] ;
+  #     rml:parameter func:prefix ;
+  #   ], [
+  #     rml:inputValueMap <Cluster_Unique_Key> ;
+  #     rml:parameter func:frag ;
+  #   ]
+  # ] ;
   rml:class MS:1003067. # consensus spectrum
 
 <#FBMN_Feature_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/feature/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap <Feature_Unique_Key> ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
+  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{row ID}" ;
+  # rml:termType rml:IRI ;
+  # rml:functionExecution [
+  #   rml:function func:shortuuid_uri ;
+  #   rml:input [
+  #     rml:inputValueMap [
+  #       rml:template "https://ns.inria.fr/metaboKG/data/feature/"
+  #     ] ;
+  #     rml:parameter func:prefix ;
+  #   ], [
+  #     rml:inputValueMap <Feature_Unique_Key> ;
+  #     rml:parameter func:frag ;
+  #   ]
+  # ] ;
   rml:class class:Feature.
 
 <#FBMN_Charge_URI>
@@ -113,7 +115,7 @@
   ] ;
   rml:class MS:1002234. # selected precursor m/z
 
-<#FBMN_Consensus_RT_URI>
+<#FBMN_RTmean_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
     rml:function func:shortuuid_uri ;
@@ -124,12 +126,12 @@
       rml:parameter func:prefix ;
     ], [
       rml:inputValueMap [
-        rml:reference "RTConsensus"
+        rml:reference "RTMean"
       ] ;
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class MS:1000894. # retention time
+  rml:class class:MeanRT. # retention time
 
 <#FBMN_TIC_URI>
   rml:termType rml:IRI ;
@@ -152,20 +154,20 @@
 <#FBMN_Software_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
-    rml:function func:shortuuid_uri ;
+    rml:function func:pan_mapping ;
     rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/software/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
       rml:inputValueMap [
         rml:reference "software"
       ] ;
-      rml:parameter func:frag ;
+      rml:parameter func:value ;
+    ], [
+      rml:inputValueMap [
+        rml:template "software"
+      ] ;
+      rml:parameter func:column ;
     ]
-  ] ;
-  rml:class MS:1001457. # data processing software
+  ] .
+
 
 <#FBMN_Feature_RT_URI>
   rml:termType rml:IRI ;
@@ -246,11 +248,21 @@
   rml:predicateObjectMap [
     rml:predicate SIO:000011; # has property
     rml:objectMap
-      <#FBMN_Consensus_RT_URI>;
+      <#FBMN_RTmean_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate prov:wasAssociatedWith;
     rml:objectMap <#FBMN_Software_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#FBMN_Feature_Mapping>;
+      rml:joinCondition [
+        rml:child "cluster index";
+        rml:parent "row ID";
+      ];
+    ];
   ];
   rml:predicateObjectMap [
     rml:predicate SIO:000675;
@@ -301,18 +313,18 @@
 
 <#FBMN_Consensus_RT_Mapping> a rml:TriplesMap;
   rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-  rml:subjectMap <#FBMN_Consensus_RT_URI>;
+  rml:subjectMap <#FBMN_RTmean_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:constant "Retention time consensus";
+      rml:constant "Mean retention time";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [
-      rml:reference "RTConsensus";
+      rml:reference "RTMean";
       rml:datatype xsd:double
     ];
   ].
@@ -335,24 +347,6 @@
     ];
   ].
 
-<#FBMN_Software_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-  rml:subjectMap <#FBMN_Software_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Data processing software";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "software";
-      rml:datatype xsd:string
-    ];
-  ].
-
 #################################################################
 # Feature
 #################################################################
@@ -367,14 +361,10 @@
       rml:datatype xsd:string
     ];
   ];
-  # rml:predicateObjectMap [
-  #   rml:predicate prov:wasDerivedFrom;
-  #   rml:objectMap <#FBMN_Consensus_Spectrum_URI>;
-  # ];
-  # rml:predicateObjectMap [
-  #   rml:predicate prov:wasAssociatedWith;
-  #   rml:objectMap <#FBMN_Software_URI>;
-  # ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasAssociatedWith;
+    rml:objectMap <#FBMN_Software_URI>;
+  ];
   rml:predicateObjectMap [
     rml:predicate SIO:000011; # has property
     rml:objectMap <#FBMN_Feature_RT_URI>,
@@ -441,7 +431,7 @@
   ];
   rml:predicateObjectMap [
     rml:predicate prop:mzml;
-    rml:objectMap <#FBMN_Feature_mzMLFile_Abundance_URI>;
+    rml:objectMap <#GNPS_mzMLFile_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate prov:value;
@@ -450,42 +440,6 @@
       rml:datatype xsd:double
     ];
   ].
-
-<#FBMN_Feature_mzMLFile_Abundance_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap [ 
-        rml:reference "mzml"
-      ] ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class dcat:Distribution, MS:1003083.
-
-<#FBMN_Feature_CollectionID_URI>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/collection/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap [ 
-        rml:reference "collectionID"
-      ] ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class dcat:Dataset, MS:1000878.
 
 <#FBMN_Feature_FeatureTable_URI>
   rml:termType rml:IRI ;
@@ -505,24 +459,7 @@
   ] ;
   rml:class dcat:Distribution.
 
-<#FBMN_Feature_CollectionID_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Sources_LogicalSource>;
-  rml:subjectMap <#FBMN_Feature_CollectionID_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Collection ID";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:title;
-    rml:objectMap [ rml:reference "collectionID"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:distribution;
-    rml:objectMap <#GNPS_mzMLFile_URI>;
-  ].
+
 
 <#FBMN_Feature_FeatureTable_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Sources_LogicalSource>;
@@ -546,13 +483,9 @@
 # UAI nodes (per annotation)
 #################################################################
 
-<#GNPS_UAI_Mapping> a rml:TriplesMap;
+<#GNPS_UAI_Mapping_2> a rml:TriplesMap;
   rml:logicalSource <#Sources_LogicalSource>;
   rml:subjectMap <#GNPS_UAI_URI>;
-  rml:predicateObjectMap [
-    rml:predicate prop:collectionID;
-    rml:objectMap <#FBMN_Feature_CollectionID_URI>;
-  ];
   rml:predicateObjectMap [
     rml:predicate prop:featureTable;
     rml:objectMap <#FBMN_Feature_FeatureTable_URI>;
@@ -585,3 +518,45 @@
     ]
   ] ;
   rml:class class:FBMN. # search type
+
+<#GNPS_Result_Mapping_2> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Result_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#FBMN_Consensus_Spectrum_Mapping>;
+      rml:joinCondition [
+        rml:child "#Scan#";
+        rml:parent "cluster index";
+      ];
+    ];
+  ].
+
+<#GNPS_Annotation_Mapping_2> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Annotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap [
+      rml:parentTriplesMap <#FBMN_Consensus_Spectrum_Mapping>;
+      rml:joinCondition [
+        rml:child "#Scan#";
+        rml:parent "cluster index";
+      ];
+    ];
+  ].
+
+<#GNPS_Search_Mapping_2> a rml:TriplesMap;
+  rml:logicalSource <#GNPS_LogicalSource>;
+  rml:subjectMap <#GNPS_Search_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prov:used;
+    rml:objectMap [
+      rml:parentTriplesMap <#FBMN_Consensus_Spectrum_Mapping>;
+      rml:joinCondition [
+        rml:child "#Scan#";
+        rml:parent "cluster index";
+      ];
+    ];
+  ].

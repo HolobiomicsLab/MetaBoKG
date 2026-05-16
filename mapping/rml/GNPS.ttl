@@ -20,7 +20,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 
-<GNPS_Unique_Key> rml:template "{#Scan#}_{NumberHits}".
+<GNPS_Unique_Key> rml:template "{task_id}_{#Scan#}_{NumberHits}".
 
 #################################################################
 # Logical Source
@@ -285,25 +285,6 @@
     ]
   ] ;
   rml:class MS:1001976.
-
-# <Library_Spectrum_ID>
-#   rml:function func:uri_individual ;
-#   rml:input [
-#     rml:inputValueMap [
-#       rml:template "https://ns.inria.fr/metaboKG/data/library_spectrum/"
-#     ] ;
-#     rml:parameter func:prefix ;
-#   ], [
-#     rml:inputValueMap [
-#       rml:reference "SpectrumID"
-#     ] ;
-#     rml:parameter func:id ;
-#   ], [
-#     rml:inputValueMap [
-#       rml:constant "id"
-#     ] ;
-#     rml:parameter func:attribut ;
-#   ] .
 
 <#Library_Spectrum_URI>
   rml:termType rml:IRI ;
@@ -591,13 +572,12 @@
   rml:predicateObjectMap [
     rml:predicate SIO:000675;
     rml:objectMap [
-      rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
+      rml:parentTriplesMap <#GNPS_UAI_Mapping>;
       rml:joinCondition [
         rml:child "#Scan#";
         rml:parent "id";
       ];
     ];
-    #rml:objectMap <#GNPS_UAI_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -616,10 +596,7 @@
       <#GNPS_NPC_Class_URI>, 
       <#GNPS_NPC_Pathway_URI>
   ];
-  # rml:predicateObjectMap [
-  #   rml:predicate prov:wasDerivedFrom;
-  #   rml:objectMap <#MS2_Spectrum_GNPS>;
-  # ];
+
   rml:predicateObjectMap [
     rml:predicate prov:hasPrimarySource;
     rml:objectMap <#GNPS_Result_URI>;
@@ -794,7 +771,13 @@
       rml:datatype xsd:string
     ];
   ];
-  
+  rml:predicateObjectMap [
+    rml:predicate SIO:000675;
+    rml:objectMap [
+      rml:reference "SpectrumID";
+      rml:datatype xsd:string
+    ];
+  ];
   rml:predicateObjectMap [
     rml:predicate SIO:000008;
     rml:objectMap <#GNPS_Instrument_URI>, 
@@ -1035,16 +1018,22 @@
     rml:predicate prov:wasGeneratedBy;
     rml:objectMap <#GNPS_Search_URI>;
   ];
-  # rml:predicateObjectMap [
-  #   rml:predicate prov:wasDerivedFrom;
-  #   rml:objectMap <#MS2_Spectrum_GNPS>;
-  # ];
   rml:predicateObjectMap [
     rml:predicate prov:had_member;
     rml:objectMap <#GNPS_MQScore_URI>, 
       <#GNPS_MZErrorPPM_URI>,
       <#GNPS_SharedPeaks_URI>, 
       <#GNPS_MassDiff_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000675;
+    rml:objectMap [
+      rml:parentTriplesMap <#GNPS_UAI_Mapping>;
+      rml:joinCondition [
+        rml:child "#Scan#";
+        rml:parent "id";
+      ];
+    ];
   ].
 
 <#GNPS_Search_Mapping> a rml:TriplesMap;
@@ -1136,16 +1125,23 @@
     ];
   ].
 
+#################################################################
+# UAI nodes (per annotation)
+#################################################################
 
-<#GNPS_UAI_Mapping_2> a rml:TriplesMap;
+<#GNPS_UAI_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Sources_LogicalSource>;
   rml:subjectMap <#GNPS_UAI_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:constant "UAI annotation";
+      rml:constant "Universal Annotation Identifier";
       rml:datatype xsd:string
     ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prop:collectionID;
+    rml:objectMap <#GNPS_CollectionID_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate prop:mzml;
@@ -1156,33 +1152,45 @@
     rml:objectMap <#GNPS_AnnotationFile_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:hits;
+    rml:predicate prop:hit;
     rml:objectMap [ rml:reference "NumberHits"; rml:datatype xsd:integer ];
   ].
 
-<#GNPS_AnnotationFile_Mapping> a rml:TriplesMap;
+<#GNPS_CollectionID_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/collection/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [ 
+        rml:reference "collectionID"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Dataset, MS:1000878.
+
+<#GNPS_CollectionID_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Sources_LogicalSource>;
-  rml:subjectMap <#GNPS_AnnotationFile_URI>;
+  rml:subjectMap <#GNPS_CollectionID_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
-      rml:constant "Annotation file";
+      rml:constant "Collection ID";
       rml:datatype xsd:string
     ];
   ];
   rml:predicateObjectMap [
     rml:predicate dct:title;
-    rml:objectMap [
-      rml:reference "annotation_file";
-      rml:datatype xsd:string
-    ];
+    rml:objectMap [ rml:reference "collectionID"; rml:datatype xsd:string ];
   ];
   rml:predicateObjectMap [
-    rml:predicate dcat:downloadURL;
-    rml:objectMap [
-      rml:reference "download_url";
-      rml:termType rml:IRI ;
-    ];
+    rml:predicate dct:distribution;
+    rml:objectMap <#GNPS_mzMLFile_URI>;
   ].
 
 <#GNPS_mzMLFile_URI>
@@ -1220,3 +1228,29 @@
       rml:datatype xsd:string
     ];
   ].
+
+<#GNPS_AnnotationFile_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Sources_LogicalSource>;
+  rml:subjectMap <#GNPS_AnnotationFile_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Annotation file";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:reference "annotation_file";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:downloadURL;
+    rml:objectMap [
+      rml:reference "download_url";
+      rml:termType rml:IRI ;
+    ];
+  ].
+

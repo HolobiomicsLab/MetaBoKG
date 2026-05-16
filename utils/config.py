@@ -42,6 +42,11 @@ def bind_graph(g):
 
 
 panredu_map = {
+    'software' : {
+        'MSDIAL': 'http://purl.obolibrary.org/obo/MS_1003082',
+        'MZMINE2': 'http://purl.obolibrary.org/obo/MS_1002342',
+        'OPENMS': 'http://purl.obolibrary.org/obo/MS_1003430'
+    },
     'BiologicalSex': {
         'asexual': 'https://ns.inria.fr/metaboKG/schema/class/Asexual',
         'female': 'http://semanticscience.org/resource/SIO_010052',

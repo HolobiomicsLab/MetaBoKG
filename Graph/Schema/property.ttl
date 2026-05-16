@@ -12,103 +12,6 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 
-_:n9f6e8aec5b3f4a40a8f212dd0ae38de5b1 a owl:Class ;
-    owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
-
-_:n9f6e8aec5b3f4a40a8f212dd0ae38de5b4 a owl:Class ;
-    owl:unionOf ( class:MolecularAnnotation MS:1000859 ) .
-
-_:n9f6e8aec5b3f4a40a8f212dd0ae38de5b7 a owl:Class ;
-    owl:unionOf ( MS:1003262 MS:1000579 ) .
-
-<has_usi> a owl:DatatypeProperty ;
-    rdfs:label "has USI" ;
-    rdfs:comment "A property linking a mass spectrum to its Universal Spectrum Identifier (USI)." ;
-    rdfs:domain _:n9f6e8aec5b3f4a40a8f212dd0ae38de5b7 ;
-    rdfs:range rdfs:Literal ;
-    skos:exactMatch emi:hasUSI .
-
-<has_adduct> a owl:ObjectProperty ;
-    rdfs:label "has adduct" ;
-    rdfs:comment "A property linking a mass spectrum or feature to its associated adduct information." ;
-    rdfs:domain class:MolecularAnnotation ;
-    rdfs:range MS:1000353 ;
-    skos:exactMatch emi:hasAdduct .
-
-<has_annotation> a owl:ObjectProperty ;
-    rdfs:label "has annotation" ;
-    rdfs:comment "A property linking an entity to its associated molecular annotation." ;
-    skos:exactMatch emi:hasAnnotation .
-
-<has_average_function> a owl:ObjectProperty ;
-    rdfs:label "has average function" ;
-    rdfs:comment "Relates a data entity or process to the mathematical function used to calculate its central tendency (e.g., arithmetic mean)." ;
-    rdfs:domain MS:1001807 ;
-    rdfs:range MS:1002882 .
-
-<has_classficication_level> a owl:ObjectProperty ;
-    rdfs:label "has classification level" ;
-    rdfs:comment "A property linking a chemical taxon annotation to its associated classification level in a taxonomy." ;
-    rdfs:domain class:ChemicalTaxonAnnotation ;
-    rdfs:range skos:Concept .
-
-<has_formula> a owl:ObjectProperty ;
-    rdfs:label "has molecular formula" ;
-    rdfs:comment "A property linking a molecular annotation or a molecule to its associated chemical formula." ;
-    rdfs:domain _:n9f6e8aec5b3f4a40a8f212dd0ae38de5b1 ;
-    rdfs:range MS:1000866 ;
-    owl:equivalentProperty NCIT:P350 .
-
-<has_mass> a owl:ObjectProperty ;
-    rdfs:label "has mass" ;
-    rdfs:comment "A property linking a molecular annotation or a molecule to its associated mass value." ;
-    rdfs:domain _:n9f6e8aec5b3f4a40a8f212dd0ae38de5b4 ;
-    rdfs:range xsd:float ;
-    skos:exactMatch emi:hasMass .
-
-<has_probability> a owl:ObjectProperty ;
-    rdfs:label "has probability" ;
-    rdfs:comment "A property linking a chemical taxon annotation to its associated probability score." ;
-    rdfs:domain class:ChemicalTaxonAnnotation ;
-    rdfs:range MS:1000128 ;
-    skos:exactMatch emi:hasProbability .
-
-<has_score> a owl:ObjectProperty ;
-    rdfs:label "has score" ;
-    rdfs:comment "A property linking a molecular annotation to its associated score." ;
-    rdfs:domain class:MolecularAnnotation ;
-    rdfs:range MS:1002888 ;
-    skos:exactMatch emi:hasScore .
-
-<has_structure> a owl:ObjectProperty ;
-    rdfs:label "has molecular structure" ;
-    rdfs:comment "A property linking a molecular annotation to its associated chemical structure." ;
-    rdfs:domain class:MolecularAnnotation ;
-    rdfs:range MS:1000634 ;
-    skos:closeMatch emi:hasSMILES,
-        emi:inChIKey,
-        emi:inChIKey2D .
-
-<has_variation_function> a owl:ObjectProperty ;
-    rdfs:label "has variation function" ;
-    rdfs:comment "Relates a data entity or process to the mathematical function used to calculate its statistical dispersion (e.g., standard deviation)." ;
-    rdfs:domain MS:1001807 ;
-    rdfs:range MS:1002884 .
-
-<has_xlogp> a owl:ObjectProperty ;
-    rdfs:label "has xlogp" ;
-    rdfs:comment "A property linking a molecular annotation or molecule to its associated XLogP value." ;
-    rdfs:domain class:MolecularAnnotation ;
-    rdfs:range BAO:0002130 .
-
-<is_annotation_of> a owl:ObjectProperty ;
-    rdfs:label "is annotation of" ;
-    rdfs:comment "A property indicating that a molecular annotation is associated with a specific entity." ;
-    rdfs:domain <MolecularAnnotation> ;
-    rdfs:range MS:1000580 ;
-    rdfs:subPropertyOf prov:wasDerivedFrom ;
-    owl:inverseOf <has_annotation> .
-
 <scan> a owl:DatatypeProperty ;
     rdfs:label "scan" ;
     rdfs:comment "A property linking a universal annotation identifier to its scan identifier." ;
@@ -121,8 +24,8 @@ _:n9f6e8aec5b3f4a40a8f212dd0ae38de5b7 a owl:Class ;
     rdfs:domain class:UAI ;
     rdfs:range xsd:integer .
 
-<hits> a owl:DatatypeProperty ;
-    rdfs:label "hits" ;
+<hit> a owl:DatatypeProperty ;
+    rdfs:label "hit" ;
     rdfs:comment "A property linking a universal annotation identifier to its hit count." ;
     rdfs:domain class:UAI ;
     rdfs:range xsd:integer .

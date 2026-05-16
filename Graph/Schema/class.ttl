@@ -80,10 +80,9 @@
     rdfs:label "Aligned retention time";
     rdfs:subClassOf MS:1000894.
 
-<InChIKey2D> a owl:Class ;
-    rdfs:label "InChIKey 2D" ;
-    rdfs:comment "A class representing the 2D InChIKey structure of a chemical compound." ;
-    skos:exactMatch emi:inChIKey2D .
+<MeanRT> a owl:Class;
+    rdfs:label "Mean retention time";
+    rdfs:subClassOf MS:1000894, MS:1002962.
 
 <MQScore> a owl:Class ;
     rdfs:label "MQ Score" ;
@@ -106,10 +105,6 @@
     rdfs:label "Universal Annotation Identifier" ;
     rdfs:comment "A class representing a universal identifier for molecular annotation entities across workflows." ;
     rdfs:subClassOf SIO:000115 .
-
-<Run> a owl:Class ;
-    rdfs:label "Run" ;
-    rdfs:comment "A class representing a run of mass spectrometry data acquisition." .
 
 <AnnotationRank> a owl:Class ;
     rdfs:label "Annotation Rank" ;
@@ -167,11 +162,6 @@
     skos:broader <CF_Kingdom> ;
     skos:closeMatch npc:Superclass .
 
-<AdductIonMZ> a owl:Class ;
-    rdfs:label "Adduct Ion m/z" ;
-    rdfs:comment "A class representing the mass-to-charge ratio (m/z) of an adduct ion in mass spectrometry." ;
-    rdfs:subClassOf MS:1003056 .
-
 <GNPS> a owl:NamedIndividual ;
     rdfs:label "GNPS" ;
     rdfs:comment "Global Natural Products Social Molecular Networking, a platform for sharing and analyzing mass spectrometry data." ;
@@ -186,11 +176,6 @@
     rdfs:label "matchms" ;
     rdfs:comment "matchms is a Python library for processing and comparing mass spectrometry data, particularly MS/MS spectra." ;
     rdfs:subClassOf MS:1001456 .
-
-<MolecularNetowrking> a owl:Class ;
-    rdfs:label "Molecular Networking" ;
-    rdfs:comment "A molecular networking is a computational approach used in GNPS workflow to group and visualize related spectra based on their similarity, often used to identify and annotate compounds in complex mixtures." ;
-    rdfs:subClassOf MS:1001080 .
 
 <MolecularNetworking> a owl:Class ;
     rdfs:label "Molecular Networking" ;
@@ -214,11 +199,6 @@
     rdfs:comment "A class representing the median mass error calculated for a set of mass spectrometry data." ;
     rdfs:subClassOf MS:1001227,
         MS:1002883.
-
-<PrecursorMzDifference> a owl:Class ;
-    rdfs:label "Precursor m/z Difference" ;
-    rdfs:comment "A class representing the difference in mass-to-charge ratio (m/z) between a precursor ion and a reference value." ;
-    rdfs:subClassOf MS:1001975 .
 
 <StartRententionTime> a owl:Class ;
     rdfs:label "Start Retention Time" ;
@@ -292,23 +272,6 @@ NCIT:C25150 rdfs:subClassOf [
 <Asexual> a owl:Class;
     rdfs:label "Asexuel";
     rdfs:subClassOf SIO:010029.
-
-<NegativeAPPIMS> a owl:Class;
-    rdfs:label "Negative atmospheric pressure photoionisation mass spectrometry";
-    rdfs:subClassOf CHMO:0000526.
-
-<PositiveAPPIMS> a owl:Class;
-    rdfs:label "Positive atmospheric pressure photoionisation mass spectrometry";
-    rdfs:subClassOf CHMO:0000526.
-
-<AlternatingESI> a owl:Class;
-    rdfs:label "alternating electrospray ionisation";
-    rdfs:subClassOf CHMO:0001659.
-
-<HILIC_2D_RPLC> a owl:Class;
-    rdfs:label "2-Dimensional hydrophilic interaction Reversed-Phase Liquid Chromatography";
-    rdfs:subClassOf CHMO:0002262, NCIT:C161775, CHMO:0001050.
-
 
 <GNPS_repo> a owl:NamedIndividual;
     rdfs:label "GNPS/MassIVE";
