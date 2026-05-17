@@ -1,411 +1,842 @@
-"""Load mapping/kg/*.ttl into a Jena Fuseki dataset and run competency queries.
+"""Run the MetaBoKG competency questions against a SPARQL endpoint, save CSVs.
 
-- Default endpoint: http://localhost:3030/metabokg (override with FUSEKI_URL env var).
-- Source files come from mapping/kg/, Graph/Schema/ and the selected ontology
-  files (prov-o, sio, ms, dcat3). Two upload modes (--mode):
-    * merged (default): every source file is parsed into a single rdflib Graph
-      (de-duplicates triples), serialized to mapping/merged.ttl and PUT as the
-      default graph (<https://ns.inria.fr/metaboKG/>) via GSP. Jena can also
-      load the produced TTL directly.
-    * per-file: each source file is PUT as its own named graph
-      <https://ns.inria.fr/metaboKG/source/<posix-path>> via GSP. Files that
-      disappear from the source list are DELETEd from the dataset. Requires
-      Fuseki to be configured with tdb2:unionDefaultGraph true for the bundled
-      competency queries (no GRAPH clauses) to see the data.
-- Only the per-file mode skips files whose (path, size, mtime) already match
-  the state in .loaded_files.json (next to this script) and DELETEs named
-  graphs for files that disappeared. The merged mode ignores that state and
-  always re-uploads.
+Default endpoint is the Virtuoso instance from docker-compose.virtuoso.yml at
+http://localhost:8890/sparql (override with --endpoint or SPARQL_ENDPOINT).
+Loading is done by mapping/load_to_virtuoso.py — this script only queries.
+
+Results land under CQ/{id}.csv.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
+import csv
 import os
 import sys
-import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-#import pandas as pd
 import requests
-from rdflib import Graph as RDFGraph
-from tqdm import tqdm
 
-KG_DIR = Path("mapping") / "kg"
-SCHEMA_DIR = Path("Graph") / "Schema"
-ONTOLOGY_DIR = Path("Ontology")
-ONTOLOGY_FILES = [
-    ONTOLOGY_DIR / "prov-o.ttl",
-    ONTOLOGY_DIR / "sio.owl",
-    ONTOLOGY_DIR / "ms.owl",
-    ONTOLOGY_DIR / "dcat3.ttl",
-]
-STATE_FILE = Path(__file__).resolve().parent / ".loaded_files.json"
-MERGED_TTL_PATH = Path("mapping") / "merged.ttl"
+CQ_OUTPUT_DIR = Path("CQ")
+DEFAULT_ENDPOINT = "http://localhost:8890/sparql"
 
-DEFAULT_FUSEKI = "http://localhost:3030/metabokg"
-MERGED_GRAPH_IRI = "https://ns.inria.fr/metaboKG/"
-PER_FILE_GRAPH_PREFIX = "https://ns.inria.fr/metaboKG/"
 
-RDFLIB_FORMAT_BY_SUFFIX = {
-    ".ttl": "turtle",
-    ".nt": "nt",
-    ".n3": "n3",
-    ".owl": "xml",
-    ".rdf": "xml",
-    ".xml": "xml",
-    ".jsonld": "json-ld",
-}
-
-CONTENT_TYPE_BY_SUFFIX = {
-    ".ttl": "text/turtle",
-    ".nt": "application/n-triples",
-    ".n3": "text/n3",
-    ".owl": "application/rdf+xml",
-    ".rdf": "application/rdf+xml",
-    ".xml": "application/rdf+xml",
-    ".jsonld": "application/ld+json",
-}
+SPARQL_PREFIXES = """
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MSIO: <http://purl.obolibrary.org/obo/MSIO_>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX NCIT: <http://purl.obolibrary.org/obo/NCIT_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX MBprop: <https://ns.inria.fr/metaboKG/schema/property/>
+PREFIX MBclass: <https://ns.inria.fr/metaboKG/schema/class/>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX GENEPIO: <http://purl.obolibrary.org/obo/GENEPIO_>
+PREFIX EFO: <http://www.ebi.ac.uk/efo/EFO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NCBITaxRank: <http://purl.obolibrary.org/obo/TAXRANK_>
+PREFIX ENVO: <http://purl.obolibrary.org/obo/ENVO_>
+PREFIX CID: <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX OWL: <http://www.w3.org/2002/07/owl#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX MBD: <https://ns.inria.fr/metaboKG/data/>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+"""
 
 
 COMPETENCY_QUERIES: dict[str, str] = {
     # ------------------------------------------------------------------
-    # CQ1. Biological & chemical classes overrepresented in samples
-    #      from a given organism / biome.
-    #
-    # Variant: shows, per organism (NCBITaxon) and per biome (ENVO), the
-    # top chemical-class annotations (CF class) by frequency. The caller
-    # can read the highest-ranking ones as "overrepresented" in that group.
+    # CQ1 - Bridge integrity: GNPS annotations on PanRedu samples
     # ------------------------------------------------------------------
-    "CQ1_classes_by_organism_biome": """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
-
-SELECT ?organism ?biome ?cfClassLabel (COUNT(DISTINCT ?annotation) AS ?nAnnotations)
+    "CQ1": """
+SELECT ?title (COUNT(DISTINCT ?ann) AS ?nAnn) (COUNT(DISTINCT ?samp) AS ?nSamp)
+       (SAMPLE(?taxon) AS ?taxonExample)
 WHERE {
-  ?annotation a class:MolecularAnnotation ;
-              SIO:000675 ?uai ;
-              SIO:000008 ?cfClass .
-  ?cfClass    SIO:000223 class:CF_Class ;
-              prov:value ?cfClassLabel .
-
-  ?sample     SIO:000675 ?uai ;
-              prov:wasDerivedFrom ?source .
-
+  ?ann  a MBclass:MolecularAnnotation ; SIO:000675 ?uA . ?uA MBprop:collectionID ?coll .
+  ?samp a SIO:001050 ;                  SIO:000675 ?uS . ?uS MBprop:collectionID ?coll .
+  ?coll dct:title ?title .
   OPTIONAL {
-    ?source SIO:000068 ?biome .
-    FILTER(STRSTARTS(STR(?biome), "http://purl.obolibrary.org/obo/ENVO_"))
-  }
-  OPTIONAL {
-    ?source a ?organism .
-    FILTER(STRSTARTS(STR(?organism), "http://purl.obolibrary.org/obo/NCBITaxon_"))
+    ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
+    FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
   }
 }
-GROUP BY ?organism ?biome ?cfClassLabel
-ORDER BY DESC(?nAnnotations)
-LIMIT 25
+GROUP BY ?title
+ORDER BY DESC(?nAnn)
 """,
     # ------------------------------------------------------------------
-    # CQ2. Compounds exclusively detected in a specific environmental material.
-    #
-    # Returns library compounds (with InChIKey) seen in at least one sample
-    # whose source has a given ENVO material *and* never in samples
-    # with a different ENVO material. The "given material" is a parameter:
-    # we list, per material, its exclusive compounds.
+    # CQ2 - Coverage matrix: collections x pipelines
     # ------------------------------------------------------------------
-    "CQ2_compounds_exclusive_to_material": """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX MS:   <http://purl.obolibrary.org/obo/MS_>
-PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
-
-SELECT ?material ?compoundLabel (COUNT(DISTINCT ?sample) AS ?nSamples)
+    "CQ2": """
+SELECT ?title ?pipeline (COUNT(DISTINCT ?ann) AS ?nAnn)
 WHERE {
-  # Compound seen in some sample with material ?material
-  ?annotation a class:MolecularAnnotation ;
-              SIO:000675 ?uai ;
-              SIO:000008 ?librarySpec .
-  ?librarySpec a MS:1003172 ;
-               rdfs:label ?compoundLabel .
-
-  ?sample SIO:000675 ?uai ;
-          prov:wasDerivedFrom ?source .
-  ?source SIO:000068 ?material .
-  FILTER(STRSTARTS(STR(?material), "http://purl.obolibrary.org/obo/ENVO_"))
-
-  # Exclusivity: no other ENVO material has this compound
-  FILTER NOT EXISTS {
-    ?annotation2 a class:MolecularAnnotation ;
-                 SIO:000675 ?uai2 ;
-                 SIO:000008 ?librarySpec .
-    ?sample2 SIO:000675 ?uai2 ;
-             prov:wasDerivedFrom ?source2 .
-    ?source2 SIO:000068 ?material2 .
-    FILTER(STRSTARTS(STR(?material2), "http://purl.obolibrary.org/obo/ENVO_"))
-    FILTER(?material2 != ?material)
-  }
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?u ; prov:wasGeneratedBy ?tool .
+  ?tool a ?pipeline .
+  FILTER(?pipeline IN (MBclass:GNPS, MBclass:FBMN, MBclass:MolecularNetworking))
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
 }
-GROUP BY ?material ?compoundLabel
-ORDER BY ?material DESC(?nSamples)
+GROUP BY ?title ?pipeline
+ORDER BY ?title
+""",
+    # ------------------------------------------------------------------
+    # CQ3 - Compound recurrence across studies
+    # ------------------------------------------------------------------
+    "CQ3": """
+SELECT ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
+       (GROUP_CONCAT(DISTINCT ?title; separator=",") AS ?studies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+}
+GROUP BY ?ik
+ORDER BY DESC(?nStudies)
+""",
+    # ------------------------------------------------------------------
+    # CQ4 - Studies sharing a chemical signature
+    # ------------------------------------------------------------------
+    "CQ4": """
+SELECT ?titleA ?titleB (COUNT(DISTINCT ?ik) AS ?shared)
+WHERE {
+  ?annA a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?annB a MBclass:MolecularAnnotation ; SIO:000675 ?uB ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA MBprop:collectionID ?cA . ?cA dct:title ?titleA .
+  ?uB MBprop:collectionID ?cB . ?cB dct:title ?titleB .
+  FILTER (STR(?titleA) < STR(?titleB))
+}
+GROUP BY ?titleA ?titleB
+ORDER BY DESC(?shared)
 LIMIT 50
 """,
     # ------------------------------------------------------------------
-    # CQ3. Is the chemical diversity of detected metabolites associated
-    #      with age or life stage?
-    #
-    # For each life-stage class, returns the average number of distinct
-    # chemical classes (NPC pathway) per sample. Higher avg => higher
-    # chemical diversity in that life stage.
+    # CQ5 - Method-conditioned re-annotation
     # ------------------------------------------------------------------
-    "CQ3_chem_diversity_by_lifestage": """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX NPC:  <https://w3id.org/emi/npc#>
-PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
+    # Polarity and ion-source are both stored as `?ms SIO:000008 ?x`;
+    # they are distinguished by value (polarity = MS:1000076/MS:1000077,
+    # ion source = MS:1000073/MS:1000389).
+    "CQ5": """
+SELECT ?polarity ?ionSource ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA MBprop:collectionID ?coll . ?coll dct:title ?title .
 
-SELECT ?lifeStage
-       (AVG(?nClasses) AS ?avgChemDiversity)
-       (COUNT(DISTINCT ?sample) AS ?nSamples)
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
+  ?uS  MBprop:collectionID ?coll .
+  ?ms  a MS:1000463 ; SIO:000008 ?polarity ; SIO:000008 ?ionSource .
+  FILTER(?polarity   IN (MS:1000076, MS:1000077))
+  FILTER(?ionSource  IN (MS:1000073, MS:1000389))
+}
+GROUP BY ?polarity ?ionSource ?ik
+HAVING (COUNT(DISTINCT ?title) > 2)
+ORDER BY DESC(?nStudies)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ6 - Organism x compound across studies
+    # ------------------------------------------------------------------
+    # HAVING + LIMIT to keep the cross product tractable on the live
+    # endpoint (>40k taxa x >11k compounds before filtering).
+    "CQ6": """
+SELECT ?taxon ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann  a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib  a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn  a MS:1002894 ; prov:value ?ik .
+  ?uA   MBprop:collectionID ?coll . ?coll dct:title ?title .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
+  ?uS   MBprop:collectionID ?coll .
+  ?src  a ?taxon .
+  FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
+}
+GROUP BY ?taxon ?ik
+HAVING (COUNT(DISTINCT ?title) > 5)
+ORDER BY DESC(?nStudies)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ7 - Extraction method <-> chemical class
+    # ------------------------------------------------------------------
+    # PanRedu mints extraction-method URIs under
+    # https://ns.inria.fr/metaboKG/schema/class/ (e.g. methanol__100__,
+    # ethanol_water__1_1_, methyltertbutylether_methanol_water__2_1_1_),
+    # without a stable "extraction/" prefix. We pick them out by matching
+    # the actual solvent/extraction vocabulary observed in the data.
+    "CQ7": """
+SELECT ?extractionMethod ?cfClassLabel (COUNT(DISTINCT ?ann) AS ?nAnn)
+WHERE {
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?extractionMethod .
+  ?uS MBprop:collectionID ?coll .
+  FILTER STRSTARTS(STR(?extractionMethod),
+                   "https://ns.inria.fr/metaboKG/schema/class/")
+  FILTER(REGEX(STR(?extractionMethod),
+               "(methanol|ethanol|water|isopropanol|acetonitrile|chloroform|dichloromethane|ethyl_acetate|methyltertbutyl|solid_phase|swabs|in_vivo)"))
+
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?cca .
+  ?uA MBprop:collectionID ?coll .
+  ?cca SIO:000223 MBclass:CF_Class ; prov:value ?cfClassLabel .
+}
+GROUP BY ?extractionMethod ?cfClassLabel
+ORDER BY DESC(?nAnn)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ8 - Internal-standard footprint across studies
+    # ------------------------------------------------------------------
+    # Internal standards are minted under
+    # https://ns.inria.fr/metaboKG/schema/class/internal_standard_*
+    # (not data/internal_standard).
+    "CQ8": """
+SELECT ?internalStd (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?internalStd .
+  ?uS MBprop:collectionID ?coll . ?coll dct:title ?title .
+  FILTER STRSTARTS(STR(?internalStd),
+                   "https://ns.inria.fr/metaboKG/schema/class/internal_standard")
+}
+GROUP BY ?internalStd
+ORDER BY DESC(?nStudies)
+""",
+    # ------------------------------------------------------------------
+    # CQ9 - UAI completeness across mappings
+    # ------------------------------------------------------------------
+    "CQ9": """
+SELECT (COUNT(*) AS ?nUAI)
+       (SUM(IF(BOUND(?c), 1, 0)) AS ?nColl)
+       (SUM(IF(BOUND(?m), 1, 0)) AS ?nMzml)
+       (SUM(IF(BOUND(?a), 1, 0)) AS ?nAnn)
+       (SUM(IF(BOUND(?h), 1, 0)) AS ?nHit)
+       (SUM(IF(BOUND(?ft), 1, 0)) AS ?nFeatTable)
+       (SUM(IF(BOUND(?f), 1, 0)) AS ?nFeat)
+       (SUM(IF(BOUND(?s), 1, 0)) AS ?nScan)
+WHERE {
+  ?u a MBclass:UAI .
+  OPTIONAL { ?u MBprop:collectionID ?c }
+  OPTIONAL { ?u MBprop:mzml         ?m }
+  OPTIONAL { ?u MBprop:annotation   ?a }
+  OPTIONAL { ?u MBprop:hit          ?h }
+  OPTIONAL { ?u MBprop:featureTable ?ft }
+  OPTIONAL { ?u MBprop:feature      ?f }
+  OPTIONAL { ?u MBprop:scan         ?s }
+}
+""",
+    # ------------------------------------------------------------------
+    # CQ10 - Missing-metadata audit per collection
+    # ------------------------------------------------------------------
+    # The previous version asked for polarity != ionSource on a node
+    # that carries both via SIO:000008, which produces a Cartesian
+    # product and times out. We split the OPTIONALs and use explicit
+    # value-set filters (polarity = MS:1000076/MS:1000077,
+    # ion source = MS:1000073/MS:1000389).
+    "CQ10": """
+SELECT ?title
+       (COUNT(DISTINCT ?samp) AS ?nSamples)
+       (SUM(IF(BOUND(?taxon), 0, 1)) AS ?missingOrganism)
+       (SUM(IF(BOUND(?pol),   0, 1)) AS ?missingPolarity)
+       (SUM(IF(BOUND(?ion),   0, 1)) AS ?missingIonSource)
+WHERE {
+  ?samp a SIO:001050 ; SIO:000675 ?uS .
+  ?uS MBprop:collectionID ?coll . ?coll dct:title ?title .
+  OPTIONAL { ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
+             FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_") }
+  OPTIONAL {
+    ?prot a SIO:001043 ; SIO:000675 ?uP ; SIO:000008 ?ms .
+    ?uP MBprop:collectionID ?coll .
+    ?ms a MS:1000463 ; SIO:000008 ?pol .
+    FILTER(?pol IN (MS:1000076, MS:1000077))
+  }
+  OPTIONAL {
+    ?prot2 a SIO:001043 ; SIO:000675 ?uP2 ; SIO:000008 ?ms2 .
+    ?uP2 MBprop:collectionID ?coll .
+    ?ms2 a MS:1000463 ; SIO:000008 ?ion .
+    FILTER(?ion IN (MS:1000073, MS:1000389))
+  }
+}
+GROUP BY ?title
+ORDER BY DESC(?missingOrganism)
+""",
+    # ------------------------------------------------------------------
+    # CQ11 - Year-of-analysis vs annotation coverage
+    # ------------------------------------------------------------------
+    "CQ11": """
+SELECT ?year (COUNT(DISTINCT ?samp) AS ?nSamples)
+             (COUNT(DISTINCT ?ann)  AS ?nAnn)
+             ((xsd:decimal(COUNT(DISTINCT ?ann)) / COUNT(DISTINCT ?samp)) AS ?annPerSample)
+WHERE {
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?year .
+  FILTER (DATATYPE(?year) = xsd:gYear)
+  ?uS MBprop:collectionID ?coll .
+  OPTIONAL {
+    ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA .
+    ?uA MBprop:collectionID ?coll .
+  }
+}
+GROUP BY ?year
+ORDER BY ?year
+""",
+    # ------------------------------------------------------------------
+    # CQ12 - RT drift of the same compound across instruments
+    # ------------------------------------------------------------------
+    "CQ12": """
+SELECT ?ik ?ms
+       (AVG(xsd:decimal(?rt)) AS ?avgRT)
+       (ABS(AVG(xsd:decimal(?rt) * xsd:decimal(?rt))
+            - AVG(xsd:decimal(?rt)) * AVG(xsd:decimal(?rt))) AS ?varRT)
+       (COUNT(?rt) AS ?n)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?uA ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+
+  ?uA MBprop:collectionID ?coll .
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
+  ?uS MBprop:collectionID ?coll .
+  ?ms a MS:1000463 .
+}
+GROUP BY ?ik ?ms
+HAVING (COUNT(?rt) > 3)
+ORDER BY DESC(?varRT)
+""",
+    # ------------------------------------------------------------------
+    # CQ13 - RT consistency across studies on the same chromatography
+    # ------------------------------------------------------------------
+    # ChromatographyAndPhase is mapped to CHMO ontology terms
+    # (e.g. CHMO:0002302 "liquid chromatography"), not to a custom
+    # data/chromato namespace. Filter on the CHMO_ prefix and cap the
+    # join cost with HAVING + LIMIT.
+    "CQ13": """
+SELECT ?chrom ?ik
+       (AVG(xsd:decimal(?rt)) AS ?avgRT)
+       (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?uA ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+
+  ?uA MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?chrom .
+  ?uS MBprop:collectionID ?coll .
+  FILTER STRSTARTS(STR(?chrom), "http://purl.obolibrary.org/obo/CHMO_")
+}
+GROUP BY ?chrom ?ik
+HAVING (COUNT(DISTINCT ?title) > 1)
+ORDER BY DESC(?nStudies)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ14 - Cluster mean RT vs member-spectrum RTs
+    # ------------------------------------------------------------------
+    # Virtuoso rejects ORDER BY DESC(ABS(<aggregate expr>)); wrap the
+    # aggregation in a sub-select and sort on a plain spread proxy.
+    "CQ14": """
+SELECT ?cluster ?clusterRT ?memberAvgRT ?memberMinRT ?memberMaxRT
+       (?memberMaxRT - ?memberMinRT AS ?rtSpread)
 WHERE {
   {
-    SELECT ?sample ?lifeStage (COUNT(DISTINCT ?pathwayLabel) AS ?nClasses)
+    SELECT ?cluster
+           (AVG(xsd:decimal(?rtMean))   AS ?clusterRT)
+           (AVG(xsd:decimal(?rtMember)) AS ?memberAvgRT)
+           (MIN(xsd:decimal(?rtMember)) AS ?memberMinRT)
+           (MAX(xsd:decimal(?rtMember)) AS ?memberMaxRT)
     WHERE {
-      ?sample     SIO:000675 ?uai ;
-                  prov:wasDerivedFrom ?source .
-      ?source     SIO:000008 ?lifeStage .
-      FILTER(STRSTARTS(STR(?lifeStage),
-        "https://ns.inria.fr/metaboKG/schema/class/")
-        || STRSTARTS(STR(?lifeStage), "http://purl.obolibrary.org/obo/NCIT_"))
-
-      ?annotation a class:MolecularAnnotation ;
-                  SIO:000675 ?uai ;
-                  SIO:000008 ?pathway .
-      ?pathway    SIO:000223 NPC:Pathway ;
-                  prov:value ?pathwayLabel .
+      ?cluster a MS:1003265 ; SIO:000011 ?meanNode ; prov:wasDerivedFrom ?msn .
+      ?meanNode a MBclass:MeanRT ; prov:value ?rtMean .
+      ?msn a MS:1000580 ; SIO:000011 ?rtNode .
+      ?rtNode a MS:1000894 ; prov:value ?rtMember .
     }
-    GROUP BY ?sample ?lifeStage
+    GROUP BY ?cluster
+    HAVING (COUNT(?msn) > 2)
   }
 }
-GROUP BY ?lifeStage
-ORDER BY DESC(?avgChemDiversity)
+ORDER BY DESC(?rtSpread)
+LIMIT 500
 """,
     # ------------------------------------------------------------------
-    # CQ4. How does analog-search scoring vary across mass-spectrometry
-    #      instruments?
-    #
-    # Joins each annotation's MQScore with the acquisition instrument
-    # (mass_spectrometer linked via the experimental protocol on the
-    # same UAI) and aggregates score statistics.
+    # CQ15 - Co-eluting annotated compounds within a study
     # ------------------------------------------------------------------
-    "CQ4_score_by_instrument": """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX MS:   <http://purl.obolibrary.org/obo/MS_>
-PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
-
-SELECT ?instrument
-       (COUNT(?score) AS ?nScores)
-       (AVG(?score)   AS ?avgScore)
-       (MIN(?score)   AS ?minScore)
-       (MAX(?score)   AS ?maxScore)
+    # Pinned to a single collection (MSV000084794) to keep the
+    # cartesian join cost bounded; replace the title literal to run
+    # the analysis on a different study.
+    "CQ15": """
+SELECT ?ikA ?ikB ?rtA ?rtB
 WHERE {
-  ?annotation a class:MolecularAnnotation ;
-              SIO:000675 ?uai ;
-              prov:hasPrimarySource ?result .
-  ?result     prov:had_member ?mqscore .
-  ?mqscore    a class:MQScore ;
-              prov:value ?score .
-
-  ?protocol   a SIO:001043 ;
-              SIO:000675 ?uai ;
-              SIO:000008 ?spectrometer .
-  ?spectrometer a ?instrument .
-  FILTER(STRSTARTS(STR(?instrument), "http://purl.obolibrary.org/obo/MS_"))
+  {
+    SELECT ?ik (AVG(xsd:decimal(?rt)) AS ?rtAvg)
+    WHERE {
+      ?ann a MBclass:MolecularAnnotation ;
+           SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+      ?lib a MS:1003172 ; SIO:000008 ?ikn . ?ikn a MS:1002894 ; prov:value ?ik .
+      ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+      ?u MBprop:collectionID ?coll . ?coll dct:title "MSV000084794" .
+    } GROUP BY ?ik
+  }
+  BIND(?ik AS ?ikA) BIND(?rtAvg AS ?rtA)
+  {
+    SELECT (?ik AS ?ikB) (AVG(xsd:decimal(?rt)) AS ?rtB)
+    WHERE {
+      ?ann a MBclass:MolecularAnnotation ;
+           SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+      ?lib a MS:1003172 ; SIO:000008 ?ikn . ?ikn a MS:1002894 ; prov:value ?ik .
+      ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+      ?u MBprop:collectionID ?coll . ?coll dct:title "MSV000084794" .
+    } GROUP BY ?ik
+  }
+  FILTER (STR(?ikA) < STR(?ikB) && ABS(?rtA - ?rtB) < 5)
 }
-GROUP BY ?instrument
-ORDER BY DESC(?nScores)
+ORDER BY (?rtA + ?rtB)
+LIMIT 500
 """,
     # ------------------------------------------------------------------
-    # CQ5. Overlap between pathway-based annotations (NPC pathway)
-    #      and chemical (ChemOnt/CF) annotations on the same spectrum,
-    #      and consistency of the two classification systems.
-    #
-    # For each spectrum (here represented by the UAI / annotation),
-    # we pair the CF-class label with the NPC-pathway label.
-    # Counts of (CF, NPC) co-occurrences give the consistency map.
+    # CQ16 - Elution order vs hydrophobicity proxy
     # ------------------------------------------------------------------
-    "CQ5_cf_vs_npc_consistency": """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX SIO:  <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX NPC:  <https://w3id.org/emi/npc#>
-PREFIX class: <https://ns.inria.fr/metaboKG/schema/class/>
-
-SELECT ?cfClassLabel ?npcPathwayLabel (COUNT(DISTINCT ?annotation) AS ?nAnnotations)
+    "CQ16": """
+SELECT ?title ?ik ?smiles (AVG(xsd:decimal(?rt)) AS ?avgRT)
 WHERE {
-  ?annotation a class:MolecularAnnotation ;
-              SIO:000008 ?cfClass , ?npcPathway .
-
-  ?cfClass    SIO:000223 class:CF_Class ;
-              prov:value ?cfClassLabel .
-
-  ?npcPathway SIO:000223 NPC:Pathway ;
-              prov:value ?npcPathwayLabel .
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn, ?sm .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?sm  a MS:1000868 ; prov:value ?smiles .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  FILTER(?title = "MSV000084794")
 }
-GROUP BY ?cfClassLabel ?npcPathwayLabel
-ORDER BY DESC(?nAnnotations)
+GROUP BY ?title ?ik ?smiles
+ORDER BY ?avgRT
+""",
+    # ------------------------------------------------------------------
+    # CQ17 - Precursor m/z reproducibility per compound
+    # ------------------------------------------------------------------
+    "CQ17": """
+SELECT ?ik
+       (AVG(xsd:decimal(?mz)) AS ?avgMz)
+       (ABS(AVG(xsd:decimal(?mz)*xsd:decimal(?mz))
+            - AVG(xsd:decimal(?mz))*AVG(xsd:decimal(?mz))) AS ?varMz)
+       (COUNT(?mz) AS ?n)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?c SIO:000008 ?pmz . ?pmz a MS:1002234 ; prov:value ?mz .
+}
+GROUP BY ?ik
+HAVING (COUNT(?mz) > 5)
+ORDER BY DESC(?varMz)
+""",
+    # ------------------------------------------------------------------
+    # CQ18 - Observed vs library precursor m/z (cross-check MZErrorPPM)
+    # ------------------------------------------------------------------
+    "CQ18": """
+SELECT ?ann ?obsMz ?libMz ?ppmStored
+       ((xsd:decimal(?obsMz) - xsd:decimal(?libMz))
+        * 1000000.0 / xsd:decimal(?libMz) AS ?ppmComputed)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000008 ?lib ;
+       prov:wasDerivedFrom ?c ;
+       prov:hasPrimarySource ?ir .
+
+  ?lib a MS:1003172 ; SIO:000008 ?lpmz .
+  ?lpmz a MS:1002234 ; prov:value ?libMz .
+
+  ?c SIO:000008 ?opmz .
+  ?opmz a MS:1002234 ; prov:value ?obsMz .
+
+  ?ir a MS:1001405 ; prov:had_member ?ppmNode .
+  ?ppmNode a MS:4000072 ; prov:value ?ppmStored .
+
+  FILTER(xsd:decimal(?libMz) > 0)
+}
+ORDER BY DESC(ABS(?ppmComputed - xsd:decimal(?ppmStored)))
 LIMIT 50
 """,
+    # ------------------------------------------------------------------
+    # CQ19 - Adduct distribution per compound
+    # ------------------------------------------------------------------
+    "CQ19": """
+SELECT ?ik ?adduct (COUNT(DISTINCT ?ann) AS ?nAnn)
+       (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn, ?add .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?add a MS:1002813 ; prov:value ?adduct .
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+}
+GROUP BY ?ik ?adduct
+ORDER BY ?ik DESC(?nStudies)
+""",
+    # ------------------------------------------------------------------
+    # CQ20 - Polarity-adduct consistency
+    # ------------------------------------------------------------------
+    # PanRedu writes polarity using MS:1000076 (negative scan) and
+    # MS:1000077 (positive scan), not the legacy MS:1000129/MS:1000130
+    # codes referenced in earlier drafts.
+    "CQ20": """
+SELECT ?adduct ?polarity (COUNT(DISTINCT ?ann) AS ?nAnn)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?add .
+  ?add a MS:1002813 ; prov:value ?adduct .
+  ?uA MBprop:collectionID ?coll .
+
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
+  ?uS MBprop:collectionID ?coll .
+  ?ms a MS:1000463 ; SIO:000008 ?polarity .
+  FILTER(?polarity IN (MS:1000076, MS:1000077))
+}
+GROUP BY ?adduct ?polarity
+ORDER BY ?adduct
+""",
+    # ------------------------------------------------------------------
+    # CQ21 - Mass-accuracy audit end-to-end
+    # ------------------------------------------------------------------
+    "CQ21": """
+SELECT ?ann ?ik ?adduct ?neutralMass ?obsMz ?shift
+       ((xsd:decimal(?obsMz) - (xsd:decimal(?neutralMass) + ?shift))
+        * 1000000.0 / xsd:decimal(?neutralMass) AS ?ppm)
+WHERE {
+  VALUES (?adduct ?shift) {
+    ("M+H"   1.00728)  ("M-H"   -1.00728)
+    ("M+Na"  22.98922) ("M+K"   38.96316)
+    ("M+NH4" 18.03383)
+  }
+  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ;
+       SIO:000008 ?ikn, ?nm, ?add .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?nm  a MS:1001117 ; prov:value ?neutralMass .
+  ?add a MS:1002813 ; prov:value ?adduct .
+
+  ?c SIO:000008 ?opmz .
+  ?opmz a MS:1002234 ; prov:value ?obsMz .
+
+  FILTER(xsd:decimal(?neutralMass) > 0)
+}
+ORDER BY DESC(ABS(?ppm))
+LIMIT 100
+""",
+    # ------------------------------------------------------------------
+    # CQ22 - Charge-state coverage per compound
+    # ------------------------------------------------------------------
+    "CQ22": """
+SELECT ?ik ?charge (COUNT(DISTINCT ?ann) AS ?nAnn)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?c SIO:000008 ?ch . ?ch a MS:1000041 ; prov:value ?charge .
+}
+GROUP BY ?ik ?charge
+ORDER BY ?ik ?charge
+""",
+    # ------------------------------------------------------------------
+    # CQ23 - Score-confidence stratification
+    # ------------------------------------------------------------------
+    "CQ23": """
+SELECT ?title
+       (AVG(xsd:decimal(?mq))  AS ?avgMQ)
+       (AVG(xsd:decimal(?sp))  AS ?avgSharedPeaks)
+       (COUNT(?ann) AS ?n)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?u ; prov:hasPrimarySource ?ir .
+  ?ir a MS:1001405 ;
+      prov:had_member ?mqNode , ?spNode .
+  ?mqNode a MBclass:MQScore ; prov:value ?mq .
+  ?spNode a MS:1003306    ; prov:value ?sp .
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+}
+GROUP BY ?title
+ORDER BY DESC(?avgMQ)
+""",
+    # ------------------------------------------------------------------
+    # CQ24 - Library quality (gold/silver/bronze) vs MQScore
+    # ------------------------------------------------------------------
+    "CQ24": """
+SELECT ?qualityLabel
+       (AVG(xsd:decimal(?mq)) AS ?avgMQ)
+       (COUNT(?ann)            AS ?n)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000008 ?lib ; prov:hasPrimarySource ?ir .
+  ?lib a MS:1003172 ; SIO:000008 ?q .
+  ?q a MBclass:LibrarySpecrumQuality .
+  OPTIONAL { ?q rdfs:label ?qualityLabel }
+  ?ir a MS:1001405 ; prov:had_member ?mqNode .
+  ?mqNode a MBclass:MQScore ; prov:value ?mq .
+}
+GROUP BY ?qualityLabel
+ORDER BY DESC(?avgMQ)
+""",
+    # ------------------------------------------------------------------
+    # CQ25 - Compound x library coverage
+    # ------------------------------------------------------------------
+    "CQ25": """
+SELECT ?ik (COUNT(DISTINCT ?lib) AS ?nLibraries)
+WHERE {
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+}
+GROUP BY ?ik
+ORDER BY DESC(?nLibraries)
+""",
+    # ------------------------------------------------------------------
+    # CQ26 - Mass-difference outliers
+    # ------------------------------------------------------------------
+    "CQ26": """
+SELECT ?title ?ann ?massDiff
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000675 ?u ; prov:hasPrimarySource ?ir .
+  ?ir a MS:1001405 ; prov:had_member ?mdNode .
+  ?mdNode a MS:1001976 ; prov:value ?massDiff .
+  FILTER(xsd:decimal(?massDiff) > 0.5)
+  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+}
+ORDER BY DESC(xsd:decimal(?massDiff))
+LIMIT 100
+""",
+    # ------------------------------------------------------------------
+    # CQ27 - Classyfire x NPC co-classification
+    # ------------------------------------------------------------------
+    "CQ27": """
+SELECT ?cfClassLabel ?npcPathwayLabel (COUNT(DISTINCT ?ann) AS ?n)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ;
+       SIO:000008 ?cca , ?ncn .
+  ?cca SIO:000223 MBclass:CF_Class ; prov:value ?cfClassLabel .
+  ?ncn SIO:000223 NPC:Pathway       ; prov:value ?npcPathwayLabel .
+}
+GROUP BY ?cfClassLabel ?npcPathwayLabel
+ORDER BY DESC(?n)
+""",
+    # ------------------------------------------------------------------
+    # CQ28 - Multi-level chemical-taxonomy completeness
+    # ------------------------------------------------------------------
+    "CQ28": """
+SELECT (COUNT(*) AS ?nAnn)
+       (SUM(IF(BOUND(?cfs ), 1, 0)) AS ?cfSuper)
+       (SUM(IF(BOUND(?cfc ), 1, 0)) AS ?cfClass)
+       (SUM(IF(BOUND(?cfsb), 1, 0)) AS ?cfSub)
+       (SUM(IF(BOUND(?nps ), 1, 0)) AS ?npcSuper)
+       (SUM(IF(BOUND(?npc ), 1, 0)) AS ?npcClass)
+       (SUM(IF(BOUND(?npp ), 1, 0)) AS ?npcPathway)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation .
+  OPTIONAL { ?ann SIO:000008 ?cfs  . ?cfs  SIO:000223 MBclass:CF_Superclass }
+  OPTIONAL { ?ann SIO:000008 ?cfc  . ?cfc  SIO:000223 MBclass:CF_Class }
+  OPTIONAL { ?ann SIO:000008 ?cfsb . ?cfsb SIO:000223 MBclass:CF_Subclass }
+  OPTIONAL { ?ann SIO:000008 ?nps  . ?nps  SIO:000223 NPC:Superclass }
+  OPTIONAL { ?ann SIO:000008 ?npc  . ?npc  SIO:000223 NPC:Class }
+  OPTIONAL { ?ann SIO:000008 ?npp  . ?npp  SIO:000223 NPC:Pathway }
+}
+""",
+    # ------------------------------------------------------------------
+    # CQ29 - Domain compliance of UAI properties
+    # ------------------------------------------------------------------
+    "CQ29": """
+SELECT ?p (COUNT(*) AS ?nOffenders)
+WHERE {
+  VALUES ?p {
+    MBprop:collectionID MBprop:hit MBprop:annotation MBprop:mzml
+    MBprop:featureTable MBprop:feature MBprop:scan
+  }
+  ?s ?p ?o .
+  FILTER NOT EXISTS { ?s a MBclass:UAI }
+}
+GROUP BY ?p
+""",
+    # ------------------------------------------------------------------
+    # CQ30 - Orphan annotations
+    # ------------------------------------------------------------------
+    "CQ30": """
+SELECT (COUNT(*) AS ?nOrphans)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation .
+  OPTIONAL { ?ann SIO:000675 ?u . ?u MBprop:collectionID ?coll .
+             OPTIONAL { ?samp a SIO:001050 ; SIO:000675 ?uS . ?uS MBprop:collectionID ?coll } }
+  FILTER ( !BOUND(?u) || !BOUND(?samp) )
+}
+""",
+    # ------------------------------------------------------------------
+    # CQ31a - Cluster typing drift (annotation counts per cluster type)
+    # ------------------------------------------------------------------
+    "CQ31a": """
+SELECT ?clusterType (COUNT(DISTINCT ?ann) AS ?nAnn) (COUNT(DISTINCT ?c) AS ?nClusters)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; prov:wasDerivedFrom ?c .
+  ?c a ?clusterType .
+  FILTER(?clusterType IN (MS:1003265, MS:1003067))
+}
+GROUP BY ?clusterType
+""",
+    # ------------------------------------------------------------------
+    # CQ31b - Subjects typed under both cluster classes
+    # ------------------------------------------------------------------
+    "CQ31b": """
+SELECT (COUNT(*) AS ?nDouble) WHERE {
+  ?c a MS:1003265 , MS:1003067 .
+}
+""",
+    # ==================================================================
+    # 7. Reverse-metabolomics-style queries
+    #
+    # Inspired by:
+    #   - Gentry et al., Nature 626, 419-426 (2024) — "Reverse metabolomics
+    #     for the discovery of chemical structures from humans", esp.
+    #     Fig. 2b/c (biofluid x compound heatmap), Fig. 2a/E.D. Fig. 2a
+    #     (phylogenetic kingdom x compound) and Fig. 2d (compound x
+    #     health phenotype).
+    #   - Charron-Lamoureux et al., Nat. Protoc. 20, 2960-2993 (2025) —
+    #     "A guide to reverse metabolomics", which formalises the workflow
+    #     of (compound, ReDU metadata) summaries: organ/biofluid, sample
+    #     type, organism and phenotype.
+    # ==================================================================
+
+    # ------------------------------------------------------------------
+    # CQ32 - Compound -> sample subtype (biofluid/tissue/...) footprint
+    # ------------------------------------------------------------------
+    # Reverse-metabolomics analogue of Gentry et al. Fig. 2b/c: for each
+    # InChIKey, count where in the body / sample subtype it has been
+    # annotated. Sample subtypes are ReDU's biofluid/tissue equivalents,
+    # ingested as MBclass:sampletype_sub_*.
+    "CQ32": """
+SELECT ?sampleSubType ?ik
+       (COUNT(DISTINCT ?samp)  AS ?nSamples)
+       (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA  MBprop:collectionID ?coll . ?coll dct:title ?title .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?sampleSubType .
+  ?uS   MBprop:collectionID ?coll .
+  FILTER STRSTARTS(STR(?sampleSubType),
+                   "https://ns.inria.fr/metaboKG/schema/class/sampletype_sub_")
+}
+GROUP BY ?sampleSubType ?ik
+HAVING (COUNT(DISTINCT ?title) > 3)
+ORDER BY DESC(?nSamples)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ33 - Compound -> top-level sample type (animal/bacteria/plant/...)
+    # ------------------------------------------------------------------
+    # Reverse-metabolomics analogue of Gentry et al. Ext. Data Fig. 2a:
+    # per InChIKey, where does it show up across the major ReDU sample
+    # kingdoms (animal, plant, bacteria, fungi, food, environmental,
+    # culture_*, blank_*).
+    "CQ33": """
+SELECT ?sampleType ?ik
+       (COUNT(DISTINCT ?samp)  AS ?nSamples)
+       (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA  MBprop:collectionID ?coll . ?coll dct:title ?title .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?sampleType .
+  ?uS   MBprop:collectionID ?coll .
+  FILTER STRSTARTS(STR(?sampleType),
+                   "https://ns.inria.fr/metaboKG/schema/class/sampletype_")
+  FILTER (!STRSTARTS(STR(?sampleType),
+                     "https://ns.inria.fr/metaboKG/schema/class/sampletype_sub_"))
+}
+GROUP BY ?sampleType ?ik
+HAVING (COUNT(DISTINCT ?title) > 3)
+ORDER BY DESC(?nSamples)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ34 - Compound x health-status association
+    # ------------------------------------------------------------------
+    # Reverse-metabolomics analogue of Gentry et al. Fig. 2d (frequency
+    # of bile-acid amidates across health phenotypes). PanRedu encodes
+    # the host health state on the `?src` node via
+    # MBclass:ChronicIllness / MBclass:AcuteIllness, and NCIT_C89346
+    # (no disease reported) / NCIT_C39298 (medical history).
+    "CQ34": """
+SELECT ?healthStatus ?ik (COUNT(DISTINCT ?samp) AS ?nSamples)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA  MBprop:collectionID ?coll .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
+  ?uS   MBprop:collectionID ?coll .
+  ?src  SIO:000008 ?healthStatus .
+  VALUES ?healthStatus {
+    MBclass:ChronicIllness
+    MBclass:AcuteIllness
+    <http://purl.obolibrary.org/obo/NCIT_C89346>
+    <http://purl.obolibrary.org/obo/NCIT_C39298>
+  }
+}
+GROUP BY ?healthStatus ?ik
+HAVING (COUNT(DISTINCT ?samp) > 10)
+ORDER BY DESC(?nSamples)
+LIMIT 500
+""",
+    # ------------------------------------------------------------------
+    # CQ35 - Microbial-producer screen
+    # ------------------------------------------------------------------
+    # Reverse-metabolomics analogue of Gentry et al. Fig. 4 and the
+    # microbeMASST step in the Charron-Lamoureux et al. protocol: per
+    # InChIKey, list NCBITaxon entries observed on bacterial-culture
+    # samples (`sampletype_culture_bacterial`) - the kind of evidence
+    # used to nominate microbial producers of bile-amidate metabolites.
+    "CQ35": """
+SELECT ?ik ?taxon (COUNT(DISTINCT ?samp) AS ?nCultures)
+WHERE {
+  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA  MBprop:collectionID ?coll .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ;
+        SIO:000008 MBclass:sampletype_culture_bacterial ;
+        prov:wasDerivedFrom ?src .
+  ?uS   MBprop:collectionID ?coll .
+  ?src  a ?taxon .
+  FILTER STRSTARTS(STR(?taxon),
+                   "http://purl.obolibrary.org/obo/NCBITaxon_")
+}
+GROUP BY ?ik ?taxon
+HAVING (COUNT(DISTINCT ?samp) > 1)
+ORDER BY DESC(?nCultures)
+LIMIT 500
+""",
 }
 
 
 # ---------------------------------------------------------------------------
-# State (which files have already been loaded)
+# SPARQL helpers
 # ---------------------------------------------------------------------------
 
-def load_state() -> dict[str, dict]:
-    if not STATE_FILE.exists():
-        return {}
-    try:
-        return json.loads(STATE_FILE.read_text())
-    except json.JSONDecodeError:
-        print(f"[warn] {STATE_FILE} is corrupted, ignoring it.", file=sys.stderr)
-        return {}
-
-
-def save_state(state: dict[str, dict]) -> None:
-    STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True))
-
-
-def file_fingerprint(p: Path) -> dict:
-    st = p.stat()
-    return {"size": st.st_size, "mtime": int(st.st_mtime)}
-
-
-# ---------------------------------------------------------------------------
-# Fuseki helpers
-# ---------------------------------------------------------------------------
-
-def ensure_dataset(fuseki_url: str) -> None:
-    """Make sure the dataset exists on the Fuseki server.
-
-    fuseki_url is .../<dataset>. If a GET on it 404s we create it
-    via the admin API as a TDB2 dataset.
-    """
-    base, _, ds_name = fuseki_url.rstrip("/").rpartition("/")
-    if not ds_name:
-        return
-
-    r = requests.get(f"{base}/$/datasets/{ds_name}", timeout=10)
-    if r.status_code == 200:
-        return
-    if r.status_code != 404:
-        r.raise_for_status()
-
-    print(f"[setup] Creating dataset '{ds_name}' on {base} ...")
+def run_query(endpoint: str, sparql: str) -> dict:
     r = requests.post(
-        f"{base}/$/datasets",
-        params={"dbName": ds_name, "dbType": "tdb2"},
-        timeout=30,
-    )
-    if r.status_code not in (200, 201):
-        raise RuntimeError(
-            f"Failed to create dataset {ds_name}: {r.status_code} {r.text}"
-        )
-
-
-def rdflib_format_for(path: Path) -> str:
-    return RDFLIB_FORMAT_BY_SUFFIX.get(path.suffix.lower(), "turtle")
-
-
-def merge_into_rdflib_graph(files: list[Path]) -> RDFGraph:
-    """Parse every file into a single rdflib Graph (de-duplicates triples)."""
-    g = RDFGraph()
-    for p in tqdm(files, unit="file", desc="Parsing into rdflib"):
-        try:
-            g.parse(p.as_posix(), format=rdflib_format_for(p))
-        except Exception as e:  # noqa: BLE001
-            print(f"[warn] failed to parse {p}: {e}", file=sys.stderr)
-    return g
-
-
-def upload_default_graph(fuseki_url: str, payload: bytes) -> None:
-    """Replace the default graph with payload (Turtle, PUT semantics)."""
-    gsp = f"{fuseki_url.rstrip('/')}/data"
-    r = requests.put(
-        gsp,
-        params={"default": ""},
-        data=payload,
-        headers={"Content-Type": "text/turtle; charset=utf-8"},
-        timeout=3600,
-    )
-    if r.status_code >= 400:
-        raise RuntimeError(
-            f"Upload of merged graph failed ({r.status_code}): {r.text[:500]}"
-        )
-
-
-def content_type_for(path: Path) -> str:
-    return CONTENT_TYPE_BY_SUFFIX.get(path.suffix.lower(), "text/turtle")
-
-
-def per_file_graph_iri(path: Path) -> str:
-    return PER_FILE_GRAPH_PREFIX + path.as_posix()
-
-
-def upload_named_graph(
-    fuseki_url: str, payload: bytes, graph_iri: str, content_type: str
-) -> None:
-    """Replace a named graph with payload (PUT semantics)."""
-    gsp = f"{fuseki_url.rstrip('/')}/data"
-    r = requests.put(
-        gsp,
-        params={"graph": graph_iri},
-        data=payload,
-        headers={"Content-Type": f"{content_type}; charset=utf-8"},
-        timeout=3600,
-    )
-    if r.status_code >= 400:
-        raise RuntimeError(
-            f"Upload to <{graph_iri}> failed ({r.status_code}): {r.text[:500]}"
-        )
-
-
-def compact_dataset(fuseki_url: str) -> None:
-    base, _, ds_name = fuseki_url.rstrip("/").rpartition("/")
-    if not ds_name:
-        return
-    r = requests.post(
-        f"{base}/$/compact/{ds_name}",
-        params={"deleteOld": "true"},
-        timeout=3600,
-    )
-    if r.status_code >= 400:
-        raise RuntimeError(
-            f"Compact of {ds_name} failed ({r.status_code}): {r.text[:500]}"
-        )
-
-
-def delete_named_graph(fuseki_url: str, graph_iri: str) -> None:
-    gsp = f"{fuseki_url.rstrip('/')}/data"
-    r = requests.delete(gsp, params={"graph": graph_iri}, timeout=600)
-    if r.status_code not in (200, 204, 404):
-        raise RuntimeError(
-            f"Delete of <{graph_iri}> failed ({r.status_code}): {r.text[:500]}"
-        )
-
-
-def run_query(fuseki_url: str, sparql: str) -> dict:
-    r = requests.post(
-        f"{fuseki_url.rstrip('/')}/sparql",
+        endpoint,
         data={"query": sparql},
         headers={"Accept": "application/sparql-results+json"},
         timeout=600,
@@ -418,7 +849,21 @@ def run_query(fuseki_url: str, sparql: str) -> dict:
 # Pretty-print SPARQL JSON results as a small text table
 # ---------------------------------------------------------------------------
 
-def print_results(name: str, result: dict, max_rows: int = 25) -> None:
+def save_results_csv(name: str, result: dict, out_dir: Path) -> Path:
+    """Write the JSON SPARQL results as a CSV file under out_dir/{name}.csv."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    head = result.get("head", {}).get("vars", [])
+    rows = result.get("results", {}).get("bindings", [])
+    out_path = out_dir / f"{name}.csv"
+    with out_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(head)
+        for r in rows:
+            writer.writerow([r.get(v, {}).get("value", "") for v in head])
+    return out_path
+
+
+def print_results(name: str, result: dict, max_rows: int = 5) -> None:
     head = result.get("head", {}).get("vars", [])
     rows = result.get("results", {}).get("bindings", [])
 
@@ -450,184 +895,42 @@ def print_results(name: str, result: dict, max_rows: int = 25) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--fuseki",
-        default=os.environ.get("FUSEKI_URL", DEFAULT_FUSEKI),
-        help=f"Fuseki dataset URL (default: {DEFAULT_FUSEKI}, env: FUSEKI_URL)",
+        "--endpoint",
+        default=os.environ.get("SPARQL_ENDPOINT", DEFAULT_ENDPOINT),
+        help=f"SPARQL endpoint URL (default: {DEFAULT_ENDPOINT}, env: SPARQL_ENDPOINT)",
     )
     parser.add_argument(
-        "--mode",
-        choices=("merged", "per-file"),
-        default="merged",
-        help=(
-            "Upload strategy. 'merged' (default): merge into one TTL and PUT "
-            "to the default graph. 'per-file': PUT each source TTL to its own "
-            "named graph."
-        ),
-    )
-    parser.add_argument(
-        "--skip-load",
-        action="store_true",
-        help="Skip the loading step and only run the competency queries.",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Re-upload everything even if no source file changed.",
-    )
-    parser.add_argument(
-        "--workers",
-        type=int,
-        default=2,
-        help="Parallel upload workers in per-file mode (default: 4).",
+        "--only",
+        nargs="*",
+        metavar="ID",
+        help="Run only these CQ ids (e.g. --only CQ1 CQ3 CQ27).",
     )
     args = parser.parse_args()
 
-    fuseki_url = args.fuseki.rstrip("/")
-    print(f"[info] Fuseki URL: {fuseki_url}")
+    endpoint = args.endpoint
+    print(f"[info] SPARQL endpoint: {endpoint}")
 
-    if not args.skip_load:
-        ensure_dataset(fuseki_url)
+    queries = COMPETENCY_QUERIES
+    if args.only:
+        wanted = set(args.only)
+        queries = {k: v for k, v in queries.items() if k in wanted}
+        missing = wanted - set(queries)
+        if missing:
+            print(f"[warn] Unknown CQ ids ignored: {sorted(missing)}", file=sys.stderr)
 
-        source_files: list[Path] = []
-        source_files += sorted(SCHEMA_DIR.glob("*.ttl"))
-        source_files += [Path("mapping/kg/redu_metadata.ttl")]
-        # for _, row in pd.read_csv("test/data/metadata_with_links.csv").iterrows():
-        #     path = KG_DIR / f"{row['pmid']}_{row['task_id']}.ttl"
-        #     if path.exists():
-        #         source_files.append(path)
-        source_files += sorted(KG_DIR.glob("*.ttl"))
-        
-        for p in ONTOLOGY_FILES:
-            if p.exists():
-                source_files.append(p)
-            else:
-                print(f"[warn] ontology file not found: {p}", file=sys.stderr)
-
-        print(
-            f"[info] Found {len(source_files)} source file(s) "
-            f"({sum(1 for p in source_files if p.is_relative_to(KG_DIR))} kg, "
-            f"{sum(1 for p in source_files if p.is_relative_to(SCHEMA_DIR))} schema, "
-            f"{sum(1 for p in source_files if p in ONTOLOGY_FILES)} ontology)"
-        )
-
-        if args.mode == "merged":
-            merged = merge_into_rdflib_graph(source_files)
-            n_triples = len(merged)
-            print(f"[info] Merged graph has {n_triples} unique triples.")
-
-            print(f"[info] Serializing merged graph to {MERGED_TTL_PATH} ...")
-            MERGED_TTL_PATH.parent.mkdir(parents=True, exist_ok=True)
-            merged.serialize(
-                destination=MERGED_TTL_PATH.as_posix(),
-                format="turtle",
-                base=MERGED_GRAPH_IRI,
-                encoding="utf-8",
-            )
-            payload = MERGED_TTL_PATH.read_bytes()
-
-            print(
-                f"[info] Uploading merged graph as default graph "
-                f"(<{MERGED_GRAPH_IRI}>) ..."
-            )
-            upload_default_graph(fuseki_url, payload)
-            print("[info] Upload complete.")
-
-        else:  # per-file
-            state = load_state()
-            prev_fingerprints = (
-                state.get("source_files", {})
-                if state.get("mode") == "per-file"
-                else {}
-            )
-            fingerprints = {
-                p.as_posix(): file_fingerprint(p) for p in source_files
-            }
-
-            if args.force:
-                to_upload = list(fingerprints)
-                to_delete: list[str] = []
-            else:
-                to_upload = [
-                    path for path, fp in fingerprints.items()
-                    if prev_fingerprints.get(path) != fp
-                ]
-                to_delete = [
-                    path for path in prev_fingerprints
-                    if path not in fingerprints
-                ]
-
-            if not to_upload and not to_delete:
-                print("[info] No source file changed; skipping upload.")
-            else:
-                if state.get("mode") != "per-file":
-                    state = {
-                        "mode": "per-file",
-                        "graph_prefix": PER_FILE_GRAPH_PREFIX,
-                        "source_files": dict(prev_fingerprints),
-                    }
-                state.setdefault("source_files", {})
-                state_lock = threading.Lock()
-
-                for path in to_delete:
-                    iri = per_file_graph_iri(Path(path))
-                    print(f"[info] Removing stale graph <{iri}>")
-                    delete_named_graph(fuseki_url, iri)
-                    state["source_files"].pop(path, None)
-                    save_state(state)
-
-                def upload_one(path: str) -> None:
-                    p = Path(path)
-                    iri = per_file_graph_iri(p)
-                    upload_named_graph(
-                        fuseki_url,
-                        p.read_bytes(),
-                        iri,
-                        content_type_for(p),
-                    )
-                    with state_lock:
-                        state["source_files"][path] = fingerprints[path]
-                        save_state(state)
-
-                BATCH_SIZE = 20
-                completed = 0
-                with tqdm(
-                    total=len(to_upload),
-                    unit="file",
-                    desc="Uploading per-file",
-                ) as pbar:
-                    for start in range(0, len(to_upload), BATCH_SIZE):
-                        batch = to_upload[start:start + BATCH_SIZE]
-                        with ThreadPoolExecutor(
-                            max_workers=max(1, args.workers)
-                        ) as ex:
-                            futures = [ex.submit(upload_one, p) for p in batch]
-                            for fut in as_completed(futures):
-                                fut.result()
-                                pbar.update(1)
-                                completed += 1
-                        if completed % BATCH_SIZE == 0:
-                            print(
-                                f"[info] Compacting dataset after "
-                                f"{completed} files ..."
-                            )
-                            compact_dataset(fuseki_url)
-
-                print(
-                    "[info] per-file upload complete. Make sure Fuseki is "
-                    "configured with tdb2:unionDefaultGraph true so the "
-                    "competency queries can see the data without GRAPH clauses."
-                )
-
-    # -----------------------------------------------------------------
-    # Competency queries
-    # -----------------------------------------------------------------
-    print("\n[info] Running competency queries ...")
-    for name, sparql in COMPETENCY_QUERIES.items():
+    print(f"\n[info] Running {len(queries)} competency queries (output dir: {CQ_OUTPUT_DIR}) ...")
+    CQ_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, sparql in queries.items():
+        if (CQ_OUTPUT_DIR / f"{name}.csv").exists():
+            print(f"\n[{name}] SKIPPED (output file already exists)")
+            continue
         try:
             t0 = time.time()
-            res = run_query(fuseki_url, sparql)
+            res = run_query(endpoint, SPARQL_PREFIXES + "\n" + sparql)
             dt = time.time() - t0
-            print(f"\n[{name}] executed in {dt:.2f}s")
+            out_path = save_results_csv(name, res, CQ_OUTPUT_DIR)
+            n_rows = len(res.get("results", {}).get("bindings", []))
+            print(f"\n[{name}] executed in {dt:.2f}s -> {out_path} ({n_rows} rows)")
             print_results(name, res)
         except Exception as e:  # noqa: BLE001
             print(f"\n[{name}] FAILED: {e}", file=sys.stderr)

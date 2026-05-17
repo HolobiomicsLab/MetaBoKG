@@ -19,6 +19,7 @@ gnps_downloads
 merge.csv
 mapping/csv_output
 mapping/kg
+mapping/kg_backup
 *.csv
 uv.lock
 .roo
@@ -31,7 +32,6 @@ paper
 !README.md
 *.drawio
 *.txt
-data_retriever2
 utils/create_isatab
 .env
 mapping/.loaded_files.json
