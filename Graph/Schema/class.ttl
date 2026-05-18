@@ -1,0 +1,334 @@
+@prefix AFO: <http://purl.allotrope.org/ontologies/result#> .
+@prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix UO: <http://purl.obolibrary.org/obo/UO_> .
+@prefix emi: <https://w3id.org/emi#> .
+@prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
+@base <http://metaboKG.com/schema/class/> .
+
+<Blank> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "Blank" ;
+    rdfs:comment "A sample type representing a blank sample, used as a control in experiments." .
+
+<QC> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "QC" ;
+    rdfs:comment "A QC sample type representing a quality control sample used in experiments." .
+
+<Sample> a MS:1000548,
+        owl:NamedIndividual ;
+    rdfs:label "Sample" ;
+    rdfs:comment "The actual experimental material" .
+
+<LibrarySpecrumQuality> a owl:Class ;
+    rdfs:label "Library spectrum quality" ;
+    rdfs:comment "A class representing the quality of a library spectrum, which can be used to assess the reliability of spectral annotations. Gold, Silver, and Bronze are commonly used categories to indicate the confidence level of spectral matches." ;
+    rdfs:subClassOf MS:1003234 .
+
+<CSI_FingerID_score> a owl:Class ;
+    rdfs:label "CSI:FingerID Score" ;
+    rdfs:comment "A class representing the confidence score assigned by the CSI:FingerID tool for molecular structure prediction." ;
+    rdfs:subClassOf MS:1002888 .
+
+<Canopus_score> a owl:Class ;
+    rdfs:label "Canopus score" ;
+    rdfs:comment "A class representing the confidence score assigned by the Canopus tool for chemical classification." ;
+    rdfs:subClassOf MS:1002888 .
+
+<ChemicalClassAnnotation> a owl:Class ;
+    rdfs:label "Chemical Class Annotation" ;
+    rdfs:comment "A class representing the classification of chemical entities into classes based on their structural or spectral characteristics." ;
+    rdfs:subClassOf <SpectrumAnnotation> ;
+    skos:exactMatch emi:ChemicalTaxonAnnotation .
+
+<Confidence_score_approximate> a owl:Class ;
+    rdfs:label "Confidence Score Approximate" ;
+    rdfs:comment "A class representing the approximate confidence score for molecular annotations." ;
+    rdfs:subClassOf MS:1002888 .
+
+<Confidence_score_exact> a owl:Class ;
+    rdfs:label "Confidence Score Exact" ;
+    rdfs:comment "A class representing the exact confidence score for molecular annotations." ;
+    rdfs:subClassOf MS:1002888 ;
+    skos:closeMatch <Confidence_score_approximate> .
+
+<CorrelationGroup> a owl:Class ;
+    rdfs:label "Correlation Group" ;
+    rdfs:comment "A class representing a group of features that are correlated based on their intensity profiles across samples." .
+
+<Feature> a owl:Class ;
+    rdfs:label "Feature" ;
+    rdfs:comment "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity." ;
+    rdfs:subClassOf MS:1001129 .
+
+<FeatureAbundance> a owl:Class ;
+    rdfs:label "Feature Abundance" ;
+    rdfs:comment "A class representing the abundance of a feature, typically measured as intensity or area under the curve in mass spectrometry data." ;
+    rdfs:subClassOf <Feature> .
+
+<AlignedRT> a owl:Class;
+    rdfs:label "Aligned retention time";
+    rdfs:subClassOf MS:1000894.
+
+<MeanRT> a owl:Class;
+    rdfs:label "Mean retention time";
+    rdfs:subClassOf MS:1000894, MS:1002962.
+
+<MQScore> a owl:Class ;
+    rdfs:label "MQ Score" ;
+    rdfs:comment "A class representing the Metabolomics Quality Score (MQScore) used to evaluate the quality of molecular annotations." ;
+    rdfs:subClassOf MS:1002888 ;
+    owl:equivalentClass MS:1003304 .
+
+<MS2Query_score> a owl:Class ;
+    rdfs:label "MS2Query Score" ;
+    rdfs:comment "A class representing the score assigned by the MS2Query tool for molecular annotation based on MS/MS data." ;
+    rdfs:subClassOf MS:1002888 .
+
+<MolecularAnnotation> a owl:Class ;
+    rdfs:label "Molecular Annotation" ;
+    rdfs:comment "A class representing the annotation of molecular entities based on spectral data." ;
+    rdfs:subClassOf <SpectrumAnnotation> ;
+    skos:closeMatch emi:StructuralAnnotation .
+
+<UAI> a owl:Class ;
+    rdfs:label "Universal Annotation Identifier" ;
+    rdfs:comment "A class representing a universal identifier for molecular annotation entities across workflows." ;
+    rdfs:subClassOf SIO:000115 .
+
+<AnnotationRank> a owl:Class ;
+    rdfs:label "Annotation Rank" ;
+    rdfs:comment "A class representing the rank of an annotation based on its confidence score or other criteria." ;
+    rdfs:subClassOf MS:1002895 .
+
+<Sirius_score> a owl:Class ;
+    rdfs:label "Sirius Score" ;
+    rdfs:comment "A class representing the confidence score assigned by the SIRIUS tool for molecular formula and structure prediction." ;
+    rdfs:subClassOf MS:1002888 .
+
+<SpectrumAnnotation> a owl:Class ;
+    rdfs:label "Spectrum Annotation" ;
+    rdfs:comment "A class representing the annotation of spectra based on various criteria." ;
+    skos:exactMatch emi:SpectrumAnnotation .
+
+<Tree_score> a owl:Class ;
+    rdfs:label "Tree Score" ;
+    rdfs:comment "A class representing the tree score used in molecular structure elucidation." ;
+    rdfs:subClassOf MS:1002888 .
+
+<Zodiac_score> a owl:Class ;
+    rdfs:label "Zodiac Score" ;
+    rdfs:comment "A class representing the Zodiac score used in molecular annotation." ;
+    rdfs:subClassOf MS:1002888 .
+
+<CF_Level6> rdfs:label "Classyfire Level 6" ;
+    rdfs:comment "The ChemOnt molecular framework describing the core scaffold underlying the compound's structure." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Level5> .
+
+<CF_Class> rdfs:label "Classyfire Class" ;
+    rdfs:comment "A mid-level structural category within ChemOnt, providing finer grouping under a superclass based on shared scaffolds or features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Superclass> ;
+    skos:closeMatch npc:Class .
+
+<CF_Kingdom> rdfs:label "Classyfire Kingdom" ;
+    rdfs:comment "The top-level structural category in the ChemOnt taxonomy that broadly partitions all chemical entities." ;
+    rdfs:subClassOf skos:Concept .
+
+<CF_Level5> rdfs:label "Classyfire Level 5" ;
+    rdfs:comment "The direct ChemOnt parent concept for a compound, representing its immediate hierarchical placement." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Subclass> .
+
+<CF_Subclass> rdfs:label "Classyfire Subclass" ;
+    rdfs:comment "A more specific ChemOnt category nested under a class, grouping compounds with closely related structural motifs." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Class> .
+
+<CF_Superclass> rdfs:label "Classyfire Superclass" ;
+    rdfs:comment "A high-level structural category within the ChemOnt taxonomy. It represents a broad grouping of chemical compounds based on shared structural features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Kingdom> ;
+    skos:closeMatch npc:Superclass .
+
+<GNPS> a owl:NamedIndividual ;
+    rdfs:label "GNPS" ;
+    rdfs:comment "Global Natural Products Social Molecular Networking, a platform for sharing and analyzing mass spectrometry data." ;
+    rdfs:subClassOf MS:1001456 .
+
+<SIRIUS> a owl:NamedIndividual ;
+    rdfs:label "SIRIUS" ;
+    rdfs:comment "SIRIUS is a software tool for the analysis of mass spectrometry data, particularly for molecular formula and structure prediction." ;
+    rdfs:subClassOf MS:1001456 .
+
+<matchms> a owl:NamedIndividual ;
+    rdfs:label "matchms" ;
+    rdfs:comment "matchms is a Python library for processing and comparing mass spectrometry data, particularly MS/MS spectra." ;
+    rdfs:subClassOf MS:1001456 .
+
+<MolecularNetworking> a owl:Class ;
+    rdfs:label "Molecular Networking" ;
+    rdfs:comment "A molecular networking is a computational approach used in GNPS workflow to group and visualize related spectra based on their similarity, often used to identify and annotate compounds in complex mixtures." ;
+    rdfs:subClassOf MS:1001080 .
+
+<FBMN> a owl:Class ;
+    rdfs:label "Feature-Based Molecular Networking" ;
+    rdfs:comment "Feature-Based Molecular Networking (FBMN) is a specific type of molecular networking that focuses on grouping features (detected peaks) based on their MS/MS spectral similarity, allowing for more accurate annotation and visualization of complex datasets." ;
+    rdfs:subClassOf MS:1001080 .
+
+<MedianAbsoluteMassError> a owl:Class ;
+    rdfs:label "Median Absolute Mass Error" ;
+    rdfs:comment "A class representing the median absolute mass error calculated for a set of mass spectrometry data." ;
+    rdfs:subClassOf MS:1001138,
+        MS:1001227,
+        MS:1002883 .
+
+<MedianMassError> a owl:Class ;
+    rdfs:label "Median Mass Error" ;
+    rdfs:comment "A class representing the median mass error calculated for a set of mass spectrometry data." ;
+    rdfs:subClassOf MS:1001227,
+        MS:1002883.
+
+<StartRententionTime> a owl:Class ;
+    rdfs:label "Start Retention Time" ;
+    rdfs:comment "A class representing the start retention time of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MS:1000894, AFO:0001178 .
+
+<EndRetentionTime> a owl:Class ;
+    rdfs:label "End Retention Time" ;
+    rdfs:comment "A class representing the end retention time of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MS:1000894, AFO:0001180 .
+
+<StartMZ> a owl:Class ;
+    rdfs:label "Start m/z" ;
+    rdfs:comment "A class representing the start mass-to-charge ratio (m/z) of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MSIO:0000186,AFO:0001178 .
+
+<EndMZ> a owl:Class ;
+    rdfs:label "End m/z" ;
+    rdfs:comment "A class representing the end mass-to-charge ratio (m/z) of a chromatographic peak in mass spectrometry data." ;
+    rdfs:subClassOf MSIO:0000186,AFO:0001180 .
+
+<SumMS2TotalIonCurrent> a owl:Class ;
+    rdfs:label "Sum MS2 Total Ion Current" ;
+    rdfs:comment "A class representing the sum of the total ion current (TIC) from MS2 spectra associated with a feature or MS1 peaks." ;
+    rdfs:subClassOf MS:1000285 .
+
+<CentroidedPeak> a owl:Class ; # Pending PSI-MS validation
+    rdfs:label "Centroided Peak" ;
+    rdfs:comment "A peak represented as a single discrete data point defined by a distinct m/z value and a corresponding intensity value." ;
+    rdfs:subClassOf MS:1003908 .
+
+<ms_level_1> a owl:NamedIndividual ;
+    rdfs:label "MS level 1" ;
+    rdfs:subClassOf MS:1000511 .
+
+<ms_level_2> a owl:NamedIndividual ;
+    rdfs:label "MS level 2" ;
+    rdfs:subClassOf MS:1000511 .
+
+MS:1000615 a owl:NamedIndividual .
+
+MS:1001582 a owl:NamedIndividual .
+
+MS:1000544 a owl:NamedIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty prov:used ;
+        owl:allValuesFrom MS:1003083
+    ] .
+
+[
+    a owl:Restriction ;
+    owl:onProperty prov:wasAttributedTo ;
+    owl:someValuesFrom <GNPS>, <SIRIUS>, <matchms>,MS:1000615,MS:1001582
+] rdfs:subClassOf MS:1003084 .
+
+NCIT:C25150 rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty MS:has_units ;
+        owl:someValuesFrom UO:0000036
+    ] .
+
+<AcuteIllness> a owl:Class;
+    rdfs:label "Acute illness";
+    rdfs:subClassOf SIO:000954, PATO:0000389.
+
+<ChronicIllness> a owl:Class;
+    rdfs:label "Chronic illnesss";
+    rdfs:subClassOf SIO:000954, PATO:0001863.
+
+<Asexual> a owl:Class;
+    rdfs:label "Asexuel";
+    rdfs:subClassOf SIO:010029.
+
+<GNPS_repo> a owl:NamedIndividual;
+    rdfs:label "GNPS/MassIVE";
+    rdfs:subClassOf NCIT:C15426.
+
+<MetaboLights_repo> a owl:NamedIndividual;
+    rdfs:label "MetaboLights";
+    rdfs:subClassOf NCIT:C15426.
+
+<NORMAN_repo> a owl:NamedIndividual;
+    rdfs:label "NORMAN";
+    rdfs:subClassOf NCIT:C189151;
+    rdfs:seeAlso <https://www.norman-network.net/>.
+
+<Workbench_repo> a owl:NamedIndividual;
+    rdfs:label "Metabolomics Workbench’s National Metabolomics Data Repository";
+    rdfs:subClassOf NCIT:C189151.
+
+<Middle_adulthood> a owl:NamedIndividual;
+    rdfs:label "Middle Adulthood (45 yrs < x <= 65 yrs)";
+    rdfs:subClassOf NCIT:C199314 .
+
+<Later_adulthood> a owl:NamedIndividual;
+    rdfs:label "Later Adulthood (>65 yrs)";
+    rdfs:subClassOf NCIT:C199314 .
+
+<Early_adulthood> a owl:NamedIndividual;
+    rdfs:label "Early Adulthood (18 yrs < x <= 45 yrs)";
+    rdfs:subClassOf NCIT:C199314 .
+
+<qiitaID> a owl:Class;
+    rdfs:label "Qiita ID";
+    rdfs:subClassOf MS:1000878;
+    rdfs:seeAlso <https://qiita.ucsd.edu/>.
+
+<inconclusiveMS2> a owl:NamedIndividual;
+    rdfs:label "inconclusive (limited MS2)";
+    rdfs:subClassOf MS:1003213.
+
+<inconclusive> a owl:NamedIndividual;
+    rdfs:label "Inconclusive (Can be DDA or DIA-SWATH)";
+    rdfs:subClassOf MS:1003213.
+
+<Unclassified> a owl:NamedIndividual;
+    rdfs:label "Unclassified";
+    rdfs:subClassOf MS:1003213.
+
+<NO_MS2> a owl:NamedIndividual;
+    rdfs:label "NO_MS2";
+    rdfs:subClassOf MS:1003213.
+
+
+CHEBI:46787 owl:hasKey (SIO:000369).
+
+SIO:010427 owl:hasKey (SIO:000008 SIO:000300).
+
+SIO:010000 owl:hasKey (SIO:000008).
+
+NCIT:C210102 owl:hasKey (rdfs:label).
+

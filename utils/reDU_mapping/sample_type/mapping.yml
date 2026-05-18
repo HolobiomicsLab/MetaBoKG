@@ -1,0 +1,44 @@
+prefixes:
+  NCIT: 'http://purl.obolibrary.org/obo/NCIT_'
+  SIO: 'http://semanticscience.org/resource/SIO_'
+  owl: 'http://www.w3.org/2002/07/owl#'
+  rdfs: 'http://www.w3.org/2000/01/rdf-schema#'
+  rml: 'http://w3id.org/rml/'
+  sd: 'https://w3id.org/okn/o/sd#'
+  xsd: 'http://www.w3.org/2001/XMLSchema#'
+  class: 'https://ns.inria.fr/metaboKG/schema/class/'
+  grel: "http://users.ugent.be/~bjdmeest/function/grel.ttl#"
+  idlab-fn: "http://example.com/idlab/function/"
+  func: 'https://ns.inria.fr/metaboKG/schema/function/'
+
+mappings:
+  sampletype:
+    sources:
+      - access: sub_metadata.csv
+        referenceFormulation: csv
+
+    s:
+      function: func:safe_uri
+      pms:
+        - [func:prefix, class:sampletype_]
+        - [func:frag, $(SampleType)]
+    po:
+      - [a, owl:NamedIndividual]
+      - [a, NCIT:C210102]
+      - [rdfs:label, $(SampleType)]
+      #- [SIO:00006, class:subsampletype_$(SampleTypeSub1)]
+
+  subtype:
+    sources:
+      - access: sub_metadata.csv
+        referenceFormulation: csv
+    
+    s:
+      function: func:safe_uri
+      pms:
+        - [func:prefix, class:sampletype_sub_]
+        - [func:frag, $(SampleTypeSub1)]
+    po:
+      - [a, owl:NamedIndividual]
+      - [a, NCIT:C210102]
+      - [rdfs:label, $(SampleTypeSub1)]

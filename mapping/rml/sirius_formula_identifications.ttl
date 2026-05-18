@@ -1,0 +1,401 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
+
+#################################################################
+# SIRIUS — formula_identifications.tsv
+# Columns: formulaRank, molecularFormula, adduct, precursorFormula,
+#   SiriusScore, TreeScore, IsotopeScore, numExplainedPeaks,
+#   explainedIntensity, medianMassErrorFragmentPeaks(ppm),
+#   medianAbsoluteMassErrorFragmentPeaks(ppm), massErrorPrecursor(ppm),
+#   lipidClass, ionMass, retentionTimeInSeconds,
+#   formulaId, alignedFeatureId, featureId
+#################################################################
+
+<#Feature_SIRIUS_F> rml:class class:Feature;
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/feature_{data_id}_{alignedFeatureId}".
+
+<#Spectrum_SIRIUS_F> rml:class MS:1000579;
+  rml:template "https://ns.inria.fr/metaboKG/data/spectrum/spectrum_{data_id}_{alignedFeatureId}".
+
+<#FormulaAnnotation_URI> rml:class class:MolecularAnnotation;
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/formula_annotation_{data_id}_{formulaId}".
+
+<#Formula_Result_URI> rml:class MS:1001405;
+  rml:template "https://ns.inria.fr/metaboKG/data/results/sirius_formula_result_{data_id}_{formulaId}".
+
+<#SIRIUS_Search_URI> rml:class MS:1001080;
+  rml:template "https://ns.inria.fr/metaboKG/data/source/search_sirius_{data_id}".
+
+#################################################################
+# Logical Source
+#################################################################
+
+<#FormulaIdent_Source> a rml:LogicalSource;
+  rml:source [ a sd:DatasetSpecification; sd:name "formula_identifications" ];
+  rml:referenceFormulation rml:DataFrame.
+
+#################################################################
+# Feature
+#################################################################
+
+<#SIRIUS_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#Feature_SIRIUS_F>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS Feature {alignedFeatureId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000223;
+    rml:objectMap <#IonMass_URI>, <#RT_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#Adduct_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Spectrum_SIRIUS_F>
+  ].
+
+#################################################################
+# Spectrum
+#################################################################
+
+<#SIRIUS_Spectrum_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#Spectrum_SIRIUS_F>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS spectrum {alignedFeatureId}"; rml:datatype xsd:string ]
+  ].
+
+#################################################################
+# Formula Molecular Annotation
+#################################################################
+
+<#FormulaAnnotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#FormulaAnnotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS formula annotation {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000255;
+    rml:objectMap <#MolecularFormula_URI>, <#Adduct_URI>, <#IonMass_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Feature_SIRIUS_F>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:hasPrimarySource;
+    rml:objectMap <#Formula_Result_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#SIRIUS_Search_URI>
+  ].
+
+#################################################################
+# Formula Result
+#################################################################
+
+<#Formula_Result_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#Formula_Result_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS formula result {data_id} {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap <#SIRIUS_Search_URI>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#Feature_SIRIUS_F>
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:had_member;
+    rml:objectMap <#SiriusScore_Formula_URI>, <#TreeScore_URI>, <#IsotopeScore_URI>, <#MassErrorPrecursor_URI>, <#FormulaRank_URI>
+  ].
+
+#################################################################
+# SIRIUS Search Activity
+#################################################################
+
+<#SIRIUS_Search_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#SIRIUS_Search_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS formula search {data_id}"; rml:datatype xsd:string ]
+  ].
+
+#################################################################
+# Ion Mass (MS:1003243)
+#################################################################
+
+<#IonMass_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/ion_mass_sirius_{data_id}_{alignedFeatureId}_{ionMass}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1003243.
+
+<#IonMass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#IonMass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Ion mass SIRIUS {alignedFeatureId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "ionMass"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Retention Time (MS:1000894)
+#################################################################
+
+<#RT_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/feature/retention_time_sirius_{data_id}_{alignedFeatureId}_{retentionTimeInSeconds}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000894.
+
+<#RT_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#RT_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Retention time SIRIUS {alignedFeatureId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "retentionTimeInSeconds"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Adduct Ion (MS:1000353)
+#################################################################
+
+<#Adduct_URI> rml:class MS:1000353;
+  rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_sirius_{data_id}_{formulaId}".
+
+<#Adduct_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#Adduct_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS adduct {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008;
+    rml:objectMap <#AdductForm_URI>
+  ].
+
+<#AdductForm_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/adduct_form_sirius_{data_id}_{formulaId}_{adduct}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000353.
+
+<#AdductForm_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#AdductForm_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SIRIUS adduct form {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "adduct" ]
+  ].
+
+#################################################################
+# Molecular Formula (MS:1000866)
+#################################################################
+
+<#MolecularFormula_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/annotation/molecular_formula_sirius_{data_id}_{formulaId}_{molecularFormula}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000866.
+
+<#MolecularFormula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#MolecularFormula_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Molecular formula SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "molecularFormula" ]
+  ].
+
+#################################################################
+# SiriusScore (MS:1001173)
+#################################################################
+
+<#SiriusScore_Formula_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/sirius_score_formula_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#SiriusScore_Formula_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#SiriusScore_Formula_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "SiriusScore formula {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "SiriusScore"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# TreeScore (MS:1001173)
+#################################################################
+
+<#TreeScore_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/tree_score_sirius_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#TreeScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#TreeScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "TreeScore formula {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "TreeScore"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# IsotopeScore (MS:1001173)
+#################################################################
+
+<#IsotopeScore_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/isotope_score_sirius_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1001173.
+
+<#IsotopeScore_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#IsotopeScore_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "IsotopeScore formula {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "IsotopeScore"; rml:datatype xsd:double ]
+  ].
+#################################################################
+# Mass Error Precursor ppm (MSIO:0000187)
+#################################################################
+
+<#MassErrorPrecursor_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/mass_error_precursor_sirius_{data_id}_{formulaId}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MSIO:0000187.
+
+<#MassErrorPrecursor_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#MassErrorPrecursor_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Mass error precursor SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "massErrorPrecursor(ppm)"; rml:datatype xsd:double ]
+  ].
+
+#################################################################
+# Formula Rank (MS:1000926)
+#################################################################
+
+<#FormulaRank_URI>
+  rml:termType rml:IRI;
+  rml:functionExecution [
+    rml:function func:encode_uri;
+    rml:input [
+      rml:inputValueMap [ rml:template "https://ns.inria.fr/metaboKG/data/results/formula_rank_sirius_{data_id}_{formulaId}_{formulaRank}" ];
+      rml:parameter grel:valueParameter
+    ]
+  ];
+  rml:class MS:1000926.
+
+<#FormulaRank_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#FormulaIdent_Source>;
+  rml:subjectMap <#FormulaRank_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [ rml:template "Formula rank SIRIUS {formulaId}"; rml:datatype xsd:string ]
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "formulaRank"; rml:datatype xsd:integer ]
+  ].

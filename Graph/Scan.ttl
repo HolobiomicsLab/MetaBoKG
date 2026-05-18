@@ -1,0 +1,120 @@
+@base <http://metaboKG.com/data/scan/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix prop: <http://metaboKG.com/schema/property/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runData: <http://metaboKG.com/data/run/> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
+
+<filter_string_1_2_1> a MS:1000016 ;
+    rdfs:label "scan 2 filter string" ;
+    prov:value "FTMS + p ESI d Full ms2 194.1176@hcd30.00 [75.0000-215.0000]" .
+
+<start_time_1_1_1> a MS:1000016 ;
+    rdfs:label "scan 1 start time" ;
+    prov:value 1.1551845 .
+
+<start_time_1_2_1> a MS:1000016 ;
+    rdfs:label "scan 2 start time" ;
+    prov:value 1.1551845 .
+
+<collision_energy_1> a MS:1000045,
+        prov:Entity ;
+    rdfs:label "collision energy ion 1" ;
+    prop:was_generated_by_activation <activation_1> ;
+    prov:value 30.0 .
+
+<activation_1> a MS:1000422,
+        prov:Activity ;
+    rdfs:label "beam-type collision-induced dissociation 1" ;
+    prov:used <lower_offset_1>,
+        <target_mz_1>,
+        <upper_offset_1> ;
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:wasInformedBy <scan_1_1_1> .
+
+<scan_1_1_1> a MS:1000441 ;
+    rdfs:label "scan 1" ;
+    oboInOwl:id 107 ;
+    prov:used <filter_string_1_1_1>,
+        <preset_config_1_1_1>, 
+        <window_lower_limit_mz_1_1_1_1>,
+        <window_upper_limit_mz_1_1_1_1>;
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:atLocation sourceData:20230711_mzML_file ;
+    prov:wasInformedBy runData:run_1 .
+
+<scan_1_2_1> a MS:1000441 ;
+    rdfs:label "scan 2" ;
+    oboInOwl:id 107 ;
+    prov:used <filter_string_1_2_1>,
+        <preset_config_1_2_1>,
+        <window_lower_limit_mz_1_1_2_1>,
+        <window_upper_limit_mz_1_1_2_1> ;
+    prov:wasAssociatedWith <Mass_spectrometer_1> ;
+    prov:atLocation sourceData:20230711_mzML_file ;
+    prov:wasInformedBy <activation_1>,
+        <scan_1_1_1> .
+
+<Mass_spectrometer_1> a MS:1000463,
+        prov:Agent ;
+    rdfs:label "Mass spectrometer 1" ;
+    prop:has_chromatography MSIO:0000148 ;
+    prop:has_detector MS:1000112 ;
+    prop:has_ionization_source MS:1000073 ;
+    prop:has_mass_analyser MS:1000484 ;
+    prov:actedOnBehalfOf <Researcher_1> .
+
+<window_upper_limit_mz_1_1_1_1> a MS:1000500 ;
+    rdfs:label "scan window upper limit scan 1" ;
+    prov:value 1500.0 .
+
+<window_upper_limit_mz_1_1_2_1> a MS:1000500 ;
+    rdfs:label "scan window upper limit scan 2" ;
+    prov:value 215.0 .
+
+<window_lower_limit_mz_1_1_1_1> a MS:1000501 ;
+    rdfs:label "scan window lower limit scan 1" ;
+    prov:value 150.0 .
+
+<window_lower_limit_mz_1_1_2_1> a MS:1000501 ;
+    rdfs:label "scan window lower limit scan 2" ;
+    prov:value 75.0 .
+
+<filter_string_1_1_1> a MS:1000512 ;
+    rdfs:label "scan 1 filter string" ;
+    prov:value "FTMS + p ESI Full ms [150.0000-1500.0000]" .
+
+<preset_config_1_1_1> a MS:1000616 ;
+    rdfs:label "scan 1 preset scan configuration" ;
+    prov:value 1 .
+
+<preset_config_1_2_1> a MS:1000616 ;
+    rdfs:label "scan 2 preset scan configuration" ;
+    prov:value 2 .
+
+<target_mz_1> a MS:1000827,
+        prov:Entity ;
+    rdfs:label "isolation window target m/z from precursor 1" ;
+    prov:value 307.132171630859 .
+
+<lower_offset_1> a MS:1000828,
+        prov:Entity ;
+    rdfs:label "isolation window lower offset from precursor 1" ;
+    prov:value 0.5 .
+
+<upper_offset_1> a MS:1000829,
+        prov:Entity ;
+    rdfs:label "isolation window upper offset from precursor 1" ;
+    prov:value 0.5 .
+
+<injec_time_1_1_1> a MS:1000927 ;
+    rdfs:label "scan 1 ion injection time" ;
+    prov:value 26.449829339981 .
+
+<injec_time_1_2_1> a MS:1000927 ;
+    rdfs:label "scan 2 ion injection time" ;
+    prov:value 99.999994039536 .
+

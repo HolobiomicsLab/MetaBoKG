@@ -1,0 +1,78 @@
+@base <http://metaboKG.com/data/feature/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix class: <http://metaboKG.com/schema/class/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sourceData: <http://metaboKG.com/data/source/> .
+@prefix specData: <http://metaboKG.com/data/spectrum/> .
+
+<group_11> a class:CorrelationGroup ; # rdf:type
+    rdfs:label "Correlation group 11" ;
+    prov:value 11 .
+
+<FT00019_1> a class:Feature,
+        prov:Entity ;
+    rdfs:label "FT00019 feature from MS1" ;
+    SIO:000223 <MZ_FT00019_1>,
+        <RT_FT00019>,
+        <feat_intensity_1>,<Aligned_RT_FT00019>,
+        specData:ms_level_1 ;
+    SIO:000008 <RT_FT00019_start>, <RT_FT00019_end>,<nb_peaks_FT00019>,<MZ_FT00019_1_start>,<MZ_FT00019_1_end> ;
+    SIO:001403 <group_11> ;
+    oboInOwl:id 1 ;
+    prov:wasDerivedFrom specData:mass_spectrum_1_1 ;
+    prov:wasGeneratedBy sourceData:XCMS_preprocessing_1 .
+
+<MZ_FT00019_1_start> a class:StartMZ ;
+    rdfs:label "m/z peak start" ;
+    prov:value 50.90095 .
+
+<MZ_FT00019_1_end> a class:EndMZ ;
+    rdfs:label "m/z peak end" ;
+    prov:value 51.26548 .
+<MZ_FT00019_1> a MSIO:0000186 ;
+    rdfs:label "mass to charge ratio" ;
+    prov:value 51.1329650878906 .
+
+<charge_state_1> a MS:1000041 ;
+    rdfs:label "charge 1 MS2" ;
+    prov:value 1 .
+
+<RT_FT00019> a MS:1000894 ;
+    rdfs:label "retention time" ;
+    prov:value 51.1329650878906 .
+
+<Aligned_RT_FT00019> a class:AlignedRT;
+    rdfs:label "aligned retention time";
+    prov:value 51.2084845648845;
+    prov:wasGeneratedBy sourceData:XCMS_preprocessing_alignment_1.
+
+<RT_FT00019_start> a class:StartRententionTime;
+    rdfs:label "retention time peak start";
+    prov:value 50.90095 .
+
+<RT_FT00019_end> a class:EndRetentionTime;
+    rdfs:label "retention time peak end";
+    prov:value 51.26548 .
+
+<RT_FT00019> a MS:1000894 ;
+    rdfs:label "retention time" ;
+    prov:value 51.1329650878906 .
+
+<RT_FT00019_2_1> a MS:1000894 ;
+    rdfs:label "RT FT00019 1 MS2" ;
+    prov:value 51.26548 .
+
+<feat_intensity_1> a MS:1001840,
+        prov:Entity ;
+    rdfs:label "feature intensity 1 from file 20230711" ;
+    prov:value 137243.507238295 ;
+    prov:atLocation sourceData:20230711_mzML_file .
+
+<nb_peaks_FT00019> a MS:1003059 ;
+    rdfs:label "number of peaks" ;
+    prov:value 331 .
+
