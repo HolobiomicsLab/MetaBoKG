@@ -1,2 +1,0 @@
-"Source Name"	"Characteristics[Organism]"	"Term Source REF"	"Term Accession Number"	"Characteristics[Variant]"	"Term Source REF"	"Term Accession Number"	"Characteristics[Organism part]"	"Term Source REF"	"Term Accession Number"	"Protocol REF"	"Sample Name"
-"PLT3_TSA_A1"	""	""	""	""	""	""	""	""	""	"Sample collection"	"PLT3_TSA_A1"
