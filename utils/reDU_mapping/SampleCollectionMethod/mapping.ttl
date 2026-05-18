@@ -1,0 +1,71 @@
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sio: <http://semanticscience.org/resource/SIO_> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<CollectionMethodSource> a rml:LogicalSource ;
+    rml:source "utils/reDU_mapping/SampleCollectionMethod/matched_terms.csv";
+    rml:referenceFormulation rml:CSV .
+
+
+<CollectionMethod_class>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:prefix_solver;
+      rml:input [
+        rml:inputValueMap [ rml:reference "super" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ].
+
+<CollectionMethod_Uri>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:safe_uri;
+      rml:input [
+        rml:inputValueMap [
+            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+        ], [
+            rml:inputValueMap [rml:reference "term" ] ;
+            rml:parameter func:frag ;
+        ]
+    ];
+    rml:class owl:NamedIndividual .
+
+<CollectionMethod> a rml:TriplesMap ;
+    rml:logicalSource <CollectionMethodSource>;
+    rml:subjectMap <CollectionMethod_Uri> ;
+
+    rml:predicateObjectMap [
+        rml:predicate rdf:type ;
+        rml:objectMap <CollectionMethod_class>
+    ];
+
+    rml:predicateObjectMap [
+        rml:predicate rdfs:label ;
+        rml:objectMap [
+            rml:reference "term" ;
+            rml:datatype xsd:string
+        ]
+    ];
+
+    rml:predicateObjectMap [
+        rml:predicate sio:000008 ;
+        rml:objectMap <CollectionMethod_atribute>
+    ].
+
+<CollectionMethod_atribute>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:prefix_solver;
+      rml:input [
+        rml:inputValueMap [ rml:reference "attribute" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ].

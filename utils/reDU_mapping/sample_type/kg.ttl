@@ -1,0 +1,290 @@
+@base <https://ns.inria.fr/metaboKG/data/annotation/> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+class:sampletype_ a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "" .
+
+class:sampletype_algae a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "algae" .
+
+class:sampletype_animal a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "animal" .
+
+class:sampletype_bacteria a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "bacteria" .
+
+class:sampletype_beverage a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "beverage" .
+
+class:sampletype_blank_QC a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_QC" .
+
+class:sampletype_blank_analysis a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_analysis" .
+
+class:sampletype_blank_culturemedia a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_culturemedia" .
+
+class:sampletype_blank_extraction a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_extraction" .
+
+class:sampletype_built_environment a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "built_environment" .
+
+class:sampletype_culture_bacterial a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_bacterial" .
+
+class:sampletype_culture_fungal a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_fungal" .
+
+class:sampletype_culture_mammalian a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_mammalian" .
+
+class:sampletype_culture_multiplespecies a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_multiplespecies" .
+
+class:sampletype_environmental a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "environmental" .
+
+class:sampletype_food a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food" .
+
+class:sampletype_fungi a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "fungi" .
+
+class:sampletype_inanimate_object a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "inanimate_object" .
+
+class:sampletype_microalgae a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "microalgae" .
+
+class:sampletype_plant a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "plant" .
+
+class:sampletype_pool_QC a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "pool_QC" .
+
+class:sampletype_reference_material a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material" .
+
+class:sampletype_sub_ a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "" .
+
+class:sampletype_sub_beverage_alcoholic a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "beverage_alcoholic" .
+
+class:sampletype_sub_beverage_nonalcoholic a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "beverage_nonalcoholic" .
+
+class:sampletype_sub_biofluid a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "biofluid" .
+
+class:sampletype_sub_blank_QC a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_QC" .
+
+class:sampletype_sub_blank_analysis a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_analysis" .
+
+class:sampletype_sub_blank_culturemedia a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_culturemedia" .
+
+class:sampletype_sub_blank_extraction a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "blank_extraction" .
+
+class:sampletype_sub_commercial_building a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "commercial_building" .
+
+class:sampletype_sub_computer a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "computer" .
+
+class:sampletype_sub_culture_bacterial a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_bacterial" .
+
+class:sampletype_sub_culture_fungal a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_fungal" .
+
+class:sampletype_sub_culture_mammalian a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_mammalian" .
+
+class:sampletype_sub_culture_multiplespecies a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "culture_multiplespecies" .
+
+class:sampletype_sub_dissolvedorganicmatter_soil a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "dissolvedorganicmatter_soil" .
+
+class:sampletype_sub_dissolvedorganicmatter_water_freshwater a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "dissolvedorganicmatter_water_freshwater" .
+
+class:sampletype_sub_dissolvedorganicmatter_water_saline a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "dissolvedorganicmatter_water_saline" .
+
+class:sampletype_sub_food_source_NOS a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food_source_NOS" .
+
+class:sampletype_sub_food_source_animal a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food_source_animal" .
+
+class:sampletype_sub_food_source_complex a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food_source_complex" .
+
+class:sampletype_sub_food_source_fungi a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food_source_fungi" .
+
+class:sampletype_sub_food_source_plant a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "food_source_plant" .
+
+class:sampletype_sub_house a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "house" .
+
+class:sampletype_sub_insect a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "insect" .
+
+class:sampletype_sub_keys a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "keys" .
+
+class:sampletype_sub_marine_coral a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "marine_coral" .
+
+class:sampletype_sub_marine_cyanobacteria_insitu a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "marine_cyanobacteria_insitu" .
+
+class:sampletype_sub_marine_diatom a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "marine_diatom" .
+
+class:sampletype_sub_marine_invertebrates a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "marine_invertebrates" .
+
+class:sampletype_sub_marine_invertebrates_insitu a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "marine_invertebrates_insitu" .
+
+class:sampletype_sub_mobile_phone a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "mobile phone" .
+
+class:sampletype_sub_office a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "office" .
+
+class:sampletype_sub_particulateorganicmatter a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "particulateorganicmatter" .
+
+class:sampletype_sub_plant_NOS a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "plant_NOS" .
+
+class:sampletype_sub_plant_angiospermae a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "plant_angiospermae" .
+
+class:sampletype_sub_pool_QC a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "pool_QC" .
+
+class:sampletype_sub_purse_or_wallet a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "purse_or_wallet" .
+
+class:sampletype_sub_reference_material_animalfeedorsupplement a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material_animalfeedorsupplement" .
+
+class:sampletype_sub_reference_material_chemicalstandard a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material_chemicalstandard" .
+
+class:sampletype_sub_reference_material_collectionmaterial_microtubes a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material_collectionmaterial_microtubes" .
+
+class:sampletype_sub_reference_material_collectionmaterial_wellplates a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material_collectionmaterial_wellplates" .
+
+class:sampletype_sub_reference_material_personalcareproduct a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "reference material_personalcareproduct" .
+
+class:sampletype_sub_research_lab a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "research lab" .
+
+class:sampletype_sub_salamander a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "salamander" .
+
+class:sampletype_sub_tissue a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "tissue" .
+
+class:sampletype_sub_water_ground a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "water_ground" .
+
+class:sampletype_sub_water_seawater a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "water_seawater" .
+
+class:sampletype_sub_water_surface a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "water_surface" .
+
+class:sampletype_sub_water_waste a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "water_waste" .
+

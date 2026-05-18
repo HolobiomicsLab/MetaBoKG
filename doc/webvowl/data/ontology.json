@@ -1,0 +1,2851 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "cs", "ar", "ja", "el", "en", "it", "fr", "da", "es", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://purl.obolibrary.org/obo", "http://www.w3.org/2000/01/rdf-schema", "https://ns.inria.fr/metaboKG/schema/class", "http://www.w3.org/ns/prov", "https://ns.inria.fr/metaboKG/schema/property", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/dcat", "http://xmlns.com/foaf/0.1", "https://w3id.org/emi/npc", "http://semanticscience.org/resource" ],
+    "title" : {
+      "en" : "MetaboKG Ontology"
+    },
+    "iri" : "https://ns.inria.fr/metaboKG/",
+    "version" : "1.0.0",
+    "author" : [ "https://orcid.org/0000-0002-7384-5376" ],
+    "description" : {
+      "en" : "MetaboKG is an ontology for constructing metabolomics knowledge graphs that integrate data from raw acquisitions through preprocessing, feature detection, spectrum generation, and multi-method annotation results. It aligns with state-of-the-art workflows (e.g., XCMS, GNPS, MS2Query, SIRIUS/Canopus) and embeds provenance to keep analyses reproducible. The motivation is to integrate all metabolomics data from raw to annotation while supporting multiple annotation methods, with the final goal of providing a foundation to store and share metabolomics datasets. An example knowledge graph built with this ontology is available in the Graph directory."
+    },
+    "labels" : {
+      "en" : "MetaboKG Ontology"
+    },
+    "other" : {
+      "image" : [ {
+        "identifier" : "image",
+        "language" : "undefined",
+        "value" : "MetaboKG.drawio.svg",
+        "type" : "label"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "https://orcid.org/0000-0002-7384-5376",
+        "type" : "iri"
+      } ],
+      "contributor" : [ {
+        "identifier" : "contributor",
+        "language" : "undefined",
+        "value" : "https://orcid.org/0000-0001-6711-6719",
+        "type" : "iri"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-01-12",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "metabo",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.0.0",
+        "type" : "label"
+      } ],
+      "codeRepository" : [ {
+        "identifier" : "codeRepository",
+        "language" : "undefined",
+        "value" : "https://github.com/Mattheex/MetaBoKG",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://ns.inria.fr/metaboKG/schema/",
+        "type" : "label"
+      } ],
+      "abstract" : [ {
+        "identifier" : "abstract",
+        "language" : "en",
+        "value" : "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments, capturing runs, scans, spectra, features, annotations, and result collections with explicit provenance across processing tools. By harmonizing entities from raw files to downstream annotation outputs, it enables interoperable, shareable, and reusable metabolomics knowledge graphs that reflect current analytical best practices.",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://www.w3.org/TR/prov-o",
+        "type" : "iri"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "MetaboKG Ontology",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "13",
+    "type" : "owl:Class"
+  }, {
+    "id" : "14",
+    "type" : "owl:Class"
+  }, {
+    "id" : "15",
+    "type" : "owl:Class"
+  }, {
+    "id" : "16",
+    "type" : "owl:Class"
+  }, {
+    "id" : "17",
+    "type" : "owl:Class"
+  }, {
+    "id" : "18",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "23",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  }, {
+    "id" : "26",
+    "type" : "owl:Class"
+  }, {
+    "id" : "27",
+    "type" : "owl:Class"
+  }, {
+    "id" : "28",
+    "type" : "owl:Class"
+  }, {
+    "id" : "29",
+    "type" : "owl:Class"
+  }, {
+    "id" : "33",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  }, {
+    "id" : "43",
+    "type" : "owl:Class"
+  }, {
+    "id" : "44",
+    "type" : "owl:Class"
+  }, {
+    "id" : "45",
+    "type" : "owl:Class"
+  }, {
+    "id" : "46",
+    "type" : "owl:Class"
+  }, {
+    "id" : "47",
+    "type" : "owl:Class"
+  }, {
+    "id" : "48",
+    "type" : "owl:Class"
+  }, {
+    "id" : "49",
+    "type" : "owl:Class"
+  }, {
+    "id" : "53",
+    "type" : "owl:Class"
+  }, {
+    "id" : "54",
+    "type" : "owl:Class"
+  }, {
+    "id" : "58",
+    "type" : "owl:Class"
+  }, {
+    "id" : "59",
+    "type" : "owl:Class"
+  }, {
+    "id" : "60",
+    "type" : "owl:Class"
+  }, {
+    "id" : "61",
+    "type" : "owl:Class"
+  }, {
+    "id" : "65",
+    "type" : "owl:Class"
+  }, {
+    "id" : "66",
+    "type" : "owl:Class"
+  }, {
+    "id" : "82",
+    "type" : "owl:Class"
+  }, {
+    "id" : "83",
+    "type" : "owl:Class"
+  }, {
+    "id" : "84",
+    "type" : "owl:Class"
+  }, {
+    "id" : "85",
+    "type" : "owl:Class"
+  }, {
+    "id" : "86",
+    "type" : "owl:Class"
+  }, {
+    "id" : "87",
+    "type" : "owl:Class"
+  }, {
+    "id" : "88",
+    "type" : "owl:Class"
+  }, {
+    "id" : "92",
+    "type" : "owl:Class"
+  }, {
+    "id" : "93",
+    "type" : "owl:Class"
+  }, {
+    "id" : "94",
+    "type" : "owl:Class"
+  }, {
+    "id" : "95",
+    "type" : "owl:Class"
+  }, {
+    "id" : "96",
+    "type" : "owl:Class"
+  }, {
+    "id" : "97",
+    "type" : "owl:Class"
+  }, {
+    "id" : "98",
+    "type" : "owl:Class"
+  }, {
+    "id" : "99",
+    "type" : "owl:Class"
+  }, {
+    "id" : "100",
+    "type" : "owl:Class"
+  }, {
+    "id" : "101",
+    "type" : "owl:Class"
+  }, {
+    "id" : "102",
+    "type" : "owl:Class"
+  }, {
+    "id" : "106",
+    "type" : "owl:Class"
+  }, {
+    "id" : "107",
+    "type" : "owl:Class"
+  }, {
+    "id" : "108",
+    "type" : "owl:Class"
+  }, {
+    "id" : "109",
+    "type" : "owl:Class"
+  }, {
+    "id" : "113",
+    "type" : "owl:Class"
+  }, {
+    "id" : "114",
+    "type" : "owl:Class"
+  }, {
+    "id" : "115",
+    "type" : "owl:Class"
+  }, {
+    "id" : "116",
+    "type" : "owl:Class"
+  }, {
+    "id" : "117",
+    "type" : "owl:Class"
+  }, {
+    "id" : "118",
+    "type" : "owl:Class"
+  }, {
+    "id" : "122",
+    "type" : "owl:Class"
+  }, {
+    "id" : "126",
+    "type" : "owl:Class"
+  }, {
+    "id" : "127",
+    "type" : "owl:Class"
+  }, {
+    "id" : "128",
+    "type" : "owl:Class"
+  }, {
+    "id" : "129",
+    "type" : "owl:Class"
+  }, {
+    "id" : "130",
+    "type" : "owl:Class"
+  }, {
+    "id" : "131",
+    "type" : "owl:Class"
+  }, {
+    "id" : "132",
+    "type" : "owl:Class"
+  }, {
+    "id" : "5",
+    "type" : "owl:Class"
+  }, {
+    "id" : "133",
+    "type" : "owl:Class"
+  }, {
+    "id" : "134",
+    "type" : "owl:Class"
+  }, {
+    "id" : "135",
+    "type" : "owl:Class"
+  }, {
+    "id" : "136",
+    "type" : "owl:Class"
+  }, {
+    "id" : "137",
+    "type" : "owl:Class"
+  }, {
+    "id" : "138",
+    "type" : "owl:Class"
+  }, {
+    "id" : "143",
+    "type" : "owl:Class"
+  }, {
+    "id" : "144",
+    "type" : "owl:Class"
+  }, {
+    "id" : "145",
+    "type" : "owl:Class"
+  }, {
+    "id" : "38",
+    "type" : "owl:Class"
+  }, {
+    "id" : "150",
+    "type" : "owl:Class"
+  }, {
+    "id" : "39",
+    "type" : "owl:Class"
+  }, {
+    "id" : "153",
+    "type" : "owl:Class"
+  }, {
+    "id" : "154",
+    "type" : "owl:Class"
+  }, {
+    "id" : "155",
+    "type" : "owl:Class"
+  }, {
+    "id" : "141",
+    "type" : "owl:Class"
+  }, {
+    "id" : "156",
+    "type" : "owl:Class"
+  }, {
+    "id" : "157",
+    "type" : "owl:Class"
+  }, {
+    "id" : "142",
+    "type" : "owl:Class"
+  }, {
+    "id" : "158",
+    "type" : "owl:Class"
+  }, {
+    "id" : "159",
+    "type" : "owl:Class"
+  }, {
+    "id" : "160",
+    "type" : "owl:Class"
+  }, {
+    "id" : "77",
+    "type" : "owl:Class"
+  }, {
+    "id" : "78",
+    "type" : "owl:Class"
+  }, {
+    "id" : "161",
+    "type" : "owl:Class"
+  }, {
+    "id" : "21",
+    "type" : "owl:Class"
+  }, {
+    "id" : "140",
+    "type" : "owl:Class"
+  }, {
+    "id" : "171",
+    "type" : "owl:Class"
+  }, {
+    "id" : "75",
+    "type" : "owl:Class"
+  }, {
+    "id" : "35",
+    "type" : "owl:Class"
+  }, {
+    "id" : "74",
+    "type" : "owl:Class"
+  }, {
+    "id" : "172",
+    "type" : "owl:Class"
+  }, {
+    "id" : "173",
+    "type" : "owl:Class"
+  }, {
+    "id" : "176",
+    "type" : "owl:Class"
+  }, {
+    "id" : "179",
+    "type" : "owl:Class"
+  }, {
+    "id" : "36",
+    "type" : "owl:Class"
+  }, {
+    "id" : "177",
+    "type" : "owl:Class"
+  }, {
+    "id" : "186",
+    "type" : "owl:Class"
+  }, {
+    "id" : "105",
+    "type" : "owl:Class"
+  }, {
+    "id" : "187",
+    "type" : "owl:Class"
+  }, {
+    "id" : "104",
+    "type" : "owl:Class"
+  }, {
+    "id" : "125",
+    "type" : "owl:Class"
+  }, {
+    "id" : "170",
+    "type" : "owl:Class"
+  }, {
+    "id" : "124",
+    "type" : "owl:Class"
+  }, {
+    "id" : "180",
+    "type" : "owl:Class"
+  }, {
+    "id" : "205",
+    "type" : "owl:Class"
+  }, {
+    "id" : "146",
+    "type" : "owl:Class"
+  }, {
+    "id" : "120",
+    "type" : "owl:Class"
+  }, {
+    "id" : "121",
+    "type" : "owl:Class"
+  }, {
+    "id" : "166",
+    "type" : "owl:Class"
+  }, {
+    "id" : "207",
+    "type" : "owl:Class"
+  }, {
+    "id" : "208",
+    "type" : "owl:Class"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "178",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "209",
+    "type" : "owl:Class"
+  }, {
+    "id" : "90",
+    "type" : "owl:Class"
+  }, {
+    "id" : "189",
+    "type" : "owl:Class"
+  }, {
+    "id" : "91",
+    "type" : "owl:Class"
+  }, {
+    "id" : "200",
+    "type" : "owl:Class"
+  }, {
+    "id" : "148",
+    "type" : "owl:Class"
+  }, {
+    "id" : "149",
+    "type" : "owl:Class"
+  }, {
+    "id" : "175",
+    "type" : "owl:Class"
+  }, {
+    "id" : "183",
+    "type" : "owl:Class"
+  }, {
+    "id" : "214",
+    "type" : "owl:Class"
+  }, {
+    "id" : "190",
+    "type" : "owl:Class"
+  }, {
+    "id" : "212",
+    "type" : "owl:Class"
+  }, {
+    "id" : "191",
+    "type" : "owl:Class"
+  }, {
+    "id" : "111",
+    "type" : "owl:Class"
+  }, {
+    "id" : "215",
+    "type" : "owl:Class"
+  }, {
+    "id" : "80",
+    "type" : "owl:Class"
+  }, {
+    "id" : "112",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "216",
+    "type" : "owl:Class"
+  }, {
+    "id" : "42",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "81",
+    "type" : "owl:Class"
+  }, {
+    "id" : "41",
+    "type" : "owl:Class"
+  }, {
+    "id" : "198",
+    "type" : "owl:Class"
+  }, {
+    "id" : "163",
+    "type" : "owl:Class"
+  }, {
+    "id" : "164",
+    "type" : "owl:Class"
+  }, {
+    "id" : "152",
+    "type" : "owl:Class"
+  }, {
+    "id" : "188",
+    "type" : "owl:Class"
+  }, {
+    "id" : "139",
+    "type" : "owl:Class"
+  }, {
+    "id" : "182",
+    "type" : "owl:Class"
+  }, {
+    "id" : "201",
+    "type" : "owl:Class"
+  }, {
+    "id" : "202",
+    "type" : "owl:Class"
+  }, {
+    "id" : "184",
+    "type" : "owl:Class"
+  }, {
+    "id" : "203",
+    "type" : "owl:Class"
+  }, {
+    "id" : "185",
+    "type" : "owl:Class"
+  }, {
+    "id" : "193",
+    "type" : "owl:Class"
+  }, {
+    "id" : "192",
+    "type" : "owl:Class"
+  }, {
+    "id" : "165",
+    "type" : "owl:Class"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "204",
+    "type" : "owl:Class"
+  }, {
+    "id" : "195",
+    "type" : "owl:Class"
+  }, {
+    "id" : "57",
+    "type" : "owl:Class"
+  }, {
+    "id" : "210",
+    "type" : "owl:Class"
+  }, {
+    "id" : "222",
+    "type" : "owl:Class"
+  }, {
+    "id" : "56",
+    "type" : "owl:Class"
+  }, {
+    "id" : "51",
+    "type" : "owl:Class"
+  }, {
+    "id" : "52",
+    "type" : "owl:Class"
+  }, {
+    "id" : "223",
+    "type" : "owl:Class"
+  }, {
+    "id" : "211",
+    "type" : "owl:Class"
+  }, {
+    "id" : "224",
+    "type" : "owl:Class"
+  }, {
+    "id" : "196",
+    "type" : "owl:Class"
+  }, {
+    "id" : "162",
+    "type" : "owl:Class"
+  }, {
+    "id" : "151",
+    "type" : "owl:Class"
+  }, {
+    "id" : "174",
+    "type" : "owl:Class"
+  }, {
+    "id" : "197",
+    "type" : "owl:Class"
+  }, {
+    "id" : "181",
+    "type" : "owl:Class"
+  }, {
+    "id" : "199",
+    "type" : "owl:Class"
+  }, {
+    "id" : "64",
+    "type" : "owl:Class"
+  }, {
+    "id" : "63",
+    "type" : "owl:Class"
+  }, {
+    "id" : "69",
+    "type" : "owl:Class"
+  }, {
+    "id" : "68",
+    "type" : "owl:Class"
+  }, {
+    "id" : "32",
+    "type" : "owl:Class"
+  }, {
+    "id" : "31",
+    "type" : "owl:Class"
+  }, {
+    "id" : "72",
+    "type" : "owl:Class"
+  }, {
+    "id" : "71",
+    "type" : "owl:Class"
+  }, {
+    "id" : "227",
+    "type" : "owl:Class"
+  }, {
+    "id" : "226",
+    "type" : "owl:Class"
+  }, {
+    "id" : "168",
+    "type" : "owl:Class"
+  }, {
+    "id" : "213",
+    "type" : "owl:Class"
+  }, {
+    "id" : "194",
+    "type" : "owl:Class"
+  }, {
+    "id" : "167",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002735",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002735",
+      "undefined" : "feature-level quantification datatype"
+    },
+    "attributes" : [ "external" ],
+    "id" : "0"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000792",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000792",
+      "undefined" : "isolation window attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "1"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/StartMZ",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "StartMZ",
+      "undefined" : "Start m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "2"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003262",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003262",
+      "undefined" : "similar spectrum"
+    },
+    "attributes" : [ "external" ],
+    "id" : "6"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001405",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001405",
+      "undefined" : "spectrum identification result details"
+    },
+    "attributes" : [ "external" ],
+    "id" : "13"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000559",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000559",
+      "undefined" : "spectrum type"
+    },
+    "attributes" : [ "external" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000422",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000422",
+      "undefined" : "beam-type collision-induced dissociation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "15"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/ChemicalTaxonAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ChemicalTaxonAnnotation",
+      "undefined" : "Chemical Taxon Annotation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000543",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000543",
+      "undefined" : "data processing action"
+    },
+    "attributes" : [ "external" ],
+    "id" : "17"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001080",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001080",
+      "undefined" : "search type"
+    },
+    "attributes" : [ "external" ],
+    "id" : "18"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003257",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003257",
+      "undefined" : "library spectrum cross reference"
+    },
+    "attributes" : [ "external" ],
+    "id" : "22"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000549",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000549",
+      "undefined" : "selection window attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "23"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000547",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000547",
+      "undefined" : "object attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "24"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000548",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000548",
+      "undefined" : "sample attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "25"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000457",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000457",
+      "undefined" : "sample"
+    },
+    "attributes" : [ "external" ],
+    "id" : "26"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000579",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000579",
+      "undefined" : "MS1 spectrum"
+    },
+    "attributes" : [ "external" ],
+    "id" : "27"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000455",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000455",
+      "undefined" : "ion selection attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "28"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000452",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000452",
+      "undefined" : "data transformation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "29"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MSIO_0000186",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MSIO_0000186",
+      "undefined" : "m over z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.w3.org/ns/dcat#Distribution",
+    "baseIri" : "http://www.w3.org/ns/dcat",
+    "instances" : 0,
+    "label" : {
+      "cs" : "Distribuce",
+      "ar" : "التوزيع",
+      "IRI-based" : "Distribution",
+      "el" : "Διανομή",
+      "ja" : "配信",
+      "en" : "Distribution",
+      "it" : "Distribuzione",
+      "fr" : "Distribution",
+      "da" : "Distribution",
+      "es" : "Distribución"
+    },
+    "attributes" : [ "external" ],
+    "id" : "12"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MQScore",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MQScore",
+      "undefined" : "MQ Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "43"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/SpectrumAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SpectrumAnnotation",
+      "undefined" : "Spectrum Annotation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "44"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000441",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000441",
+      "undefined" : "scan"
+    },
+    "attributes" : [ "external" ],
+    "id" : "45"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/EndRetentionTime",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "EndRetentionTime",
+      "undefined" : "End Retention Time"
+    },
+    "attributes" : [ "external" ],
+    "id" : "46"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_4000002",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_4000002",
+      "undefined" : "QC metric value type"
+    },
+    "attributes" : [ "external" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_4000003",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_4000003",
+      "undefined" : "single value"
+    },
+    "attributes" : [ "external" ],
+    "id" : "48"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/PrecursorMzDifference",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PrecursorMzDifference",
+      "undefined" : "Precursor m/z Difference"
+    },
+    "attributes" : [ "external" ],
+    "id" : "49"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003033",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003033",
+      "undefined" : "molecular entity attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "53"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Class",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CF_Class",
+      "undefined" : "Classyfire Class"
+    },
+    "attributes" : [ "external" ],
+    "id" : "54"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000512",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000512",
+      "undefined" : "filter string"
+    },
+    "attributes" : [ "external" ],
+    "id" : "58"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000510",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000510",
+      "undefined" : "precursor activation attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002810",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002810",
+      "undefined" : "adduct ion X m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "60"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000511",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000511",
+      "undefined" : "ms level"
+    },
+    "attributes" : [ "external" ],
+    "id" : "61"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001840",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001840",
+      "undefined" : "LC-MS feature intensity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "65"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_4000072",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_4000072",
+      "undefined" : "observed mass accuracy"
+    },
+    "attributes" : [ "external" ],
+    "id" : "66"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/AnnotationRank",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "AnnotationRank",
+      "undefined" : "Annotation Rank"
+    },
+    "attributes" : [ "external" ],
+    "id" : "82"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_approximate",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Confidence_score_approximate",
+      "undefined" : "Confidence Score Approximate"
+    },
+    "attributes" : [ "external" ],
+    "id" : "83"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Sirius_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Sirius_score",
+      "undefined" : "Sirius Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "84"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000864",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000864",
+      "undefined" : "chemical formula"
+    },
+    "attributes" : [ "external" ],
+    "id" : "85"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000501",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000501",
+      "undefined" : "scan window lower limit"
+    },
+    "attributes" : [ "external" ],
+    "id" : "86"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000744",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000744",
+      "undefined" : "selected ion m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "87"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000500",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000500",
+      "undefined" : "scan window upper limit"
+    },
+    "attributes" : [ "external" ],
+    "id" : "88"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001031",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001031",
+      "undefined" : "spectral library search"
+    },
+    "attributes" : [ "external" ],
+    "id" : "92"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001271",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001271",
+      "undefined" : "researcher"
+    },
+    "attributes" : [ "external" ],
+    "id" : "93"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Tree_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Tree_score",
+      "undefined" : "Tree Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "94"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000507",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000507",
+      "undefined" : "ion property"
+    },
+    "attributes" : [ "external" ],
+    "id" : "95"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000868",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000868",
+      "undefined" : "SMILES string"
+    },
+    "attributes" : [ "external" ],
+    "id" : "96"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000505",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000505",
+      "undefined" : "base peak intensity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "97"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000503",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000503",
+      "undefined" : "scan attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "98"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000866",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000866",
+      "undefined" : "molecular formula"
+    },
+    "attributes" : [ "external" ],
+    "id" : "99"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000867",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000867",
+      "undefined" : "structural formula"
+    },
+    "attributes" : [ "external" ],
+    "id" : "100"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000504",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000504",
+      "undefined" : "base peak m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "101"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000894",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000894",
+      "undefined" : "retention time"
+    },
+    "attributes" : [ "external" ],
+    "id" : "102"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Superclass",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CF_Superclass",
+      "undefined" : "Classyfire Superclass"
+    },
+    "attributes" : [ "external" ],
+    "id" : "106"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001184",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001184",
+      "undefined" : "search statistics"
+    },
+    "attributes" : [ "external" ],
+    "id" : "107"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MedianMassError",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MedianMassError",
+      "undefined" : "Median Mass Error"
+    },
+    "attributes" : [ "external" ],
+    "id" : "108"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003243",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003243",
+      "undefined" : "adduct ion mass"
+    },
+    "attributes" : [ "external" ],
+    "id" : "109"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Canopus_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Canopus_score",
+      "undefined" : "Canopus score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "113"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001976",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001976",
+      "undefined" : "delta M"
+    },
+    "attributes" : [ "external" ],
+    "id" : "114"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000524",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000524",
+      "undefined" : "data file content"
+    },
+    "attributes" : [ "external" ],
+    "id" : "115"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001975",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001975",
+      "undefined" : "delta m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "116"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MolecularAnnotation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MolecularAnnotation",
+      "undefined" : "Molecular Annotation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "117"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000881",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000881",
+      "undefined" : "molecular entity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "118"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MS2Query_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS2Query_score",
+      "undefined" : "MS2Query Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "122"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003234",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003234",
+      "undefined" : "library spectrum attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "126"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000527",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000527",
+      "undefined" : "highest observed m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "127"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000528",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000528",
+      "undefined" : "lowest observed m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "128"
+  }, {
+    "iri" : "https://w3id.org/emi/npc#Superclass",
+    "baseIri" : "https://w3id.org/emi/npc",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Superclass",
+      "undefined" : "Natural product superclass"
+    },
+    "attributes" : [ "external" ],
+    "id" : "129"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001129",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001129",
+      "undefined" : "quantification information"
+    },
+    "attributes" : [ "external" ],
+    "id" : "130"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/StartRententionTime",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "StartRententionTime",
+      "undefined" : "Start Retention Time"
+    },
+    "attributes" : [ "external" ],
+    "id" : "131"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001249",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001249",
+      "undefined" : "search input details"
+    },
+    "attributes" : [ "external" ],
+    "id" : "132"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "5"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CF_Subclass",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CF_Subclass",
+      "undefined" : "Classyfire Subclass"
+    },
+    "attributes" : [ "external" ],
+    "id" : "133"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000035",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000035",
+      "undefined" : "peak picking"
+    },
+    "attributes" : [ "external" ],
+    "id" : "134"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002694",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002694",
+      "undefined" : "single identification result attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "135"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002693",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002693",
+      "undefined" : "identification attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "136"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/MedianAbsoluteMassError",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MedianAbsoluteMassError",
+      "undefined" : "Median Absolute Mass Error"
+    },
+    "attributes" : [ "external" ],
+    "id" : "137"
+  }, {
+    "instances" : 0,
+    "union" : [ "43", "113", "139", "140", "135", "136", "141", "142", "122", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "138"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "143"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001809",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001809",
+      "undefined" : "biological replicate"
+    },
+    "attributes" : [ "external" ],
+    "id" : "144"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001808",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001808",
+      "undefined" : "technical replicate"
+    },
+    "attributes" : [ "external" ],
+    "id" : "145"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001807",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001807",
+      "undefined" : "study variable attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "150"
+  }, {
+    "instances" : 0,
+    "union" : [ "151", "152" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "39"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001806",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001806",
+      "undefined" : "quantification object attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "153"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "154"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001805",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001805",
+      "undefined" : "quantification datatype"
+    },
+    "attributes" : [ "external" ],
+    "id" : "155"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003303",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003303",
+      "undefined" : "spectral similarity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "141"
+  }, {
+    "iri" : "http://xmlns.com/foaf/0.1/Organization",
+    "baseIri" : "http://xmlns.com/foaf/0.1",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Organization"
+    },
+    "individuals" : [ {
+      "iri" : "https://icn.univ-cotedazur.fr",
+      "baseIri" : "https:/",
+      "annotations" : {
+        "name" : [ {
+          "identifier" : "name",
+          "language" : "undefined",
+          "value" : "Institut de Chimie de Nice",
+          "type" : "label"
+        } ],
+        "homepage" : [ {
+          "identifier" : "homepage",
+          "language" : "undefined",
+          "value" : "https://icn.univ-cotedazur.fr",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "icn.univ-cotedazur.fr"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "156"
+  }, {
+    "instances" : 0,
+    "union" : [ "43", "113", "139", "140", "135", "136", "141", "142", "122", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "157"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003304",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003304",
+      "undefined" : "spectral dot product"
+    },
+    "attributes" : [ "external" ],
+    "id" : "142"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "158"
+  }, {
+    "instances" : 0,
+    "union" : [ "43", "113", "139", "140", "135", "136", "141", "142", "122", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "159"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003306",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003306",
+      "undefined" : "shared peak count"
+    },
+    "attributes" : [ "external" ],
+    "id" : "160"
+  }, {
+    "instances" : 0,
+    "union" : [ "117", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "77"
+  }, {
+    "instances" : 0,
+    "union" : [ "85", "161", "162", "16", "140", "163", "118", "164", "135", "136", "44", "165", "53", "166", "167", "168", "96", "99", "13", "100" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "78"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001117",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001117",
+      "undefined" : "theoretical neutral mass"
+    },
+    "attributes" : [ "external" ],
+    "id" : "161"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CorrelationGroup",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CorrelationGroup",
+      "undefined" : "Correlation Group"
+    },
+    "attributes" : [ "external" ],
+    "id" : "21"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002687",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002687",
+      "undefined" : "analysis attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "140"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Zodiac_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Zodiac_score",
+      "undefined" : "Zodiac Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "171"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "75"
+  }, {
+    "instances" : 0,
+    "union" : [ "152", "151" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "35"
+  }, {
+    "instances" : 0,
+    "union" : [ "43", "113", "139", "140", "135", "136", "141", "142", "122", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "74"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000828",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000828",
+      "undefined" : "isolation window lower offset"
+    },
+    "attributes" : [ "external" ],
+    "id" : "172"
+  }, {
+    "instances" : 0,
+    "union" : [ "26", "86", "58", "115", "27", "88", "174", "140", "175", "1", "135", "136", "12", "146", "172", "176", "177", "23", "178", "98", "24", "13", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "173"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000829",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000829",
+      "undefined" : "isolation window upper offset"
+    },
+    "attributes" : [ "external" ],
+    "id" : "176"
+  }, {
+    "instances" : 0,
+    "union" : [ "58", "26", "27", "132", "28", "174", "134", "180", "1", "29", "181", "135", "136", "12", "146", "178", "14", "13", "86", "115", "87", "15", "17", "88", "140", "182", "175", "183", "184", "45", "92", "185", "93", "18", "20", "172", "176", "177", "9", "23", "98", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "179"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "36"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000827",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000827",
+      "undefined" : "isolation window target m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "177"
+  }, {
+    "instances" : 0,
+    "union" : [ "18", "132", "15", "28", "183", "29", "45", "181", "92", "9", "23", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "186"
+  }, {
+    "instances" : 0,
+    "union" : [ "58", "26", "27", "132", "28", "174", "134", "1", "180", "29", "181", "135", "136", "146", "12", "178", "13", "14", "86", "115", "87", "17", "15", "88", "140", "182", "175", "183", "45", "184", "92", "185", "93", "18", "20", "172", "176", "177", "9", "23", "98", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "105"
+  }, {
+    "instances" : 0,
+    "union" : [ "26", "132", "27", "151", "28", "181", "29", "12", "146", "188", "44", "14", "189", "13", "115", "87", "15", "16", "117", "183", "45", "190", "92", "191", "185", "18", "192", "20", "95", "9", "23", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "187"
+  }, {
+    "instances" : 0,
+    "union" : [ "26", "132", "27", "151", "28", "181", "29", "12", "146", "188", "44", "189", "14", "13", "87", "115", "16", "15", "117", "183", "45", "190", "92", "191", "185", "18", "192", "20", "95", "9", "23", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "104"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "0", "87", "28", "151", "61", "65", "102", "190", "33", "191", "193", "188", "192", "194", "195", "95", "155", "97", "127", "128", "24", "101", "189" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "125"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "196", "60", "197", "198", "199", "66", "135", "136", "107", "137", "43", "82", "108", "83", "6", "84", "155", "141", "142", "160", "13", "114", "139", "116", "200", "140", "201", "202", "203", "47", "122", "48", "171", "49", "204", "94", "126", "22" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "170"
+  }, {
+    "instances" : 0,
+    "union" : [ "27", "115", "20", "146", "185", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "124"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001266",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001266",
+      "undefined" : "role type"
+    },
+    "attributes" : [ "external" ],
+    "id" : "180"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000053",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000053",
+      "undefined" : "sample batch"
+    },
+    "attributes" : [ "external" ],
+    "id" : "205"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000294",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000294",
+      "undefined" : "mass spectrum"
+    },
+    "attributes" : [ "external" ],
+    "id" : "146"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "0", "87", "28", "151", "61", "65", "102", "190", "33", "191", "193", "188", "192", "194", "195", "95", "155", "97", "127", "128", "24", "189", "101" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "120"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "20", "185", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "121"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000859",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000859",
+      "undefined" : "molecule"
+    },
+    "attributes" : [ "external" ],
+    "id" : "166"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "183", "181", "45" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "207"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "183", "181", "45", "9" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "208"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "0", "27", "115", "65", "45", "155", "146", "9", "185", "14", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "11"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000616",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000616",
+      "undefined" : "preset scan configuration"
+    },
+    "attributes" : [ "external" ],
+    "id" : "178"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "144", "145", "150", "153" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "8"
+  }, {
+    "iri" : "https://w3id.org/emi/npc#Class",
+    "baseIri" : "https://w3id.org/emi/npc",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Class",
+      "undefined" : "Natural product class"
+    },
+    "attributes" : [ "external" ],
+    "id" : "209"
+  }, {
+    "instances" : 0,
+    "union" : [ "0", "131", "130", "61", "65", "163", "164", "135", "136", "2", "152", "188", "155", "141", "142", "13", "14", "85", "139", "161", "87", "16", "21", "140", "185", "193", "192", "165", "204", "20", "195", "210", "95", "96", "97", "24", "99", "100", "101", "25", "211", "27", "162", "28", "151", "102", "205", "33", "146", "43", "44", "109", "166", "168", "189", "113", "115", "117", "118", "190", "46", "212", "191", "122", "53", "194", "9", "167", "127", "128" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "90"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003208",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003208",
+      "undefined" : "experimental precursor monoisotopic m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "189"
+  }, {
+    "instances" : 0,
+    "union" : [ "0", "131", "130", "133", "61", "65", "163", "164", "135", "136", "2", "152", "188", "141", "155", "142", "14", "13", "85", "161", "87", "139", "16", "21", "140", "185", "193", "192", "165", "204", "20", "195", "210", "95", "97", "96", "99", "24", "101", "211", "100", "25", "27", "28", "151", "162", "102", "205", "33", "106", "146", "43", "44", "109", "166", "168", "209", "189", "113", "115", "213", "117", "118", "190", "46", "212", "191", "122", "54", "53", "194", "167", "9", "127", "128", "129" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "91"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001138",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001138",
+      "undefined" : "error on absolute quantity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "200"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "28", "183", "181", "45", "9", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "148"
+  }, {
+    "instances" : 0,
+    "union" : [ "182", "180", "184", "93", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "149"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002345",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002345",
+      "undefined" : "PSM-level attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "175"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000044",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000044",
+      "undefined" : "dissociation method"
+    },
+    "attributes" : [ "external" ],
+    "id" : "183"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000045",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000045",
+      "undefined" : "collision energy"
+    },
+    "attributes" : [ "external" ],
+    "id" : "214"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000042",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000042",
+      "undefined" : "peak intensity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "190"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000285",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000285",
+      "undefined" : "total ion current"
+    },
+    "attributes" : [ "external" ],
+    "id" : "212"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000041",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000041",
+      "undefined" : "charge state"
+    },
+    "attributes" : [ "external" ],
+    "id" : "191"
+  }, {
+    "instances" : 0,
+    "union" : [ "26", "115", "27", "185", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "111"
+  }, {
+    "instances" : 0,
+    "union" : [ "113", "139", "213", "133", "140", "135", "136", "106", "122", "43", "54", "141", "142", "209", "13", "129" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "215"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "117", "164", "118", "185", "146", "44", "165", "20", "166", "9", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "80"
+  }, {
+    "instances" : 0,
+    "union" : [ "182", "180", "184", "93", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "112"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Run",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Run",
+      "undefined" : "Run"
+    },
+    "attributes" : [ "external" ],
+    "id" : "9"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "216"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "42"
+  }, {
+    "instances" : 0,
+    "union" : [ "113", "43", "139", "140", "135", "136", "141", "142", "122", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "4"
+  }, {
+    "instances" : 0,
+    "union" : [ "0", "130", "131", "61", "65", "163", "164", "135", "136", "2", "152", "188", "155", "13", "85", "87", "161", "16", "140", "193", "192", "165", "204", "195", "210", "95", "96", "97", "24", "99", "100", "211", "25", "101", "162", "28", "151", "102", "205", "33", "44", "109", "166", "168", "189", "118", "190", "46", "212", "191", "53", "194", "167", "127", "128" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "81"
+  }, {
+    "instances" : 0,
+    "union" : [ "152", "151" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "41"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002895",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002895",
+      "undefined" : "small molecule identification attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "198"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002894",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002894",
+      "undefined" : "InChIKey"
+    },
+    "attributes" : [ "external" ],
+    "id" : "163"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000353",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000353",
+      "undefined" : "adduct ion"
+    },
+    "attributes" : [ "external" ],
+    "id" : "164"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003063",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003063",
+      "undefined" : "universal spectrum identifier"
+    },
+    "attributes" : [ "external" ],
+    "id" : "152"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003064",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003064",
+      "undefined" : "spectrum aggregation attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "188"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002888",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002888",
+      "undefined" : "small molecule confidence measure"
+    },
+    "attributes" : [ "external" ],
+    "id" : "139"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000585",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000585",
+      "undefined" : "contact attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "182"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002883",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002883",
+      "undefined" : "median"
+    },
+    "attributes" : [ "external" ],
+    "id" : "201"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/CSI_FingerID_score",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CSI_FingerID_score",
+      "undefined" : "CSI:FingerID Score"
+    },
+    "attributes" : [ "external" ],
+    "id" : "202"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000463",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000463",
+      "undefined" : "instrument"
+    },
+    "attributes" : [ "external" ],
+    "id" : "184"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1002882",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1002882",
+      "undefined" : "study variable average function"
+    },
+    "attributes" : [ "external" ],
+    "id" : "203"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000580",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000580",
+      "undefined" : "MSn spectrum"
+    },
+    "attributes" : [ "external" ],
+    "id" : "185"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003050",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003050",
+      "undefined" : "peptidoform attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "193"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003295",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003295",
+      "undefined" : "summary statistics of replicates"
+    },
+    "attributes" : [ "external" ],
+    "id" : "192"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003055",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003055",
+      "undefined" : "adduct"
+    },
+    "attributes" : [ "external" ],
+    "id" : "165"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Feature",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Feature",
+      "undefined" : "Feature"
+    },
+    "attributes" : [ "external" ],
+    "id" : "20"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003056",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003056",
+      "undefined" : "adduct ion property"
+    },
+    "attributes" : [ "external" ],
+    "id" : "204"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003058",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003058",
+      "undefined" : "spectrum property"
+    },
+    "attributes" : [ "external" ],
+    "id" : "195"
+  }, {
+    "instances" : 0,
+    "union" : [ "86", "88", "23", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "57"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003059",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003059",
+      "undefined" : "number of peaks"
+    },
+    "attributes" : [ "external" ],
+    "id" : "210"
+  }, {
+    "instances" : 0,
+    "union" : [ "18", "132", "28", "17", "134", "29", "45", "184", "92", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "222"
+  }, {
+    "instances" : 0,
+    "union" : [ "23", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "56"
+  }, {
+    "instances" : 0,
+    "union" : [ "59", "214" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "51"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "183", "181" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "52"
+  }, {
+    "instances" : 0,
+    "union" : [ "27", "87", "115", "28", "151", "117", "190", "146", "191", "12", "185", "188", "192", "44", "20", "95", "24", "14", "189", "13" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "223"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/EndMZ",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "EndMZ",
+      "undefined" : "End m/z"
+    },
+    "attributes" : [ "external" ],
+    "id" : "211"
+  }, {
+    "instances" : 0,
+    "union" : [ "44", "117" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "224"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001227",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001227",
+      "undefined" : "product ion m/z error"
+    },
+    "attributes" : [ "external" ],
+    "id" : "196"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001105",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001105",
+      "undefined" : "peptide sequence-level identification attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "162"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000499",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000499",
+      "undefined" : "spectrum attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "151"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000016",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000016",
+      "undefined" : "scan start time"
+    },
+    "attributes" : [ "external" ],
+    "id" : "174"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/Confidence_score_exact",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Confidence_score_exact",
+      "undefined" : "Confidence Score Exact"
+    },
+    "attributes" : [ "external" ],
+    "id" : "197"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000133",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000133",
+      "undefined" : "collision-induced dissociation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "181"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1001221",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1001221",
+      "undefined" : "product ion attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "199"
+  }, {
+    "instances" : 0,
+    "union" : [ "26", "27", "87", "115", "28", "20", "146", "12", "185", "24", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "64"
+  }, {
+    "instances" : 0,
+    "union" : [ "27", "115", "151", "16", "28", "117", "12", "146", "185", "188", "192", "44", "20", "24", "14", "13", "189" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "63"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "117", "118", "164", "146", "185", "44", "165", "20", "166", "9", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "69"
+  }, {
+    "instances" : 0,
+    "union" : [ "130", "0", "131", "61", "65", "163", "164", "135", "136", "2", "152", "188", "155", "13", "85", "161", "87", "16", "140", "193", "192", "165", "204", "195", "210", "95", "97", "96", "99", "24", "100", "211", "25", "101", "162", "151", "28", "102", "205", "33", "44", "109", "166", "168", "189", "118", "190", "46", "212", "191", "53", "194", "167", "127", "128" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "68"
+  }, {
+    "instances" : 0,
+    "union" : [ "151", "152" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "32"
+  }, {
+    "instances" : 0,
+    "union" : [ "115", "27", "146", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "31"
+  }, {
+    "instances" : 0,
+    "union" : [ "117", "44" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "72"
+  }, {
+    "instances" : 0,
+    "union" : [ "85", "161", "16", "162", "140", "163", "164", "118", "135", "136", "44", "53", "165", "166", "167", "96", "168", "99", "13", "100" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "71"
+  }, {
+    "instances" : 0,
+    "union" : [ "18", "132", "17", "28", "134", "45", "184", "29", "92", "24" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "227"
+  }, {
+    "instances" : 0,
+    "union" : [ "27", "115", "87", "151", "28", "117", "190", "185", "12", "146", "191", "188", "192", "44", "20", "95", "24", "189", "13", "14" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "226"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1003403",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1003403",
+      "undefined" : "InChI"
+    },
+    "attributes" : [ "external" ],
+    "id" : "168"
+  }, {
+    "iri" : "https://w3id.org/emi/npc#Pathway",
+    "baseIri" : "https://w3id.org/emi/npc",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Pathway",
+      "undefined" : "Natural product pathway"
+    },
+    "attributes" : [ "external" ],
+    "id" : "213"
+  }, {
+    "iri" : "http://purl.obolibrary.org/obo/MS_1000808",
+    "baseIri" : "http://purl.obolibrary.org/obo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MS_1000808",
+      "undefined" : "chromatogram attribute"
+    },
+    "attributes" : [ "external" ],
+    "id" : "194"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/class/InChIKey2D",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/class",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "InChIKey2D",
+      "undefined" : "InChIKey 2D"
+    },
+    "attributes" : [ "external" ],
+    "id" : "167"
+  } ],
+  "property" : [ {
+    "id" : "3",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "7",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "10",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "19",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "30",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "34",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "37",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "40",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "50",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "55",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "62",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "67",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "70",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "73",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "76",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "79",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "89",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "103",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "110",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "119",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "123",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "147",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "169",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "206",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "217",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "218",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "219",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "220",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "221",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "225",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "228",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "229",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "230",
+    "type" : "owl:objectProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://semanticscience.org/resource/SIO_000212",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "SIO_000212",
+      "en" : "is referred to by"
+    },
+    "domain" : "4",
+    "attributes" : [ "external", "object" ],
+    "id" : "3"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#hasMember",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "hasMember"
+    },
+    "domain" : "8",
+    "attributes" : [ "external", "object" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#atLocation",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "atLocation",
+      "undefined" : "atLocation"
+    },
+    "domain" : "11",
+    "attributes" : [ "external", "object" ],
+    "id" : "10"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_001403",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "21",
+    "label" : {
+      "IRI-based" : "SIO_001403",
+      "en" : "is associated with"
+    },
+    "domain" : "20",
+    "attributes" : [ "external", "object" ],
+    "id" : "19"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000671",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "32",
+    "label" : {
+      "IRI-based" : "SIO_000671",
+      "en" : "has identifier"
+    },
+    "domain" : "31",
+    "attributes" : [ "external", "object" ],
+    "id" : "30"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000672",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "36",
+    "label" : {
+      "IRI-based" : "SIO_000672",
+      "en" : "is identifier for"
+    },
+    "domain" : "35",
+    "attributes" : [ "external", "object" ],
+    "id" : "34"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000673",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "SIO_000673",
+      "en" : "has unique identifier"
+    },
+    "domain" : "38",
+    "attributes" : [ "external", "object" ],
+    "id" : "37"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000674",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "42",
+    "label" : {
+      "IRI-based" : "SIO_000674",
+      "en" : "is unique identifier for"
+    },
+    "domain" : "41",
+    "attributes" : [ "external", "object" ],
+    "id" : "40"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/property/was_generated_by_activation",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/property",
+    "range" : "52",
+    "label" : {
+      "IRI-based" : "was_generated_by_activation"
+    },
+    "domain" : "51",
+    "attributes" : [ "external", "object" ],
+    "id" : "50"
+  }, {
+    "iri" : "https://ns.inria.fr/metaboKG/schema/property/used",
+    "baseIri" : "https://ns.inria.fr/metaboKG/schema/property",
+    "range" : "57",
+    "label" : {
+      "IRI-based" : "used"
+    },
+    "domain" : "56",
+    "attributes" : [ "external", "object" ],
+    "id" : "55"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasDerivedFrom",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "64",
+    "label" : {
+      "IRI-based" : "wasDerivedFrom",
+      "undefined" : "wasDerivedFrom"
+    },
+    "domain" : "63",
+    "attributes" : [ "external", "object" ],
+    "id" : "62"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000011",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "69",
+    "label" : {
+      "IRI-based" : "SIO_000011",
+      "en" : "is attribute of"
+    },
+    "domain" : "68",
+    "attributes" : [ "external", "object" ],
+    "id" : "67"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000254",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "72",
+    "label" : {
+      "IRI-based" : "SIO_000254",
+      "en" : "is annotation of"
+    },
+    "domain" : "71",
+    "attributes" : [ "external", "object" ],
+    "id" : "70"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000252",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "75",
+    "label" : {
+      "IRI-based" : "SIO_000252",
+      "en" : "is referenced by"
+    },
+    "domain" : "74",
+    "attributes" : [ "external", "object" ],
+    "id" : "73"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000255",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "78",
+    "label" : {
+      "IRI-based" : "SIO_000255",
+      "en" : "has annotation"
+    },
+    "domain" : "77",
+    "attributes" : [ "external", "object" ],
+    "id" : "76"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000008",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "81",
+    "label" : {
+      "IRI-based" : "SIO_000008",
+      "en" : "has attribute"
+    },
+    "domain" : "80",
+    "attributes" : [ "external", "object" ],
+    "id" : "79"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000001",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "91",
+    "label" : {
+      "IRI-based" : "SIO_000001",
+      "en" : "is related to"
+    },
+    "domain" : "90",
+    "attributes" : [ "external", "object" ],
+    "id" : "89"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasInfluencedBy",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "105",
+    "label" : {
+      "IRI-based" : "wasInfluencedBy",
+      "undefined" : "wasInfluencedBy"
+    },
+    "domain" : "104",
+    "attributes" : [ "external", "object" ],
+    "id" : "103"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasAttributedTo",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "112",
+    "label" : {
+      "IRI-based" : "wasAttributedTo",
+      "undefined" : "wasAttributedTo"
+    },
+    "domain" : "111",
+    "attributes" : [ "external", "object" ],
+    "id" : "110"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000224",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "121",
+    "label" : {
+      "IRI-based" : "SIO_000224",
+      "en" : "is property of"
+    },
+    "domain" : "120",
+    "attributes" : [ "external", "object" ],
+    "id" : "119"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000223",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "125",
+    "label" : {
+      "IRI-based" : "SIO_000223",
+      "en" : "has property"
+    },
+    "domain" : "124",
+    "attributes" : [ "external", "object" ],
+    "id" : "123"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasAssociatedWith",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "149",
+    "label" : {
+      "IRI-based" : "wasAssociatedWith",
+      "undefined" : "wasAssociatedWith"
+    },
+    "domain" : "148",
+    "attributes" : [ "external", "object" ],
+    "id" : "147"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#had_member",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "170",
+    "label" : {
+      "IRI-based" : "had_member"
+    },
+    "domain" : "13",
+    "attributes" : [ "external", "object" ],
+    "id" : "169"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#influenced",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "187",
+    "label" : {
+      "IRI-based" : "influenced",
+      "undefined" : "influenced"
+    },
+    "domain" : "179",
+    "attributes" : [ "external", "object" ],
+    "id" : "206"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#used",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "173",
+    "label" : {
+      "IRI-based" : "used",
+      "undefined" : "used"
+    },
+    "domain" : "186",
+    "attributes" : [ "external", "object" ],
+    "id" : "217"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000772",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "157",
+    "label" : {
+      "IRI-based" : "SIO_000772",
+      "en" : "has evidence"
+    },
+    "domain" : "154",
+    "attributes" : [ "external", "object" ],
+    "id" : "218"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000773",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "143",
+    "label" : {
+      "IRI-based" : "SIO_000773",
+      "en" : "is evidence for"
+    },
+    "domain" : "138",
+    "attributes" : [ "external", "object" ],
+    "id" : "219"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasInformedBy",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "208",
+    "label" : {
+      "IRI-based" : "wasInformedBy",
+      "undefined" : "wasInformedBy"
+    },
+    "domain" : "207",
+    "attributes" : [ "external", "object" ],
+    "id" : "220"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#generated",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "223",
+    "label" : {
+      "IRI-based" : "generated",
+      "undefined" : "generated"
+    },
+    "domain" : "222",
+    "attributes" : [ "external", "object" ],
+    "id" : "221"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "227",
+    "label" : {
+      "IRI-based" : "wasGeneratedBy",
+      "undefined" : "wasGeneratedBy"
+    },
+    "domain" : "226",
+    "attributes" : [ "external", "object" ],
+    "id" : "225"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000631",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "159",
+    "label" : {
+      "IRI-based" : "SIO_000631",
+      "en" : "references"
+    },
+    "domain" : "158",
+    "attributes" : [ "external", "object" ],
+    "id" : "228"
+  }, {
+    "iri" : "http://semanticscience.org/resource/SIO_000628",
+    "baseIri" : "http://semanticscience.org/resource",
+    "range" : "215",
+    "label" : {
+      "IRI-based" : "SIO_000628",
+      "en" : "refers to"
+    },
+    "domain" : "216",
+    "attributes" : [ "external", "object" ],
+    "id" : "229"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#hasPrimarySource",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "hasPrimarySource"
+    },
+    "domain" : "224",
+    "attributes" : [ "external", "object" ],
+    "id" : "230"
+  } ]
+}

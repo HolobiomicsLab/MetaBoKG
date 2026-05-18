@@ -1,0 +1,25 @@
+[project]
+name = "metabokg"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "morph-kgc>=2.10.0",
+    "pandas>=2.0.0, <3.0.0",
+    "rdflib<=7.2.1",
+    "otsrdflib",
+    "pyteomics>=4.7.5",
+    "requests",
+    "isatools>=0.14.3",
+    "tqdm>=4.67.3",
+    "docling>=2.69.1",
+    "sparqlwrapper>=2.0.0",
+    "matplotlib>=3.9.4",
+    "fuzzywuzzy>=0.18.0",
+    "python-levenshtein>=0.27.1",
+    "csvw>=3.7.0",
+    "mwtab>=1.2.5",
+    "shortuuid>=1.0.13",
+    "litellm>=1.83.9",
+]

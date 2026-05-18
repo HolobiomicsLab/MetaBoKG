@@ -1,0 +1,136 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sio: <http://semanticscience.org/resource/SIO_> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://ns.inria.fr/metaboKG/schema/class/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix chebi: <http://purl.obolibrary.org/obo/CHEBI_> .
+
+<ExtractionMethodSource> a rml:LogicalSource ;
+    rml:query """
+        WITH solutions AS (
+            SELECT 
+                term,
+                temperature,
+                unnest(component) as component
+            FROM read_json('utils/reDU_mapping/SampleExtractionMethod/mapped_column.json')
+        )
+        SELECT 
+            term,
+            temperature,
+            component.class AS class,
+            component.volume AS volume
+        FROM solutions
+        """ .
+
+<ExtractionMethod_Uri>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:safe_uri;
+      rml:input [
+        rml:inputValueMap [
+            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+        ], [
+            rml:inputValueMap [rml:reference "term" ] ;
+            rml:parameter func:frag ;
+        ]
+    ];
+    rml:class chebi:46787 ;
+    rml:class owl:NamedIndividual .
+
+<ExtractionMethod> a rml:TriplesMap ;
+    rml:logicalSource <ExtractionMethodSource>;
+    rml:subjectMap <ExtractionMethod_Uri>;
+
+    rml:predicateObjectMap [
+        rml:predicate rdfs:label ;
+        rml:objectMap [
+            rml:reference "term" ;
+            rml:datatype xsd:string
+        ]
+    ] ;
+
+    rml:predicateObjectMap [
+        rml:predicate sio:000369 ; # has component part
+        rml:objectMap [
+            rml:parentTriplesMap <ComponentMapping>;
+            rml:joinCondition [
+                rml:child "term";
+                rml:parent "term";
+            ];
+        ];
+    ] ;
+
+    rml:predicateObjectMap [
+        rml:predicate sio:000008 ;
+        rml:objectMap [
+            rml:reference "temperature" ;
+            rml:datatype xsd:decimal
+        ]
+    ] .
+
+<ComponentMapping_Uri>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:safe_uri;
+      rml:input [
+        rml:inputValueMap [
+            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+            ], [
+            rml:inputValueMap [rml:template "{term}_{class}" ] ;
+            rml:parameter func:frag ;
+        ]
+    ];
+    rml:class sio:010427 . # liquid solution component
+
+<ComponentMapping_class>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:prefix_solver;
+      rml:input [
+        rml:inputValueMap [ rml:reference "class" ];
+        rml:parameter grel:valueParameter;
+      ]
+    ].
+
+<ComponentMapping> a rml:TriplesMap ;
+    rml:logicalSource <ExtractionMethodSource>;
+    rml:subjectMap <ComponentMapping_Uri> ;
+
+    rml:predicateObjectMap [
+        rml:predicate sio:000008 ;
+        rml:objectMap <ComponentMapping_class>
+    ] ;
+
+    rml:predicateObjectMap [
+        rml:predicate sio:000300 ;
+        rml:objectMap [
+            rml:reference "volume" ;
+            rml:datatype xsd:string
+        ]
+    ] .
+
+<ComponentMapping_Uri>
+    rml:termType rml:IRI;
+    rml:functionExecution [
+      rml:function func:safe_uri;
+      rml:input [
+        rml:inputValueMap [
+            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+        ] ;
+        rml:parameter func:prefix ;
+            ], [
+            rml:inputValueMap [rml:template "{term}_{class}" ] ;
+            rml:parameter func:frag ;
+        ]
+    ];
+    rml:class sio:001088 .
+
