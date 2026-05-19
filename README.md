@@ -282,6 +282,10 @@ want to extend the ontology, the RML mappings, the extractor heuristics, or
 add a competency question. Bug reports with a reproducible job ID are
 especially appreciated.
 
+## License
+
+Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Contact
 
 Matthieu Feraud — [matthieuferaud31@gmail.com](mailto:matthieu.feraud@univ-cotedazur.fr).
