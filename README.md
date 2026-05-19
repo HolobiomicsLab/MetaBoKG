@@ -1,103 +1,208 @@
 # MetaBoKG
 
-MetaBoKG is a project dedicated to building a metabolomic feature-based ontology and a platform for creating and storing RDF graphs based on this ontology. The goal of MetaBoKG is to facilitate the integration, storage, and querying of metabolomics data through semantic web technologies, leveraging a structured ontology and linked data principles.
+**An analysis-centric knowledge graph framework for untargeted metabolomics.**
 
-## Project Overview
+MetaBoKG turns the heterogeneous outputs of public mass-spectrometry repositories
+— spectra, features, GNPS molecular-network jobs, library annotations,
+confidence evidence, sample metadata, environmental and taxonomic context —
+into a single, queryable knowledge graph. It is designed to keep the link
+between every annotation and the analytical artifact, sample, and study it
+came from explicit, so that biochemical questions can be asked across
+hundreds of analyses at once instead of one job at a time.
 
-The MetaBoKG project includes the following core components:
+## Why another metabolomics KG?
 
-1. **Ontology Development**: A custom ontology designed to represent metabolomic features and their relationships, providing a formal structure for metabolomics data in RDF format. This ontology is a foundational piece for semantic annotations and for organizing metabolomics data in a knowledge graph.
+Public infrastructures (GNPS/MassIVE, MetaboLights, Metabolomics Workbench,
+Pan-ReDU) have made raw data and study metadata broadly reusable, and recent
+graphs such as ENPKG and METRIN-KG have shown the value of semantic
+integration for compound-centric reasoning. The analytical layer, however,
+stays fragmented: spectra, features, workflow outputs, annotations,
+confidence evidence, and sample context live in different tables, with
+different IDs, and rarely point to each other. MetaBoKG addresses that
+fragmentation with three contributions:
 
-2. **RDF Graph Generation**: Tools to convert metabolomics data from standard formats (MzTab and MGF files) into RDF graphs that align with the ontology. The RDF graphs enable advanced querying, data interoperability, and integration with other datasets and ontologies.
+1. **A transformation workflow** that preserves links between repository
+   exports, analytical files, spectra, features, and annotation results —
+   from raw download all the way to SPARQL.
+2. **A semantic model** grounded in [PROV-O](https://www.w3.org/TR/prov-o/)
+   and [SIO](https://semanticscience.org/), aligned with the
+   [Mass Spectrometry ontology (MS)](https://www.ebi.ac.uk/ols4/ontologies/ms),
+   [ChEBI](https://www.ebi.ac.uk/chebi/), [NCBITaxon](https://www.ncbi.nlm.nih.gov/taxonomy),
+   [ENVO](https://sites.google.com/view/environmentontology/home), and
+   [NCIT](https://ncithesaurus.nci.nih.gov/) — so provenance, analytical
+   evidence, metadata attributes, and controlled-vocabulary terms all live
+   in the same graph.
+3. **A Universal Annotation Identifier (UAI)** strategy that extends the
+   [Universal Spectrum Identifier (USI)](https://www.psidev.info/usi) with
+   workflow-specific components, enabling late binding, incremental
+   ingestion, and post-hoc linkage across analyses.
 
-3. **RDF Store**: A Dockerized OpenLink Virtuoso instance for storing the generated RDF graphs and serving a SPARQL endpoint.
+The current release scales to **680 GNPS molecular-networking jobs** and is
+evaluated through a battery of competency questions on biochemical
+enrichment, environmental specificity, and cross-instrument analytical
+variation.
 
-## Components
+## Architecture
 
-### 1. Ontology
+```text
+       ┌────────────────────────────────────────────────────────────┐
+       │  Public sources                                            │
+       │   PubMed / iCite ── PMC ── GNPS/MassIVE ── ReDU ── MTBLS    │
+       └────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+  ┌───────────────────────────────────────────────────────────────────┐
+  │  Pipeline (main.py)                                               │
+  │                                                                   │
+  │   fetch ─► extract ─► jobs ─► map ─► load ─► cq                   │
+  │   PMIDs   GNPS/MassIVE   GNPS    morph-kgc   Virtuoso   SPARQL    │
+  │   PDFs    Zenodo IDs    archives  + RML       graphs    + CQ CSVs │
+  └───────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+       ┌────────────────────────────────────────────────────────────┐
+       │  Knowledge graph                                           │
+       │   PROV-O · SIO · MS · ChEBI · NCBITaxon · ENVO · NCIT      │
+       │   anchored on Universal Annotation Identifiers (UAI)       │
+       └────────────────────────────────────────────────────────────┘
+```
 
-The ontology is under development and is specifically designed for metabolomics data. It aims to represent metabolomic features, relationships, and other relevant concepts, providing a structured format for storing and querying metabolomics information.
+## Pipeline
 
-### 2. Python Scripts for RDF Conversion
+A single entry point, [main.py](main.py), drives six stages:
 
-Python scripts convert metabolomics data into RDF graphs that adhere to the metabolomic ontology, using morph-kgc with RML mappings. They:
+1. **`fetch`** — [data_retriever/pmid.py](data_retriever/pmid.py)  
+   Pull PMIDs citing a seed paper from the NIH iCite API, fetch PubMed
+   metadata, download open-access PDFs from the PMC AWS S3 mirror.
+2. **`extract`** — [data_retriever/find_massive_gnps.py](data_retriever/find_massive_gnps.py)  
+   Convert PDFs to markdown with [docling](https://github.com/DS4SD/docling);
+   regex-mine GNPS task IDs (with OCR-tolerant fuzzy matching), MassIVE
+   accessions, and Zenodo records.
+3. **`jobs`** — [data_retriever/job_download.py](data_retriever/job_download.py)  
+   Download and extract the GNPS job archives (classical molecular
+   networking and feature-based molecular networking) referenced in every
+   paper.
+4. **`map`** — [mapping/script.py](mapping/script.py)  
+   Materialise per-job RDF with [morph-kgc](https://github.com/morph-kgc/morph-kgc)
+   and RML mappings from [mapping/rml/](mapping/rml/); write Turtle to
+   `mapping/kg/`. Pan-ReDU metadata, MetaboLights MAF tables, and
+   Metabolomics Workbench mwTab files share the same RML scaffolding.
+5. **`load`** — [mapping/load_to_virtuoso.py](mapping/load_to_virtuoso.py)  
+   Start [OpenLink Virtuoso 7](https://virtuoso.openlinksw.com/) via
+   `docker compose`; bulk-load `/data` (per-job KGs), `/schema` (project
+   schema), and `/ontology` (external OWL files) into named graphs.
+6. **`cq`** — [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)  
+   Run the competency-question SPARQL suite against the live endpoint and
+   write results to [CQ/](CQ/).
 
-- Parse source files (GNPS job exports, ReDU metadata).
-- Map parsed data to ontology terms.
-- Generate RDF triples and populate per-job knowledge graphs.
-
-### 3. Dockerized RDF Store
-
-OpenLink Virtuoso 7 is run via `docker-compose.virtuoso.yml`. It mounts the materialized TTLs, project schema, and external ontologies, and exposes a SPARQL endpoint at `http://localhost:8890/sparql`.
-
-## Future Roadmap
-
-- **Complete Ontology Development**: Finalize the metabolomic ontology for efficient representation of metabolomics data.
-- **Map MetaboLights (MTBLS) studies**: Extend the RML mappings to ingest MTBLS MzTab files into the knowledge graph.
-- **Map Metabolomics Workbench (MW) studies**: Extend the RML mappings to ingest MW analyses into the knowledge graph.
-
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- **Docker** (to run the Virtuoso RDF store)
-- **Python 3.8+** (for the RDF conversion scripts)
-- **uv** (Python package manager — install from <https://docs.astral.sh/uv/>)
+- **Docker** (Virtuoso RDF store)
+- **Python 3.10+**
+- **[uv](https://docs.astral.sh/uv/)** for dependency management
 
-### Setup Instructions
+### Install
 
-1. **Clone the Repository**:
+```bash
+git clone https://github.com/yourusername/MetaBoKG.git
+cd MetaBoKG
+uv sync
+```
 
-   ```bash
-   git clone https://github.com/yourusername/MetaBoKG.git
-   cd MetaBoKG
-   ```
+### Run the full pipeline
 
-2. **Install Python Dependencies**:
+```bash
+uv run python main.py all
+```
 
-   ```bash
-   uv sync
-   ```
+Or run any subset, in any order. Extra arguments after the stage name are
+forwarded to the underlying script:
 
-3. **Run the RDF Conversion Script**:
+```bash
+uv run python main.py fetch
+uv run python main.py extract --workers 8
+uv run python main.py jobs --gnps-version 1 --max-workers 8
+uv run python main.py map
+uv run python main.py load --reload
+uv run python main.py cq --only CQ1 CQ3 CQ27
 
-   ```bash
-   uv run python mapping/script.py
-   ```
+# chain a subset (extras forwarded to every stage)
+uv run python main.py map load cq
+```
 
-   Materialized graphs are written under `mapping/kg/`.
+`fetch` reads its seed PMID from `SOURCE_PMID` in
+[data_retriever/pmid.py](data_retriever/pmid.py); edit it there to retarget.
 
-4. **Serve the ontology locally** (optional):
+## The Universal Annotation Identifier (UAI)
 
-   From the repository root:
+Every annotation, sample, feature, and scan minted by MetaBoKG is anchored
+on a `MBclass:UAI` node carrying a strict, machine-checkable subset of
+properties (`MBprop:collectionID`, `mzml`, `annotation`, `hit`,
+`featureTable`, `feature`, `scan`). This gives three properties for free:
 
-   ```bash
-   python3 -m http.server 8000
-   ```
+- **Late binding** — an annotation row can be ingested before its sample
+  metadata is available, and re-linked when ReDU lands.
+- **Incremental ingestion** — re-running a GNPS job overwrites only its own
+  named slice of the graph (`main.py load --reload`).
+- **Post-hoc linkage** — two annotations on the same sample, same feature,
+  or same compound across two different studies become a single SPARQL
+  join (see CQ1, CQ4, CQ32 in [CQ/](CQ/)).
 
-   Then open <http://localhost:8000/> to browse ontology and graph files.
+## Knowledge graph layout
 
-## Running Virtuoso for SPARQL
+| Component                        | Location                       | Notes                                                       |
+|----------------------------------|--------------------------------|-------------------------------------------------------------|
+| Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)     | One TTL per GNPS / MTBLS / MW / ReDU artifact               |
+| Project schema (classes + props) | [Graph/Schema/](Graph/Schema/) | `class.ttl`, `property.ttl`, ReDU class hierarchy           |
+| Imported ontologies              | [Ontology/](Ontology/)         | SIO, MS, ChEBI, NCBITaxon, ENVO, NCIT, NPC, ClassyFire, …   |
+| RML mappings                     | [mapping/rml/](mapping/rml/)   | One template per source (GNPS, FBMN, MN, ReDU, MTBLS, MW)   |
+| Competency questions             | [CQ/](CQ/)                     | 35+ SPARQL queries in `load_and_query_kg.py`, CSV results   |
 
-The repo ships a `docker-compose.virtuoso.yml` that runs OpenLink Virtuoso 7 and mounts the three RDF directories of the project read-only.
+## Competency questions
 
-| Host                | Container    | Contents                                                          |
-|---------------------|--------------|-------------------------------------------------------------------|
-| `mapping/kg/`       | `/data`      | morph-kgc materialized TTLs (one per GNPS job, MTBLS, MW, ReDU)   |
-| `Graph/Schema/`     | `/schema`    | Project schema (`class.ttl`, `property.ttl`, reDU mappings, ...)  |
-| `Ontology/`         | `/ontology`  | External ontologies (`sio.owl`, `envo.owl`, `ncbitaxon.owl`, ...) |
+The evaluation suite in
+[mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) covers three
+axes called out in the paper:
 
-### 1. Start the container
+- **Biochemical enrichment** — compound recurrence across studies (CQ3),
+  shared chemical signatures between studies (CQ4), reverse-metabolomics
+  footprints across sample types, biofluids, and microbial cultures
+  (CQ32–CQ35).
+- **Environmental and taxonomic specificity** — organism × compound matrices
+  (CQ6), extraction-method × chemical-class associations (CQ7), health-status
+  × compound (CQ34).
+- **Cross-instrument analytical variation** — retention-time drift across
+  instruments (CQ12) and chromatographies (CQ13), precursor m/z
+  reproducibility (CQ17), adduct × polarity consistency (CQ20), library
+  quality × MQScore (CQ24).
+
+Plus structural sanity checks on the UAI graph itself (CQ9, CQ29, CQ30).
+
+## Running Virtuoso by hand
+
+`main.py load` wraps everything below. The raw commands are documented here
+in case you want to drive Virtuoso directly.
+
+Volumes mounted by [docker-compose.virtuoso.yml](docker-compose.virtuoso.yml):
+
+| Host                | Container    | Contents                                                           |
+|---------------------|--------------|--------------------------------------------------------------------|
+| `mapping/kg/`       | `/data`      | morph-kgc materialised TTLs (one per GNPS / MTBLS / MW / ReDU job) |
+| `Graph/Schema/`     | `/schema`    | Project schema (`class.ttl`, `property.ttl`, ReDU mappings, …)     |
+| `Ontology/`         | `/ontology`  | External ontologies (`sio.owl`, `envo.owl`, `ncbitaxon.owl`, …)    |
+
+### Start Virtuoso
 
 ```bash
 docker compose -f docker-compose.virtuoso.yml up -d
 ```
 
-The SPARQL endpoint is at <http://localhost:8890/sparql>, ISQL on port 1111. State persists in the `virtuoso-db` named volume.
+SPARQL endpoint at <http://localhost:8890/sparql>, ISQL on port 1111. State
+persists in the `virtuoso-db` named volume.
 
-### 2. Load TTL / OWL after running morph-kgc
-
-After `python mapping/script.py` regenerates files under `mapping/kg/`, queue all three directories into named graphs and run the loader:
+### Full bulk load
 
 ```bash
 docker exec -i metabokg-virtuoso isql 1111 dba dba <<'SQL'
@@ -113,13 +218,25 @@ SQL
 
 Notes:
 
-- `.obo` files (e.g. `Ontology/classyfire.obo`) are not RDF and must be converted to Turtle/OWL first.
-- `rdf_loader_run()` blocks until all queued files complete — for the full GNPS set expect several minutes. Don't Ctrl-C; to watch progress, open a second ISQL session and re-run the `SELECT ll_state, count(*) ...` query.
-- States in `DB.DBA.LOAD_LIST`: `0` queued, `1` in progress, `2` loaded. To reset rows stuck at `1` after an aborted run: `UPDATE DB.DBA.LOAD_LIST SET ll_state = 0, ll_started = NULL WHERE ll_state = 1;`.
+- `.obo` files (e.g. `Ontology/classyfire.obo`) are not RDF and must be
+  converted to Turtle/OWL first.
+- `rdf_loader_run()` blocks until all queued files complete — for the full
+  GNPS set expect several minutes. Don't Ctrl-C; to watch progress, open a
+  second ISQL session and re-run the `SELECT ll_state, count(*) …` query.
+- States in `DB.DBA.LOAD_LIST`: `0` queued, `1` in progress, `2` loaded. To
+  reset rows stuck at `1` after an aborted run:
+  `UPDATE DB.DBA.LOAD_LIST SET ll_state = 0, ll_started = NULL WHERE ll_state = 1;`.
 
-### 3. Re-load after a fresh materialization
+### Reload only the data graph
 
-`ld_dir` does not deduplicate against previous loads. To rebuild only the data graph (keeping schema/ontology in place):
+`ld_dir` does not deduplicate against previous loads. To rebuild `/data`
+after a fresh materialisation while keeping schema/ontology graphs in place:
+
+```bash
+uv run python main.py load --reload
+```
+
+or by hand:
 
 ```bash
 docker exec -i metabokg-virtuoso isql 1111 dba dba <<'SQL'
@@ -131,19 +248,15 @@ checkpoint;
 SQL
 ```
 
-To wipe everything and start fresh: `docker compose -f docker-compose.virtuoso.yml down -v && docker compose -f docker-compose.virtuoso.yml up -d`.
-
-### 4. Query
-
-```bash
-FUSEKI_URL=http://localhost:8890 python test/query_metabokg.py
-```
-
-The script POSTs to `$FUSEKI_URL/sparql` — the env var name is a Fuseki holdover; it works against any SPARQL endpoint.
+To wipe everything and start fresh:
+`docker compose -f docker-compose.virtuoso.yml down -v && docker compose -f docker-compose.virtuoso.yml up -d`.
 
 ### Editing mounts on an existing volume
 
-Virtuoso generates `virtuoso.ini` from env vars **only on first boot** and reads it from the persistent `/database` volume on every subsequent start. If you add a new mount after the volume already exists, `DirsAllowed` won't pick it up. Patch the ini in place:
+Virtuoso generates `virtuoso.ini` from env vars **only on first boot** and
+reads it from the persistent `/database` volume on every subsequent start.
+If you add a new mount after the volume already exists, `DirsAllowed` won't
+pick it up. Patch the ini in place:
 
 ```bash
 docker exec metabokg-virtuoso sh -c \
@@ -151,14 +264,24 @@ docker exec metabokg-virtuoso sh -c \
 docker restart metabokg-virtuoso
 ```
 
+## Roadmap
+
+- Freeze the metabolomic-ontology IRI policy and publish a versioned release.
+- Land full RML coverage for **MetaboLights** (MAF / MzTab) and
+  **Metabolomics Workbench** (mwTab) so they participate in the same UAI
+  graph as GNPS jobs.
+- Expand the competency-question battery with reverse-metabolomics queries
+  inspired by Gentry *et al.* (Nature, 2024) and the Charron-Lamoureux *et
+  al.* protocol (Nat. Protoc., 2025).
+- Publish a public SPARQL endpoint and a snapshot dump.
+
 ## Contributing
 
-Contributions are welcome! If you’d like to contribute to the ontology, Python scripts, or RML mappings, please open a pull request or start a discussion in the repository.
-
-## License
-
-This project is licensed under the MIT License.
+Contributions are welcome — open a pull request or start a discussion if you
+want to extend the ontology, the RML mappings, the extractor heuristics, or
+add a competency question. Bug reports with a reproducible job ID are
+especially appreciated.
 
 ## Contact
 
-For questions or feedback, please contact Matthieu Feraud (mailto:matthieuferaud31@gmail.com).
+Matthieu Feraud — [matthieuferaud31@gmail.com](mailto:matthieu.feraud@univ-cotedazur.fr).

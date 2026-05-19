@@ -178,6 +178,7 @@ def info(summary: Path, max_workers: int = 8) -> pd.DataFrame:
     return pd.DataFrame(results)
 
 
-#folder = Path("data_retriever")
-#path = folder / "papers_summary_FBMN.csv"
-#info(path)
+if __name__ == "__main__":
+    folder = Path("data_retriever")
+    path = folder / "papers_summary_FBMN.csv"
+    info(path)

@@ -42,3 +42,7 @@ mapping/*.rq
 
 Graph
 csv_to_sort
+utils/format_ttl.py
+utils/generate_diagram.py
+data_retriever/download_studies.py
+data_retriever/collect_gnps_unique.py

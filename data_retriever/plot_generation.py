@@ -1,61 +1,8 @@
 from pathlib import Path
-import re
 
 import pandas as pd
-from fuzzywuzzy import fuzz
 
-import pandas as pd
 import matplotlib.pyplot as plt
-
-def fuzzy_distance(doc) -> list[str]: 
-    potential_matches = re.findall(r'g\s*[a-z0-9]{1,3}\s*\.\s*[a-z0-9]{3,5}\s*\.\s*[a-z0-9]{2,4}.*?[a-f0-9]{32}', doc, re.IGNORECASE)
-
-    matches = []
-    gnps_domain = "gnps.ucsd.edu"
-    for match in potential_matches:
-        # Clean the match (remove spaces)
-        cleaned = re.sub(r'\s+', '', match)
-        # Check similarity
-        similarity = fuzz.ratio(cleaned[:15], gnps_domain[:15])  # Compare first part
-        if similarity > 50:  # Threshold
-            matches.append(match)
-
-    return matches
-
-def hybrid(text):
-    # Ultra-permissive pattern
-    pattern = r'([gG][a-z0-9\s]{0,3}[nNuU][a-z0-9\s]{0,3}[pP][a-z0-9\s]{0,3}[sS5].*?[a-f0-9]{32})'
-    
-    candidates = re.findall(pattern, text, re.DOTALL | re.IGNORECASE)
-    
-    valid_links = []
-    target = "gnps.ucsd.edu"
-    
-    for candidate in candidates:
-        cleaned = re.sub(r'\s+', '', candidate)
-        
-        similarity = fuzz.ratio(cleaned[:15].lower(), target[:15])
-        
-        if similarity > 50:  # 50% similarity threshold
-            valid_links.append(candidate)
-    
-    return valid_links
-
-
-def regex1(doc:str) -> list[str]:
-    pattern = re.compile(r'https?\s*:\s*\/\s*\/\s*gnps\s*\.\s*ucsd\s*\.\s*edu\s*\/\s*ProteoSAFe\s*\/\s*status\s*\.\s*js\s*p\s*\?\s*task\s*=\s*[a-f0-9]{32}', re.IGNORECASE)
-    matches = pattern.findall(doc)
-    return matches
-
-def regex2(doc:str):
-    pattern = re.compile(r'g\s*[nnu]\s*[pPbB]\s*[sS5]\s*\.\s*[uuv]\s*[cC]\s*[sS5]\s*[dD]\s*\.\s*[eE]\s*[dD]\s*[uuv]\s*[^\s]{0,100}?[a-f0-9]{32}', re.IGNORECASE)
-    matches = pattern.findall(doc)
-    return matches
-
-def regex3(doc:str):
-    pattern = re.compile(r'g\s*[a-z0-9]\s*[a-z0-9]\s*[a-z0-9]\s*\.\s*[a-z0-9]\s*[a-z0-9]\s*[a-z0-9]\s*[a-z0-9]\s*\.\s*[a-z0-9]\s*[a-z0-9]\s*[a-z0-9]\s*[^\s]{0,100}?[a-f0-9]{32}', re.IGNORECASE)
-    matches = pattern.findall(doc)
-    return matches
 
 def info(path1:Path, path2:Path):
     df1 = pd.read_csv(path1)

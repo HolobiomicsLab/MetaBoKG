@@ -42,7 +42,7 @@ from string import Template
 
 DEFAULT_CSV = Path(__file__).parent / "papers_summary.csv"
 DEFAULT_OUTPUT_DIR = Path(__file__).parent / "gnps_jobs"
-GNPS_VERSION_DEFAULT = 2  # Set to 1 for old GNPS, 2 for new GNPS (gnps2.org)
+GNPS_VERSION_DEFAULT = 1  # Set to 1 for old GNPS, 2 for new GNPS (gnps2.org)
 
 
 @dataclass
