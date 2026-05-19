@@ -595,7 +595,7 @@ def iterate_local_sources(
 
     repositories = [
         # {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/*.tsv"},
-        #{"repo": "GNPS","root": GNPS_JOBS_DIR,"pattern": "*/*/METABOLOMICS-SNETS*.tsv",},
+        {"repo": "GNPS","root": GNPS_JOBS_DIR,"pattern": "*/*/METABOLOMICS-SNETS*.tsv",},
         {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/FEATURE-BASED*.tsv"},
         {"repo": "MTBLS", "root": MTBLS_DIR, "pattern": "*/*maf.tsv"},
         {"repo": "MW", "root": MW_DIR, "pattern": "*/*.json"},
@@ -661,4 +661,4 @@ def metadata_source():
 
 if __name__ == "__main__":
     #metadata_source()
-    iterate_local_sources(rewrite=True)
+    iterate_local_sources(rewrite=False)

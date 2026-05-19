@@ -219,6 +219,7 @@ def build_user_message(
     task_ids: list[str],
     massive_ids: list[str],
     hits: list[ParagraphHit],
+    max_ctx_chars: int = MAX_CTX_CHARS,
 ) -> str:
     lines: list[str] = []
     lines.append("GNPS task IDs:")
@@ -239,7 +240,7 @@ def build_user_message(
         if h.massive_ids: tags.append("mass="  + ",".join(h.massive_ids))
         header = f"--- Paragraph {i} [{'; '.join(tags)}] ---"
         block = f"{header}\n{h.text}\n"
-        if used + len(block) > MAX_CTX_CHARS:
+        if used + len(block) > max_ctx_chars:
             lines.append(f"--- (truncated: {len(hits) - i + 1} more paragraph(s) omitted to fit context) ---")
             break
         lines.append(block)
@@ -263,6 +264,7 @@ def call_llm(
     *,
     temperature: float = 0.0,
     max_tokens: int = 2000,
+    max_ctx_chars: int = MAX_CTX_CHARS,
 ) -> tuple[list[LinkResult], Optional[str]]:
     """
     Call the LLM and return one LinkResult per task_id (in the input order).
@@ -272,7 +274,7 @@ def call_llm(
         # No context — return empty answers; no point in calling the model.
         return ([LinkResult(t, [], "no paragraph mentioned this ID") for t in task_ids], None)
 
-    user_msg = build_user_message(task_ids, massive_ids, hits)
+    user_msg = build_user_message(task_ids, massive_ids, hits, max_ctx_chars=max_ctx_chars)
     try:
         resp = completion(
             model=model,
@@ -378,7 +380,26 @@ def process_paper(
         return ([LinkResult(t, [], "") for t in job.task_ids], f"md read failed: {exc}")
 
     hits = extract_paragraphs(text, job.task_ids, job.massive_ids)
-    return call_llm(model, job.task_ids, job.massive_ids, hits)
+    results, err = call_llm(model, job.task_ids, job.massive_ids, hits)
+    if err:
+        return results, err
+
+    # Fallback: any task ID still unlinked → retry with the entire paper as context.
+    missing = [r.task_id for r in results if not r.massive_ids]
+    if not missing:
+        return results, None
+
+    full_hit = ParagraphHit(text=text, task_ids=missing, massive_ids=job.massive_ids)
+    retry_results, retry_err = call_llm(
+        model, missing, job.massive_ids, [full_hit],
+        max_ctx_chars=len(text) + 1000,
+    )
+    if retry_err:
+        return results, retry_err
+
+    retry_by_id = {r.task_id: r for r in retry_results}
+    merged = [retry_by_id.get(r.task_id, r) if not r.massive_ids else r for r in results]
+    return merged, None
 
 
 # ---------------------------------------------------------------------------
