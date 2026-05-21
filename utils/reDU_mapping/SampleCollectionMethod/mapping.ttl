@@ -28,7 +28,7 @@
       rml:function func:safe_uri;
       rml:input [
         rml:inputValueMap [
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+            rml:template "https://ns.inria.fr/metaboKG/schema/"
         ] ;
         rml:parameter func:prefix ;
         ], [

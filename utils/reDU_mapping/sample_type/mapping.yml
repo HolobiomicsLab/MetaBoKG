@@ -6,7 +6,7 @@ prefixes:
   rml: 'http://w3id.org/rml/'
   sd: 'https://w3id.org/okn/o/sd#'
   xsd: 'http://www.w3.org/2001/XMLSchema#'
-  class: 'https://ns.inria.fr/metaboKG/schema/class/'
+  MBS: 'https://ns.inria.fr/metaboKG/schema/'
   grel: "http://users.ugent.be/~bjdmeest/function/grel.ttl#"
   idlab-fn: "http://example.com/idlab/function/"
   func: 'https://ns.inria.fr/metaboKG/schema/function/'
@@ -20,13 +20,13 @@ mappings:
     s:
       function: func:safe_uri
       pms:
-        - [func:prefix, class:sampletype_]
+        - [func:prefix, MBS:sampletype_]
         - [func:frag, $(SampleType)]
     po:
       - [a, owl:NamedIndividual]
       - [a, NCIT:C210102]
       - [rdfs:label, $(SampleType)]
-      #- [SIO:00006, class:subsampletype_$(SampleTypeSub1)]
+      #- [SIO:00006, MBS:subsampletype_$(SampleTypeSub1)]
 
   subtype:
     sources:
@@ -36,7 +36,7 @@ mappings:
     s:
       function: func:safe_uri
       pms:
-        - [func:prefix, class:sampletype_sub_]
+        - [func:prefix, MBS:sampletype_sub_]
         - [func:frag, $(SampleTypeSub1)]
     po:
       - [a, owl:NamedIndividual]

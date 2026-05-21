@@ -1,6 +1,6 @@
 @base <https://ns.inria.fr/metaboKG/data/annotation/> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
-@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
+@prefix class: <https://ns.inria.fr/metaboKG/schema/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 

@@ -3,7 +3,7 @@ prefixes:
   owl: 'http://www.w3.org/2002/07/owl#'
   rdfs: 'http://www.w3.org/2000/01/rdf-schema#'
   xsd: 'http://www.w3.org/2001/XMLSchema#'
-  class: 'https://ns.inria.fr/metaboKG/schema/class/'
+  MBS: 'https://ns.inria.fr/metaboKG/schema/'
   grel: "http://users.ugent.be/~bjdmeest/function/grel.ttl#"
   func: 'https://ns.inria.fr/metaboKG/schema/function/'
   prov: 'http://www.w3.org/ns/prov#'
@@ -19,7 +19,7 @@ mappings:
     s:
       function: func:safe_uri
       pms:
-        - [func:prefix, https://ns.inria.fr/metaboKG/schema/class/organism_]
+        - [func:prefix, https://ns.inria.fr/metaboKG/schema/organism_]
         - [func:frag, $(iri)]
     po:
       - [a, owl:NamedIndividual]
@@ -83,7 +83,7 @@ mappings:
     s: 
       function: func:safe_uri
       pms:
-        - [func:prefix, https://ns.inria.fr/metaboKG/schema/class/organism_age_]
+        - [func:prefix, https://ns.inria.fr/metaboKG/schema/organism_age_]
         - [func:frag, $(AgeInYears)]
     po:
       - [a, SIO:001013]

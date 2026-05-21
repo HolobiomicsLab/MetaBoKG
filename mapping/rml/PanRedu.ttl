@@ -1,8 +1,7 @@
 @prefix MS: <http://purl.obolibrary.org/obo/MS_> .
 @prefix AFO: <ttp://purl.allotrope.org/ontologies/role#AFRL_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
-@prefix class: <https://ns.inria.fr/metaboKG/schema/class/> .
-@prefix prop: <https://ns.inria.fr/metaboKG/schema/property/> .
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -173,7 +172,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:UAI .
+  rml:class MBS:UAI .
 
 <URI_CollectionID>
   rml:termType rml:IRI ;
@@ -241,7 +240,7 @@
       rml:function func:safe_uri;
         rml:input [
           rml:inputValueMap [ 
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/sampletype_"
+            rml:template "https://ns.inria.fr/metaboKG/schema/sampletype_"
           ];
           rml:parameter func:prefix;
         ], [
@@ -257,7 +256,7 @@
       rml:function func:safe_uri;
         rml:input [
           rml:inputValueMap [ 
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/sampletype_sub_"
+            rml:template "https://ns.inria.fr/metaboKG/schema/sampletype_sub_"
           ];
           rml:parameter func:prefix;
         ], [
@@ -417,7 +416,7 @@
   rml:subjectMap   <URI_MassSpectrometer> ;
 
   rml:predicateObjectMap [
-    rml:predicate rdf:label ;
+    rml:predicate rdfs:label ;
     rml:objectMap [
       rml:constant "Mass Spectrometer" ;
       rml:datatype  xsd:string
@@ -495,12 +494,12 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate prop:collectionID ;
+    rml:predicate MBS:collectionID ;
     rml:objectMap <URI_CollectionID>
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate prop:mzml ;
+    rml:predicate MBS:mzml ;
     rml:objectMap <URI_mzmlFile>
   ] .
 

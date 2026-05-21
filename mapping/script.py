@@ -1,3 +1,4 @@
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 import gc
@@ -653,12 +654,40 @@ def iterate_local_sources(
     return processed_files
 
 
-def metadata_source():
+def metadata_source(rewrite: bool = True):
     metadata_path = Path("test/data/redu_metadata.tsv")
     id_meta = Metadata("REDU", "local", metadata_path)
-    process_file(metadata_path, id_meta, rewrite=True)
+    process_file(metadata_path, id_meta, rewrite=rewrite)
+
+
+SOURCE_CHOICES = ("metadata", "local", "both")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        prog="mapping.script",
+        description="Generate TTL knowledge graphs from local and/or metadata sources.",
+    )
+    parser.add_argument(
+        "--source",
+        choices=SOURCE_CHOICES,
+        default="local",
+        help="Which source(s) to map: 'metadata' (ReDU metadata), "
+             "'local' (GNPS jobs), or 'both'. Default: local.",
+    )
+    parser.add_argument(
+        "--rewrite",
+        action="store_true",
+        help="Overwrite existing KG files instead of skipping them.",
+    )
+    args = parser.parse_args()
+
+    if args.source in ("metadata", "both"):
+        metadata_source(rewrite=args.rewrite)
+    if args.source in ("local", "both"):
+        iterate_local_sources(rewrite=args.rewrite)
+    return 0
 
 
 if __name__ == "__main__":
-    #metadata_source()
-    iterate_local_sources(rewrite=False)
+    sys.exit(main())

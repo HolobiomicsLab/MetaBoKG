@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
@@ -16,7 +16,6 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
-@prefix prop: <https://ns.inria.fr/metaboKG/schema/property/>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 
@@ -53,7 +52,7 @@
   #     rml:parameter func:frag ;
   #   ]
   # ] ;
-  rml:class class:UAI.
+  rml:class MBS:UAI.
 
 <#GNPS_AnnotationFile_URI>
   rml:termType rml:IRI ;
@@ -88,7 +87,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:MolecularAnnotation.
+  rml:class MBS:MolecularAnnotation.
 
 <#GNPS_CF_Superclass_URI>
   rml:termType rml:IRI ;
@@ -106,7 +105,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_CF_Class_URI>
   rml:termType rml:IRI ;
@@ -124,7 +123,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_CF_Subclass_URI>
   rml:termType rml:IRI ;
@@ -142,7 +141,7 @@
       rml:parameter func:frag ;
     ] ;
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_NPC_Superclass_URI>
   rml:termType rml:IRI ;
@@ -160,7 +159,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_NPC_Class_URI>
   rml:termType rml:IRI ;
@@ -178,7 +177,7 @@
       rml:parameter func:frag ;
     ] ;
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_NPC_Pathway_URI>
   rml:termType rml:IRI ;
@@ -196,7 +195,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:ChemicalClassAnnotation.
+  rml:class MBS:ChemicalClassAnnotation.
 
 <#GNPS_Result_URI>
   rml:termType rml:IRI ;
@@ -230,7 +229,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:MQScore.
+  rml:class MBS:MQScore.
 
 <#GNPS_MZErrorPPM_URI>
   rml:termType rml:IRI ;
@@ -514,7 +513,7 @@
       rml:parameter func:attribut ;
     ]
   ] ;
-  rml:class class:LibrarySpecrumQuality, owl:NamedIndividual.
+  rml:class MBS:LibrarySpecrumQuality, owl:NamedIndividual.
 
 <#GNPS_LibraryName_URI>
   rml:termType rml:IRI ;
@@ -619,7 +618,7 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000223;
-    rml:objectMap [ rml:constant class:CF_Superclass ];
+    rml:objectMap [ rml:constant MBS:CF_Superclass ];
   ];
   
   rml:predicateObjectMap [
@@ -643,7 +642,7 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000223;
-    rml:objectMap [ rml:constant class:CF_Class ];
+    rml:objectMap [ rml:constant MBS:CF_Class ];
   ];
 
   rml:predicateObjectMap [
@@ -667,7 +666,7 @@
 
   rml:predicateObjectMap [
     rml:predicate SIO:000223;
-    rml:objectMap [ rml:constant class:CF_Subclass ];
+    rml:objectMap [ rml:constant MBS:CF_Subclass ];
   ];
 
   rml:predicateObjectMap [
@@ -1049,7 +1048,7 @@
   rml:predicateObjectMap [
     rml:predicate prov:wasAssociatedWith;
     rml:objectMap [
-      rml:constant class:GNPS
+      rml:constant MBS:GNPS
     ]
   ].
 
@@ -1140,19 +1139,19 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:collectionID;
+    rml:predicate MBS:collectionID;
     rml:objectMap <#GNPS_CollectionID_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:mzml;
+    rml:predicate MBS:mzml;
     rml:objectMap <#GNPS_mzMLFile_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:annotation;
+    rml:predicate MBS:annotation;
     rml:objectMap <#GNPS_AnnotationFile_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:hit;
+    rml:predicate MBS:hit;
     rml:objectMap [ rml:reference "NumberHits"; rml:datatype xsd:integer ];
   ].
 

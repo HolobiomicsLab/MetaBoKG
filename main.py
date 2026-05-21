@@ -20,7 +20,7 @@ Examples:
     python main.py fetch
     python main.py extract --workers 8
     python main.py jobs --gnps-version 1 --max-workers 8
-    python main.py map
+    python main.py map --source both --rewrite
     python main.py load --reload
     python main.py cq --only CQ1 CQ3
 
@@ -69,14 +69,8 @@ def stage_jobs(extra_args: list[str]) -> int:
 
 
 def stage_map(extra_args: list[str]) -> int:
-    if extra_args:
-        print(
-            f"[warn] 'map' takes no CLI args; ignoring {extra_args}",
-            file=sys.stderr,
-        )
     from mapping import script as mod
-    mod.iterate_local_sources(rewrite=False)
-    return 0
+    return _run_argv_main(mod.main, "map", extra_args)
 
 
 def stage_load(extra_args: list[str]) -> int:

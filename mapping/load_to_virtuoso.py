@@ -4,13 +4,19 @@ Mirrors the load flow documented in README.md:
 
   1. docker compose -f docker-compose.virtuoso.yml up -d
   2. wait for http://localhost:8890/sparql to answer
-  3. queue mapping/kg, Graph/Schema, Ontology via ld_dir(...)
+  3. queue mapping/kg, Schema, Ontology via ld_dir(...)
   4. rdf_loader_run() + checkpoint
 
 Volume mapping (from docker-compose.virtuoso.yml):
   host mapping/kg       -> container /data       (graph: .../graph/main)
-  host Graph/Schema     -> container /schema     (graph: .../graph/schema)
+  host Schema           -> container /schema     (graph: .../graph/schema)
   host Ontology         -> container /ontology   (graph: .../graph/ontology)
+
+The `Ontology/` directory is not tracked in git (the files are large and
+have authoritative web copies). Use --populate-ontology to download the
+expected set of external ontologies from their canonical URLs into the
+local `Ontology/` folder before loading. Use --force-populate to refetch
+files even if already present.
 
 Use --reload to CLEAR the data graph and re-queue only /data (keeps schema /
 ontology graphs in place). Use --no-start if Virtuoso is already running.
@@ -19,6 +25,7 @@ ontology graphs in place). Use --no-start if Virtuoso is already running.
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 import time
@@ -28,6 +35,7 @@ import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COMPOSE_FILE = REPO_ROOT / "docker-compose.virtuoso.yml"
+ONTOLOGY_DIR = REPO_ROOT / "Ontology"
 CONTAINER = "metabokg-virtuoso"
 SPARQL_ENDPOINT = "http://localhost:8890/sparql"
 ISQL_PORT = "1111"
@@ -44,6 +52,51 @@ LOAD_DIRS: list[tuple[str, str, str]] = [
     ("/ontology", "*.ttl", ONTOLOGY_GRAPH),
     ("/ontology", "*.owl", ONTOLOGY_GRAPH),
 ]
+
+# Filename in Ontology/ -> canonical web URL.
+# Mirrors the set of external ontologies used by MetaBoKG: SIO, MS,
+# NCBITaxon, ENVO, NCIT, Uberon, PROV-O, DCAT-3, CHMO, AFO. Files not
+# listed here (project-internal artifacts) must be supplied by hand.
+ONTOLOGY_URLS: dict[str, str] = {
+    "sio.owl":          "https://semanticscience.org/ontology/sio.owl",
+    "ms.owl":           "http://purl.obolibrary.org/obo/ms.owl",
+    "envo.owl":         "http://purl.obolibrary.org/obo/envo.owl",
+    "ncbitaxon.owl":    "http://purl.obolibrary.org/obo/ncbitaxon.owl",
+    "ncit.owl":         "http://purl.obolibrary.org/obo/ncit.owl",
+    "uberon-base.owl":  "http://purl.obolibrary.org/obo/uberon/uberon-base.owl",
+    "prov-o.ttl":       "https://www.w3.org/ns/prov.ttl",
+    "dcat3.ttl":        "https://www.w3.org/ns/dcat3.ttl",
+    "chmo.owl":         "http://purl.obolibrary.org/obo/chmo.owl",
+    "afo.ttl":          "http://purl.allotrope.org/voc/afo/merged/REC/2026/03/merged-without-qudt-and-inferred",
+}
+
+
+def populate_ontology(force: bool) -> None:
+    """Download external ontologies into ONTOLOGY_DIR.
+
+    Files already present are skipped unless `force` is True. ncbitaxon.owl
+    and ncit.owl are large (hundreds of MB to ~2 GB); downloads stream to
+    disk to keep memory flat.
+    """
+    ONTOLOGY_DIR.mkdir(parents=True, exist_ok=True)
+    for filename, url in ONTOLOGY_URLS.items():
+        target = ONTOLOGY_DIR / filename
+        if target.exists() and not force:
+            print(f"[skip] {filename} already present ({target.stat().st_size:,} bytes)")
+            continue
+        tmp = target.with_suffix(target.suffix + ".part")
+        print(f"[fetch] {url} -> {target}")
+        try:
+            with requests.get(url, stream=True, timeout=60, allow_redirects=True) as r:
+                r.raise_for_status()
+                with tmp.open("wb") as fh:
+                    shutil.copyfileobj(r.raw, fh)
+            tmp.replace(target)
+            print(f"[ok]    {filename} ({target.stat().st_size:,} bytes)")
+        except (requests.RequestException, OSError) as exc:
+            if tmp.exists():
+                tmp.unlink()
+            print(f"[warn]  failed to fetch {filename}: {exc}", file=sys.stderr)
 
 
 def start_compose() -> None:
@@ -140,7 +193,34 @@ def main() -> int:
         default=180.0,
         help="Seconds to wait for the SPARQL endpoint (default: 180).",
     )
+    parser.add_argument(
+        "--populate-ontology",
+        action="store_true",
+        help=(
+            "Download missing external ontologies from their canonical URLs "
+            f"into {ONTOLOGY_DIR.relative_to(REPO_ROOT)}/ before loading."
+        ),
+    )
+    parser.add_argument(
+        "--force-populate",
+        action="store_true",
+        help=(
+            "Re-download every ontology listed in ONTOLOGY_URLS, overwriting "
+            "any local copy. Implies --populate-ontology."
+        ),
+    )
+    parser.add_argument(
+        "--populate-only",
+        action="store_true",
+        help="Only populate Ontology/ and exit; skip Virtuoso start and load.",
+    )
     args = parser.parse_args()
+
+    if args.populate_ontology or args.force_populate or args.populate_only:
+        populate_ontology(force=args.force_populate)
+        if args.populate_only:
+            print("[done] Ontology directory populated.")
+            return 0
 
     if not COMPOSE_FILE.exists():
         sys.exit(f"compose file not found: {COMPOSE_FILE}")

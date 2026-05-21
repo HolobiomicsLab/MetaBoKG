@@ -10,7 +10,6 @@ Ontology
 *.csv
 !data_retriever/job_massive_llm.csv
 !data_retriever/merge_clean.csv
-uv.lock
 .roo
 data_retriever/papers
 data_retriever/papers_md
@@ -20,7 +19,8 @@ data_retriever/mtbls_study
 data_retriever/mw_study
 data_retriever/remove_gnps_unwanted_folders.sh
 data_retriever/fix_json_failures.py
-
+data_retriever/download_studies.py
+data_retriever/collect_gnps_unique.py
 
 paper
 *.md
@@ -30,13 +30,18 @@ paper
 .env
 mapping/old
 mapping/kg
-mapping/.loaded_files.json
 mapping/rml/FULL_GNPS.ttl
 mapping/rml/sirius_canopus_formula.ttl
+mapping/rml/sirius_canopus_structure.ttl
+mapping/rml/sirius_formula_identifications.ttl
+mapping/rml/sirius_structure_identifications.ttl
+mapping/rml/SIRIUS.ttl
+mapping/rml/mzTab2.ttl
+mapping/rml/mzTab1.ttl
+mapping/rml/MW.ttl
 mapping/rml/MTBLS.ttl
 mapping/rml/maf.ttl
 mapping/csv_output
-mapping/kg_backup
 mapping/kg_example
 mapping/*.rq
 
@@ -44,5 +49,5 @@ Graph
 csv_to_sort
 utils/format_ttl.py
 utils/generate_diagram.py
-data_retriever/download_studies.py
-data_retriever/collect_gnps_unique.py
+Schema/old
+mapping/deduplicate.py

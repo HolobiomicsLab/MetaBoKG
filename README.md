@@ -47,7 +47,7 @@ variation.
 ```text
        ┌────────────────────────────────────────────────────────────┐
        │  Public sources                                            │
-       │   PubMed / iCite ── PMC ── GNPS/MassIVE ── ReDU ── MTBLS    │
+       │   PubMed / iCite ── PMC ── GNPS/MassIVE ── ReDU            │
        └────────────────────────────────────────────────────────────┘
                                   │
                                   ▼
@@ -62,7 +62,8 @@ variation.
                                   ▼
        ┌────────────────────────────────────────────────────────────┐
        │  Knowledge graph                                           │
-       │   PROV-O · SIO · MS · ChEBI · NCBITaxon · ENVO · NCIT      │
+       │   SIO · MS · ENVO · NCBITaxon · NCIT · Uberon ·            │
+       │   PROV-O · DCAT · CHMO · AFO                               │
        │   anchored on Universal Annotation Identifiers (UAI)       │
        └────────────────────────────────────────────────────────────┘
 ```
@@ -85,12 +86,14 @@ A single entry point, [main.py](main.py), drives six stages:
 4. **`map`** — [mapping/script.py](mapping/script.py)  
    Materialise per-job RDF with [morph-kgc](https://github.com/morph-kgc/morph-kgc)
    and RML mappings from [mapping/rml/](mapping/rml/); write Turtle to
-   `mapping/kg/`. Pan-ReDU metadata, MetaboLights MAF tables, and
-   Metabolomics Workbench mwTab files share the same RML scaffolding.
+   `mapping/kg/`.
 5. **`load`** — [mapping/load_to_virtuoso.py](mapping/load_to_virtuoso.py)  
    Start [OpenLink Virtuoso 7](https://virtuoso.openlinksw.com/) via
    `docker compose`; bulk-load `/data` (per-job KGs), `/schema` (project
-   schema), and `/ontology` (external OWL files) into named graphs.
+   schema), and `/ontology` (external OWL files) into named graphs. The
+   `Ontology/` directory is not tracked in git — pass
+   `--populate-ontology` once to download SIO, MS, ENVO, NCBITaxon, NCIT,
+   Uberon, PROV-O, DCAT, CHMO, and AFO from their canonical web URLs.
 6. **`cq`** — [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)  
    Run the competency-question SPARQL suite against the live endpoint and
    write results to [CQ/](CQ/).
@@ -106,7 +109,7 @@ A single entry point, [main.py](main.py), drives six stages:
 ### Install
 
 ```bash
-git clone https://github.com/yourusername/MetaBoKG.git
+git clone https://github.com/HolobiomicsLab/MetaBoKG.git
 cd MetaBoKG
 uv sync
 ```
@@ -125,8 +128,9 @@ uv run python main.py fetch
 uv run python main.py extract --workers 8
 uv run python main.py jobs --gnps-version 1 --max-workers 8
 uv run python main.py map
-uv run python main.py load --reload
-uv run python main.py cq --only CQ1 CQ3 CQ27
+uv run python main.py load --populate-ontology   # first run: fetch external ontologies
+uv run python main.py load --reload              # later runs: refresh /data only
+uv run python main.py cq --only CQ1 CQ2 CQ3
 
 # chain a subset (extras forwarded to every stage)
 uv run python main.py map load cq
@@ -138,9 +142,9 @@ uv run python main.py map load cq
 ## The Universal Annotation Identifier (UAI)
 
 Every annotation, sample, feature, and scan minted by MetaBoKG is anchored
-on a `MBclass:UAI` node carrying a strict, machine-checkable subset of
-properties (`MBprop:collectionID`, `mzml`, `annotation`, `hit`,
-`featureTable`, `feature`, `scan`). This gives three properties for free:
+on a `MBS:UAI` node carrying a strict, machine-checkable subset of
+properties (`MBS:collectionID`, `MBS:mzml`, `MBS:annotation`, `MBS:hit`,
+`MBS:featureTable`, `MBS:feature`, `MBS:scan`). This gives three properties for free:
 
 - **Late binding** — an annotation row can be ingested before its sample
   metadata is available, and re-linked when ReDU lands.
@@ -152,33 +156,49 @@ properties (`MBprop:collectionID`, `mzml`, `annotation`, `hit`,
 
 ## Knowledge graph layout
 
-| Component                        | Location                       | Notes                                                       |
-|----------------------------------|--------------------------------|-------------------------------------------------------------|
-| Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)     | One TTL per GNPS / MTBLS / MW / ReDU artifact               |
-| Project schema (classes + props) | [Graph/Schema/](Graph/Schema/) | `class.ttl`, `property.ttl`, ReDU class hierarchy           |
-| Imported ontologies              | [Ontology/](Ontology/)         | SIO, MS, ChEBI, NCBITaxon, ENVO, NCIT, NPC, ClassyFire, …   |
-| RML mappings                     | [mapping/rml/](mapping/rml/)   | One template per source (GNPS, FBMN, MN, ReDU, MTBLS, MW)   |
-| Competency questions             | [CQ/](CQ/)                     | 35+ SPARQL queries in `load_and_query_kg.py`, CSV results   |
+| Component                        | Location                     | Notes                                                                         |
+|----------------------------------|------------------------------|-------------------------------------------------------------------------------|
+| Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)   | One TTL per GNPS / ReDU artifact                                              |
+| Project schema (classes + props) | [Schema/](Schema/)           | Full MetaBoKG schema (classes, properties, ReDU hierarchies)                  |
+| Imported ontologies              | [Ontology/](Ontology/)       | SIO, MS, ENVO, NCBITaxon, NCIT, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched) |
+| RML mappings                     | [mapping/rml/](mapping/rml/) | One template per source (GNPS, FBMN, MN, ReDU)                                |
+| Competency questions             | [CQ/](CQ/)                   | SPARQL queries in `load_and_query_kg.py`, CSV results                         |
+
+### Schema and prefixes
+
+[Schema/](Schema/) holds the **full schema for MetaBoKG**: class
+declarations, property declarations, and the ReDU class hierarchy
+(`metabokg.ttl`, `reDU_extraction_collection.ttl`,
+`reDU_internal_standard.ttl`, `reDU_organism.ttl`,
+`reDU_sample_type.ttl`). Two namespaces are used throughout:
+
+| Prefix | IRI                                          | Role                                |
+|--------|----------------------------------------------|-------------------------------------|
+| `MBS:` | `<https://ns.inria.fr/metaboKG/schema/>`     | Schema-level terms (classes, props) |
+| `MBD:` | `<https://ns.inria.fr/metaboKG/data/>`       | Instance-level resources (data)     |
+
+A complete visual modeling of the knowledge graph — entities, properties,
+and external-ontology anchors — is available at
+[doc/MetaboKG.svg](doc/MetaboKG.svg).
 
 ## Competency questions
 
 The evaluation suite in
-[mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) covers three
-axes called out in the paper:
+[mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) answers the
+four competency questions defined in the paper:
 
-- **Biochemical enrichment** — compound recurrence across studies (CQ3),
-  shared chemical signatures between studies (CQ4), reverse-metabolomics
-  footprints across sample types, biofluids, and microbial cultures
-  (CQ32–CQ35).
-- **Environmental and taxonomic specificity** — organism × compound matrices
-  (CQ6), extraction-method × chemical-class associations (CQ7), health-status
-  × compound (CQ34).
-- **Cross-instrument analytical variation** — retention-time drift across
-  instruments (CQ12) and chromatographies (CQ13), precursor m/z
-  reproducibility (CQ17), adduct × polarity consistency (CQ20), library
-  quality × MQScore (CQ24).
-
-Plus structural sanity checks on the UAI graph itself (CQ9, CQ29, CQ30).
+1. **CQ1** — Do GNPS annotations land on samples whose biological and
+   environmental context has been harmonized in Pan-ReDU? *(joins each
+   annotation to its sample, collection, and NCBITaxon source through the
+   Universal Annotation Identifier.)*
+2. **CQ2** — How does spectral match quality vary across studies and
+   across instruments? *(stratifies annotations by MQScore, shared peaks,
+   and m/z error attached to the identification activity.)*
+3. **CQ3** — For a given annotation, are the ClassyFire and NPClassifier
+   taxonomies consistent, and which pairs co-occur most often?
+4. **CQ4** — In which sample types has a given compound been observed
+   across the integrated repositories? *(reverse-metabolomics lookup by
+   InChIKey joined to ReDU sample type, NCBITaxon, and ENVO biome.)*
 
 ## Running Virtuoso by hand
 
@@ -189,8 +209,8 @@ Volumes mounted by [docker-compose.virtuoso.yml](docker-compose.virtuoso.yml):
 
 | Host                | Container    | Contents                                                           |
 |---------------------|--------------|--------------------------------------------------------------------|
-| `mapping/kg/`       | `/data`      | morph-kgc materialised TTLs (one per GNPS / MTBLS / MW / ReDU job) |
-| `Graph/Schema/`     | `/schema`    | Project schema (`class.ttl`, `property.ttl`, ReDU mappings, …)     |
+| `mapping/kg/`       | `/data`      | morph-kgc materialised TTLs (one per GNPS / ReDU) |
+| `Schema/`           | `/schema`    | Project schema (`metabokg.ttl` and ReDU mappings)     |
 | `Ontology/`         | `/ontology`  | External ontologies (`sio.owl`, `envo.owl`, `ncbitaxon.owl`, …)    |
 
 ### Start Virtuoso
@@ -218,8 +238,6 @@ SQL
 
 Notes:
 
-- `.obo` files (e.g. `Ontology/classyfire.obo`) are not RDF and must be
-  converted to Turtle/OWL first.
 - `rdf_loader_run()` blocks until all queued files complete — for the full
   GNPS set expect several minutes. Don't Ctrl-C; to watch progress, open a
   second ISQL session and re-run the `SELECT ll_state, count(*) …` query.
@@ -264,17 +282,6 @@ docker exec metabokg-virtuoso sh -c \
 docker restart metabokg-virtuoso
 ```
 
-## Roadmap
-
-- Freeze the metabolomic-ontology IRI policy and publish a versioned release.
-- Land full RML coverage for **MetaboLights** (MAF / MzTab) and
-  **Metabolomics Workbench** (mwTab) so they participate in the same UAI
-  graph as GNPS jobs.
-- Expand the competency-question battery with reverse-metabolomics queries
-  inspired by Gentry *et al.* (Nature, 2024) and the Charron-Lamoureux *et
-  al.* protocol (Nat. Protoc., 2025).
-- Publish a public SPARQL endpoint and a snapshot dump.
-
 ## Contributing
 
 Contributions are welcome — open a pull request or start a discussion if you
@@ -288,4 +295,4 @@ Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses
 
 ## Contact
 
-Matthieu Feraud — [matthieuferaud31@gmail.com](mailto:matthieu.feraud@univ-cotedazur.fr).
+Matthieu Feraud — [matthieu.feraud@univ-cotedazur.fr](mailto:matthieu.feraud@univ-cotedazur.fr).

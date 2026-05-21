@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/>.
-@prefix class: <https://ns.inria.fr/metaboKG/schema/class/>.
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix MSIO: <http://purl.obolibrary.org/obo/MSIO_>.
@@ -16,7 +16,6 @@
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
-@prefix prop: <https://ns.inria.fr/metaboKG/schema/property/>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 
 <Cluster_Unique_Key> rml:template "{task_id}_{cluster index}".
@@ -77,7 +76,7 @@
   #     rml:parameter func:frag ;
   #   ]
   # ] ;
-  rml:class class:Feature.
+  rml:class MBS:Feature.
 
 <#FBMN_Charge_URI>
   rml:termType rml:IRI ;
@@ -131,7 +130,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:MeanRT. # retention time
+  rml:class MBS:MeanRT. # retention time
 
 <#FBMN_TIC_URI>
   rml:termType rml:IRI ;
@@ -219,7 +218,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:FeatureAbundance.
+  rml:class MBS:FeatureAbundance.
 
 #################################################################
 # Mapping
@@ -246,7 +245,7 @@
       <#FBMN_TIC_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000011; # has property
+    rml:predicate SIO:000223; # has property
     rml:objectMap
       <#FBMN_RTmean_URI>;
   ];
@@ -366,12 +365,12 @@
     rml:objectMap <#FBMN_Software_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000011; # has property
+    rml:predicate SIO:000223; # has property
     rml:objectMap <#FBMN_Feature_RT_URI>,
       <#FBMN_Feature_MZ_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:id;
+    rml:predicate MBS:id;
     rml:objectMap [
       rml:reference "row ID";
       rml:datatype xsd:int
@@ -430,7 +429,7 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:mzml;
+    rml:predicate MBS:mzml;
     rml:objectMap <#GNPS_mzMLFile_URI>;
   ];
   rml:predicateObjectMap [
@@ -487,11 +486,11 @@
   rml:logicalSource <#Sources_LogicalSource>;
   rml:subjectMap <#GNPS_UAI_URI>;
   rml:predicateObjectMap [
-    rml:predicate prop:featureTable;
+    rml:predicate MBS:featureTable;
     rml:objectMap <#FBMN_Feature_FeatureTable_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prop:feature;
+    rml:predicate MBS:feature;
     rml:objectMap [
       rml:reference "id"; 
       rml:datatype xsd:integer
@@ -517,7 +516,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class class:FBMN. # search type
+  rml:class MBS:FBMN. # search type
 
 <#GNPS_Result_Mapping_2> a rml:TriplesMap;
   rml:logicalSource <#GNPS_LogicalSource>;

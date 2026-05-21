@@ -4,7 +4,7 @@
 @prefix sio: <http://semanticscience.org/resource/SIO_> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex: <https://ns.inria.fr/metaboKG/schema/class/> .
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix func: <https://ns.inria.fr/metaboKG/schema/function/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
@@ -33,7 +33,7 @@
       rml:function func:safe_uri;
       rml:input [
         rml:inputValueMap [
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+            rml:template "https://ns.inria.fr/metaboKG/schema/"
         ] ;
         rml:parameter func:prefix ;
         ], [
@@ -81,7 +81,7 @@
       rml:function func:safe_uri;
       rml:input [
         rml:inputValueMap [
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+            rml:template "https://ns.inria.fr/metaboKG/schema/"
         ] ;
         rml:parameter func:prefix ;
             ], [
@@ -124,7 +124,7 @@
       rml:function func:safe_uri;
       rml:input [
         rml:inputValueMap [
-            rml:template "https://ns.inria.fr/metaboKG/schema/class/"
+            rml:template "https://ns.inria.fr/metaboKG/schema/"
         ] ;
         rml:parameter func:prefix ;
             ], [

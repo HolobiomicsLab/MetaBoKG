@@ -33,8 +33,6 @@ PREFIX MSIO: <http://purl.obolibrary.org/obo/MSIO_>
 PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
 PREFIX NCIT: <http://purl.obolibrary.org/obo/NCIT_>
 PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
-PREFIX MBprop: <https://ns.inria.fr/metaboKG/schema/property/>
-PREFIX MBclass: <https://ns.inria.fr/metaboKG/schema/class/>
 PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
 PREFIX GENEPIO: <http://purl.obolibrary.org/obo/GENEPIO_>
 PREFIX EFO: <http://www.ebi.ac.uk/efo/EFO_>
@@ -60,8 +58,8 @@ COMPETENCY_QUERIES: dict[str, str] = {
 SELECT ?title (COUNT(DISTINCT ?ann) AS ?nAnn) (COUNT(DISTINCT ?samp) AS ?nSamp)
        (SAMPLE(?taxon) AS ?taxonExample)
 WHERE {
-  ?ann  a MBclass:MolecularAnnotation ; SIO:000675 ?uA . ?uA MBprop:collectionID ?coll .
-  ?samp a SIO:001050 ;                  SIO:000675 ?uS . ?uS MBprop:collectionID ?coll .
+  ?ann  a MBS:MolecularAnnotation ; SIO:000675 ?uA . ?uA MBS:collectionID ?coll .
+  ?samp a SIO:001050 ;                  SIO:000675 ?uS . ?uS MBS:collectionID ?coll .
   ?coll dct:title ?title .
   OPTIONAL {
     ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
@@ -77,11 +75,11 @@ ORDER BY DESC(?nAnn)
     "CQ2": """
 SELECT ?title ?pipeline (COUNT(DISTINCT ?ann) AS ?nAnn)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?u ; prov:wasGeneratedBy ?tool .
   ?tool a ?pipeline .
-  FILTER(?pipeline IN (MBclass:GNPS, MBclass:FBMN, MBclass:MolecularNetworking))
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  FILTER(?pipeline IN (MBS:GNPS, MBS:FBMN, MBS:MolecularNetworking))
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
 }
 GROUP BY ?title ?pipeline
 ORDER BY ?title
@@ -93,10 +91,10 @@ ORDER BY ?title
 SELECT ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
        (GROUP_CONCAT(DISTINCT ?title; separator=",") AS ?studies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
 }
 GROUP BY ?ik
 ORDER BY DESC(?nStudies)
@@ -107,12 +105,12 @@ ORDER BY DESC(?nStudies)
     "CQ4": """
 SELECT ?titleA ?titleB (COUNT(DISTINCT ?ik) AS ?shared)
 WHERE {
-  ?annA a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
-  ?annB a MBclass:MolecularAnnotation ; SIO:000675 ?uB ; SIO:000008 ?lib .
+  ?annA a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?annB a MBS:MolecularAnnotation ; SIO:000675 ?uB ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA MBprop:collectionID ?cA . ?cA dct:title ?titleA .
-  ?uB MBprop:collectionID ?cB . ?cB dct:title ?titleB .
+  ?uA MBS:collectionID ?cA . ?cA dct:title ?titleA .
+  ?uB MBS:collectionID ?cB . ?cB dct:title ?titleB .
   FILTER (STR(?titleA) < STR(?titleB))
 }
 GROUP BY ?titleA ?titleB
@@ -128,13 +126,13 @@ LIMIT 50
     "CQ5": """
 SELECT ?polarity ?ionSource ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uA MBS:collectionID ?coll . ?coll dct:title ?title .
 
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
-  ?uS  MBprop:collectionID ?coll .
+  ?uS  MBS:collectionID ?coll .
   ?ms  a MS:1000463 ; SIO:000008 ?polarity ; SIO:000008 ?ionSource .
   FILTER(?polarity   IN (MS:1000076, MS:1000077))
   FILTER(?ionSource  IN (MS:1000073, MS:1000389))
@@ -152,13 +150,13 @@ LIMIT 500
     "CQ6": """
 SELECT ?taxon ?ik (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann  a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann  a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib  a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn  a MS:1002894 ; prov:value ?ik .
-  ?uA   MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uA   MBS:collectionID ?coll . ?coll dct:title ?title .
 
   ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
-  ?uS   MBprop:collectionID ?coll .
+  ?uS   MBS:collectionID ?coll .
   ?src  a ?taxon .
   FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
 }
@@ -171,7 +169,7 @@ LIMIT 500
     # CQ7 - Extraction method <-> chemical class
     # ------------------------------------------------------------------
     # PanRedu mints extraction-method URIs under
-    # https://ns.inria.fr/metaboKG/schema/class/ (e.g. methanol__100__,
+    # https://ns.inria.fr/metaboKG/schema/ (e.g. methanol__100__,
     # ethanol_water__1_1_, methyltertbutylether_methanol_water__2_1_1_),
     # without a stable "extraction/" prefix. We pick them out by matching
     # the actual solvent/extraction vocabulary observed in the data.
@@ -179,15 +177,15 @@ LIMIT 500
 SELECT ?extractionMethod ?cfClassLabel (COUNT(DISTINCT ?ann) AS ?nAnn)
 WHERE {
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?extractionMethod .
-  ?uS MBprop:collectionID ?coll .
+  ?uS MBS:collectionID ?coll .
   FILTER STRSTARTS(STR(?extractionMethod),
-                   "https://ns.inria.fr/metaboKG/schema/class/")
+                   "https://ns.inria.fr/metaboKG/schema/")
   FILTER(REGEX(STR(?extractionMethod),
                "(methanol|ethanol|water|isopropanol|acetonitrile|chloroform|dichloromethane|ethyl_acetate|methyltertbutyl|solid_phase|swabs|in_vivo)"))
 
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?cca .
-  ?uA MBprop:collectionID ?coll .
-  ?cca SIO:000223 MBclass:CF_Class ; prov:value ?cfClassLabel .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?cca .
+  ?uA MBS:collectionID ?coll .
+  ?cca SIO:000223 MBS:CF_Class ; prov:value ?cfClassLabel .
 }
 GROUP BY ?extractionMethod ?cfClassLabel
 ORDER BY DESC(?nAnn)
@@ -197,15 +195,15 @@ LIMIT 500
     # CQ8 - Internal-standard footprint across studies
     # ------------------------------------------------------------------
     # Internal standards are minted under
-    # https://ns.inria.fr/metaboKG/schema/class/internal_standard_*
+    # https://ns.inria.fr/metaboKG/schema/internal_standard_*
     # (not data/internal_standard).
     "CQ8": """
 SELECT ?internalStd (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?internalStd .
-  ?uS MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uS MBS:collectionID ?coll . ?coll dct:title ?title .
   FILTER STRSTARTS(STR(?internalStd),
-                   "https://ns.inria.fr/metaboKG/schema/class/internal_standard")
+                   "https://ns.inria.fr/metaboKG/schema/internal_standard")
 }
 GROUP BY ?internalStd
 ORDER BY DESC(?nStudies)
@@ -223,14 +221,14 @@ SELECT (COUNT(*) AS ?nUAI)
        (SUM(IF(BOUND(?f), 1, 0)) AS ?nFeat)
        (SUM(IF(BOUND(?s), 1, 0)) AS ?nScan)
 WHERE {
-  ?u a MBclass:UAI .
-  OPTIONAL { ?u MBprop:collectionID ?c }
-  OPTIONAL { ?u MBprop:mzml         ?m }
-  OPTIONAL { ?u MBprop:annotation   ?a }
-  OPTIONAL { ?u MBprop:hit          ?h }
-  OPTIONAL { ?u MBprop:featureTable ?ft }
-  OPTIONAL { ?u MBprop:feature      ?f }
-  OPTIONAL { ?u MBprop:scan         ?s }
+  ?u a MBS:UAI .
+  OPTIONAL { ?u MBS:collectionID ?c }
+  OPTIONAL { ?u MBS:mzml         ?m }
+  OPTIONAL { ?u MBS:annotation   ?a }
+  OPTIONAL { ?u MBS:hit          ?h }
+  OPTIONAL { ?u MBS:featureTable ?ft }
+  OPTIONAL { ?u MBS:feature      ?f }
+  OPTIONAL { ?u MBS:scan         ?s }
 }
 """,
     # ------------------------------------------------------------------
@@ -249,18 +247,18 @@ SELECT ?title
        (SUM(IF(BOUND(?ion),   0, 1)) AS ?missingIonSource)
 WHERE {
   ?samp a SIO:001050 ; SIO:000675 ?uS .
-  ?uS MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uS MBS:collectionID ?coll . ?coll dct:title ?title .
   OPTIONAL { ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
              FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_") }
   OPTIONAL {
     ?prot a SIO:001043 ; SIO:000675 ?uP ; SIO:000008 ?ms .
-    ?uP MBprop:collectionID ?coll .
+    ?uP MBS:collectionID ?coll .
     ?ms a MS:1000463 ; SIO:000008 ?pol .
     FILTER(?pol IN (MS:1000076, MS:1000077))
   }
   OPTIONAL {
     ?prot2 a SIO:001043 ; SIO:000675 ?uP2 ; SIO:000008 ?ms2 .
-    ?uP2 MBprop:collectionID ?coll .
+    ?uP2 MBS:collectionID ?coll .
     ?ms2 a MS:1000463 ; SIO:000008 ?ion .
     FILTER(?ion IN (MS:1000073, MS:1000389))
   }
@@ -278,10 +276,10 @@ SELECT ?year (COUNT(DISTINCT ?samp) AS ?nSamples)
 WHERE {
   ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?year .
   FILTER (DATATYPE(?year) = xsd:gYear)
-  ?uS MBprop:collectionID ?coll .
+  ?uS MBS:collectionID ?coll .
   OPTIONAL {
-    ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA .
-    ?uA MBprop:collectionID ?coll .
+    ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA .
+    ?uA MBS:collectionID ?coll .
   }
 }
 GROUP BY ?year
@@ -297,15 +295,15 @@ SELECT ?ik ?ms
             - AVG(xsd:decimal(?rt)) * AVG(xsd:decimal(?rt))) AS ?varRT)
        (COUNT(?rt) AS ?n)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?uA ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBS:MeanRT ; prov:value ?rt .
 
-  ?uA MBprop:collectionID ?coll .
+  ?uA MBS:collectionID ?coll .
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
-  ?uS MBprop:collectionID ?coll .
+  ?uS MBS:collectionID ?coll .
   ?ms a MS:1000463 .
 }
 GROUP BY ?ik ?ms
@@ -324,15 +322,15 @@ SELECT ?chrom ?ik
        (AVG(xsd:decimal(?rt)) AS ?avgRT)
        (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?uA ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBS:MeanRT ; prov:value ?rt .
 
-  ?uA MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uA MBS:collectionID ?coll . ?coll dct:title ?title .
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?chrom .
-  ?uS MBprop:collectionID ?coll .
+  ?uS MBS:collectionID ?coll .
   FILTER STRSTARTS(STR(?chrom), "http://purl.obolibrary.org/obo/CHMO_")
 }
 GROUP BY ?chrom ?ik
@@ -357,7 +355,7 @@ WHERE {
            (MAX(xsd:decimal(?rtMember)) AS ?memberMaxRT)
     WHERE {
       ?cluster a MS:1003265 ; SIO:000011 ?meanNode ; prov:wasDerivedFrom ?msn .
-      ?meanNode a MBclass:MeanRT ; prov:value ?rtMean .
+      ?meanNode a MBS:MeanRT ; prov:value ?rtMean .
       ?msn a MS:1000580 ; SIO:000011 ?rtNode .
       ?rtNode a MS:1000894 ; prov:value ?rtMember .
     }
@@ -380,22 +378,22 @@ WHERE {
   {
     SELECT ?ik (AVG(xsd:decimal(?rt)) AS ?rtAvg)
     WHERE {
-      ?ann a MBclass:MolecularAnnotation ;
+      ?ann a MBS:MolecularAnnotation ;
            SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
       ?lib a MS:1003172 ; SIO:000008 ?ikn . ?ikn a MS:1002894 ; prov:value ?ik .
-      ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
-      ?u MBprop:collectionID ?coll . ?coll dct:title "MSV000084794" .
+      ?c SIO:000011 ?rtNode . ?rtNode a MBS:MeanRT ; prov:value ?rt .
+      ?u MBS:collectionID ?coll . ?coll dct:title "MSV000084794" .
     } GROUP BY ?ik
   }
   BIND(?ik AS ?ikA) BIND(?rtAvg AS ?rtA)
   {
     SELECT (?ik AS ?ikB) (AVG(xsd:decimal(?rt)) AS ?rtB)
     WHERE {
-      ?ann a MBclass:MolecularAnnotation ;
+      ?ann a MBS:MolecularAnnotation ;
            SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
       ?lib a MS:1003172 ; SIO:000008 ?ikn . ?ikn a MS:1002894 ; prov:value ?ik .
-      ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
-      ?u MBprop:collectionID ?coll . ?coll dct:title "MSV000084794" .
+      ?c SIO:000011 ?rtNode . ?rtNode a MBS:MeanRT ; prov:value ?rt .
+      ?u MBS:collectionID ?coll . ?coll dct:title "MSV000084794" .
     } GROUP BY ?ik
   }
   FILTER (STR(?ikA) < STR(?ikB) && ABS(?rtA - ?rtB) < 5)
@@ -409,13 +407,13 @@ LIMIT 500
     "CQ16": """
 SELECT ?title ?ik ?smiles (AVG(xsd:decimal(?rt)) AS ?avgRT)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?u ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ; SIO:000008 ?ikn, ?sm .
   ?ikn a MS:1002894 ; prov:value ?ik .
   ?sm  a MS:1000868 ; prov:value ?smiles .
-  ?c SIO:000011 ?rtNode . ?rtNode a MBclass:MeanRT ; prov:value ?rt .
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?c SIO:000011 ?rtNode . ?rtNode a MBS:MeanRT ; prov:value ?rt .
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
   FILTER(?title = "MSV000084794")
 }
 GROUP BY ?title ?ik ?smiles
@@ -431,7 +429,7 @@ SELECT ?ik
             - AVG(xsd:decimal(?mz))*AVG(xsd:decimal(?mz))) AS ?varMz)
        (COUNT(?mz) AS ?n)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
   ?c SIO:000008 ?pmz . ?pmz a MS:1002234 ; prov:value ?mz .
@@ -448,7 +446,7 @@ SELECT ?ann ?obsMz ?libMz ?ppmStored
        ((xsd:decimal(?obsMz) - xsd:decimal(?libMz))
         * 1000000.0 / xsd:decimal(?libMz) AS ?ppmComputed)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000008 ?lib ;
        prov:wasDerivedFrom ?c ;
        prov:hasPrimarySource ?ir .
@@ -474,11 +472,11 @@ LIMIT 50
 SELECT ?ik ?adduct (COUNT(DISTINCT ?ann) AS ?nAnn)
        (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?u ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn, ?add .
   ?ikn a MS:1002894 ; prov:value ?ik .
   ?add a MS:1002813 ; prov:value ?adduct .
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
 }
 GROUP BY ?ik ?adduct
 ORDER BY ?ik DESC(?nStudies)
@@ -492,13 +490,13 @@ ORDER BY ?ik DESC(?nStudies)
     "CQ20": """
 SELECT ?adduct ?polarity (COUNT(DISTINCT ?ann) AS ?nAnn)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?add .
   ?add a MS:1002813 ; prov:value ?adduct .
-  ?uA MBprop:collectionID ?coll .
+  ?uA MBS:collectionID ?coll .
 
   ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?ms .
-  ?uS MBprop:collectionID ?coll .
+  ?uS MBS:collectionID ?coll .
   ?ms a MS:1000463 ; SIO:000008 ?polarity .
   FILTER(?polarity IN (MS:1000076, MS:1000077))
 }
@@ -518,7 +516,7 @@ WHERE {
     ("M+Na"  22.98922) ("M+K"   38.96316)
     ("M+NH4" 18.03383)
   }
-  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ;
        SIO:000008 ?ikn, ?nm, ?add .
   ?ikn a MS:1002894 ; prov:value ?ik .
@@ -539,7 +537,7 @@ LIMIT 100
     "CQ22": """
 SELECT ?ik ?charge (COUNT(DISTINCT ?ann) AS ?nAnn)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:wasDerivedFrom ?c .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
   ?c SIO:000008 ?ch . ?ch a MS:1000041 ; prov:value ?charge .
@@ -556,13 +554,13 @@ SELECT ?title
        (AVG(xsd:decimal(?sp))  AS ?avgSharedPeaks)
        (COUNT(?ann) AS ?n)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?u ; prov:hasPrimarySource ?ir .
   ?ir a MS:1001405 ;
       prov:had_member ?mqNode , ?spNode .
-  ?mqNode a MBclass:MQScore ; prov:value ?mq .
+  ?mqNode a MBS:MQScore ; prov:value ?mq .
   ?spNode a MS:1003306    ; prov:value ?sp .
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
 }
 GROUP BY ?title
 ORDER BY DESC(?avgMQ)
@@ -575,13 +573,13 @@ SELECT ?qualityLabel
        (AVG(xsd:decimal(?mq)) AS ?avgMQ)
        (COUNT(?ann)            AS ?n)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000008 ?lib ; prov:hasPrimarySource ?ir .
   ?lib a MS:1003172 ; SIO:000008 ?q .
-  ?q a MBclass:LibrarySpecrumQuality .
+  ?q a MBS:LibrarySpecrumQuality .
   OPTIONAL { ?q rdfs:label ?qualityLabel }
   ?ir a MS:1001405 ; prov:had_member ?mqNode .
-  ?mqNode a MBclass:MQScore ; prov:value ?mq .
+  ?mqNode a MBS:MQScore ; prov:value ?mq .
 }
 GROUP BY ?qualityLabel
 ORDER BY DESC(?avgMQ)
@@ -604,12 +602,12 @@ ORDER BY DESC(?nLibraries)
     "CQ26": """
 SELECT ?title ?ann ?massDiff
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000675 ?u ; prov:hasPrimarySource ?ir .
   ?ir a MS:1001405 ; prov:had_member ?mdNode .
   ?mdNode a MS:1001976 ; prov:value ?massDiff .
   FILTER(xsd:decimal(?massDiff) > 0.5)
-  ?u MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
 }
 ORDER BY DESC(xsd:decimal(?massDiff))
 LIMIT 100
@@ -620,9 +618,9 @@ LIMIT 100
     "CQ27": """
 SELECT ?cfClassLabel ?npcPathwayLabel (COUNT(DISTINCT ?ann) AS ?n)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ;
+  ?ann a MBS:MolecularAnnotation ;
        SIO:000008 ?cca , ?ncn .
-  ?cca SIO:000223 MBclass:CF_Class ; prov:value ?cfClassLabel .
+  ?cca SIO:000223 MBS:CF_Class ; prov:value ?cfClassLabel .
   ?ncn SIO:000223 NPC:Pathway       ; prov:value ?npcPathwayLabel .
 }
 GROUP BY ?cfClassLabel ?npcPathwayLabel
@@ -640,10 +638,10 @@ SELECT (COUNT(*) AS ?nAnn)
        (SUM(IF(BOUND(?npc ), 1, 0)) AS ?npcClass)
        (SUM(IF(BOUND(?npp ), 1, 0)) AS ?npcPathway)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation .
-  OPTIONAL { ?ann SIO:000008 ?cfs  . ?cfs  SIO:000223 MBclass:CF_Superclass }
-  OPTIONAL { ?ann SIO:000008 ?cfc  . ?cfc  SIO:000223 MBclass:CF_Class }
-  OPTIONAL { ?ann SIO:000008 ?cfsb . ?cfsb SIO:000223 MBclass:CF_Subclass }
+  ?ann a MBS:MolecularAnnotation .
+  OPTIONAL { ?ann SIO:000008 ?cfs  . ?cfs  SIO:000223 MBS:CF_Superclass }
+  OPTIONAL { ?ann SIO:000008 ?cfc  . ?cfc  SIO:000223 MBS:CF_Class }
+  OPTIONAL { ?ann SIO:000008 ?cfsb . ?cfsb SIO:000223 MBS:CF_Subclass }
   OPTIONAL { ?ann SIO:000008 ?nps  . ?nps  SIO:000223 NPC:Superclass }
   OPTIONAL { ?ann SIO:000008 ?npc  . ?npc  SIO:000223 NPC:Class }
   OPTIONAL { ?ann SIO:000008 ?npp  . ?npp  SIO:000223 NPC:Pathway }
@@ -656,11 +654,11 @@ WHERE {
 SELECT ?p (COUNT(*) AS ?nOffenders)
 WHERE {
   VALUES ?p {
-    MBprop:collectionID MBprop:hit MBprop:annotation MBprop:mzml
-    MBprop:featureTable MBprop:feature MBprop:scan
+    MBS:collectionID MBS:hit MBS:annotation MBS:mzml
+    MBS:featureTable MBS:feature MBS:scan
   }
   ?s ?p ?o .
-  FILTER NOT EXISTS { ?s a MBclass:UAI }
+  FILTER NOT EXISTS { ?s a MBS:UAI }
 }
 GROUP BY ?p
 """,
@@ -670,9 +668,9 @@ GROUP BY ?p
     "CQ30": """
 SELECT (COUNT(*) AS ?nOrphans)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation .
-  OPTIONAL { ?ann SIO:000675 ?u . ?u MBprop:collectionID ?coll .
-             OPTIONAL { ?samp a SIO:001050 ; SIO:000675 ?uS . ?uS MBprop:collectionID ?coll } }
+  ?ann a MBS:MolecularAnnotation .
+  OPTIONAL { ?ann SIO:000675 ?u . ?u MBS:collectionID ?coll .
+             OPTIONAL { ?samp a SIO:001050 ; SIO:000675 ?uS . ?uS MBS:collectionID ?coll } }
   FILTER ( !BOUND(?u) || !BOUND(?samp) )
 }
 """,
@@ -682,7 +680,7 @@ WHERE {
     "CQ31a": """
 SELECT ?clusterType (COUNT(DISTINCT ?ann) AS ?nAnn) (COUNT(DISTINCT ?c) AS ?nClusters)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; prov:wasDerivedFrom ?c .
+  ?ann a MBS:MolecularAnnotation ; prov:wasDerivedFrom ?c .
   ?c a ?clusterType .
   FILTER(?clusterType IN (MS:1003265, MS:1003067))
 }
@@ -717,21 +715,21 @@ SELECT (COUNT(*) AS ?nDouble) WHERE {
     # Reverse-metabolomics analogue of Gentry et al. Fig. 2b/c: for each
     # InChIKey, count where in the body / sample subtype it has been
     # annotated. Sample subtypes are ReDU's biofluid/tissue equivalents,
-    # ingested as MBclass:sampletype_sub_*.
+    # ingested as MBS:sampletype_sub_*.
     "CQ32": """
 SELECT ?sampleSubType ?ik
        (COUNT(DISTINCT ?samp)  AS ?nSamples)
        (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA  MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uA  MBS:collectionID ?coll . ?coll dct:title ?title .
 
   ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?sampleSubType .
-  ?uS   MBprop:collectionID ?coll .
+  ?uS   MBS:collectionID ?coll .
   FILTER STRSTARTS(STR(?sampleSubType),
-                   "https://ns.inria.fr/metaboKG/schema/class/sampletype_sub_")
+                   "https://ns.inria.fr/metaboKG/schema/sampletype_sub_")
 }
 GROUP BY ?sampleSubType ?ik
 HAVING (COUNT(DISTINCT ?title) > 3)
@@ -750,17 +748,17 @@ SELECT ?sampleType ?ik
        (COUNT(DISTINCT ?samp)  AS ?nSamples)
        (COUNT(DISTINCT ?title) AS ?nStudies)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA  MBprop:collectionID ?coll . ?coll dct:title ?title .
+  ?uA  MBS:collectionID ?coll . ?coll dct:title ?title .
 
   ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?sampleType .
-  ?uS   MBprop:collectionID ?coll .
+  ?uS   MBS:collectionID ?coll .
   FILTER STRSTARTS(STR(?sampleType),
-                   "https://ns.inria.fr/metaboKG/schema/class/sampletype_")
+                   "https://ns.inria.fr/metaboKG/schema/sampletype_")
   FILTER (!STRSTARTS(STR(?sampleType),
-                     "https://ns.inria.fr/metaboKG/schema/class/sampletype_sub_"))
+                     "https://ns.inria.fr/metaboKG/schema/sampletype_sub_"))
 }
 GROUP BY ?sampleType ?ik
 HAVING (COUNT(DISTINCT ?title) > 3)
@@ -773,22 +771,22 @@ LIMIT 500
     # Reverse-metabolomics analogue of Gentry et al. Fig. 2d (frequency
     # of bile-acid amidates across health phenotypes). PanRedu encodes
     # the host health state on the `?src` node via
-    # MBclass:ChronicIllness / MBclass:AcuteIllness, and NCIT_C89346
+    # MBS:ChronicIllness / MBS:AcuteIllness, and NCIT_C89346
     # (no disease reported) / NCIT_C39298 (medical history).
     "CQ34": """
 SELECT ?healthStatus ?ik (COUNT(DISTINCT ?samp) AS ?nSamples)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA  MBprop:collectionID ?coll .
+  ?uA  MBS:collectionID ?coll .
 
   ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
-  ?uS   MBprop:collectionID ?coll .
+  ?uS   MBS:collectionID ?coll .
   ?src  SIO:000008 ?healthStatus .
   VALUES ?healthStatus {
-    MBclass:ChronicIllness
-    MBclass:AcuteIllness
+    MBS:ChronicIllness
+    MBS:AcuteIllness
     <http://purl.obolibrary.org/obo/NCIT_C89346>
     <http://purl.obolibrary.org/obo/NCIT_C39298>
   }
@@ -809,15 +807,15 @@ LIMIT 500
     "CQ35": """
 SELECT ?ik ?taxon (COUNT(DISTINCT ?samp) AS ?nCultures)
 WHERE {
-  ?ann a MBclass:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
   ?lib a MS:1003172 ; SIO:000008 ?ikn .
   ?ikn a MS:1002894 ; prov:value ?ik .
-  ?uA  MBprop:collectionID ?coll .
+  ?uA  MBS:collectionID ?coll .
 
   ?samp a SIO:001050 ; SIO:000675 ?uS ;
-        SIO:000008 MBclass:sampletype_culture_bacterial ;
+        SIO:000008 MBS:sampletype_culture_bacterial ;
         prov:wasDerivedFrom ?src .
-  ?uS   MBprop:collectionID ?coll .
+  ?uS   MBS:collectionID ?coll .
   ?src  a ?taxon .
   FILTER STRSTARTS(STR(?taxon),
                    "http://purl.obolibrary.org/obo/NCBITaxon_")
