@@ -81,7 +81,7 @@ $(function(){
 <dd><a href="https://orcid.org/0000-0002-7384-5376">Matthieu Féraud</a>, <a href="https://www.cnrs.fr">https://www.cnrs.fr</a></dd>
 
 <dt>Contributors:</dt>
-<dd><a href="https://orcid.org/0000-0001-6711-6719">Louis-Félix Nothias</a>, <a href="https://univ-cotedazur.fr">https://univ-cotedazur.fr</a></dd><dd><a href="https://orcid.org/0000-0003-0543-1232">Fabien Gandon</a>, <a href="https://www.cnrs.fr">https://www.cnrs.fr</a></dd>
+<dd><a href="https://orcid.org/0000-0001-6711-6719">Louis-Félix Nothias</a>, <a href="https://icn.univ-cotedazur.fr">https://icn.univ-cotedazur.fr</a></dd><dd><a href="https://orcid.org/0000-0003-0543-1232">Fabien Gandon</a>, <a href="https://univ-cotedazur.fr">https://univ-cotedazur.fr</a></dd>
 
 <dt>Publisher:</dt>
 <dd><a href="https://www.inria.fr">https://www.inria.fr</a></dd>
@@ -235,9 +235,7 @@ This ontology has the following classes and properties.</span>
       </a>
    </li>
    <li>
-      <a href="#http://purl.org/dc/terms/distribution" title="http://purl.org/dc/terms/distribution">
-         <span>distribution</span>
-      </a>
+      <a href="#http://purl.org/dc/terms/distribution" title="http://purl.org/dc/terms/distribution">Distribution</a>
    </li>
    <li>
       <a href="#feature" title="https://ns.inria.fr/metaboKG/schema/feature">
@@ -381,7 +379,7 @@ This ontology has the following classes and properties.</span>
 <!--DESCRIPTION SECTION-->
     <div id="description"><h2 id="desc" class="list">MetaboKG Ontology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 
-<span class="markdown">MetaboKG is an analysis-centric knowledge graph framework for untargeted metabolomics that engineers reusable knowledge from public repositories (GNPS/MassIVE, MetaboLights, Metabolomics Workbench), harmonized sample metadata from Pan-ReDU, and GNPS molecular networking results. It combines a transformation workflow preserving links between repository exports, files, spectra, features, and annotations; a semantic model grounded in PROV-O and SIO and aligned with the Mass Spectrometry ontology, ChEBI, NCBITaxon, ENVO, and NCIT; and a Universal Annotation Identifier (UAI) extending the Universal Spectrum Identifier (USI) for late binding and post hoc linkage across analyses. An example knowledge graph built with this ontology, covering 680 GNPS molecular networking jobs, is available in the Graph directory.</span><img src="MetaboKG.svg" style="max-width: 100%; height: auto;"></div>
+<span class="markdown">MetaboKG is an analysis-centric knowledge graph framework for untargeted metabolomics that engineers reusable knowledge from public repositories (GNPS/MassIVE, MetaboLights, Metabolomics Workbench), harmonized sample metadata from Pan-ReDU, and GNPS molecular networking results. It combines a transformation workflow preserving links between repository exports, files, spectra, features, and annotations; a semantic model grounded in PROV-O and SIO and aligned with the Mass Spectrometry ontology, ChEBI, NCBITaxon, ENVO, and NCIT; and a Universal Annotation Identifier (UAI) extending the Universal Spectrum Identifier (USI) for late binding and post hoc linkage across analyses. An example knowledge graph built with this ontology, covering 680 GNPS molecular networking jobs, is available in the Graph directory.</span><img src="MetaboKG.svg"></div>
    
 
 <!--CROSSREF SECTION-->
@@ -664,7 +662,7 @@ This section provides details for each class and property defined by MetaboKG On
   <li><a href="#http://www.w3.org/ns/prov#atLocation" title="http://www.w3.org/ns/prov#atLocation">atLocation</a></li>
   <li><a href="#collectionID" title="https://ns.inria.fr/metaboKG/schema/collectionID">collection ID</a></li>
   <li><a href="#http://www.geneontology.org/formats/oboInOwl#hasDbXref" title="http://www.geneontology.org/formats/oboInOwl#hasDbXref"> <span>database_cross_reference</span> </a></li>
-  <li><a href="#http://purl.org/dc/terms/distribution" title="http://purl.org/dc/terms/distribution"> <span>distribution</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/distribution" title="http://purl.org/dc/terms/distribution">Distribution</a></li>
   <li><a href="#feature" title="https://ns.inria.fr/metaboKG/schema/feature"> <span>feature</span> </a></li>
   <li><a href="#http://www.w3.org/ns/prov#had_member" title="http://www.w3.org/ns/prov#had_member"> <span>had member</span> </a></li>
   <li><a href="#http://www.w3.org/ns/prov#hadPlan" title="http://www.w3.org/ns/prov#hadPlan">hadPlan</a></li>
@@ -772,8 +770,11 @@ This section provides details for each class and property defined by MetaboKG On
   </div>
  </div>
  <div class="entity" id="http://purl.org/dc/terms/distribution">
-  <h3>distribution<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <h3>Distribution<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://purl.org/dc/terms/distribution</p>
+  <div class="comment">
+   <span class="markdown">A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).</span>
+  </div>
   <div class="description">
    <dl>
     <dt>

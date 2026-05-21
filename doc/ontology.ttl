@@ -135,7 +135,9 @@ xsd:gYear rdf:type rdfs:Datatype .
 ###  http://purl.org/dc/terms/distribution
 <http://purl.org/dc/terms/distribution> rdf:type owl:ObjectProperty ;
                                         rdfs:domain <http://purl.obolibrary.org/obo/MS_1000878> ;
-                                        rdfs:range <http://purl.obolibrary.org/obo/MS_1003083> .
+                                        rdfs:range <http://purl.obolibrary.org/obo/MS_1003083> ;
+                                        rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
+                                        rdfs:label "Distribution"@en .
 
 
 ###  http://purl.org/dc/terms/title
@@ -667,7 +669,12 @@ xsd:gYear rdf:type rdfs:Datatype .
 #    Annotations
 #################################################################
 
-<http://semanticscience.org/resource/SIO_000008> rdfs:label "has attribute"@en .
+<http://purl.org/dc/terms/title> rdfs:comment "A name given to the item."@en ;
+                                 rdfs:label "title" .
+
+
+<http://semanticscience.org/resource/SIO_000008> rdfs:comment "has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either directly or indirectly through generalization of entities of the same type."@en ;
+                                                 rdfs:label "has attribute"@en .
 
 
 <http://semanticscience.org/resource/SIO_000675> rdfs:label "unique identifier"@en .
@@ -680,7 +687,8 @@ xsd:gYear rdf:type rdfs:Datatype .
                                  rdfs:label "used" .
 
 
-<http://www.w3.org/ns/prov#value> rdfs:label "value" .
+<http://www.w3.org/ns/prov#value> rdfs:comment "Provides a value that is a direct representation of an entity."@en ;
+                                  rdfs:label "value" .
 
 
 <http://www.w3.org/ns/prov#wasDerivedFrom> rdfs:comment "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en ;

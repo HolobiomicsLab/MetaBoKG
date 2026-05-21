@@ -43,6 +43,7 @@ dct:title a owl:ObjectProperty ;
 
 SIO:000008 a owl:ObjectProperty ;
     rdfs:label "has attribute"@en ;
+    rdfs:comment "has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either directly or indirectly through generalization of entities of the same type."@en;
     rdfs:domain MS:1000031,
         MS:1000580,
         MS:1003067,
@@ -176,6 +177,7 @@ prov:used a owl:ObjectProperty ;
 
 prov:value a owl:ObjectProperty ;
     rdfs:label "value" ;
+    rdfs:comment "Provides a value that is a direct representation of an entity."@en ;
     rdfs:domain MS:1000041,
         MS:1000285,
         MS:1000463,

@@ -96,7 +96,7 @@ A single entry point, [main.py](main.py), drives six stages:
    Uberon, PROV-O, DCAT, CHMO, and AFO from their canonical web URLs.
 6. **`cq`** — [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)  
    Run the competency-question SPARQL suite against the live endpoint and
-   write results to [CQ/](CQ/).
+   write results to a local `CQ/` directory.
 
 ## Getting started
 
@@ -152,17 +152,18 @@ properties (`MBS:collectionID`, `MBS:mzml`, `MBS:annotation`, `MBS:hit`,
   named slice of the graph (`main.py load --reload`).
 - **Post-hoc linkage** — two annotations on the same sample, same feature,
   or same compound across two different studies become a single SPARQL
-  join (see CQ1, CQ4, CQ32 in [CQ/](CQ/)).
+  join (see CQ1 and CQ4 defined in
+  [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)).
 
 ## Knowledge graph layout
 
-| Component                        | Location                     | Notes                                                                         |
-|----------------------------------|------------------------------|-------------------------------------------------------------------------------|
-| Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)   | One TTL per GNPS / ReDU artifact                                              |
-| Project schema (classes + props) | [Schema/](Schema/)           | Full MetaBoKG schema (classes, properties, ReDU hierarchies)                  |
-| Imported ontologies              | [Ontology/](Ontology/)       | SIO, MS, ENVO, NCBITaxon, NCIT, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched) |
-| RML mappings                     | [mapping/rml/](mapping/rml/) | One template per source (GNPS, FBMN, MN, ReDU)                                |
-| Competency questions             | [CQ/](CQ/)                   | SPARQL queries in `load_and_query_kg.py`, CSV results                         |
+| Component                        | Location                                                     | Notes                                                                         |
+|----------------------------------|--------------------------------------------------------------|-------------------------------------------------------------------------------|
+| Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)                                   | One TTL per GNPS / ReDU artifact                                              |
+| Project schema (classes + props) | [Schema/](Schema/)                                           | Full MetaBoKG schema (classes, properties, ReDU hierarchies)                  |
+| Imported ontologies              | [Ontology/](Ontology/)                                       | SIO, MS, ENVO, NCBITaxon, NCIT, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched) |
+| RML mappings                     | [mapping/rml/](mapping/rml/)                                 | One template per source (GNPS, FBMN, MN, ReDU)                                |
+| Competency questions             | [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) | SPARQL queries; results written locally to `CQ/`                              |
 
 ### Schema and prefixes
 
@@ -191,14 +192,14 @@ four competency questions defined in the paper:
    environmental context has been harmonized in Pan-ReDU? *(joins each
    annotation to its sample, collection, and NCBITaxon source through the
    Universal Annotation Identifier.)*
-2. **CQ2** — How does spectral match quality vary across studies and
-   across instruments? *(stratifies annotations by MQScore, shared peaks,
-   and m/z error attached to the identification activity.)*
+2. **CQ2** — How does spectral match quality vary across studies?
+   *(stratifies annotations by MQScore and shared peaks attached to the
+   identification activity.)*
 3. **CQ3** — For a given annotation, are the ClassyFire and NPClassifier
    taxonomies consistent, and which pairs co-occur most often?
-4. **CQ4** — In which sample types has a given compound been observed
-   across the integrated repositories? *(reverse-metabolomics lookup by
-   InChIKey joined to ReDU sample type, NCBITaxon, and ENVO biome.)*
+4. **CQ4** — How well is each compound covered across the reference
+   spectral libraries? *(counts distinct libraries per InChIKey to flag
+   compounds that rely on a single source.)*
 
 ## Running Virtuoso by hand
 

@@ -117,6 +117,8 @@
 <http://purl.obolibrary.org/obo/MS_1000878> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://purl.org/dc/terms/distribution> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003083> .
 <http://purl.obolibrary.org/obo/MS_1003083> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.org/dc/terms/distribution> <http://www.w3.org/2000/01/rdf-schema#comment> "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
+<http://purl.org/dc/terms/distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribution"@en .
 # 
 # http://purl.org/dc/terms/title
 <http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -608,6 +610,10 @@
 # #################################################################
 # 
 # 
+<http://purl.org/dc/terms/title> <http://www.w3.org/2000/01/rdf-schema#comment> "A name given to the item."@en .
+<http://purl.org/dc/terms/title> <http://www.w3.org/2000/01/rdf-schema#label> "title" .
+# 
+<http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#comment> "has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either directly or indirectly through generalization of entities of the same type."@en .
 <http://semanticscience.org/resource/SIO_000008> <http://www.w3.org/2000/01/rdf-schema#label> "has attribute"@en .
 # 
 <http://semanticscience.org/resource/SIO_000675> <http://www.w3.org/2000/01/rdf-schema#label> "unique identifier"@en .
@@ -617,6 +623,7 @@
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#comment> "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven ."@en .
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#label> "used" .
 # 
+<http://www.w3.org/ns/prov#value> <http://www.w3.org/2000/01/rdf-schema#comment> "Provides a value that is a direct representation of an entity."@en .
 <http://www.w3.org/ns/prov#value> <http://www.w3.org/2000/01/rdf-schema#label> "value" .
 # 
 <http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en .

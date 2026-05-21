@@ -232,6 +232,8 @@
     <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/distribution">
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1000878"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1003083"/>
+        <rdfs:comment xml:lang="en">A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).</rdfs:comment>
+        <rdfs:label xml:lang="en">Distribution</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1066,7 +1068,12 @@
      -->
 
 
+    <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+        <rdfs:comment xml:lang="en">A name given to the item.</rdfs:comment>
+        <rdfs:label>title</rdfs:label>
+    </rdf:Description>
     <rdf:Description rdf:about="http://semanticscience.org/resource/SIO_000008">
+        <rdfs:comment xml:lang="en">has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either directly or indirectly through generalization of entities of the same type.</rdfs:comment>
         <rdfs:label xml:lang="en">has attribute</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://semanticscience.org/resource/SIO_000675">
@@ -1080,6 +1087,7 @@
         <rdfs:label>used</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.w3.org/ns/prov#value">
+        <rdfs:comment xml:lang="en">Provides a value that is a direct representation of an entity.</rdfs:comment>
         <rdfs:label>value</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
