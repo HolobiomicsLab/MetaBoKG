@@ -25,6 +25,7 @@ data_retriever/collect_gnps_unique.py
 paper
 *.md
 !README.md
+!IMPROVEMENTS_FROM_ASB_ANALYSIS.md
 *.drawio
 *.txt
 .env
@@ -50,5 +51,3 @@ csv_to_sort
 utils/format_ttl.py
 utils/generate_diagram.py
 Schema/old
-mapping/deduplicate.py
-IMPROVEMENTS_FROM_ASB_ANALYSIS.md
