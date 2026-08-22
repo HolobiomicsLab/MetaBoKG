@@ -28,7 +28,6 @@ def process(
     input_csv = 'matched_terms.csv'
     name = 'kg.ttl'
     kg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
-    base = "https://ns.inria.fr/metaboKG/data/annotation/"
     
     params = [
         (None, 'SampleCollectionMethod'),
@@ -48,7 +47,7 @@ def process(
 
         g += mapping_create_and_run(f"{path}mapping.ttl", dfs)
     
-    g.serialize(kg_path, format="turtle", base=base)
+    g.serialize(kg_path, format="turtle")
     print("RDF graph serialized")
 
 if __name__ == "__main__":

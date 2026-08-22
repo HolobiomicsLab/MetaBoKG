@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-CQ_OUTPUT_DIR = Path("CQ")
+CQ_OUTPUT_DIR = Path("CQ2")
 DEFAULT_ENDPOINT = "http://localhost:8890/sparql"
 
 
@@ -52,69 +52,83 @@ PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
 COMPETENCY_QUERIES: dict[str, str] = {
     # ------------------------------------------------------------------
-    # CQ1 - Bridge integrity: GNPS annotations on PanRedu samples
+    # CQ6 - Molecular annotation to taxonomy
     # ------------------------------------------------------------------
-    "CQ1": """
-SELECT ?title (COUNT(DISTINCT ?ann) AS ?nAnn) (COUNT(DISTINCT ?samp) AS ?nSamp)
-       (SAMPLE(?taxon) AS ?taxonExample)
+    "CQ6": """
+SELECT ?taxon ?ik (COUNT(DISTINCT ?coll) AS ?nStudies)
 WHERE {
-  ?ann  a MBS:MolecularAnnotation ; SIO:000675 ?uA . ?uA MBS:collectionID ?coll .
-  ?samp a SIO:001050 ;                  SIO:000675 ?uS . ?uS MBS:collectionID ?coll .
-  ?coll dct:title ?title .
-  OPTIONAL {
-    ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
-    FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
-  }
+  ?ann  a MBS:MolecularAnnotation ; 
+        SIO:000675 ?uA ; 
+        SIO:000008 ?lib .
+
+  ?lib  a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn  a MS:1002894 ; prov:value ?ik .
+
+  ?uA   MBS:collectionID ?coll .
+  
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
+  ?uS   MBS:collectionID ?coll .
+  ?src  a ?taxon .
+  FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
 }
-GROUP BY ?title
-ORDER BY DESC(?nAnn)
+GROUP BY ?taxon ?ik
+HAVING (COUNT(DISTINCT ?coll) > 2)
+ORDER BY DESC(?nStudies)
+LIMIT 10
 """,
     # ------------------------------------------------------------------
-    # CQ2 - Score-confidence stratification
+    # CQ7 - Sample preperation and MS instrument for each molecule
+    # ------------------------------------------------------------------
+    "CQ7": """
+SELECT ?extractionMethod ?msInstrument ?ik (COUNT(DISTINCT ?ik) AS ?nIk)
+WHERE {
+  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?extractionMethod, ?msInstrument .
+  ?extractionMethod a CHEBI:46787 .
+  ?msInstrument a MS:1000463 .
+
+  ?uS MBS:collectionID ?coll .
+
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?uA MBS:collectionID ?coll .
+  ?lib  a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn  a MS:1002894 ; prov:value ?ik .
+}
+GROUP BY ?extractionMethod ?msInstrument ?ik
+ORDER BY DESC(?nIk)
+LIMIT 10
+""",
+    # ------------------------------------------------------------------
+    # CQ2 - Process and workflow traceability
     # ------------------------------------------------------------------
     "CQ2": """
-SELECT ?title
-       (AVG(xsd:decimal(?mq))  AS ?avgMQ)
-       (AVG(xsd:decimal(?sp))  AS ?avgSharedPeaks)
-       (COUNT(?ann) AS ?n)
+SELECT ?ann ?cluster ?tool ?feature ?title ?mzmlFile ?software
 WHERE {
+  # -- annotation side: annotation → cluster/consensus → feature → mzML
   ?ann a MBS:MolecularAnnotation ;
-       SIO:000675 ?u ; prov:hasPrimarySource ?ir .
-  ?ir a MS:1001405 ;
-      prov:had_member ?mqNode , ?spNode .
-  ?mqNode a MBS:MQScore ; prov:value ?mq .
-  ?spNode a MS:1003306    ; prov:value ?sp .
-  ?u MBS:collectionID ?coll . ?coll dct:title ?title .
+       SIO:000675 ?uaiAnn ;
+       prov:wasDerivedFrom ?cluster .
+       prov:wasGeneratedBy ?tool .
+  ?cluster prov:wasDerivedFrom ?feature .
+  prov:wasAssociatedWith ?software.
+
+  ?uaiAnn MBS:collectionID ?collection .
+          MBS:mzml ?mzmlFile .
+  ?collection dct:title ?title .
 }
-GROUP BY ?title
-ORDER BY DESC(?avgMQ)
+LIMIT 10
 """,
-    # ------------------------------------------------------------------
-    # CQ3 - Classyfire x NPC co-classification
-    # ------------------------------------------------------------------
-    "CQ3": """
-SELECT ?cfClassLabel ?npcPathwayLabel (COUNT(DISTINCT ?ann) AS ?n)
-WHERE {
-  ?ann a MBS:MolecularAnnotation ;
-       SIO:000008 ?cca , ?ncn .
-  ?cca SIO:000223 MBS:CF_Class ; prov:value ?cfClassLabel .
-  ?ncn SIO:000223 NPC:Pathway       ; prov:value ?npcPathwayLabel .
-}
-GROUP BY ?cfClassLabel ?npcPathwayLabel
-ORDER BY DESC(?n)
-""",
-    # ------------------------------------------------------------------
-    # CQ4 - Compound x library coverage
-    # ------------------------------------------------------------------
-    "CQ4": """
-SELECT ?ik (COUNT(DISTINCT ?lib) AS ?nLibraries)
-WHERE {
-  ?lib a MS:1003172 ; SIO:000008 ?ikn .
-  ?ikn a MS:1002894 ; prov:value ?ik .
-}
-GROUP BY ?ik
-ORDER BY DESC(?nLibraries)
-""",
+#     # ------------------------------------------------------------------
+#     # CQ4 - Compound x library coverage
+#     # ------------------------------------------------------------------
+#     "CQ4": """
+# SELECT ?ik (COUNT(DISTINCT ?lib) AS ?nLibraries)
+# WHERE {
+#   ?lib a MS:1003172 ; SIO:000008 ?ikn .
+#   ?ikn a MS:1002894 ; prov:value ?ik .
+# }
+# GROUP BY ?ik
+# ORDER BY DESC(?nLibraries)
+# """,
 }
 
 
@@ -122,16 +136,30 @@ ORDER BY DESC(?nLibraries)
 # SPARQL helpers
 # ---------------------------------------------------------------------------
 
-def run_query(endpoint: str, sparql: str) -> dict:
-    r = requests.post(
-        endpoint,
-        data={"query": sparql},
-        headers={"Accept": "application/sparql-results+json"},
-        timeout=600,
-    )
-    r.raise_for_status()
-    return r.json()
+def run_query(endpoint: str, sparql: str, timeout: float) -> tuple[str, float, dict, str]:
+    """POST a SPARQL query; return (status, elapsed_seconds, n_rows, detail).
 
+    status is one of: ok | timeout | error.
+    """
+    t0 = time.monotonic()
+    try:
+        r = requests.post(
+            endpoint,
+            data={"query": sparql},
+            headers={"Accept": "application/sparql-results+json"},
+            timeout=timeout,
+        )
+        r.raise_for_status()
+        data = r.json()
+        # rows = len(data.get("results", {}).get("bindings", []))
+        return "ok", time.monotonic() - t0, data, ""
+    except requests.exceptions.ReadTimeout:
+        return "timeout", timeout, {}, f"exceeded {timeout:.0f}s"
+    except requests.RequestException as e:
+        return "error", time.monotonic() - t0, {}, str(e)[:200]
+    except ValueError as e:  # noqa: BLE001  (bad JSON)
+        return "error", time.monotonic() - t0, {}, str(e)[:200]
+    
 
 # ---------------------------------------------------------------------------
 # Pretty-print SPARQL JSON results as a small text table
@@ -176,6 +204,17 @@ def print_results(name: str, result: dict, max_rows: int = 5) -> None:
         print(f"  ... ({len(rows) - max_rows} more rows truncated)")
 
 
+def write_summary(rows: list[dict]) -> None:
+    csv_path = CQ_OUTPUT_DIR / "cq_benchmark.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["cq", "status", "time_s"])
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+    print("\n[info] summary written:")
+    print(f"  {csv_path}")
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -193,6 +232,10 @@ def main() -> int:
         metavar="ID",
         help="Run only these CQ ids (e.g. --only CQ1 CQ3 CQ27).",
     )
+    parser.add_argument(
+            "--timeout", type=float, default=180.0,
+            help="Per-query timeout in seconds",
+    )
     args = parser.parse_args()
 
     endpoint = args.endpoint
@@ -208,20 +251,30 @@ def main() -> int:
 
     print(f"\n[info] Running {len(queries)} competency queries (output dir: {CQ_OUTPUT_DIR}) ...")
     CQ_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    rows: list[dict] = []
     for name, sparql in queries.items():
         if (CQ_OUTPUT_DIR / f"{name}.csv").exists():
             print(f"\n[{name}] SKIPPED (output file already exists)")
             continue
-        try:
-            t0 = time.time()
-            res = run_query(endpoint, SPARQL_PREFIXES + "\n" + sparql)
-            dt = time.time() - t0
-            out_path = save_results_csv(name, res, CQ_OUTPUT_DIR)
-            n_rows = len(res.get("results", {}).get("bindings", []))
-            print(f"\n[{name}] executed in {dt:.2f}s -> {out_path} ({n_rows} rows)")
-            print_results(name, res)
-        except Exception as e:  # noqa: BLE001
-            print(f"\n[{name}] FAILED: {e}", file=sys.stderr)
+
+        full_query = SPARQL_PREFIXES + "\n" + sparql
+        status, elapsed, res, detail = run_query(endpoint, full_query, args.timeout)
+        rows.append(
+            {
+                "cq": name,
+                "status": status,
+                "time_s": round(elapsed, 3),
+            }
+        )
+        if status != "ok":
+            print(f"\n[{name}] {status.upper()}: {detail}", file=sys.stderr)
+            continue
+        out_path = save_results_csv(name, res, CQ_OUTPUT_DIR)
+        n_rows = len(res.get("results", {}).get("bindings", []))
+        print(f"\n[{name}] executed in {elapsed:.2f}s -> {out_path} ({n_rows} rows)")
+        print_results(name, res)
+
+    write_summary(rows)
 
     return 0
 

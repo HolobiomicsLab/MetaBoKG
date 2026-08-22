@@ -391,3 +391,38 @@ MBS:UAI a owl:Class ;
     rdfs:comment "A class representing a universal identifier for molecular annotation entities across workflows."@en ;
     rdfs:subClassOf SIO:000115 .
 
+MBS:CF_Level6 a owl:Class ;
+    rdfs:label "Classyfire Level 6" ;
+    rdfs:comment "The ChemOnt molecular framework describing the core scaffold underlying the compound's structure." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader <CF_Level5> .
+
+MBS:CF_Class a owl:Class ;
+    rdfs:label "Classyfire Class" ;
+    rdfs:comment "A mid-level structural category within ChemOnt, providing finer grouping under a superclass based on shared scaffolds or features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader MBS:CF_Superclass ;
+    skos:closeMatch npc:Class .
+
+MBS:CF_Kingdom a owl:Class ;
+    rdfs:label "Classyfire Kingdom" ;
+    rdfs:comment "The top-level structural category in the ChemOnt taxonomy that broadly partitions all chemical entities." ;
+    rdfs:subClassOf skos:Concept .
+
+MBS:CF_Level5 a owl:Class ;
+    rdfs:comment "The direct ChemOnt parent concept for a compound, representing its immediate hierarchical placement." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader MBS:CF_Subclass .
+
+MBS:CF_Subclass a owl:Class ;
+    rdfs:label "Classyfire Subclass" ;
+    rdfs:comment "A more specific ChemOnt category nested under a class, grouping compounds with closely related structural motifs." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader MBS:CF_Class .
+
+MBS:CF_Superclass a owl:Class ;
+    rdfs:label "Classyfire Superclass" ;
+    rdfs:comment "A high-level structural category within the ChemOnt taxonomy. It represents a broad grouping of chemical compounds based on shared structural features." ;
+    rdfs:subClassOf skos:Concept ;
+    skos:broader MBS:CF_Kingdom ;
+    skos:closeMatch npc:Superclass .

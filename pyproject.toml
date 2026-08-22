@@ -22,4 +22,6 @@ dependencies = [
     "mwtab>=1.2.5",
     "shortuuid>=1.0.13",
     "litellm>=1.83.9",
+    "yatter>=2.0.4",
+    "jinja2>=3.1.6",
 ]

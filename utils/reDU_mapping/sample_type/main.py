@@ -57,7 +57,6 @@ def process(
     input_csv = 'test/data/redu_metadata.tsv'
     name = 'kg.ttl'
     path = os.path.dirname(__file__)
-    base = "https://ns.inria.fr/metaboKG/data/annotation/"
     
     g = Graph()
     bind_graph(g)
@@ -67,7 +66,7 @@ def process(
     g += mapping_yml(path)
     #g += mapping_create_and_run(path,dfs)
     
-    g.serialize(f'{path}/{name}', format="turtle", base=base)
+    g.serialize(f'{path}/{name}', format="turtle")
     print("RDF graph serialized")
 
 if __name__ == "__main__":

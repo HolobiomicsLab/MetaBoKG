@@ -1,4 +1,3 @@
-@base <https://ns.inria.fr/metaboKG/data/class/> .
 @prefix ENVO: <http://purl.obolibrary.org/obo/ENVO_> .
 @prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .

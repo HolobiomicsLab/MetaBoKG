@@ -15,7 +15,7 @@ services:
     volumes:
       - virtuoso-db:/database
       - ./mapping/kg:/data:ro
-      - ./Graph/Schema:/schema:ro
+      - ./Schema:/schema:ro
       - ./Ontology:/ontology:ro
 
 volumes:

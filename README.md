@@ -180,7 +180,8 @@ declarations, property declarations, and the ReDU class hierarchy
 
 A complete visual modeling of the knowledge graph — entities, properties,
 and external-ontology anchors — is available at
-[doc/MetaboKG.svg](doc/MetaboKG.svg).
+[doc/MetaboKG.svg](doc/MetaboKG.svg). The human-readable schema documentation
+is published at <https://ns.inria.fr/MetaboKG/doc/index-en.html>.
 
 ## Competency questions
 
@@ -237,15 +238,6 @@ SELECT ll_state, count(*) FROM DB.DBA.LOAD_LIST GROUP BY ll_state;
 SQL
 ```
 
-Notes:
-
-- `rdf_loader_run()` blocks until all queued files complete — for the full
-  GNPS set expect several minutes. Don't Ctrl-C; to watch progress, open a
-  second ISQL session and re-run the `SELECT ll_state, count(*) …` query.
-- States in `DB.DBA.LOAD_LIST`: `0` queued, `1` in progress, `2` loaded. To
-  reset rows stuck at `1` after an aborted run:
-  `UPDATE DB.DBA.LOAD_LIST SET ll_state = 0, ll_started = NULL WHERE ll_state = 1;`.
-
 ### Reload only the data graph
 
 `ld_dir` does not deduplicate against previous loads. To rebuild `/data`
@@ -293,6 +285,13 @@ especially appreciated.
 ## License
 
 Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## Citing
+
+MetaBoKG is described in:
+
+> MetaBoKG: an analysis-centric knowledge graph framework for untargeted
+> metabolomics. — <https://arxiv.org/abs/2605.24706>
 
 ## Contact
 

@@ -45,9 +45,12 @@ mapping/rml/maf.ttl
 mapping/csv_output
 mapping/kg_example
 mapping/*.rq
+mapping/benchmark_cq.py
+mapping/count_total.py
 
 Graph
 csv_to_sort
 utils/format_ttl.py
 utils/generate_diagram.py
 Schema/old
+review
