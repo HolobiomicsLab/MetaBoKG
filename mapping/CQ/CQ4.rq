@@ -1,0 +1,45 @@
+# CQ4 — In which sample types has a given compound been observed across the
+#       integrated repositories?
+#
+# A central question of reverse metabolomics is, given an InChIKey, to
+# retrieve every public study where the molecule has been annotated, together
+# with the sample type and source organism in which it was detected.
+# Answering this requires joining annotation-side spectral identifiers
+# (library InChIKey) with sample-side descriptors (ReDU sample type and
+# subtype, NCBITaxon, ENVO biome) through the same UAI bridge, and counting
+# distinct collections rather than distinct files.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?sampleType ?ik
+       (COUNT(DISTINCT ?samp)  AS ?nSamples)
+       (COUNT(DISTINCT ?title) AS ?nStudies)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?ikn .
+  ?ikn a MS:1002894 ; prov:value ?ik .
+  ?uA  MBS:collectionID ?coll . ?coll dct:title ?title .
+
+  ?samp a SIO:001050 ; SIO:000675 ?uS ; SIO:000008 ?sampleType .
+  ?uS   MBS:collectionID ?coll .
+  FILTER STRSTARTS(STR(?sampleType),
+                   "https://ns.inria.fr/metaboKG/schema/sampletype_")
+  FILTER (!STRSTARTS(STR(?sampleType),
+                     "https://ns.inria.fr/metaboKG/schema/sampletype_sub_"))
+}
+GROUP BY ?sampleType ?ik
+HAVING (COUNT(DISTINCT ?title) > 3)
+ORDER BY DESC(?nSamples)
+LIMIT 500

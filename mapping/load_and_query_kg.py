@@ -1,10 +1,15 @@
 """Run the MetaBoKG competency questions against a SPARQL endpoint, save CSVs.
 
+The competency questions live as self-contained SPARQL files in mapping/CQ/
+(each with the natural-language question in a leading ``#`` comment block,
+the shared prefix set, and the query body). This script executes every
+``mapping/CQ/*.rq`` file against the endpoint and writes one CSV per query.
+
 Default endpoint is the Virtuoso instance from docker-compose.virtuoso.yml at
 http://localhost:8890/sparql (override with --endpoint or SPARQL_ENDPOINT).
 Loading is done by mapping/load_to_virtuoso.py — this script only queries.
 
-Results land under CQ/{id}.csv.
+Results land under mapping/CQ/results/{id}.csv.
 """
 
 from __future__ import annotations
@@ -18,118 +23,10 @@ from pathlib import Path
 
 import requests
 
-CQ_OUTPUT_DIR = Path("CQ2")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CQ_DIR = REPO_ROOT / "mapping" / "CQ"
+CQ_OUTPUT_DIR = CQ_DIR / "results"
 DEFAULT_ENDPOINT = "http://localhost:8890/sparql"
-
-
-SPARQL_PREFIXES = """
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
-PREFIX SIO: <http://semanticscience.org/resource/SIO_>
-PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX MSIO: <http://purl.obolibrary.org/obo/MSIO_>
-PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
-PREFIX NCIT: <http://purl.obolibrary.org/obo/NCIT_>
-PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
-PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
-PREFIX GENEPIO: <http://purl.obolibrary.org/obo/GENEPIO_>
-PREFIX EFO: <http://www.ebi.ac.uk/efo/EFO_>
-PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
-PREFIX NCBITaxRank: <http://purl.obolibrary.org/obo/TAXRANK_>
-PREFIX ENVO: <http://purl.obolibrary.org/obo/ENVO_>
-PREFIX CID: <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound/CID>
-PREFIX NPC: <https://w3id.org/emi/npc#>
-PREFIX OWL: <http://www.w3.org/2002/07/owl#>
-PREFIX dcat: <http://www.w3.org/ns/dcat#>
-PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX MBD: <https://ns.inria.fr/metaboKG/data/>
-PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
-"""
-
-
-COMPETENCY_QUERIES: dict[str, str] = {
-    # ------------------------------------------------------------------
-    # CQ6 - Molecular annotation to taxonomy
-    # ------------------------------------------------------------------
-    "CQ6": """
-SELECT ?taxon ?ik (COUNT(DISTINCT ?coll) AS ?nStudies)
-WHERE {
-  ?ann  a MBS:MolecularAnnotation ; 
-        SIO:000675 ?uA ; 
-        SIO:000008 ?lib .
-
-  ?lib  a MS:1003172 ; SIO:000008 ?ikn .
-  ?ikn  a MS:1002894 ; prov:value ?ik .
-
-  ?uA   MBS:collectionID ?coll .
-  
-  ?samp a SIO:001050 ; SIO:000675 ?uS ; prov:wasDerivedFrom ?src .
-  ?uS   MBS:collectionID ?coll .
-  ?src  a ?taxon .
-  FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
-}
-GROUP BY ?taxon ?ik
-HAVING (COUNT(DISTINCT ?coll) > 2)
-ORDER BY DESC(?nStudies)
-LIMIT 10
-""",
-    # ------------------------------------------------------------------
-    # CQ7 - Sample preperation and MS instrument for each molecule
-    # ------------------------------------------------------------------
-    "CQ7": """
-SELECT ?extractionMethod ?msInstrument ?ik (COUNT(DISTINCT ?ik) AS ?nIk)
-WHERE {
-  ?prot a SIO:001043 ; SIO:000675 ?uS ; SIO:000008 ?extractionMethod, ?msInstrument .
-  ?extractionMethod a CHEBI:46787 .
-  ?msInstrument a MS:1000463 .
-
-  ?uS MBS:collectionID ?coll .
-
-  ?ann a MBS:MolecularAnnotation ; SIO:000675 ?uA ; SIO:000008 ?lib .
-  ?uA MBS:collectionID ?coll .
-  ?lib  a MS:1003172 ; SIO:000008 ?ikn .
-  ?ikn  a MS:1002894 ; prov:value ?ik .
-}
-GROUP BY ?extractionMethod ?msInstrument ?ik
-ORDER BY DESC(?nIk)
-LIMIT 10
-""",
-    # ------------------------------------------------------------------
-    # CQ2 - Process and workflow traceability
-    # ------------------------------------------------------------------
-    "CQ2": """
-SELECT ?ann ?cluster ?tool ?feature ?title ?mzmlFile ?software
-WHERE {
-  # -- annotation side: annotation → cluster/consensus → feature → mzML
-  ?ann a MBS:MolecularAnnotation ;
-       SIO:000675 ?uaiAnn ;
-       prov:wasDerivedFrom ?cluster .
-       prov:wasGeneratedBy ?tool .
-  ?cluster prov:wasDerivedFrom ?feature .
-  prov:wasAssociatedWith ?software.
-
-  ?uaiAnn MBS:collectionID ?collection .
-          MBS:mzml ?mzmlFile .
-  ?collection dct:title ?title .
-}
-LIMIT 10
-""",
-#     # ------------------------------------------------------------------
-#     # CQ4 - Compound x library coverage
-#     # ------------------------------------------------------------------
-#     "CQ4": """
-# SELECT ?ik (COUNT(DISTINCT ?lib) AS ?nLibraries)
-# WHERE {
-#   ?lib a MS:1003172 ; SIO:000008 ?ikn .
-#   ?ikn a MS:1002894 ; prov:value ?ik .
-# }
-# GROUP BY ?ik
-# ORDER BY DESC(?nLibraries)
-# """,
-}
 
 
 # ---------------------------------------------------------------------------
@@ -137,7 +34,7 @@ LIMIT 10
 # ---------------------------------------------------------------------------
 
 def run_query(endpoint: str, sparql: str, timeout: float) -> tuple[str, float, dict, str]:
-    """POST a SPARQL query; return (status, elapsed_seconds, n_rows, detail).
+    """POST a SPARQL query; return (status, elapsed_seconds, data, detail).
 
     status is one of: ok | timeout | error.
     """
@@ -151,7 +48,6 @@ def run_query(endpoint: str, sparql: str, timeout: float) -> tuple[str, float, d
         )
         r.raise_for_status()
         data = r.json()
-        # rows = len(data.get("results", {}).get("bindings", []))
         return "ok", time.monotonic() - t0, data, ""
     except requests.exceptions.ReadTimeout:
         return "timeout", timeout, {}, f"exceeded {timeout:.0f}s"
@@ -159,7 +55,7 @@ def run_query(endpoint: str, sparql: str, timeout: float) -> tuple[str, float, d
         return "error", time.monotonic() - t0, {}, str(e)[:200]
     except ValueError as e:  # noqa: BLE001  (bad JSON)
         return "error", time.monotonic() - t0, {}, str(e)[:200]
-    
+
 
 # ---------------------------------------------------------------------------
 # Pretty-print SPARQL JSON results as a small text table
@@ -230,35 +126,36 @@ def main() -> int:
         "--only",
         nargs="*",
         metavar="ID",
-        help="Run only these CQ ids (e.g. --only CQ1 CQ3 CQ27).",
+        help="Run only these CQ ids (e.g. --only CQ1 CQ3 CQ8).",
     )
     parser.add_argument(
-            "--timeout", type=float, default=180.0,
-            help="Per-query timeout in seconds",
+        "--timeout", type=float, default=180.0,
+        help="Per-query timeout in seconds",
     )
     args = parser.parse_args()
 
     endpoint = args.endpoint
     print(f"[info] SPARQL endpoint: {endpoint}")
 
-    queries = COMPETENCY_QUERIES
+    files = sorted(CQ_DIR.glob("*.rq"))
     if args.only:
         wanted = set(args.only)
-        queries = {k: v for k, v in queries.items() if k in wanted}
-        missing = wanted - set(queries)
+        files = [f for f in files if f.stem in wanted]
+        missing = wanted - {f.stem for f in files}
         if missing:
             print(f"[warn] Unknown CQ ids ignored: {sorted(missing)}", file=sys.stderr)
 
-    print(f"\n[info] Running {len(queries)} competency queries (output dir: {CQ_OUTPUT_DIR}) ...")
+    print(f"\n[info] Running {len(files)} competency queries (output dir: {CQ_OUTPUT_DIR}) ...")
     CQ_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     rows: list[dict] = []
-    for name, sparql in queries.items():
+    for rq in files:
+        name = rq.stem
         if (CQ_OUTPUT_DIR / f"{name}.csv").exists():
             print(f"\n[{name}] SKIPPED (output file already exists)")
             continue
 
-        full_query = SPARQL_PREFIXES + "\n" + sparql
-        status, elapsed, res, detail = run_query(endpoint, full_query, args.timeout)
+        sparql = rq.read_text(encoding="utf-8")
+        status, elapsed, res, detail = run_query(endpoint, sparql, args.timeout)
         rows.append(
             {
                 "cq": name,

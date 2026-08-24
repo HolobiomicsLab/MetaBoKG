@@ -569,7 +569,7 @@
   rml:logicalSource <#GNPS_LogicalSource>;
   rml:subjectMap <#GNPS_Annotation_URI>;
   rml:predicateObjectMap [
-    rml:predicate SIO:000675;
+    rml:predicate SIO:000671;
     rml:objectMap [
       rml:parentTriplesMap <#GNPS_UAI_Mapping>;
       rml:joinCondition [
@@ -771,7 +771,7 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000675;
+    rml:predicate SIO:000671;
     rml:objectMap [
       rml:reference "SpectrumID";
       rml:datatype xsd:string
@@ -1025,7 +1025,7 @@
       <#GNPS_MassDiff_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000675;
+    rml:predicate SIO:000671;
     rml:objectMap [
       rml:parentTriplesMap <#GNPS_UAI_Mapping>;
       rml:joinCondition [

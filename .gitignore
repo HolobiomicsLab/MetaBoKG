@@ -54,3 +54,7 @@ utils/format_ttl.py
 utils/generate_diagram.py
 Schema/old
 review
+IMPROVEMENTS_FROM_ASB_ANALYSIS.md
+other
+.ruff_cache
+mapping/futur_work

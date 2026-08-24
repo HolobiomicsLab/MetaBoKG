@@ -1,15 +1,15 @@
 """
 MetaBoKG end-to-end pipeline.
 
-Six stages can be invoked individually, chained, or all together:
+Seven stages can be invoked individually, chained, or all together:
 
   1. fetch   - Download citing PMIDs and their PDFs        [data_retriever/pmid.py]
   2. extract - Convert PDFs to markdown, find GNPS task    [data_retriever/find_massive_gnps.py]
                IDs / MassIVE / Zenodo accessions
   3. jobs    - Download GNPS job archives                  [data_retriever/job_download.py]
   4. map     - Generate TTL knowledge graphs from jobs     [mapping/script.py]
-  5. load    - Bulk-load TTLs into Virtuoso                [mapping/load_to_virtuoso.py]
-  6. cq      - Run competency queries                      [mapping/load_and_query_kg.py]
+   5. load    - Bulk-load TTLs into Virtuoso                [mapping/load_to_virtuoso.py]
+   6. cq      - Run competency queries                      [mapping/load_and_query_kg.py]
 
 Examples:
 
@@ -84,15 +84,14 @@ def stage_cq(extra_args: list[str]) -> int:
 
 
 STAGES: dict[str, Callable[[list[str]], int]] = {
-    "fetch":   stage_fetch,
-    "extract": stage_extract,
-    "jobs":    stage_jobs,
-    "map":     stage_map,
-    "load":    stage_load,
-    "cq":      stage_cq,
+    "fetch":        stage_fetch,
+    "extract":      stage_extract,
+    "jobs":         stage_jobs,
+    "map":          stage_map,
+    "load":         stage_load,
+    "cq":           stage_cq,
 }
 STAGE_ORDER = ["fetch", "extract", "jobs", "map", "load", "cq"]
-
 
 def parse_args() -> tuple[list[str], list[str]]:
     parser = argparse.ArgumentParser(

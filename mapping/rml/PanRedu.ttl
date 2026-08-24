@@ -148,7 +148,7 @@
       rml:parameter func:prefix;
     ], [
       rml:inputValueMap [
-        rml:reference "MassSpectrometer"
+        rml:reference "iri_ms"
       ];
       rml:parameter func:frag;
     ]
@@ -228,7 +228,7 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000675 ;
+    rml:predicate SIO:000671 ;
     rml:objectMap <URI_UAI>
   ] ;
 
@@ -300,7 +300,7 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000675 ;
+    rml:predicate SIO:000671 ;
     rml:objectMap <URI_UAI>
   ] ;
 
@@ -327,7 +327,7 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000675 ;
+    rml:predicate SIO:000671 ;
     rml:objectMap <URI_UAI>
   ] ;
 

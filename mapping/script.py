@@ -134,7 +134,7 @@ def pan_redu_to_dfs(
     df['filename'] = df['filename'].str.split("/").str[-1]
 
     df["MassSpectrometer"] = (
-        df["MassSpectrometer"].astype(str).str.split("|").str[1].fillna("MS:1000463")
+        df["MassSpectrometer"].astype(str).str.split("|").str[1].fillna("MS:1000031")
     )
     df["Polarity"] = (
         df["IonizationSourceAndPolarity"].astype(str).str.extract(r"\((.*?)\)")
@@ -156,6 +156,11 @@ def pan_redu_to_dfs(
             "LifeStage",
             "HealthStatus",
             "AgeInYears",
+        ],
+        "iri_ms": [
+            "MassSpectrometer",
+            "Polarity",
+            "IonizationSource"
         ]
     }
 

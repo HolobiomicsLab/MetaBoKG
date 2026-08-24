@@ -227,7 +227,7 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000675;
+    rml:predicate SIO:000671;
     rml:objectMap [
       rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
       rml:joinCondition [

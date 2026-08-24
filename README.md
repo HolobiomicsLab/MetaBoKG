@@ -95,8 +95,9 @@ A single entry point, [main.py](main.py), drives six stages:
    `--populate-ontology` once to download SIO, MS, ENVO, NCBITaxon, NCIT,
    Uberon, PROV-O, DCAT, CHMO, and AFO from their canonical web URLs.
 6. **`cq`** — [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)  
-   Run the competency-question SPARQL suite against the live endpoint and
-   write results to a local `CQ/` directory.
+   Run the competency questions in [mapping/CQ/](mapping/CQ/) — self-contained
+   SPARQL files, each with the natural-language question in a leading `#`
+   comment block — and write one CSV per query to `mapping/CQ/results/`.
 
 ## Getting started
 
@@ -130,7 +131,8 @@ uv run python main.py jobs --gnps-version 1 --max-workers 8
 uv run python main.py map
 uv run python main.py load --populate-ontology   # first run: fetch external ontologies
 uv run python main.py load --reload              # later runs: refresh /data only
-uv run python main.py cq --only CQ1 CQ2 CQ3
+uv run python main.py cq                         # run the CQ suite
+uv run python main.py cq --only CQ1 CQ2 CQ3      # re-run a subset of the CQs
 
 # chain a subset (extras forwarded to every stage)
 uv run python main.py map load cq
@@ -152,8 +154,7 @@ properties (`MBS:collectionID`, `MBS:mzml`, `MBS:annotation`, `MBS:hit`,
   named slice of the graph (`main.py load --reload`).
 - **Post-hoc linkage** — two annotations on the same sample, same feature,
   or same compound across two different studies become a single SPARQL
-  join (see CQ1 and CQ4 defined in
-  [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)).
+  join (see CQ1 and CQ4 in [mapping/CQ/](mapping/CQ/)).
 
 ## Knowledge graph layout
 
@@ -163,8 +164,7 @@ properties (`MBS:collectionID`, `MBS:mzml`, `MBS:annotation`, `MBS:hit`,
 | Project schema (classes + props) | [Schema/](Schema/)                                           | Full MetaBoKG schema (classes, properties, ReDU hierarchies)                  |
 | Imported ontologies              | [Ontology/](Ontology/)                                       | SIO, MS, ENVO, NCBITaxon, NCIT, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched) |
 | RML mappings                     | [mapping/rml/](mapping/rml/)                                 | One template per source (GNPS, FBMN, MN, ReDU)                                |
-| Competency questions             | [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) | SPARQL queries; results written locally to `CQ/`                              |
-
+| Competency questions             | [mapping/CQ/](mapping/CQ/)                                  | Self-contained SPARQL (`.rq`) files; results in `mapping/CQ/results/`         |
 ### Schema and prefixes
 
 [Schema/](Schema/) holds the **full schema for MetaBoKG**: class
@@ -185,22 +185,34 @@ is published at <https://ns.inria.fr/MetaboKG/doc/index-en.html>.
 
 ## Competency questions
 
-The evaluation suite in
-[mapping/load_and_query_kg.py](mapping/load_and_query_kg.py) answers the
-four competency questions defined in the paper:
+Eight competency questions are defined as self-contained SPARQL files in
+[mapping/CQ/](mapping/CQ/) — each with the natural-language question in a
+leading `#` comment block, the shared prefix set, and the query body. They
+are run by [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)
+(`main.py cq`), which writes one CSV per query to `mapping/CQ/results/`.
+
+The first four are the paper's core competency questions:
 
 1. **CQ1** — Do GNPS annotations land on samples whose biological and
-   environmental context has been harmonized in Pan-ReDU? *(joins each
-   annotation to its sample, collection, and NCBITaxon source through the
-   Universal Annotation Identifier.)*
-2. **CQ2** — How does spectral match quality vary across studies?
-   *(stratifies annotations by MQScore and shared peaks attached to the
-   identification activity.)*
+   environmental context has been harmonized in Pan-ReDU?
+2. **CQ2** — How does spectral match quality vary across studies and across
+   instruments?
 3. **CQ3** — For a given annotation, are the ClassyFire and NPClassifier
    taxonomies consistent, and which pairs co-occur most often?
-4. **CQ4** — How well is each compound covered across the reference
-   spectral libraries? *(counts distinct libraries per InChIKey to flag
-   compounds that rely on a single source.)*
+4. **CQ4** — In which sample types has a given compound been observed across
+   the integrated repositories?
+
+The remaining four target cross-domain needs (taxon context, provenance,
+sample preparation, study quality):
+
+5. **CQ5** — Which chemical entities are known from a given taxon, and how
+   are they linked to relevant biological context?
+6. **CQ6** — Which annotations were asserted for a given entity, by which
+   workflow, and with what supporting evidence?
+7. **CQ7** — Which sample preparation steps and instruments were used to
+   generate a given measurement?
+8. **CQ8** — Which studies, samples, or observations are associated with
+   particular quality characteristics or statistical analyses?
 
 ## Running Virtuoso by hand
 
@@ -221,22 +233,13 @@ Volumes mounted by [docker-compose.virtuoso.yml](docker-compose.virtuoso.yml):
 docker compose -f docker-compose.virtuoso.yml up -d
 ```
 
-SPARQL endpoint at <http://localhost:8890/sparql>, ISQL on port 1111. State
-persists in the `virtuoso-db` named volume.
-
-### Full bulk load
+Wait until server is up to be query by checking the logs.
 
 ```bash
-docker exec -i metabokg-virtuoso isql 1111 dba dba <<'SQL'
-ld_dir('/data',     '*.ttl', 'https://ns.inria.fr/metaboKG/graph/main');
-ld_dir('/schema',   '*.ttl', 'https://ns.inria.fr/metaboKG/graph/schema');
-ld_dir('/ontology', '*.ttl', 'https://ns.inria.fr/metaboKG/graph/ontology');
-ld_dir('/ontology', '*.owl', 'https://ns.inria.fr/metaboKG/graph/ontology');
-rdf_loader_run();
-checkpoint;
-SELECT ll_state, count(*) FROM DB.DBA.LOAD_LIST GROUP BY ll_state;
-SQL
+docker logs -f metabokg-virtuoso
 ```
+
+SPARQL endpoint at <http://localhost:8890/sparql>.
 
 ### Reload only the data graph
 
@@ -261,19 +264,6 @@ SQL
 
 To wipe everything and start fresh:
 `docker compose -f docker-compose.virtuoso.yml down -v && docker compose -f docker-compose.virtuoso.yml up -d`.
-
-### Editing mounts on an existing volume
-
-Virtuoso generates `virtuoso.ini` from env vars **only on first boot** and
-reads it from the persistent `/database` volume on every subsequent start.
-If you add a new mount after the volume already exists, `DirsAllowed` won't
-pick it up. Patch the ini in place:
-
-```bash
-docker exec metabokg-virtuoso sh -c \
-  "sed -i 's|^DirsAllowed.*|DirsAllowed = ., /opt/virtuoso-opensource/share/virtuoso/vad, /data, /schema, /ontology|' /database/virtuoso.ini"
-docker restart metabokg-virtuoso
-```
 
 ## Contributing
 

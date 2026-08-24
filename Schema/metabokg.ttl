@@ -25,6 +25,7 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix widoco: <https://w3id.org/widoco/vocab#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
 
 dct:distribution a owl:ObjectProperty ;
     rdfs:label "Distribution"@en ;
@@ -122,8 +123,8 @@ SIO:000369 a owl:ObjectProperty ;
     rdfs:domain CHEBI:46787 ;
     rdfs:range SIO:010427 .
 
-SIO:000675 a owl:ObjectProperty ;
-    rdfs:label "unique identifier"@en ;
+SIO:000671 a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
     rdfs:domain MS:1001405,
         MS:1003067,
         MS:1003172,
@@ -294,13 +295,15 @@ MBS:annotation a owl:ObjectProperty ;
     rdfs:label "annotation file" ;
     rdfs:comment "A property linking a universal annotation identifier to its annotation distribution file." ;
     rdfs:domain MBS:UAI ;
-    rdfs:range dcat:Distribution .
+    rdfs:range dcat:Distribution ;
+    owl:inverseOf MBS:annotationOf .
 
 MBS:collectionID a owl:ObjectProperty ;
     rdfs:label "collection ID" ;
     rdfs:comment "A property linking a universal annotation identifier to its collection identifier." ;
     rdfs:domain MBS:UAI ;
-    rdfs:range MS:1000878 .
+    rdfs:range MS:1000878 ;
+    owl:inverseOf MBS:collectionIDOf .
 
 MBS:feature a owl:ObjectProperty ;
     rdfs:label "feature" ;
