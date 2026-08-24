@@ -13,9 +13,7 @@ hundreds of analyses at once instead of one job at a time.
 ## Why another metabolomics KG?
 
 Public infrastructures (GNPS/MassIVE, MetaboLights, Metabolomics Workbench,
-Pan-ReDU) have made raw data and study metadata broadly reusable, and recent
-graphs such as ENPKG and METRIN-KG have shown the value of semantic
-integration for compound-centric reasoning. The analytical layer, however,
+Pan-ReDU) have made raw data and study metadata broadly reusable. However,
 stays fragmented: spectra, features, workflow outputs, annotations,
 confidence evidence, and sample context live in different tables, with
 different IDs, and rarely point to each other. MetaBoKG addresses that
@@ -47,7 +45,7 @@ variation.
 ```text
        ┌────────────────────────────────────────────────────────────┐
        │  Public sources                                            │
-       │   PubMed / iCite ── PMC ── GNPS/MassIVE ── ReDU            │
+       │          PubMed  ── PMC ── GNPS/MassIVE ── ReDU            │
        └────────────────────────────────────────────────────────────┘
                                   │
                                   ▼
