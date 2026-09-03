@@ -3,7 +3,7 @@ name = "metabokg"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
     "morph-kgc>=2.10.0",
     "pandas>=2.0.0, <3.0.0",
@@ -24,4 +24,9 @@ dependencies = [
     "litellm>=1.83.9",
     "yatter>=2.0.4",
     "jinja2>=3.1.6",
+    "types-requests>=2.32.4.20260107",
+    "mypy>=1.19.1",
+    "pandas-stubs>=2.2.2.240807",
+    "opencode-sdk>=0.2.0",
+    "opencode-ai>=0.1.0a36",
 ]

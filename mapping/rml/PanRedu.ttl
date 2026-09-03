@@ -193,23 +193,23 @@
   rml:class dcat:Dataset, MS:1000878 .
 
 
-<URI_mzmlFile>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap [
-        rml:reference "filename"
-      ] ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class dcat:Distribution, MS:1003083 .
+# <URI_mzmlFile>
+#   rml:termType rml:IRI ;
+#   rml:functionExecution [
+#     rml:function func:shortuuid_uri ;
+#     rml:input [
+#       rml:inputValueMap [
+#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
+#       ] ;
+#       rml:parameter func:prefix ;
+#     ], [
+#       rml:inputValueMap [
+#         rml:reference "filename"
+#       ] ;
+#       rml:parameter func:frag ;
+#     ]
+#   ] ;
+#   rml:class dcat:Distribution, MS:1003083 .
 
 #################################################################
 # Mapping nodes
@@ -496,12 +496,12 @@
   rml:predicateObjectMap [
     rml:predicate MBS:collectionID ;
     rml:objectMap <URI_CollectionID>
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate MBS:mzml ;
-    rml:objectMap <URI_mzmlFile>
   ] .
+
+  # rml:predicateObjectMap [
+  #   rml:predicate MBS:mzml ;
+  #   rml:objectMap <URI_mzmlFile>
+  # ] .
 
 <Map_CollectionID> a rml:TriplesMap ;
   rml:logicalSource <LS_PanRedu> ;
@@ -521,29 +521,29 @@
       rml:reference "ATTRIBUTE_DatasetAccession" ; 
       rml:datatype xsd:string 
     ]
-  ] ;
+  ] .
   
-  rml:predicateObjectMap [
-    rml:predicate dct:distribution ;
-    rml:objectMap <URI_mzmlFile>
-  ] .
+#   rml:predicateObjectMap [
+#     rml:predicate dct:distribution ;
+#     rml:objectMap <URI_mzmlFile>
+#   ] .
 
-<Map_mzmlFile> a rml:TriplesMap ;
-  rml:logicalSource <LS_PanRedu> ;
-  rml:subjectMap   <URI_mzmlFile> ;
+# <Map_mzmlFile> a rml:TriplesMap ;
+#   rml:logicalSource <LS_PanRedu> ;
+#   rml:subjectMap   <URI_mzmlFile> ;
 
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label ;
-    rml:objectMap [
-      rml:constant "mzml" ;
-      rml:datatype xsd:string
-    ]
-  ] ;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label ;
+#     rml:objectMap [
+#       rml:constant "mzml" ;
+#       rml:datatype xsd:string
+#     ]
+#   ] ;
 
-  rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ 
-      rml:reference "mzml" ; 
-      rml:datatype xsd:string 
-    ]
-  ] .
+#   rml:predicateObjectMap [
+#     rml:predicate dct:title ;
+#     rml:objectMap [ 
+#       rml:reference "mzml" ; 
+#       rml:datatype xsd:string 
+#     ]
+#   ] .

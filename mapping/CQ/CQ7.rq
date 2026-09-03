@@ -25,10 +25,19 @@ PREFIX NPC: <https://w3id.org/emi/npc#>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
-SELECT DISTINCT ?ann ?massive ?extractionMethod ?acquisitionPolarity ?internalStandard ?chromatography ?specimenCollection ?msInstrument ?ionizationSource
+SELECT DISTINCT ?ik ?massive ?extractionMethod ?acquisitionPolarity ?internalStandard ?chromatography ?specimenCollection ?msInstrument ?ionizationSource
 WHERE {
-  ?ann a MBS:MolecularAnnotation ; SIO:000671 ?uA.
-  ?uA MBS:collectionID/dct:title ?massive .
+  SELECT DISTINCT ?ik ?collection
+  WHERE {
+    ?ann a MBS:MolecularAnnotation ; 
+      SIO:000008/SIO:000008 ?ikn ; 
+      SIO:000671/MBS:collectionID ?collection.
+    ?ikn a MS:1002894 ; prov:value ?ik. 
+  }
+  
+  ?prot a SIO:001043 ; 
+    SIO:000671/MBS:collectionID ?collection.
+
   OPTIONAL {
     ?prot SIO:000008 ?extractionMethod .
     ?extractionMethod a CHEBI:46787 .

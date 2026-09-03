@@ -83872,11 +83872,11 @@
     "attributes" : [ "object", "anonymous" ],
     "id" : "3494"
   }, {
-    "iri" : "http://www.w3.org/ns/prov#had_member",
+    "iri" : "http://www.w3.org/ns/prov#hadMember",
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "167",
     "label" : {
-      "IRI-based" : "had_member"
+      "IRI-based" : "hadMember"
     },
     "domain" : "11",
     "attributes" : [ "object", "external" ],
@@ -89905,11 +89905,11 @@
     "attributes" : [ "object", "anonymous" ],
     "id" : "4171"
   }, {
-    "iri" : "http://www.w3.org/ns/prov#hasPrimarySource",
+    "iri" : "http://www.w3.org/ns/prov#hadPrimarySource",
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "11",
     "label" : {
-      "IRI-based" : "hasPrimarySource"
+      "IRI-based" : "hadPrimarySource"
     },
     "domain" : "10",
     "attributes" : [ "object", "external" ],

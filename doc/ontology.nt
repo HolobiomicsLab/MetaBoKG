@@ -260,21 +260,21 @@
 <http://www.w3.org/ns/prov#hadPlan> <http://www.w3.org/2000/01/rdf-schema#comment> "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification."@en .
 <http://www.w3.org/ns/prov#hadPlan> <http://www.w3.org/2000/01/rdf-schema#label> "hadPlan" .
 # 
-# http://www.w3.org/ns/prov#had_member
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001976> .
+# http://www.w3.org/ns/prov#hadMember
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/MS_1001405> .
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001976> .
 <http://purl.obolibrary.org/obo/MS_1001976> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003306> .
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1003306> .
 <http://purl.obolibrary.org/obo/MS_1003306> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_4000072> .
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_4000072> .
 <http://purl.obolibrary.org/obo/MS_4000072> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#had_member> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/MQScore> .
+<http://www.w3.org/ns/prov#hadMember> <http://www.w3.org/2000/01/rdf-schema#range> <https://ns.inria.fr/metaboKG/schema/MQScore> .
 # 
-# http://www.w3.org/ns/prov#hasPrimarySource
-<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/MolecularAnnotation> .
-<http://www.w3.org/ns/prov#hasPrimarySource> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
+# http://www.w3.org/ns/prov#hadPrimarySource
+<http://www.w3.org/ns/prov#hadPrimarySource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#hadPrimarySource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://ns.inria.fr/metaboKG/schema/MolecularAnnotation> .
+<http://www.w3.org/ns/prov#hadPrimarySource> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/MS_1001405> .
 # 
 # http://www.w3.org/ns/prov#used
 <http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .

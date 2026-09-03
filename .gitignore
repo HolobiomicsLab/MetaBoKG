@@ -58,3 +58,5 @@ IMPROVEMENTS_FROM_ASB_ANALYSIS.md
 other
 .ruff_cache
 mapping/futur_work
+verify_results
+metadata_recon

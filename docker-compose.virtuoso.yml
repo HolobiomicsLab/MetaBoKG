@@ -10,8 +10,9 @@ services:
       VIRT_Parameters_NumberOfBuffers: "5450000"
       VIRT_Parameters_MaxDirtyBuffers: "4000000"
       VIRT_Parameters_DirsAllowed: ., /opt/virtuoso-opensource/share/virtuoso/vad, /data, /schema, /ontology
-      VIRT_SPARQL_ResultSetMaxRows: "10000000"
+      VIRT_SPARQL_ResultSetMaxRows: "100000000"
       VIRT_SPARQL_MaxQueryExecutionTime: "1800"
+      VIRT_SPARQL_MaxConstructTriples : "100000000"
     volumes:
       - virtuoso-db:/database
       - ./mapping/kg:/data:ro

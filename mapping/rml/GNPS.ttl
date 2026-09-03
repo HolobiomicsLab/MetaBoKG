@@ -597,7 +597,7 @@
   ];
 
   rml:predicateObjectMap [
-    rml:predicate prov:hasPrimarySource;
+    rml:predicate prov:hadPrimarySource;
     rml:objectMap <#GNPS_Result_URI>;
   ];
   rml:predicateObjectMap [
@@ -1018,7 +1018,7 @@
     rml:objectMap <#GNPS_Search_URI>;
   ];
   rml:predicateObjectMap [
-    rml:predicate prov:had_member;
+    rml:predicate prov:hadMember;
     rml:objectMap <#GNPS_MQScore_URI>, 
       <#GNPS_MZErrorPPM_URI>,
       <#GNPS_SharedPeaks_URI>, 

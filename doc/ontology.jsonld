@@ -482,7 +482,7 @@
     "@id" : "http://semanticscience.org/resource/SIO_001043"
   } ]
 }, {
-  "@id" : "http://www.w3.org/ns/prov#had_member",
+  "@id" : "http://www.w3.org/ns/prov#hadMember",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "http://purl.obolibrary.org/obo/MS_1001405"
@@ -497,7 +497,7 @@
     "@id" : "https://ns.inria.fr/metaboKG/schema/MQScore"
   } ]
 }, {
-  "@id" : "http://www.w3.org/ns/prov#hasPrimarySource",
+  "@id" : "http://www.w3.org/ns/prov#hadPrimarySource",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "https://ns.inria.fr/metaboKG/schema/MolecularAnnotation"

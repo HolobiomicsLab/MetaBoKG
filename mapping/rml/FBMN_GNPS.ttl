@@ -45,7 +45,7 @@
 #################################################################
 
 <#FBMN_Consensus_Spectrum_URI>
-  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{cluster index}" ;
+  rml:template "https://ns.inria.fr/metaboKG/data/consensus-spectrum/{task_id}_{cluster index}" ;
   # rml:termType rml:IRI ;
   # rml:functionExecution [
   #   rml:function func:shortuuid_uri ;
@@ -62,7 +62,7 @@
   rml:class MS:1003067. # consensus spectrum
 
 <#FBMN_Feature_URI>
-  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{row ID}" ;
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/{task_id}_{row ID}" ;
   # rml:termType rml:IRI ;
   # rml:functionExecution [
   #   rml:function func:shortuuid_uri ;
@@ -380,6 +380,17 @@
   rml:predicateObjectMap [
     rml:predicate SIO:000008; # has attribute
     rml:objectMap <#FBMN_Feature_Abundance_URI>;
+  ];
+
+  rml:predicateObjectMap [
+    rml:predicate SIO:000671;
+    rml:objectMap [
+      rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
+      rml:joinCondition [
+        rml:child "row ID";
+        rml:parent "id";
+      ];
+    ];
   ].
 
 <#FBMN_Feature_RT_Mapping> a rml:TriplesMap;

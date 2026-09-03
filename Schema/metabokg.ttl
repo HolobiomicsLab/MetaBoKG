@@ -155,14 +155,14 @@ prov:hadPlan a owl:ObjectProperty ;
     rdfs:domain SIO:001049 ;
     rdfs:range SIO:001043 .
 
-prov:had_member a owl:ObjectProperty ;
+prov:hadMember a owl:ObjectProperty ;
     rdfs:domain MS:1001405 ;
     rdfs:range MS:1001976,
         MS:1003306,
         MS:4000072,
         MBS:MQScore .
 
-prov:hasPrimarySource a owl:ObjectProperty ;
+prov:hadPrimarySource a owl:ObjectProperty ;
     rdfs:domain MBS:MolecularAnnotation ;
     rdfs:range MS:1001405 .
 
@@ -429,3 +429,4 @@ MBS:CF_Superclass a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     skos:broader MBS:CF_Kingdom ;
     skos:closeMatch npc:Superclass .
+

@@ -31,9 +31,9 @@ SELECT ?title
        (COUNT(?ann) AS ?n)
 WHERE {
   ?ann a MBS:MolecularAnnotation ;
-       SIO:000675 ?u ; prov:hasPrimarySource ?ir .
+       SIO:000675 ?u ; prov:hadPrimarySource ?ir .
   ?ir a MS:1001405 ;
-      prov:had_member ?mqNode , ?spNode .
+      prov:hadMember ?mqNode , ?spNode .
   ?mqNode a MBS:MQScore ; prov:value ?mq .
   ?spNode a MS:1003306    ; prov:value ?sp .
   ?u MBS:collectionID ?coll . ?coll dct:title ?title .

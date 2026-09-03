@@ -23,18 +23,23 @@ PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
 SELECT ?massive
        (SUM(?weightedQualityScore) AS ?totalScore)
-       (COUNT(?ann) AS ?annotationCount)
+       (COUNT(DISTINCT ?ann) AS ?annotationCount)
        (AVG(xsd:decimal(?mq)) AS ?avgMQScore)
-       ((SUM(?weightedQualityScore) * bif:LOG(COUNT(?ann) + 1)) AS ?finalScore)
+       ((SUM(?weightedQualityScore) * bif:LOG(COUNT(DISTINCT ?ann) + 1)) AS ?finalScore)
 WHERE {
-    ?ann a MBS:MolecularAnnotation ; SIO:000671 ?uA ; prov:hasPrimarySource ?ir ; SIO:000008/SIO:000008 ?quality.
+    ?ann a MBS:MolecularAnnotation ; 
+        SIO:000671 ?uA ; prov:hadPrimarySource ?ir ; 
+        SIO:000008/SIO:000008 ?quality.
     ?uA MBS:collectionID/dct:title ?massive .
-    ?quality a MBS:LibrarySpecrumQuality; prov:value ?qualityLabel.
+    ?quality a MBS:LibrarySpecrumQuality; 
+        prov:value ?qualityLabel.
+    
     BIND(IF(?qualityLabel = "Gold", 4, IF(?qualityLabel = "Silver", 2, IF(?qualityLabel = "Bronze", 1,0.25))) AS ?qualityWeight)
-    ?ir a MS:1001405 ; prov:had_member ?mqNode .
-    ?mqNode a MBS:MQScore ; prov:value ?mq .
+    ?ir a MS:1001405 ; prov:hadMember ?mqNode .
+    ?mqNode a MBS:MQScore ; 
+        prov:value ?mq .
     BIND(xsd:decimal(?mq) * ?qualityWeight AS ?weightedQualityScore)
 }
 GROUP BY ?massive
-HAVING (COUNT(?ann) > 10)
+HAVING (COUNT(DISTINCT ?ann) > 10)
 ORDER BY DESC(?finalScore)

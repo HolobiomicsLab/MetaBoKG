@@ -399,10 +399,10 @@
     
 
 
-    <!-- http://www.w3.org/ns/prov#had_member -->
+    <!-- http://www.w3.org/ns/prov#hadMember -->
 
 
-    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#had_member">
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#hadMember">
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001976"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1003306"/>
@@ -412,10 +412,10 @@
     
 
 
-    <!-- http://www.w3.org/ns/prov#hasPrimarySource -->
+    <!-- http://www.w3.org/ns/prov#hadPrimarySource -->
 
 
-    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#hasPrimarySource">
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#hadPrimarySource">
         <rdfs:domain rdf:resource="https://ns.inria.fr/metaboKG/schema/MolecularAnnotation"/>
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/MS_1001405"/>
     </owl:ObjectProperty>

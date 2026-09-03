@@ -261,8 +261,8 @@ xsd:gYear rdf:type rdfs:Datatype .
                                     rdfs:label "hadPlan" .
 
 
-###  http://www.w3.org/ns/prov#had_member
-<http://www.w3.org/ns/prov#had_member> rdf:type owl:ObjectProperty ;
+###  http://www.w3.org/ns/prov#hadMember
+<http://www.w3.org/ns/prov#hadMember> rdf:type owl:ObjectProperty ;
                                        rdfs:domain <http://purl.obolibrary.org/obo/MS_1001405> ;
                                        rdfs:range <http://purl.obolibrary.org/obo/MS_1001976> ,
                                                   <http://purl.obolibrary.org/obo/MS_1003306> ,
@@ -270,8 +270,8 @@ xsd:gYear rdf:type rdfs:Datatype .
                                                   :MQScore .
 
 
-###  http://www.w3.org/ns/prov#hasPrimarySource
-<http://www.w3.org/ns/prov#hasPrimarySource> rdf:type owl:ObjectProperty ;
+###  http://www.w3.org/ns/prov#hadPrimarySource
+<http://www.w3.org/ns/prov#hadPrimarySource> rdf:type owl:ObjectProperty ;
                                              rdfs:domain :MolecularAnnotation ;
                                              rdfs:range <http://purl.obolibrary.org/obo/MS_1001405> .
 
