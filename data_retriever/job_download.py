@@ -6,7 +6,9 @@ the script:
 
   1. Splits the pipe-separated URL list.
   2. Builds the download URL (POST for GNPS v1, GET for GNPS v2):
-       • v1: /ProteoSAFe/DownloadResult?view=view_all_annotations_DB&task=<id>
+       • v1: /ProteoSAFe/DownloadResult?task=<id>&view=<view>, trying
+             download_clustered_spectra first and falling back to
+             view_all_annotations_DB if that view fails.
        • v2: /taskzip?task=<id>
   3. Downloads the result zip and extracts it to:
        gnps_downloads/<task_id>/
@@ -24,6 +26,7 @@ Usage:
 
 import argparse
 import csv
+import shutil
 import sys
 import tarfile
 import time
@@ -45,28 +48,36 @@ DEFAULT_OUTPUT_DIR = Path(__file__).parent / "gnps_jobs"
 GNPS_VERSION_DEFAULT = 1  # Set to 1 for old GNPS, 2 for new GNPS (gnps2.org)
 
 
+# For GNPS v1 the views are tried in order: the first one that yields a usable
+# archive wins, the next one is only attempted if the previous one failed.
+GNPS_V1_VIEWS = ["download_clustered_spectra", "view_all_annotations_DB"]
+
+
 @dataclass
 class GNPSConfig:
     version: int
-    jobs_downloaded_col: str
+    views: list[str | None]
     base: str
     endpoint_template: Template
     http_method: str  # "get" or "post"
     task_param: str | None
     archive_format: str  # "zip" or "tar"
 
+    def jobs_downloaded_col(self, view: str | None) -> str:
+        """CSV column holding the per-task status for one view."""
+        if self.version == 1:
+            return f"gnps_jobs_downloaded_{view}"
+        return "gnps_2_jobs_downloaded"
+
 
 def build_gnps_config(version: int) -> GNPSConfig:
     if version == 1:
-        default_view = "view_all_annotations_DB"
         base = "https://gnps.ucsd.edu/ProteoSAFe"
         return GNPSConfig(
             version=version,
-            jobs_downloaded_col=f"gnps_jobs_downloaded_{default_view}",
+            views=list(GNPS_V1_VIEWS),
             base=base,
-            endpoint_template=Template(
-                f"{base}/DownloadResult?task=$task_id&view={default_view}"
-            ),
+            endpoint_template=Template(f"{base}/DownloadResult?task=$task_id&view=$view"),
             http_method="post",
             task_param=None,
             archive_format="zip",
@@ -75,7 +86,7 @@ def build_gnps_config(version: int) -> GNPSConfig:
         base = "https://gnps2.org"
         return GNPSConfig(
             version=version,
-            jobs_downloaded_col="gnps_2_jobs_downloaded",
+            views=[None],
             base=base,
             endpoint_template=Template(f"{base}/taskzip"),
             http_method="get",
@@ -133,10 +144,6 @@ def download_task(
     """
     task_dir = output_dir / task_id
 
-    if task_dir.exists() and any(task_dir.iterdir()):
-        tqdm.write(f"  [SKIP]  {task_id}  (already on disk)")
-        return True
-
     if dry_run:
         tqdm.write(
             f"  [DRY-RUN]  {http_method.upper()} {download_url}  → {task_dir}/"
@@ -188,6 +195,8 @@ def download_task(
         tqdm.write(
             f"  [FILE]  {task_id}  {archive_path.stat().st_size / 1024:.1f} KB  extracting…"
         )
+        if task_dir.exists():
+            shutil.rmtree(task_dir)
         task_dir.mkdir(parents=True, exist_ok=True)
         if archive_format == "zip":
             with zipfile.ZipFile(archive_path, "r") as zf:
@@ -204,6 +213,45 @@ def download_task(
         if archive_path.exists():
             archive_path.unlink()
         return False
+
+
+def download_task_views(
+    task_id: str,
+    pmid_dir: Path,
+    gnps_config: GNPSConfig,
+    dry_run: bool = False,
+) -> list[tuple[str | None, bool]]:
+    """
+    Try every configured view in order until one succeeds.
+
+    For GNPS v1 this means ``download_clustered_spectra`` first and, only if it
+    fails, ``view_all_annotations_DB``.
+
+    Returns the list of (view, success) pairs that were actually attempted, so
+    the caller can tell which view the archive on disk came from.
+    """
+    attempts: list[tuple[str | None, bool]] = []
+    for view in gnps_config.views:
+        dl_url = gnps_config.endpoint_template.substitute(task_id=task_id, view=view)
+        request_params = None
+        if gnps_config.task_param:
+            request_params = {gnps_config.task_param: task_id}
+
+        success = download_task(
+            task_id,
+            dl_url,
+            pmid_dir,
+            http_method=gnps_config.http_method,
+            archive_format=gnps_config.archive_format,
+            request_params=request_params,
+            dry_run=dry_run,
+        )
+        attempts.append((view, success))
+        if success:
+            break
+        if view is not None:
+            tqdm.write(f"  [NEXT]  {task_id}  view={view} failed, trying next view")
+    return attempts
 
 
 # ---------------------------------------------------------------------------
@@ -250,6 +298,8 @@ def process_csv(
     dry_run: bool = False,
     delay: float = 0.5,
     max_workers: int = 4,
+    only_task_ids: set[str] | None = None,
+    force: bool = False,
 ) -> None:
     """Read papers_summary.csv, download GNPS job results, update the CSV."""
 
@@ -259,79 +309,64 @@ def process_csv(
 
     fieldnames, rows = read_csv(csv_path)
 
-    jobs_col = gnps_config.jobs_downloaded_col
+    # One status column per view; the first view is the preferred one.
+    view_cols = {view: gnps_config.jobs_downloaded_col(view) for view in gnps_config.views}
+    preferred_view = gnps_config.views[0]
+    preferred_col = view_cols[preferred_view]
 
-    if jobs_col not in fieldnames:
-        fieldnames.append(jobs_col)
+    for col in view_cols.values():
+        if col not in fieldnames:
+            fieldnames.append(col)
 
     # Initialise per-row status lists from whatever is already in the CSV
-    statuses_by_row: list[list[str]] = [
-        parse_task_statuses(row.get(jobs_col, "")) for row in rows
-    ]
+    statuses: dict[str, list[list[str]]] = {
+        col: [parse_task_statuses(row.get(col, "")) for row in rows]
+        for col in view_cols.values()
+    }
 
-    # Collect all (row_index, url_index, task_id, dl_url) work items upfront.
-    # Failures at this stage are written as "error" directly into statuses_by_row.
-    work_items: list[tuple[int, int, str, str, str]] = []
+    # Collect all (row_index, task_index, task_id, pmid) work items upfront.
+    work_items: list[tuple[int, int, str, str]] = []
     for row_idx, row in enumerate(rows):
         raw_task_ids = row.get("gnps_task_ids", "").strip()
         pmid = row["pmid"]
         if not raw_task_ids:
-            row.setdefault(jobs_col, "")
+            for col in view_cols.values():
+                row.setdefault(col, "")
             continue
         task_ids = raw_task_ids.split(" | ")
-        #if not urls:
-        #    row.setdefault(GNPS_JOBS_DOWNLOADED_COL, "")
-        #    continue
-        existing = statuses_by_row[row_idx]
         for id_idx, task_id in enumerate(task_ids):
-            # Pad status list so we can index by url_idx
-            while len(existing) <= id_idx:
-                existing.append("no")
-
-            # task_id = id
-            # if not task_id:
-            #     tqdm.write(f"  [WARN]  Could not extract task ID from: {url}")
-            #     existing[id_idx] = "error:no_task_id"
-            #     continue
-
-            dl_url = gnps_config.endpoint_template.substitute(task_id=task_id)
-            # if not dl_url:
-            #     tqdm.write(f"  [WARN]  Could not build download URL from: {url}")
-            #     existing[id_idx] = "error:no_dl_url"
-            #     continue
-
-            work_items.append((row_idx, id_idx, task_id, dl_url, pmid))
+            # Pad status lists so we can index by id_idx
+            for col in view_cols.values():
+                while len(statuses[col][row_idx]) <= id_idx:
+                    statuses[col][row_idx].append("no")
+            if only_task_ids is not None and task_id not in only_task_ids:
+                continue
+            work_items.append((row_idx, id_idx, task_id, pmid))
 
     ok_tasks = 0
     total_tasks = len(work_items)
 
-    pending_items: list[tuple[int, int, str, str, str]] = []
-    for row_idx, id_idx, task_id, dl_url, pmid in work_items:
-        existing = statuses_by_row[row_idx]
-        if existing[id_idx] == "yes":
+    pending_items: list[tuple[int, int, str, str]] = []
+    for row_idx, id_idx, task_id, pmid in work_items:
+        if not force and statuses[preferred_col][row_idx][id_idx] == "yes":
             tqdm.write(f"  [SKIP]  {task_id}  (already marked yes in CSV)")
             ok_tasks += 1
             continue
-        pending_items.append((row_idx, id_idx, task_id, dl_url, pmid))
+        pending_items.append((row_idx, id_idx, task_id, pmid))
 
-    def _download_worker(item: tuple[int, int, str, str, str]) -> tuple[int, int, str, bool]:
-        row_idx, id_idx, task_id, dl_url, pmid = item
-        request_params = None
-        if gnps_config.task_param:
-            request_params = {gnps_config.task_param: task_id}
-
-        success = download_task(
+    def _download_worker(
+        item: tuple[int, int, str, str]
+    ) -> tuple[int, int, str, list[tuple[str | None, bool]]]:
+        row_idx, id_idx, task_id, pmid = item
+        attempts = download_task_views(
             task_id,
-            dl_url,
             output_dir / pmid,
-            http_method=gnps_config.http_method,
-            archive_format=gnps_config.archive_format,
-            request_params=request_params,
+            gnps_config,
             dry_run=dry_run,
         )
         if not dry_run and delay > 0:
             time.sleep(delay)
-        return row_idx, id_idx, task_id, success
+        return row_idx, id_idx, task_id, attempts
 
     if pending_items:
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -339,21 +374,25 @@ def process_csv(
             with tqdm(total=len(futures), unit="task", desc="Downloading GNPS jobs") as pbar:
                 for fut in as_completed(futures):
                     try:
-                        row_idx, id_idx, task_id, success = fut.result()
+                        row_idx, id_idx, task_id, attempts = fut.result()
                     except Exception as exc:  # defensive: ensure one failed future does not stop all
                         tqdm.write(f"  [ERROR] Worker failed: {exc}")
                         pbar.update(1)
                         continue
 
-                    statuses_by_row[row_idx][id_idx] = "yes" if success else "no"
-                    if success:
+                    # Only the views we actually tried are updated; a view that
+                    # was never attempted keeps its previous status.
+                    for view, success in attempts:
+                        statuses[view_cols[view]][row_idx][id_idx] = "yes" if success else "no"
+                    if any(success for _, success in attempts):
                         ok_tasks += 1
                     pbar.set_postfix(task=task_id[:8])
                     pbar.update(1)
 
     # Write statuses back into rows
-    for row_idx, row in enumerate(rows):
-        row[jobs_col] = format_task_statuses(statuses_by_row[row_idx])
+    for col in view_cols.values():
+        for row_idx, row in enumerate(rows):
+            row[col] = format_task_statuses(statuses[col][row_idx])
 
     write_csv(csv_path, fieldnames, rows)
 
@@ -406,12 +445,42 @@ def parse_args() -> argparse.Namespace:
         default=4,
         help="Number of concurrent download workers (default: 4).",
     )
+    parser.add_argument(
+        "--tasks",
+        nargs="+",
+        default=None,
+        metavar="TASK_ID",
+        help="Only process these GNPS task IDs (default: all tasks in the CSV).",
+    )
+    parser.add_argument(
+        "--tasks-file",
+        type=Path,
+        default=None,
+        help="File with one GNPS task ID per line, added to --tasks.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-download even if the task is already marked yes in the CSV.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
     gnps_config = build_gnps_config(args.gnps_version)
+
+    only_task_ids: set[str] | None = None
+    if args.tasks:
+        only_task_ids = set(args.tasks)
+    if args.tasks_file:
+        from_file = {
+            line.strip()
+            for line in args.tasks_file.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+        only_task_ids = (only_task_ids or set()) | from_file
+
     process_csv(
         csv_path=args.csv,
         output_dir=args.output_dir,
@@ -419,6 +488,8 @@ def main() -> None:
         dry_run=args.dry_run,
         delay=args.delay,
         max_workers=max(1, args.max_workers),
+        only_task_ids=only_task_ids,
+        force=args.force,
     )
 
 

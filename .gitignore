@@ -59,4 +59,12 @@ other
 .ruff_cache
 mapping/futur_work
 verify_results
-metadata_recon
+metadata_recon/summary.md
+
+docker-compose.recon.yml
+metadata_recon_docker/logs/
+metadata_recon_docker/capsules
+metadata_recon/capsules
+metadata_recon/cap_extraction
+mapping/kg (Copie)
+mapping/rml_UAI

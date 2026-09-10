@@ -12,6 +12,22 @@ def uri_individual(prefix:str,id:str,attribut:str):
     return f"{prefix}{id}/{attribut}"
 
 @udf(
+    fun_id="https://ns.inria.fr/metaboKG/schema/function/safe_uri_individual",
+    prefix="https://ns.inria.fr/metaboKG/schema/function/prefix",
+    id="https://ns.inria.fr/metaboKG/schema/function/id",
+    attribut="https://ns.inria.fr/metaboKG/schema/function/attribut",
+)
+def safe_uri_individual(prefix:str,id:str,attribut:str):
+    """Same as uri_individual, but for ids built from free text.
+
+    MetaboLights MAF file names and Metabolomics Workbench metabolite names
+    contain spaces, '/' and ':', which produce IRIs that rdflib refuses to
+    parse back. Escape them the way safe_uri does.
+    """
+    safe_id = ''.join(c if c.isascii() and c.isalnum() else '_' for c in id)
+    return f"{prefix}{safe_id}/{attribut}"
+
+@udf(
     fun_id="https://ns.inria.fr/metaboKG/schema/function/safe_uri",
     prefix="https://ns.inria.fr/metaboKG/schema/function/prefix",
     frag="https://ns.inria.fr/metaboKG/schema/function/frag",
