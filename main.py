@@ -5,7 +5,7 @@ Seven stages can be invoked individually, chained, or all together:
 
   1. fetch   - Download citing PMIDs and their PDFs        [data_retriever/pmid.py]
   2. extract - Convert PDFs to markdown, find GNPS task    [data_retriever/find_massive_gnps.py]
-               IDs / MassIVE / Zenodo accessions
+               IDs / MassIVE accessions
   3. jobs    - Download GNPS job archives                  [data_retriever/job_download.py]
   4. map     - Generate TTL knowledge graphs from jobs     [mapping/script.py]
    5. load    - Bulk-load TTLs into Virtuoso                [mapping/load_to_virtuoso.py]
@@ -50,7 +50,7 @@ def stage_fetch(extra_args: list[str]) -> int:
     if extra_args:
         print(
             f"[warn] 'fetch' takes no CLI args; ignoring {extra_args}. "
-            "Edit SOURCE_PMID in data_retriever/pmid.py to change the seed PMID.",
+            "Edit SOURCE_PMIDS in data_retriever/pmid.py to change the seed PMIDs.",
             file=sys.stderr,
         )
     from data_retriever import pmid as mod

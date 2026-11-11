@@ -158,13 +158,47 @@
 # Universal Annotation Identifier (UAI) nodes
 #################################################################
 
-<URI_UAI>
+# <URI_UAI>
+#   rml:termType rml:IRI ;
+#   rml:functionExecution [
+#     rml:function func:shortuuid_uri ;
+#     rml:input [
+#       rml:inputValueMap [
+#         rml:template "https://ns.inria.fr/metaboKG/data/uai/"
+#       ] ;
+#       rml:parameter func:prefix ;
+#     ], [
+#       rml:inputValueMap <PanRedu_Sample_Key>;
+#       rml:parameter func:frag ;
+#     ]
+#   ] ;
+#   rml:class MBS:UAI .
+
+# <URI_CollectionID>
+#   rml:termType rml:IRI ;
+#   rml:functionExecution [
+#     rml:function func:shortuuid_uri ;
+#     rml:input [
+#       rml:inputValueMap [
+#         rml:template "https://ns.inria.fr/metaboKG/data/collection/"
+#       ] ;
+#       rml:parameter func:prefix ;
+#     ], [
+#       rml:inputValueMap [
+#         rml:reference "ATTRIBUTE_DatasetAccession"
+#       ] ;
+#       rml:parameter func:frag ;
+#     ]
+#   ] ;
+#   rml:class dcat:Dataset, MS:1002487 .
+
+<URI_mzmlFile>
   rml:termType rml:IRI ;
   rml:functionExecution [
     rml:function func:shortuuid_uri ;
     rml:input [
       rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/uai/"
+        rml:template "https://ns.inria.fr/metaboKG/data/file/"
       ] ;
       rml:parameter func:prefix ;
     ], [
@@ -172,44 +206,7 @@
       rml:parameter func:frag ;
     ]
   ] ;
-  rml:class MBS:UAI .
-
-<URI_CollectionID>
-  rml:termType rml:IRI ;
-  rml:functionExecution [
-    rml:function func:shortuuid_uri ;
-    rml:input [
-      rml:inputValueMap [
-        rml:template "https://ns.inria.fr/metaboKG/data/collection/"
-      ] ;
-      rml:parameter func:prefix ;
-    ], [
-      rml:inputValueMap [
-        rml:reference "ATTRIBUTE_DatasetAccession"
-      ] ;
-      rml:parameter func:frag ;
-    ]
-  ] ;
-  rml:class dcat:Dataset, MS:1000878 .
-
-
-# <URI_mzmlFile>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [
-#         rml:reference "filename"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] ;
-#   rml:class dcat:Distribution, MS:1003083 .
+  rml:class dcat:Distribution, MS:1003083 .
 
 #################################################################
 # Mapping nodes
@@ -225,11 +222,6 @@
       rml:constant "Sample" ;
       rml:datatype  xsd:string
     ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000671 ;
-    rml:objectMap <URI_UAI>
   ] ;
 
   rml:predicateObjectMap [
@@ -300,11 +292,6 @@
   ] ;
 
   rml:predicateObjectMap [
-    rml:predicate SIO:000671 ;
-    rml:objectMap <URI_UAI>
-  ] ;
-
-  rml:predicateObjectMap [
     rml:predicate prov:used ;
     rml:objectMap <URI_Source>
   ] ;
@@ -324,11 +311,6 @@
       rml:constant "Experimental Protocol" ;
       rml:datatype  xsd:string
     ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate SIO:000671 ;
-    rml:objectMap <URI_UAI>
   ] ;
 
   rml:predicateObjectMap [
@@ -481,47 +463,52 @@
     ]
   ] .
 
-<Map_UAI> a rml:TriplesMap ;
-  rml:logicalSource <LS_PanRedu> ;
-  rml:subjectMap   <URI_UAI> ;
+# <Map_CollectionID> a rml:TriplesMap ;
+#   rml:logicalSource <LS_PanRedu> ;
+#   rml:subjectMap   <URI_CollectionID> ;
 
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label ;
+#     rml:objectMap [
+#       rml:constant "Collection ID" ;
+#       rml:datatype xsd:string
+#     ]
+#   ] ;
+
+#   rml:predicateObjectMap [
+#     rml:predicate dct:title ;
+#     rml:objectMap [ 
+#       rml:reference "ATTRIBUTE_DatasetAccession" ; 
+#       rml:datatype xsd:string 
+#     ]
+#   ] .
+
+<#Map_mzmlFile> a rml:TriplesMap;
+  rml:logicalSource <LS_PanRedu>;
+  rml:subjectMap <URI_mzmlFile>;
   rml:predicateObjectMap [
-    rml:predicate rdfs:label ;
+    rml:predicate rdfs:label;
     rml:objectMap [
-      rml:constant "UAI" ;
-      rml:datatype  xsd:string
-    ]
-  ] ;
-
-  rml:predicateObjectMap [
-    rml:predicate MBS:collectionID ;
-    rml:objectMap <URI_CollectionID>
-  ] .
-
-  # rml:predicateObjectMap [
-  #   rml:predicate MBS:mzml ;
-  #   rml:objectMap <URI_mzmlFile>
-  # ] .
-
-<Map_CollectionID> a rml:TriplesMap ;
-  rml:logicalSource <LS_PanRedu> ;
-  rml:subjectMap   <URI_CollectionID> ;
-
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label ;
-    rml:objectMap [
-      rml:constant "Collection ID" ;
+      rml:constant "raw file";
       rml:datatype xsd:string
-    ]
-  ] ;
-
+    ];
+  ];
   rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ 
-      rml:reference "ATTRIBUTE_DatasetAccession" ; 
-      rml:datatype xsd:string 
-    ]
-  ] .
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:reference "filename";
+      rml:datatype xsd:string
+    ];
+  ];
+  # rml:predicateObjectMap [
+  #   rml:predicate dcat:distribution;
+  #   rml:objectMap <URI_CollectionID>;
+  # ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <URI_Sample>;
+  ].
+
   
 #   rml:predicateObjectMap [
 #     rml:predicate dct:distribution ;

@@ -33,7 +33,7 @@ class MatchingMetrics:
     
     def read_non_curated_file(self, column_name: str) -> pd.DataFrame:
         """Read non-curated *_matched.csv file."""
-        non_curated_path = Path('utils') / f"{column_name}_matched.csv"
+        non_curated_path = Path('utils/OLS') / f"{column_name}_matched.csv"
         try:
             df = pd.read_csv(non_curated_path)
             return df

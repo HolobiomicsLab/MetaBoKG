@@ -1,0 +1,885 @@
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
+@prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
+@prefix EFO: <http://www.ebi.ac.uk/efo/EFO_> .
+@prefix GENEPIO: <http://purl.obolibrary.org/obo/GENEPIO_> .
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+MBS:acetone_hydrochloric_acid__99_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetone-hydrochloric acid (99:1)" ;
+    SIO:000369 MBS:acetone_hydrochloric_acid__99_1__CHEBI_15347,
+        MBS:acetone_hydrochloric_acid__99_1__CHEBI_17883 .
+
+MBS:acetonitrile__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetonitrile (100%)" ;
+    SIO:000369 MBS:acetonitrile__100___CHEBI_38472 .
+
+MBS:acetonitrile_isopropanol_water__3_3_2_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetonitrile-isopropanol-water (3:3:2)" ;
+    SIO:000369 MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_15377,
+        MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_17824,
+        MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_38472 .
+
+MBS:acetonitrile_methanol__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetonitrile-methanol (1:1)" ;
+    SIO:000369 MBS:acetonitrile_methanol__1_1__CHEBI_17790,
+        MBS:acetonitrile_methanol__1_1__CHEBI_38472 .
+
+MBS:acetonitrile_methanol_water__2_2_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetonitrile-methanol-water (2:2:1)" ;
+    SIO:000369 MBS:acetonitrile_methanol_water__2_2_1__CHEBI_15377,
+        MBS:acetonitrile_methanol_water__2_2_1__CHEBI_17790,
+        MBS:acetonitrile_methanol_water__2_2_1__CHEBI_38472 .
+
+MBS:acetonitrile_water__7_3_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "acetonitrile-water (7:3)" ;
+    SIO:000369 MBS:acetonitrile_water__7_3__CHEBI_15377,
+        MBS:acetonitrile_water__7_3__CHEBI_38472 .
+
+MBS:blood_NOS a OBI:1110095,
+        owl:NamedIndividual ;
+    rdfs:label "blood NOS" .
+
+MBS:blood_draw__capillary a OBI:1110095,
+        owl:NamedIndividual ;
+    rdfs:label "blood draw, capillary" .
+
+MBS:blood_draw__venous a OBI:1110095,
+        owl:NamedIndividual ;
+    rdfs:label "blood draw, venous" .
+
+MBS:butanol__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "butanol (100%)" ;
+    SIO:000369 MBS:butanol__100___CHEBI_28885 .
+
+MBS:chloroform_methanol__1_2_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "chloroform-methanol (1:2)" ;
+    SIO:000369 MBS:chloroform_methanol__1_2__CHEBI_17790,
+        MBS:chloroform_methanol__1_2__CHEBI_35255 .
+
+MBS:chloroform_methanol_water__1_3_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "chloroform-methanol-water (1:3:1)" ;
+    SIO:000369 MBS:chloroform_methanol_water__1_3_1__CHEBI_15377,
+        MBS:chloroform_methanol_water__1_3_1__CHEBI_17790,
+        MBS:chloroform_methanol_water__1_3_1__CHEBI_35255 .
+
+MBS:dermaplane a OBI:0600005,
+        owl:NamedIndividual ;
+    rdfs:label "dermaplane" .
+
+MBS:dichloromethane__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "dichloromethane (100%)" ;
+    SIO:000369 MBS:dichloromethane__100___CHEBI_15767 .
+
+MBS:dichloromethane_methanol__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "dichloromethane-methanol (1:1)" ;
+    SIO:000369 MBS:dichloromethane_methanol__1_1__CHEBI_15767,
+        MBS:dichloromethane_methanol__1_1__CHEBI_17790 .
+
+MBS:dichloromethane_methanol__2_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "dichloromethane-methanol (2:1)" ;
+    SIO:000369 MBS:dichloromethane_methanol__2_1__CHEBI_15767,
+        MBS:dichloromethane_methanol__2_1__CHEBI_17790 .
+
+MBS:dichloromethane_methanol__3_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "dichloromethane-methanol (3:1)" ;
+    SIO:000369 MBS:dichloromethane_methanol__3_1__CHEBI_15767,
+        MBS:dichloromethane_methanol__3_1__CHEBI_17790 .
+
+MBS:ethanol__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol (100%)" ;
+    SIO:000369 MBS:ethanol__100___CHEBI_16236 .
+
+MBS:ethanol_water__19_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol-water (19:1)" ;
+    SIO:000369 MBS:ethanol_water__19_1__CHEBI_15377,
+        MBS:ethanol_water__19_1__CHEBI_16236 .
+
+MBS:ethanol_water__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol-water (1:1)" ;
+    SIO:000369 MBS:ethanol_water__1_1__CHEBI_15377,
+        MBS:ethanol_water__1_1__CHEBI_16236 .
+
+MBS:ethanol_water__4_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol-water (4:1)" ;
+    SIO:000369 MBS:ethanol_water__4_1__CHEBI_15377,
+        MBS:ethanol_water__4_1__CHEBI_16236 .
+
+MBS:ethanol_water__4_1__boiling a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol-water (4:1),boiling" ;
+    SIO:000008 100.0 ;
+    SIO:000369 MBS:ethanol_water__4_1__boiling_CHEBI_15377,
+        MBS:ethanol_water__4_1__boiling_CHEBI_16236 .
+
+MBS:ethanol_water__9_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethanol-water (9:1)" ;
+    SIO:000369 MBS:ethanol_water__9_1__CHEBI_15377,
+        MBS:ethanol_water__9_1__CHEBI_16236 .
+
+MBS:ethyl_acetate__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "ethyl acetate (100%)" ;
+    SIO:000369 MBS:ethyl_acetate__100___CHEBI_27750 .
+
+MBS:extract__solid_phase_extraction__C18_ a CHMO:0001585,
+        owl:NamedIndividual ;
+    rdfs:label "extract, solid phase extraction (C18)" .
+
+MBS:extract__solid_phase_extraction__NOS_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "extract, solid phase extraction (NOS)" .
+
+MBS:feces a GENEPIO:0002114,
+        owl:NamedIndividual ;
+    rdfs:label "feces" .
+
+MBS:hexane__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "hexane (100%)" ;
+    SIO:000369 MBS:hexane__100___CHEBI_29021 .
+
+MBS:hexane_methanol__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "hexane-methanol (1:1)" ;
+    SIO:000369 MBS:hexane_methanol__1_1__CHEBI_17790,
+        MBS:hexane_methanol__1_1__CHEBI_29021 .
+
+MBS:hollow_fiber_liquid_phase_microextraction a CHMO:0002364,
+        owl:NamedIndividual ;
+    rdfs:label "hollow fiber-liquid phase microextraction" .
+
+MBS:in_vivo__head_space_solid_phase_microextraction a CHMO:0001589,
+        owl:NamedIndividual ;
+    rdfs:label "in vivo, head space solid phase microextraction" ;
+    SIO:000008 OBI:0001199 .
+
+MBS:liquid a CHMO:0001577,
+        owl:NamedIndividual ;
+    rdfs:label "liquid" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__ABN_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (ABN)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__C18_ a CHMO:0001585,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (C18)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__DVB_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (DVB)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__ENVI_Carb_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (ENVI-Carb)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__HLB_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (HLB)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__PPL_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (PPL)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:liquid__solid_phase_extraction__polymeric_resin_ a CHMO:0001583,
+        owl:NamedIndividual ;
+    rdfs:label "liquid, solid phase extraction (polymeric resin)" ;
+    SIO:000008 NCIT:C45298 .
+
+MBS:lumbar_puncture a NCIT:C15327,
+        owl:NamedIndividual ;
+    rdfs:label "lumbar puncture" .
+
+MBS:methanol__100__ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol (100%)" ;
+    SIO:000369 MBS:methanol__100___CHEBI_17790 .
+
+MBS:methanol_acetonitrile__3_7_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-acetonitrile (3:7)" ;
+    SIO:000369 MBS:methanol_acetonitrile__3_7__CHEBI_17790,
+        MBS:methanol_acetonitrile__3_7__CHEBI_38472 .
+
+MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-dichloromethane-ethyl acetate (1:2:3) + 0.1% formic acid" ;
+    SIO:000369 MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_15767,
+        MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_17790,
+        MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_27750,
+        MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_30751 .
+
+MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-dichloromethane-phosphate buffer (2:1:0.8)" ;
+    SIO:000369 MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_15767,
+        MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_17790,
+        MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_26020 .
+
+MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-dichloromethane-trichloroacetic acid (2:1:0.8)" ;
+    SIO:000369 MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_15767,
+        MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_17790,
+        MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_30956 .
+
+MBS:methanol_ethyl_acetate__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-ethyl acetate (1:1)" ;
+    SIO:000369 MBS:methanol_ethyl_acetate__1_1__CHEBI_17790,
+        MBS:methanol_ethyl_acetate__1_1__CHEBI_27750 .
+
+MBS:methanol_water__1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (1:1)" ;
+    SIO:000369 MBS:methanol_water__1_1__CHEBI_15377,
+        MBS:methanol_water__1_1__CHEBI_17790 .
+
+MBS:methanol_water__1_3_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (1:3)" ;
+    SIO:000369 MBS:methanol_water__1_3__CHEBI_15377,
+        MBS:methanol_water__1_3__CHEBI_17790 .
+
+MBS:methanol_water__3_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (3:1)" ;
+    SIO:000369 MBS:methanol_water__3_1__CHEBI_15377,
+        MBS:methanol_water__3_1__CHEBI_17790 .
+
+MBS:methanol_water__3_2_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (3:2)" ;
+    SIO:000369 MBS:methanol_water__3_2__CHEBI_15377,
+        MBS:methanol_water__3_2__CHEBI_17790 .
+
+MBS:methanol_water__4_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (4:1)" ;
+    SIO:000369 MBS:methanol_water__4_1__CHEBI_15377,
+        MBS:methanol_water__4_1__CHEBI_17790 .
+
+MBS:methanol_water__4_1____0_1__formic_acid a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (4:1) + 0.1% formic acid" ;
+    SIO:000369 MBS:methanol_water__4_1____0_1__formic_acid_CHEBI_17790,
+        MBS:methanol_water__4_1____0_1__formic_acid_CHEBI_30751 .
+
+MBS:methanol_water__7_3_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (7:3)" ;
+    SIO:000369 MBS:methanol_water__7_3__CHEBI_15377,
+        MBS:methanol_water__7_3__CHEBI_17790 .
+
+MBS:methanol_water__9_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methanol-water (9:1)" ;
+    SIO:000369 MBS:methanol_water__9_1__CHEBI_15377,
+        MBS:methanol_water__9_1__CHEBI_17790 .
+
+MBS:methyltertbutylether_methanol__3_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methyltertbutylether-methanol (3:1)" ;
+    SIO:000369 MBS:methyltertbutylether_methanol__3_1__CHEBI_17790,
+        MBS:methyltertbutylether_methanol__3_1__CHEBI_27642 .
+
+MBS:methyltertbutylether_methanol_water__2_1_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "methyltertbutylether-methanol-water (2:1:1)" ;
+    SIO:000369 MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_15377,
+        MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_17790,
+        MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_27642 .
+
+MBS:needle_trap_device a CHMO:0001586,
+        owl:NamedIndividual ;
+    rdfs:label "needle trap device" .
+
+MBS:solid__solid_phase_extraction__C18_ a CHMO:0001585,
+        owl:NamedIndividual ;
+    rdfs:label "solid, solid phase extraction (C18)" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__NOS a OBI:0000659,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, NOS" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__PDMS_patch__head_space_solid_phase_microextraction a CHMO:0001589,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, PDMS patch, head space solid phase microextraction" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__dried a OBI:0000659,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, dried" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__dried_in_silica_at_room_temperature a OBI:0000659,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, dried in silica at room temperature" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__fresh a OBI:0000659,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, fresh" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__frozen a OBI:0000659,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, frozen" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:solid_material__head_space_solid_phase_microextraction a CHMO:0001589,
+        owl:NamedIndividual ;
+    rdfs:label "solid material, head space solid phase microextraction" ;
+    SIO:000008 NCIT:C45300 .
+
+MBS:surface__solid_phase_adsorption__C18_ a CHMO:0001585,
+        owl:NamedIndividual ;
+    rdfs:label "surface, solid-phase adsorption (C18)" .
+
+MBS:surface__solvent_dipping a CHMO:0001607,
+        owl:NamedIndividual ;
+    rdfs:label "surface, solvent dipping" .
+
+MBS:surface_removed__internal___after_adsorption a CHMO:0001585,
+        owl:NamedIndividual ;
+    rdfs:label "surface-removed (internal), after adsorption" .
+
+MBS:surface_removed__internal___after_dipping a CHMO:0001607,
+        owl:NamedIndividual ;
+    rdfs:label "surface-removed (internal), after dipping" .
+
+MBS:swabs__dry a OBI:0002600,
+        owl:NamedIndividual ;
+    rdfs:label "swabs, dry" ;
+    SIO:000008 NCIT:C80399 .
+
+MBS:swabs__moist__50__EtOH_ a OBI:0002600,
+        owl:NamedIndividual ;
+    rdfs:label "swabs, moist (50% EtOH)" ;
+    SIO:000008 NCIT:C206328 .
+
+MBS:swabs__solution__100__EtOH_ a OBI:0002600,
+        owl:NamedIndividual ;
+    rdfs:label "swabs, solution (100% EtOH)" ;
+    SIO:000008 NCIT:C70830 .
+
+MBS:swabs__solution__95__EtOH_ a OBI:0002600,
+        owl:NamedIndividual ;
+    rdfs:label "swabs, solution (95% EtOH)" ;
+    SIO:000008 NCIT:C70830 .
+
+MBS:urine__24_hour a EFO:0009123,
+        owl:NamedIndividual ;
+    rdfs:label "urine, 24-hour" .
+
+MBS:urine__NOS a EFO:0009123,
+        owl:NamedIndividual ;
+    rdfs:label "urine, NOS" .
+
+MBS:urine__spot a EFO:0009123,
+        owl:NamedIndividual ;
+    rdfs:label "urine, spot" .
+
+MBS:water__100____deg_C_NOS_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water (100%) (deg_C_NOS)" ;
+    SIO:000369 MBS:water__100____deg_C_NOS__CHEBI_15377 .
+
+MBS:water__94_deg_C_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water (94_deg_C)" ;
+    SIO:000008 94.0 ;
+    SIO:000369 MBS:water__94_deg_C__CHEBI_15377 .
+
+MBS:water__95_deg_C_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water (95_deg_C)" ;
+    SIO:000008 95.0 ;
+    SIO:000369 MBS:water__95_deg_C__CHEBI_15377 .
+
+MBS:water_acetonitrile__149_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water-acetonitrile (149:1)" ;
+    SIO:000369 MBS:water_acetonitrile__149_1__CHEBI_15377,
+        MBS:water_acetonitrile__149_1__CHEBI_38472 .
+
+MBS:water_acetonitrile__250_1_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water-acetonitrile (250:1)" ;
+    SIO:000369 MBS:water_acetonitrile__250_1__CHEBI_15377,
+        MBS:water_acetonitrile__250_1__CHEBI_38472 .
+
+MBS:water_acetonitrile__3_2_ a CHEBI:46787,
+        owl:NamedIndividual ;
+    rdfs:label "water-acetonitrile (3:2)" ;
+    SIO:000369 MBS:water_acetonitrile__3_2__CHEBI_15377,
+        MBS:water_acetonitrile__3_2__CHEBI_38472 .
+
+MBS:whole_organism a CHMO:0001607,
+        owl:NamedIndividual ;
+    rdfs:label "whole organism" .
+
+MBS:acetone_hydrochloric_acid__99_1__CHEBI_15347 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15347 ;
+    SIO:000300 "99" .
+
+MBS:acetone_hydrochloric_acid__99_1__CHEBI_17883 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17883 ;
+    SIO:000300 "1" .
+
+MBS:acetonitrile__100___CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "100%" .
+
+MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "2" .
+
+MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_17824 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17824 ;
+    SIO:000300 "3" .
+
+MBS:acetonitrile_isopropanol_water__3_3_2__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "3" .
+
+MBS:acetonitrile_methanol__1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:acetonitrile_methanol__1_1__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "1" .
+
+MBS:acetonitrile_methanol_water__2_2_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:acetonitrile_methanol_water__2_2_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "2" .
+
+MBS:acetonitrile_methanol_water__2_2_1__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "2" .
+
+MBS:acetonitrile_water__7_3__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "3" .
+
+MBS:acetonitrile_water__7_3__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "7" .
+
+MBS:butanol__100___CHEBI_28885 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:28885 ;
+    SIO:000300 "100%" .
+
+MBS:chloroform_methanol__1_2__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "2" .
+
+MBS:chloroform_methanol__1_2__CHEBI_35255 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:35255 ;
+    SIO:000300 "1" .
+
+MBS:chloroform_methanol_water__1_3_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:chloroform_methanol_water__1_3_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "3" .
+
+MBS:chloroform_methanol_water__1_3_1__CHEBI_35255 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:35255 ;
+    SIO:000300 "1" .
+
+MBS:dichloromethane__100___CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "100%" .
+
+MBS:dichloromethane_methanol__1_1__CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "1" .
+
+MBS:dichloromethane_methanol__1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:dichloromethane_methanol__2_1__CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "2" .
+
+MBS:dichloromethane_methanol__2_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:dichloromethane_methanol__3_1__CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "3" .
+
+MBS:dichloromethane_methanol__3_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:ethanol__100___CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "100%" .
+
+MBS:ethanol_water__19_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__19_1__CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "19" .
+
+MBS:ethanol_water__1_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__1_1__CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__4_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__4_1__CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "4" .
+
+MBS:ethanol_water__4_1__boiling_CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__4_1__boiling_CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "4" .
+
+MBS:ethanol_water__9_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:ethanol_water__9_1__CHEBI_16236 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:16236 ;
+    SIO:000300 "9" .
+
+MBS:ethyl_acetate__100___CHEBI_27750 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:27750 ;
+    SIO:000300 "100%" .
+
+MBS:hexane__100___CHEBI_29021 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:29021 ;
+    SIO:000300 "100%" .
+
+MBS:hexane_methanol__1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:hexane_methanol__1_1__CHEBI_29021 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:29021 ;
+    SIO:000300 "1" .
+
+MBS:methanol__100___CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "100%" .
+
+MBS:methanol_acetonitrile__3_7__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "3" .
+
+MBS:methanol_acetonitrile__3_7__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "7" .
+
+MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "2" .
+
+MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_27750 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:27750 ;
+    SIO:000300 "3" .
+
+MBS:methanol_dichloromethane_ethyl_acetate__1_2_3____0_1__formic_acid_CHEBI_30751 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:30751 ;
+    SIO:000300 "0.1%" .
+
+MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "1" .
+
+MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "2" .
+
+MBS:methanol_dichloromethane_phosphate_buffer__2_1_0_8__CHEBI_26020 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:26020 ;
+    SIO:000300 "0.8" .
+
+MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_15767 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15767 ;
+    SIO:000300 "1" .
+
+MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "2" .
+
+MBS:methanol_dichloromethane_trichloroacetic_acid__2_1_0_8__CHEBI_30956 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:30956 ;
+    SIO:000300 "0.8" .
+
+MBS:methanol_ethyl_acetate__1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methanol_ethyl_acetate__1_1__CHEBI_27750 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:27750 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__1_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__1_3__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "3" .
+
+MBS:methanol_water__1_3__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__3_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__3_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "3" .
+
+MBS:methanol_water__3_2__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "2" .
+
+MBS:methanol_water__3_2__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "3" .
+
+MBS:methanol_water__4_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__4_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "4" .
+
+MBS:methanol_water__4_1____0_1__formic_acid_CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "4" .
+
+MBS:methanol_water__4_1____0_1__formic_acid_CHEBI_30751 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:30751 ;
+    SIO:000300 "0.1%",
+        "1" .
+
+MBS:methanol_water__7_3__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "3" .
+
+MBS:methanol_water__7_3__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "7" .
+
+MBS:methanol_water__9_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:methanol_water__9_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "9" .
+
+MBS:methyltertbutylether_methanol__3_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methyltertbutylether_methanol__3_1__CHEBI_27642 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:27642 ;
+    SIO:000300 "3" .
+
+MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "1" .
+
+MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_17790 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:17790 ;
+    SIO:000300 "1" .
+
+MBS:methyltertbutylether_methanol_water__2_1_1__CHEBI_27642 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:27642 ;
+    SIO:000300 "2" .
+
+MBS:water__100____deg_C_NOS__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "100%" .
+
+MBS:water__94_deg_C__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "100%" .
+
+MBS:water__95_deg_C__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "100%" .
+
+MBS:water_acetonitrile__149_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "149" .
+
+MBS:water_acetonitrile__149_1__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "1" .
+
+MBS:water_acetonitrile__250_1__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "250" .
+
+MBS:water_acetonitrile__250_1__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "1" .
+
+MBS:water_acetonitrile__3_2__CHEBI_15377 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:15377 ;
+    SIO:000300 "3" .
+
+MBS:water_acetonitrile__3_2__CHEBI_38472 a SIO:001088,
+        SIO:010427 ;
+    SIO:000008 CHEBI:38472 ;
+    SIO:000300 "2" .
+

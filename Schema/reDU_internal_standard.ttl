@@ -15,6 +15,16 @@ MBS:internal_standard_1_O_hexadecyl_2_acetyl_snglycero_3_phosphocholine a AFO:00
         owl:NamedIndividual ;
     rdfs:label "Internal Standard 1-O-hexadecyl-2-acetyl-snglycero-3-phosphocholine" .
 
+MBS:internal_standard_13C9_PFNA a AFO:0000432,
+        CHEBI:38397,
+        owl:NamedIndividual ;
+    rdfs:label "Internal Standard 13C9-PFNA" .
+
+MBS:internal_standard_C13_labelled_PFAS_mix a AFO:0000432,
+        CHEBI:134091,
+        owl:NamedIndividual ;
+    rdfs:label "Internal Standard C13-labelled PFAS mix" .
+
 MBS:internal_standard_Sulfadimethoxine_d6 a AFO:0000432,
         owl:NamedIndividual,
         CID:71312411 ;
@@ -84,6 +94,16 @@ MBS:internal_standard_fluconazole a AFO:0000432,
         owl:NamedIndividual ;
     rdfs:label "Internal Standard fluconazole" .
 
+MBS:internal_standard_glycocholic_acid a AFO:0000432,
+        CHEBI:17687,
+        owl:NamedIndividual ;
+    rdfs:label "Internal Standard glycocholic acid" .
+
+MBS:internal_standard_ibuprofen a AFO:0000432,
+        CHEBI:5855,
+        owl:NamedIndividual ;
+    rdfs:label "Internal Standard ibuprofen" .
+
 MBS:internal_standard_lithocholic_acid_d4 a AFO:0000432,
         CHEBI:192785,
         owl:NamedIndividual ;
@@ -122,4 +142,9 @@ MBS:internal_standard_sulfamethizole a AFO:0000432,
         CHEBI:9331,
         owl:NamedIndividual ;
     rdfs:label "Internal Standard sulfamethizole" .
+
+MBS:internal_standard_sulfamethoxazole a AFO:0000432,
+        CHEBI:9332,
+        owl:NamedIndividual ;
+    rdfs:label "Internal Standard sulfamethoxazole" .
 

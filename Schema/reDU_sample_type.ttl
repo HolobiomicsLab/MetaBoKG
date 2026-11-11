@@ -15,6 +15,10 @@ MBS:sampletype_animal a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "animal" .
 
+MBS:sampletype_archaea a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "archaea" .
+
 MBS:sampletype_bacteria a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "bacteria" .
@@ -79,6 +83,10 @@ MBS:sampletype_microalgae a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "microalgae" .
 
+MBS:sampletype_personal_care_product a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "personal care product" .
+
 MBS:sampletype_plant a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "plant" .
@@ -123,6 +131,10 @@ MBS:sampletype_sub_blank_extraction a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "blank_extraction" .
 
+MBS:sampletype_sub_clothing a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "clothing" .
+
 MBS:sampletype_sub_commercial_building a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "commercial_building" .
@@ -159,6 +171,10 @@ MBS:sampletype_sub_dissolvedorganicmatter_water_saline a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "dissolvedorganicmatter_water_saline" .
 
+MBS:sampletype_sub_exudate a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "exudate" .
+
 MBS:sampletype_sub_food_source_NOS a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "food_source_NOS" .
@@ -178,6 +194,10 @@ MBS:sampletype_sub_food_source_fungi a NCIT:C210102,
 MBS:sampletype_sub_food_source_plant a NCIT:C210102,
         owl:NamedIndividual ;
     rdfs:label "food_source_plant" .
+
+MBS:sampletype_sub_frog a NCIT:C210102,
+        owl:NamedIndividual ;
+    rdfs:label "frog" .
 
 MBS:sampletype_sub_house a NCIT:C210102,
         owl:NamedIndividual ;

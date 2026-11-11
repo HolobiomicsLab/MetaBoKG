@@ -2,12 +2,12 @@ import json
 from rdflib import Graph
 
 
-def json_for_config(folder):
-
-    TTL_PATH = f"{folder}/kg.ttl"
-
-    g = Graph()
-    g.parse(TTL_PATH, format="turtle")
+def json_for_config(folder, g: Graph | None = None):
+    """Write {folder}/mapped.json from the named individuals of `g` (default: parse {folder}/kg.ttl)."""
+    if g is None:
+        TTL_PATH = f"{folder}/kg.ttl"
+        g = Graph()
+        g.parse(TTL_PATH, format="turtle")
 
     query = """
     PREFIX owl:  <http://www.w3.org/2002/07/owl#>

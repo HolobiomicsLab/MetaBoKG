@@ -1,0 +1,188 @@
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix AFO: <ttp://purl.allotrope.org/ontologies/role#AFRL_> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
+@prefix morph: <https://github.com/morph-kgc/morph-kgc/function/built-in.ttl#>.
+@prefix schema: <http://schema.org/> .
+
+<#Matches_LogicalSource> a rml:LogicalSource ;
+  rml:source "mapping/csv_output/spectrum_matches.csv" ;
+  rml:referenceFormulation rml:CSV .
+
+<#Papers_LogicalSource> a rml:LogicalSource ;
+  rml:source "mapping/csv_output/spectrum_match_papers.csv" ;
+  rml:referenceFormulation rml:CSV .
+
+<#Paper_URI>
+  rml:termType rml:IRI ;
+  rml:reference "doi_url" ;
+  rml:class dct:BibliographicResource.
+
+<#Paper_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Papers_LogicalSource> ;
+  rml:subjectMap <#Paper_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier ;
+    rml:objectMap [ rml:reference "pmid"; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:title ;
+    rml:objectMap [ rml:reference "title"; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate schema:text ;
+    rml:objectMap [ rml:reference "full_text"; rml:datatype xsd:string ] ;
+  ].
+
+# GNPS jobs and MASSIVE datasets of each paper (data_retriever/job_massive_llm.csv).
+# IRIs match GNPS.ttl so these nodes merge with the job KGs.
+
+<#MASSIVE_Dataset_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/collection/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "massive_id"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Dataset, MS:1000878 .
+
+<#MASSIVE_Dataset_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Matches_LogicalSource> ;
+  rml:subjectMap <#MASSIVE_Dataset_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier ;
+    rml:objectMap [ rml:reference "massive_id"; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dcat:landingPage ;
+    rml:objectMap [
+      rml:template "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession={massive_id}" ;
+      rml:termType rml:IRI
+    ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:isReferencedBy ;
+    rml:objectMap [
+      rml:parentTriplesMap <#Paper_Mapping> ;
+      rml:joinCondition [
+        rml:child "pmid" ;
+        rml:parent "pmid" ;
+      ] ;
+    ] ;
+  ].
+
+<#MASSIVE_File_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/file/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "massive_mzml_usi"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Distribution, MS:1003083 .
+
+<#MASSIVE_File_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Matches_LogicalSource> ;
+  rml:subjectMap <#MASSIVE_File_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label ;
+    rml:objectMap [
+      rml:constant "raw file" ;
+      rml:datatype xsd:string
+    ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate prov:hadMember ;
+    rml:objectMap <#MASSIVE_Spectrum_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dcat:distribution ;
+    rml:objectMap <#MASSIVE_Dataset_URI> ;
+  ].
+
+<#MASSIVE_Spectrum_URI>
+  rml:termType rml:IRI ;
+  rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{massive_usi_scan}" .
+
+<#MASSIVE_Spectrum_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Matches_LogicalSource> ;
+  rml:subjectMap <#MASSIVE_Spectrum_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate SIO:000482 ;
+    rml:objectMap <#GNPS_Spectrum_URI> ;
+  ].
+
+<#GNPS_Spectrum_URI>
+  rml:termType rml:IRI ;
+  rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{gnps_usi}" .
+
+<#GNPS_Spectrum_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Matches_LogicalSource> ;
+  rml:subjectMap <#GNPS_Spectrum_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate SIO:000482 ;
+    rml:objectMap <#MASSIVE_Spectrum_URI> ;
+  ].
+
+<#GNPS_Task_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/gnps_job/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "task_id"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Dataset, prov:Collection.
+
+<#GNPS_Task_Mapping> a rml:TriplesMap ;
+  rml:logicalSource <#Matches_LogicalSource> ;
+  rml:subjectMap <#GNPS_Task_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate dct:isReferencedBy ;
+    rml:objectMap [
+      rml:parentTriplesMap <#Paper_Mapping> ;
+      rml:joinCondition [
+        rml:child "pmid" ;
+        rml:parent "pmid" ;
+      ] ;
+    ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate prov:hadMember ;
+    rml:objectMap <#GNPS_Spectrum_URI> ;
+  ].

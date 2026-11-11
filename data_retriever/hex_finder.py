@@ -155,7 +155,7 @@ def find_gnps_id(md_path: Path) -> dict | None:
 
 def info(summary: Path, max_workers: int = 8) -> pd.DataFrame:
     df = pd.read_csv(summary)
-    df = df[(df["converted"] == "yes") & (df["gnps_urls"].isnull())]
+    df = df[(df["converted"] == "yes") & (df["gnps_task_ids"].isnull())]
 
     md_paths = [
         folder / "papers_md" / (Path(row["filename"]).stem + ".md")
@@ -180,5 +180,5 @@ def info(summary: Path, max_workers: int = 8) -> pd.DataFrame:
 
 if __name__ == "__main__":
     folder = Path("data_retriever")
-    path = folder / "papers_summary_FBMN.csv"
+    path = folder / "papers_summary.csv"
     info(path)

@@ -1,9 +1,11 @@
 """
-Data retriever for papers citing a given PubMed article.
+Data retriever for papers citing the GNPS and/or FBMN papers.
 Citing PMIDs are retrieved from the NIH iCite API (https://icite.od.nih.gov/api).
 Downloads full-text PDFs via the PMC AWS S3 Cloud Service (open access).
 Falls back to PMC XML/TXT if PDF is unavailable.
-Generates a CSV summary of all papers and download status.
+Papers already on disk are not downloaded again.
+Keeps a single papers_summary.csv: metadata, abstract and download status of every
+paper, plus the columns the later stages add, which are carried over between runs.
 
 PMC AWS Cloud Service documentation:
   https://www.ncbi.nlm.nih.gov/pmc/tools/cloud-service/
@@ -19,7 +21,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 # ── Configuration ────────────────────────────────────────────────────────────
-SOURCE_PMID = "27504778"
+SOURCE_PMIDS = ("27504778", "32839597")  # GNPS, FBMN
 OUTPUT_DIR  = Path(__file__).parent / "papers"
 CSV_OUTPUT  = Path(__file__).parent / "papers_summary.csv"
 
@@ -95,7 +97,8 @@ def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
         pmid    = pmid_el.text if pmid_el is not None else ""
 
         title_el = article.find(".//ArticleTitle")
-        title    = (title_el.text or "").strip() if title_el is not None else ""
+        # itertext: .text stops at the first inline tag (<i>, <sup>, ...)
+        title    = "".join(title_el.itertext()).strip() if title_el is not None else ""
 
         # Authors
         authors = []
@@ -108,10 +111,9 @@ def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
 
         # Journal + year
         journal = article.findtext(".//Journal/Title", "")
-        year_el = (
-            article.find(".//PubDate/Year")
-            or article.find(".//PubDate/MedlineDate")
-        )
+        year_el = article.find(".//PubDate/Year")
+        if year_el is None:
+            year_el = article.find(".//PubDate/MedlineDate")
         year = (year_el.text or "")[:4] if year_el is not None else ""
 
         # DOI
@@ -131,7 +133,7 @@ def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
         # Abstract
         abstract_parts = article.findall(".//AbstractText")
         abstract = " ".join(
-            (el.get("Label", "") + ": " if el.get("Label") else "") + (el.text or "")
+            (el.get("Label", "") + ": " if el.get("Label") else "") + "".join(el.itertext())
             for el in abstract_parts
         ).strip()
 
@@ -266,10 +268,10 @@ def download_paper(record: dict, output_dir: Path) -> tuple[bool, str]:
     pmcid      = record.get("pmcid", "")
     safe_title = sanitize_filename(record.get("title", record["pmid"]))
 
-    # Check if any version of this file already exists on disk
+    # Match on the PMID alone: the title in the filename can change between runs
     for ext in DOWNLOAD_PRIORITY:
-        candidate = output_dir / f"PMID{record['pmid']}_{safe_title}.{ext}"
-        if candidate.exists():
+        candidate = next(iter(sorted(output_dir.glob(f"PMID{record['pmid']}_*.{ext}"))), None)
+        if candidate is not None:
             log.info("  [PMID %s] Already on disk → %s", record["pmid"], candidate.name)
             return True, candidate.name
 
@@ -297,14 +299,24 @@ def download_paper(record: dict, output_dir: Path) -> tuple[bool, str]:
 CSV_FIELDS = [
     "pmid", "title", "authors", "journal", "year",
     "doi", "pmcid", "abstract",
-    "downloaded", "filename",
+    "downloaded", "filename", "PMID_cited",
 ]
+PIPE_SEP = " | "
+
+
+def read_csv(path: Path) -> dict[str, dict]:
+    """Rows of the summary CSV by PMID, empty on the first run."""
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {row["pmid"]: row for row in csv.DictReader(fh)}
 
 
 def write_csv(records: list[dict], path: Path) -> None:
-    """Write summary CSV."""
+    """Write summary CSV, keeping the columns the later stages added."""
+    extra = list(dict.fromkeys(k for r in records for k in r if k not in CSV_FIELDS))
     with open(path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS, extrasaction="ignore")
+        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS + extra, restval="")
         writer.writeheader()
         writer.writerows(records)
     log.info("CSV written → %s  (%d rows)", path, len(records))
@@ -315,21 +327,41 @@ def write_csv(records: list[dict], path: Path) -> None:
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Collect citing PMIDs
-    pmids = fetch_citing_pmids(SOURCE_PMID)
-    if not pmids:
+    # 1. Collect citing PMIDs; a paper can cite both sources
+    known = read_csv(CSV_OUTPUT)
+    cited: dict[str, set[str]] = {
+        pmid: set(filter(None, row.get("PMID_cited", "").split(PIPE_SEP)))
+        for pmid, row in known.items()
+    }
+    for source in SOURCE_PMIDS:
+        for pmid in fetch_citing_pmids(source):
+            cited.setdefault(pmid, set()).add(source)
+    if not cited:
         log.warning("No citing articles found. Exiting.")
         return
+    pmids = sorted(cited)
+    log.info("%d papers, %d of them new.", len(pmids), len(set(pmids) - set(known)))
 
     # 2. Fetch metadata (batches of 200 to stay within URL length limits)
     batch_size = 200
-    all_records: list[dict] = []
+    fetched: dict[str, dict] = {}
     for i in range(0, len(pmids), batch_size):
         batch = pmids[i : i + batch_size]
-        all_records.extend(fetch_metadata_batch(batch))
+        fetched.update((r["pmid"], r) for r in fetch_metadata_batch(batch))
         time.sleep(0.4)   # NCBI polite delay (≤3 req/s without API key)
 
-    log.info("Metadata collected for %d articles.", len(all_records))
+    log.info("Metadata collected for %d articles.", len(fetched))
+
+    # PubMed can leave a field empty or skip a paper: keep what the CSV already has
+    all_records: list[dict] = []
+    for pmid in pmids:
+        new = {k: v for k, v in fetched.get(pmid, {}).items() if v}
+        all_records.append(
+            {"pmid": pmid}
+            | known.get(pmid, {})
+            | new
+            | {"PMID_cited": PIPE_SEP.join(sorted(cited[pmid]))}
+        )
 
     # 3. Download papers
     for idx, record in enumerate(all_records, 1):

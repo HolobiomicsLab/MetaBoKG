@@ -109,9 +109,10 @@
   ] ;
   rml:class MBS:MeanRT.
 
+# Same IRI as <#GNPS_Spectrum_URI> in spectrum_match.ttl (keyed on the USI)
 <#MSn_Spectrum_URI>
   rml:termType rml:IRI ;
-  rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{task_id}_{#Filename}_{#SpecIdx}" ;
+  rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{USI}" ;
   # rml:functionExecution [
   #   rml:function func:shortuuid_uri ;
   #   rml:input [
@@ -180,6 +181,7 @@
   ] ;
   rml:class MS:1000041.
 
+
 # <#PrecIntensity_MSn_URI>
 #   rml:termType rml:IRI ;
 #   rml:functionExecution [
@@ -216,96 +218,102 @@
       rml:datatype xsd:string
     ];
   ];
+  # the clustered MSn spectrum of the task MGF (scan = cluster index); it is
+  # the GNPS spectrum of spectrum_match.ttl, which leads on to the sample
   rml:predicateObjectMap [
     rml:predicate prov:wasDerivedFrom;
-    rml:objectMap [
-      rml:parentTriplesMap <#MSn_Spectrum_Mapping>;
-      rml:joinCondition [
-        rml:child "cluster index";
-        rml:parent "#ClusterIdx";
-      ];
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000671;
-    rml:objectMap [
-      rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
-      rml:joinCondition [
-        rml:child "cluster index";
-        rml:parent "id";
-      ];
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000008; # has attribute
-    rml:objectMap <#Charge_Cluster_URI>, <#MZ_Precursor_Cluster_URI>;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000223; # has property
-    rml:objectMap <#RTmean_Cluster_URI>;
+    rml:objectMap <#MSn_Spectrum_URI>;
   ].
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000671;
+  #   rml:objectMap [
+  #     rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
+  #     rml:joinCondition [
+  #       rml:child "cluster index";
+  #       rml:parent "id";
+  #     ];
+  #   ];
+  # ];
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008; # has attribute
+  #   rml:objectMap <#Charge_Cluster_URI>, <#MZ_Precursor_Cluster_URI>;
+  # ];
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000223; # has property
+  #   rml:objectMap <#RTmean_Cluster_URI>;
+  # ].
 
-<#Charge_Cluster_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Summary_LogicalSource>;
-  rml:subjectMap <#Charge_Cluster_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Charge state";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "precursor charge";
-      rml:datatype xsd:integer
-    ];
-  ].
+# <#Charge_Cluster_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Summary_LogicalSource>;
+#   rml:subjectMap <#Charge_Cluster_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Charge state";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "precursor charge";
+#       rml:datatype xsd:integer
+#     ];
+#   ].
 
-<#MZ_Precursor_Cluster_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Summary_LogicalSource>;
-  rml:subjectMap <#MZ_Precursor_Cluster_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Selected precursor m/z";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "parent mass";
-      rml:datatype xsd:double
-    ];
-  ].
+# <#MZ_Precursor_Cluster_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Summary_LogicalSource>;
+#   rml:subjectMap <#MZ_Precursor_Cluster_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Selected precursor m/z";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "parent mass";
+#       rml:datatype xsd:double
+#     ];
+#   ].
 
-<#RTmean_Cluster_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Summary_LogicalSource>;
-  rml:subjectMap <#RTmean_Cluster_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Mean retention time";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "RTMean";
-      rml:datatype xsd:double
-    ];
-  ].
+# <#RTmean_Cluster_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Summary_LogicalSource>;
+#   rml:subjectMap <#RTmean_Cluster_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Mean retention time";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "RTMean";
+#       rml:datatype xsd:double
+#     ];
+#   ].
 
 #################################################################
 # MS2 Spectrum
 #################################################################
 
+# <Task_URI> is defined in GNPS.ttl, which FULL_GNPS.ttl prepends; it gives
+# the same IRI as <#GNPS_Task_URI> in spectrum_match.ttl.
+<#MN_Task_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Cluster_Summary_LogicalSource>;
+  rml:subjectMap <Task_URI> ;
+  rml:predicateObjectMap [
+    rml:predicate prov:hadMember;
+    rml:objectMap <#MSn_Spectrum_URI>;
+  ].
+
 
 <#MSn_Spectrum_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Info_LogicalSource>;
+  rml:logicalSource <#Cluster_Summary_LogicalSource>;
   rml:subjectMap <#MSn_Spectrum_URI>;
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
@@ -315,31 +323,42 @@
     ];
   ];
   rml:predicateObjectMap [
-    rml:predicate SIO:000008;
-    rml:objectMap <#Charge_MSn_URI>;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate SIO:000223; # has property
-    rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
-  ].
-
-<#Charge_MSn_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Info_LogicalSource>;
-  rml:subjectMap <#Charge_MSn_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
+    rml:predicate SIO:000673;
     rml:objectMap [
-      rml:constant "Charge state";
+      rml:reference "USI";
       rml:datatype xsd:string
     ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "#Charge";
-      rml:datatype xsd:integer
-    ];
   ].
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000008;
+  #   rml:objectMap <#Charge_MSn_URI>;
+  # ];
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000223; # has property
+  #   rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
+  # ];
+  # rml:predicateObjectMap [
+  #   rml:predicate SIO:000223; # has property
+  #   rml:objectMap <#MZ_Precursor_MSn_URI>, <#RT_Precursor_MSn_URI>;
+  # ].
+
+# <#Charge_MSn_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Info_LogicalSource>;
+#   rml:subjectMap <#Charge_MSn_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Charge state";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "#Charge";
+#       rml:datatype xsd:integer
+#     ];
+#   ].
 
 # <#PrecIntensity_MSn_Mapping> a rml:TriplesMap;
 #   rml:logicalSource <#Cluster_Info_LogicalSource>;
@@ -359,56 +378,56 @@
 #     ];
 #   ].
 
-<#RT_Precursor_MSn_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Info_LogicalSource>;
-  rml:subjectMap <#RT_Precursor_MSn_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Retention time";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "#RetTime";
-      rml:datatype xsd:double
-    ];
-  ].
+# <#RT_Precursor_MSn_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Info_LogicalSource>;
+#   rml:subjectMap <#RT_Precursor_MSn_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Retention time";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "#RetTime";
+#       rml:datatype xsd:double
+#     ];
+#   ].
 
-<#MZ_Precursor_MSn_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#Cluster_Info_LogicalSource>;
-  rml:subjectMap <#MZ_Precursor_MSn_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "Selected precursor m/z";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "#ParentMass";
-      rml:datatype xsd:double
-    ];
-  ].
+# <#MZ_Precursor_MSn_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Cluster_Info_LogicalSource>;
+#   rml:subjectMap <#MZ_Precursor_MSn_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate rdfs:label;
+#     rml:objectMap [
+#       rml:constant "Selected precursor m/z";
+#       rml:datatype xsd:string
+#     ];
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:value;
+#     rml:objectMap [
+#       rml:reference "#ParentMass";
+#       rml:datatype xsd:double
+#     ];
+#   ].
 
 #################################################################
 # UAI nodes (per annotation)
 #################################################################
 
-<#GNPS_UAI_Mapping_2> a rml:TriplesMap;
-  rml:logicalSource <#Sources_LogicalSource>;
-  rml:subjectMap <#GNPS_UAI_URI>;
-  rml:predicateObjectMap [
-    rml:predicate MBS:scan;
-    rml:objectMap [
-      rml:reference "id"; 
-      rml:datatype xsd:integer
-    ];
-  ].
+# <#GNPS_UAI_Mapping_2> a rml:TriplesMap;
+#   rml:logicalSource <#Sources_LogicalSource>;
+#   rml:subjectMap <#GNPS_UAI_URI>;
+#   rml:predicateObjectMap [
+#     rml:predicate MBS:scan;
+#     rml:objectMap [
+#       rml:reference "id"; 
+#       rml:datatype xsd:integer
+#     ];
+#   ].
 
 
 #################################################################
@@ -472,3 +491,21 @@
       ];
     ];
   ].
+
+#################################################################
+# Raw file links
+#################################################################
+
+# <#MN_Cluster_RawFile_Mapping> a rml:TriplesMap;
+#   rml:logicalSource <#Sources_LogicalSource>;
+#   rml:subjectMap [
+#     rml:template "https://ns.inria.fr/metaboKG/data/spectrum-cluster/{task_id}_{id}"
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate prov:wasDerivedFrom;
+#     rml:objectMap <#GNPS_mzMLFile_Filename_URI>;
+#   ];
+#   rml:predicateObjectMap [
+#     rml:predicate MBS:spectrumMatchedFrom;
+#     rml:objectMap <#GNPS_mzMLFile_Spectrum_URI>;
+#   ].

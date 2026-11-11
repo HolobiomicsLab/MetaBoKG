@@ -7,7 +7,7 @@
         "volume": "99"
       },
       {
-        "class": "CHEBI:36807",
+        "class": "CHEBI:17883",
         "volume": "1"
       }
     ]
@@ -172,7 +172,7 @@
     "term": "ethanol (100%)",
     "component": [
       {
-        "class": "CHEBI:52153",
+        "class": "CHEBI:16236",
         "volume": "100%"
       }
     ]
@@ -224,7 +224,7 @@
         "volume": "4"
       },
       {
-        "class": "CHEBI:74848",
+        "class": "CHEBI:15377",
         "volume": "1"
       }
     ],
@@ -247,8 +247,21 @@
     "term": "ethyl acetate (100%)",
     "component": [
       {
-        "class": "CHEBI:66249",
+        "class": "CHEBI:27750",
         "volume": "100%"
+      }
+    ]
+  },
+  {
+    "term": "hexane-methanol (1:1)",
+    "component": [
+      {
+        "class": "CHEBI:29021",
+        "volume": "1"
+      },
+      {
+        "class": "CHEBI:17790",
+        "volume": "1"
       }
     ]
   },
@@ -256,7 +269,7 @@
     "term": "hexane (100%)",
     "component": [
       {
-        "class": "CHEBI:140659",
+        "class": "CHEBI:29021",
         "volume": "100%"
       }
     ]
@@ -265,7 +278,7 @@
     "term": "methanol (100%)",
     "component": [
       {
-        "class": "CHEBI:45213",
+        "class": "CHEBI:17790",
         "volume": "100%"
       }
     ]

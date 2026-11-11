@@ -4,6 +4,7 @@ import pandas as pd
 import json
 from rdflib import Graph
 from utils.config import bind_graph
+from utils.reDU_mapping.config_json import json_for_config
 from utils.reDU_mapping.SampleExtractionMethod.mapping_redu import map_column_extraction
 
 def mapping_create_and_run(template: str, dfs: dict[str, pd.DataFrame] | None):
@@ -45,7 +46,9 @@ def process(
         else:
             dfs = None
 
-        g += mapping_create_and_run(f"{path}mapping.ttl", dfs)
+        sub_g = mapping_create_and_run(f"{path}mapping.ttl", dfs)
+        json_for_config(path.rstrip('/'), sub_g)
+        g += sub_g
     
     g.serialize(kg_path, format="turtle")
     print("RDF graph serialized")

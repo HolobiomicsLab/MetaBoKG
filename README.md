@@ -40,6 +40,8 @@ evaluated through a battery of competency questions on biochemical
 enrichment, environmental specificity, and cross-instrument analytical
 variation.
 
+> **Last KG update:** 8 November 2026.
+
 ## Architecture
 
 ```text
@@ -54,7 +56,7 @@ variation.
   │                                                                   │
   │   fetch ─► extract ─► jobs ─► map ─► load ─► cq                   │
   │   PMIDs   GNPS/MassIVE   GNPS    morph-kgc   Virtuoso   SPARQL    │
-  │   PDFs    Zenodo IDs    archives  + RML       graphs    + CQ CSVs │
+  │   PDFs    accessions    archives  + RML       graphs    + CQ CSVs │
   └───────────────────────────────────────────────────────────────────┘
                                   │
                                   ▼
@@ -71,12 +73,12 @@ variation.
 A single entry point, [main.py](main.py), drives six stages:
 
 1. **`fetch`** — [data_retriever/pmid.py](data_retriever/pmid.py)  
-   Pull PMIDs citing a seed paper from the NIH iCite API, fetch PubMed
+   Pull PMIDs citing the GNPS and FBMN papers from the NIH iCite API, fetch PubMed
    metadata, download open-access PDFs from the PMC AWS S3 mirror.
 2. **`extract`** — [data_retriever/find_massive_gnps.py](data_retriever/find_massive_gnps.py)  
    Convert PDFs to markdown with [docling](https://github.com/DS4SD/docling);
-   regex-mine GNPS task IDs (with OCR-tolerant fuzzy matching), MassIVE
-   accessions, and Zenodo records.
+   regex-mine GNPS task IDs (with OCR-tolerant fuzzy matching) and MassIVE
+   accessions.
 3. **`jobs`** — [data_retriever/job_download.py](data_retriever/job_download.py)  
    Download and extract the GNPS job archives (classical molecular
    networking and feature-based molecular networking) referenced in every
@@ -136,8 +138,8 @@ uv run python main.py cq --only CQ1 CQ2 CQ3      # re-run a subset of the CQs
 uv run python main.py map load cq
 ```
 
-`fetch` reads its seed PMID from `SOURCE_PMID` in
-[data_retriever/pmid.py](data_retriever/pmid.py); edit it there to retarget.
+`fetch` reads its seed PMIDs from `SOURCE_PMIDS` in
+[data_retriever/pmid.py](data_retriever/pmid.py); edit them there to retarget.
 
 ## The Universal Annotation Identifier (UAI)
 

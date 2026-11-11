@@ -1,10 +1,14 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from dataclasses import dataclass, field
 import gc
+import gzip
 import json
+import re
 import resource
 import shutil
+import subprocess
 import sys
 import morph_kgc
 import mwtab
@@ -12,7 +16,8 @@ import numpy as np
 import pandas as pd
 import os
 from pathlib import Path
-import re
+import requests
+from rdkit import Chem, RDLogger
 from tqdm import tqdm
 from utils.config import bind_graph
 import xml.etree.ElementTree as ET
@@ -53,47 +58,75 @@ GNPS_JOBS_DIR = Path("data_retriever/gnps_jobs")
 MTBLS_DIR = Path("data_retriever/mtbls_study")
 MW_DIR = Path("data_retriever/mw_study")
 
-MATCHING_DIR = Path("/home/matthieu/Documents/ICN/metadata_recon/")
-# metadata_recon writes one <pmid>_<task_id>.csv per reconciled GNPS job
-MATCHING_FILE_RE = re.compile(r"^\d+_[0-9a-fA-F]{32}$")
+PAPERS_CSV = Path("data_retriever/papers_summary.csv")
+
+# spectral_matching/batch_similar_spectra.py: every (task, MASSIVE dataset)
+# result streamed into one JSON list, one record per line
+ALL_MATCHES_JSON = Path("spectral_matching/similarity_results/all_matches.json")
+SPECTRUM_MATCHES_CSV = Path("mapping/csv_output/spectrum_matches.csv")
+# one row per paper of the matched tasks, joined to the matches on pmid
+SPECTRUM_MATCH_PAPERS_CSV = Path("mapping/csv_output/spectrum_match_papers.csv")
+# markdown conversion of each paper, named after papers_summary.csv "filename"
+PAPERS_MD_DIR = Path("data_retriever/papers_md")
 
 
-def _load_matched_sources() -> dict[str, pd.DataFrame]:
-    """Map a GNPS task id to the source files reconciled to a MASSIVE collection.
+def _is_gnps2(job_dir: Path) -> bool:
+    """GNPS2 (gnps2.org) jobs carry job_parameters.yaml, GNPS1 ones do not."""
+    return (job_dir / "job_parameters.yaml").exists()
 
-    Each ``metadata_recon/matching`` CSV lists every source file of one job
-    with the ``collectionID`` it was reconciled to and the ``match_method``
-    that found it. Rows with no ``match_method`` were never matched, so they
-    carry no collection and are dropped here. The same task can be listed
-    under several PMIDs, so per-task frames are concatenated.
+
+def _gnps_spectrum_usi(task_id: str, scan, gnps2: bool = False) -> str:
+    """USI of one clustered spectrum of a GNPS task.
+
+    ``scan`` is the cluster index (MN) or the row ID (FBMN), which is the
+    ``SCANS`` field of the task's clustered MGF: ``spectra/specs_ms.mgf`` on
+    GNPS1, ``nf_output/clustering/specs_ms.mgf`` on GNPS2.
     """
-    matched: dict[str, pd.DataFrame] = {}
-    if not MATCHING_DIR.exists():
-        return matched
-
-    for csv_path in sorted(MATCHING_DIR.glob("*.csv")):
-        if not MATCHING_FILE_RE.match(csv_path.stem):
-            continue
-        task_id = csv_path.stem.split("_", 1)[1]
-        df = pd.read_csv(
-            csv_path,
-            usecols=["mzml", "collectionID", "match_method"],
-            dtype=str,
-            keep_default_na=True,
-        )
-        df = df[df["match_method"].notna() & df["collectionID"].notna()]
-        if df.empty:
-            continue
-        df = df[["mzml", "collectionID"]].drop_duplicates()
-        prev = matched.get(task_id)
-        matched[task_id] = (
-            df if prev is None else pd.concat([prev, df]).drop_duplicates()
-        )
-
-    return matched
+    if gnps2:
+        return f"mzspec:GNPS2:TASK-{task_id}-nf_output/clustering/specs_ms.mgf:scan:{scan}"
+    return f"mzspec:MassIVE:TASK-{task_id}-spectra/specs_ms.mgf:scan:{scan}"
 
 
-MATCHED_SOURCES = _load_matched_sources()
+def _gnps_download_url(task_id: str, gnps2: bool) -> str:
+    """Status page of the task, on GNPS2 or on GNPS1 (ProteoSAFe)."""
+    if gnps2:
+        return f"https://gnps2.org/status?task={task_id}"
+    return f"https://gnps.ucsd.edu/ProteoSAFe/status.jsp?task={task_id}"
+
+
+def _load_papers() -> pd.DataFrame:
+    """Index the papers by PMID."""
+    if not PAPERS_CSV.exists():
+        return pd.DataFrame(columns=["doi", "title", "abstract"])
+    return pd.read_csv(
+        PAPERS_CSV, usecols=["pmid", "doi", "title", "abstract"], dtype=str
+    ).set_index("pmid")
+
+
+def _linked_usis() -> set[str]:
+    """Return the raw file USIs a job or study reached.
+
+    GNPS: the raw files a GNPS spectrum was matched to, read from
+    ``spectrum_matches.csv`` (``massive_mzml_usi``) in chunks, since the file
+    holds tens of millions of hits. MetaboLights and Metabolomics Workbench:
+    the raw files of the mapped studies (``mtbls_files.csv``, ``mw_files.csv``).
+    """
+    usis: set[str] = set()
+    if SPECTRUM_MATCHES_CSV.exists():
+        for chunk in pd.read_csv(
+            SPECTRUM_MATCHES_CSV, usecols=["massive_mzml_usi"], dtype=str,
+            chunksize=5_000_000,
+        ):
+            usis.update(chunk["massive_mzml_usi"].dropna().unique())
+    for files_csv in [
+        *Path("mapping/csv_output/MTBLS").glob("*/mtbls_files.csv"),
+        *Path("mapping/csv_output/MW").glob("*/mw_files.csv"),
+    ]:
+        usis.update(pd.read_csv(files_csv, usecols=["USI"], dtype=str)["USI"].dropna())
+    return usis
+
+
+PAPERS = _load_papers()
 
 
 @dataclass
@@ -117,54 +150,34 @@ class Metadata:
         return f"repo={self.repo} origin={self.origin} id={self.id}"
 
 
+def _doi_url(pmid: str) -> str | None:
+    """DOI URL of a paper, None when its DOI is unknown."""
+    doi = PAPERS["doi"].get(pmid)
+    return f"https://doi.org/{doi}" if isinstance(doi, str) else None
+
+
 def build_sources_df(
     id_meta: Metadata,
-    sources: pd.DataFrame,
+    annotated: pd.DataFrame,
     feature_table: str | None = None,
 ) -> pd.DataFrame:
-    """Return a sources table with one row per (collectionID, mzml).
+    """Return a sources table with one row per annotated GNPS spectrum.
 
-    The collectionID comes from ``metadata_recon/matching``: that folder
-    reconciles each job's source files to a MASSIVE collection, file by
-    file. Only the files it actually matched (non-empty ``match_method``)
-    are kept, so a source that was never reconciled is dropped rather than
-    mapped against a guessed collection.
+    It holds no sample nor raw file: a GNPS spectrum reaches the MASSIVE raw
+    files only through ``spectrum_matches.csv``, keyed on the same ``USI``.
     """
-    task_id = _gnps_job_dir(id_meta.file).name
+    job_dir = _gnps_job_dir(id_meta.file)
+    task_id = job_dir.name
+    gnps2 = _is_gnps2(job_dir)
 
-    sources = sources.copy()
-    # matching lists bare file names; source tables carry full upload paths
-    sources["mzml"] = sources["mzml"].str.rsplit("/", n=1).str[-1]
-
-    matches = MATCHED_SOURCES.get(
-        task_id, pd.DataFrame(columns=["mzml", "collectionID"])
-    )
-    sources = sources.merge(matches, on="mzml", how="inner")
-
+    sources = annotated[["#Scan#", "NumberHits", "USI"]].drop_duplicates("#Scan#")
+    sources = sources.rename(columns={"#Scan#": "id"})
     sources["task_id"] = task_id
+    sources["pmid"] = job_dir.parent.name
+    sources["doi_url"] = _doi_url(job_dir.parent.name)
     sources["feature_table"] = feature_table
-
-    base = "https://gnps.ucsd.edu/ProteoSAFe"
-    default_view = "view_all_annotations_DB"
-    sources["download_url"] = (
-        f"{base}/DownloadResult?task={task_id}&view={default_view}"
-    )
-
-    required = [
-        "collectionID",
-        "mzml",
-        "task_id",
-        "feature_table",
-        "download_url",
-        "annotation_file",
-        "NumberHits",
-        "id",
-    ]
-    missing = set(required) - set(sources.columns)
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-
-    return sources
+    sources["download_url"] = _gnps_download_url(task_id, gnps2)
+    return sources.reset_index(drop=True)
 
 
 def pan_redu_to_dfs(
@@ -174,7 +187,9 @@ def pan_redu_to_dfs(
 
     df = pd.read_csv(redu_path, sep="\t", na_values="missing value")
 
-    df = df[df["ATTRIBUTE_DatasetAccession"].str.startswith("MSV")]
+    # df = df[df["ATTRIBUTE_DatasetAccession"].str.startswith("MSV")]
+    # only the samples a mapped GNPS job reached belong in the graph
+    df = df[df["USI"].isin(_linked_usis())]
     df['filename'] = df['filename'].str.split("/").str[-1]
 
     df["MassSpectrometer"] = (
@@ -245,6 +260,293 @@ GNPS_OPTIONAL_COLUMNS = [
     "InChIKey",
 ]
 
+#################################################################
+# ChEBI resolution of GNPS library compounds
+#################################################################
+
+# ChEBI release tables, and UniChem's ChEBI (src 7) to PubChem CID (src 22) map
+CHEBI_DIR = Path("data_retriever/chebi")
+CHEBI_FLAT_FILES = "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/"
+CHEBI_TABLES = ("compounds", "structures", "database_accession", "names", "secondary_ids")
+UNICHEM_CHEBI_PUBCHEM = (
+    "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/"
+    "wholeSourceMapping/src_id7/src7src22.txt.gz"
+)
+
+# How the ChEBI entry was found, strongest first. The exact routes identify
+# the compound itself and fill ``chebi``; the others fill ``chebi_close``.
+# Pubmed_ID mostly holds PubChem CIDs, but where an InChIKey allows a check,
+# 16% of its ChEBI hits have another skeleton (vs 3% for CAS and names), so
+# it only gives a close match, like the stereo-free InChIKey and the name.
+CHEBI_EXACT_ROUTES = ("inchikey", "chebi_id", "cas")
+CHEBI_CLOSE_ROUTES = ("pubchem_cid", "inchikey_planar", "name")
+
+_CHEBI_INDEX: dict[str, dict[str, int]] | None = None
+
+INCHIKEY_RE = re.compile(r"[A-Z]{14}-[A-Z]{10}-[A-Z]")
+CHEBI_ID_RE = re.compile(r"CHEBI:(\d+)", re.IGNORECASE)
+CAS_RE = re.compile(r"(\d{2,7})-(\d{2})-(\d)")
+# analog and suspect hits name a relative of the compound, not the compound
+ANALOG_NAME_RE = re.compile(
+    r"^(suspect related to|candidate)\b|delta m/?z|delta mass", re.IGNORECASE
+)
+# "Spectral Match to <name> from NIST14"
+NIST_NAME_RE = re.compile(r"^Spectral Match to (.+) from NIST\d*$", re.IGNORECASE)
+# "Massbank:PR300303 <name>|<synonym>", "ReSpect:PT208710 <name>"
+DB_PREFIX_RE = re.compile(r"^[A-Za-z]+:[A-Za-z0-9_-]+\s+")
+NULL_VALUES = {"", "n/a", "na", "nan", "none", "null", "no data", "0", "-"}
+
+
+def _download(url: str, dest: Path) -> Path:
+    if not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tqdm.write(f"Downloading {url}")
+        with requests.get(url, stream=True, timeout=300) as r:
+            r.raise_for_status()
+            tmp = dest.with_suffix(dest.suffix + ".part")
+            with open(tmp, "wb") as f:
+                shutil.copyfileobj(r.raw, f, length=16 * 1024 * 1024)
+            tmp.rename(dest)
+    return dest
+
+
+def _unique_map(keys: pd.Series, ids: pd.Series) -> dict[str, int]:
+    """Keys that point to exactly one ChEBI compound; ambiguous ones are dropped."""
+    pairs = pd.DataFrame({"key": keys, "id": ids}).dropna().drop_duplicates()
+    pairs = pairs[pairs["key"] != ""]
+    return dict(pairs.drop_duplicates("key", keep=False).itertuples(index=False))
+
+
+def _normalize_name(name: str) -> str:
+    return re.sub(r"\s+", " ", name).strip().lower()
+
+
+def _chebi_index() -> dict[str, dict[str, int]]:
+    """Lookup tables from each identifier kind to a ChEBI compound number.
+
+    Built once from the ChEBI flat files, which hold primary IDs only; old
+    (secondary) IDs found in compound names go through ``secondary``.
+    """
+    global _CHEBI_INDEX
+    if _CHEBI_INDEX is not None:
+        return _CHEBI_INDEX
+    path = {
+        t: _download(f"{CHEBI_FLAT_FILES}{t}.tsv.gz", CHEBI_DIR / f"{t}.tsv.gz")
+        for t in CHEBI_TABLES
+    }
+    unichem = _download(UNICHEM_CHEBI_PUBCHEM, CHEBI_DIR / "src7src22.txt.gz")
+
+    def read(table, cols):
+        return pd.read_csv(path[table], sep="\t", usecols=cols, dtype=str, keep_default_na=False)
+
+    compounds = read("compounds", ["id", "name", "stars"])
+    compounds["id"] = compounds["id"].astype(int)
+    stars = compounds.set_index("id")["stars"].replace("", "0").astype(int)
+
+    structures = read("structures", ["compound_id", "standard_inchi_key"])
+    structures["compound_id"] = structures["compound_id"].astype(int)
+    structures = structures[structures["standard_inchi_key"] != ""].drop_duplicates()
+    # one InChIKey shared by several entries: keep the best curated one
+    structures["stars"] = structures["compound_id"].map(stars).fillna(0)
+    best = structures.sort_values(["stars", "compound_id"], ascending=[False, True])
+    inchikey = dict(
+        best.drop_duplicates("standard_inchi_key")[["standard_inchi_key", "compound_id"]]
+        .itertuples(index=False)
+    )
+    planar = _unique_map(
+        structures["standard_inchi_key"].str[:14], structures["compound_id"]
+    )
+
+    accessions = read("database_accession", ["compound_id", "accession_number", "type"])
+    cas = accessions[accessions["type"] == "CAS"]
+    cas_map = _unique_map(cas["accession_number"].str.strip(), cas["compound_id"].astype(int))
+
+    xref = pd.read_csv(unichem, sep="\t", skiprows=1, names=["chebi", "cid"], dtype=str)
+    cid_map = _unique_map(
+        xref["cid"].str.strip(), xref["chebi"].str.removeprefix("CHEBI:").astype(int)
+    )
+
+    names = read("names", ["compound_id", "name", "ascii_name"])
+    all_names = pd.concat(
+        [
+            pd.DataFrame({"name": compounds["name"], "id": compounds["id"]}),
+            pd.DataFrame({"name": names["name"], "id": names["compound_id"].astype(int)}),
+            pd.DataFrame({"name": names["ascii_name"], "id": names["compound_id"].astype(int)}),
+        ]
+    )
+    name_map = _unique_map(all_names["name"].map(_normalize_name), all_names["id"])
+
+    secondary = read("secondary_ids", ["compound_id", "secondary_id"]).astype(int)
+    primary = dict(zip(secondary["secondary_id"], secondary["compound_id"]))
+    primary.update({i: i for i in compounds["id"]})
+
+    _CHEBI_INDEX = {
+        "inchikey": inchikey,
+        "inchikey_planar": planar,
+        "cas": cas_map,
+        "pubchem_cid": cid_map,
+        "name": name_map,
+        "primary": primary,
+    }
+    return _CHEBI_INDEX
+
+
+def _clean(value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    value = value.strip().strip('"').strip()
+    return None if value.lower() in NULL_VALUES else value
+
+
+def _structure_inchikey(inchikey, inchi, smiles) -> str | None:
+    """The given InChIKey, else one computed by RDKit from the InChI or SMILES."""
+    inchikey, inchi, smiles = _clean(inchikey), _clean(inchi), _clean(smiles)
+    if inchikey and INCHIKEY_RE.fullmatch(inchikey):
+        return inchikey
+    # the INCHI column sometimes holds the InChIKey itself
+    if inchi and INCHIKEY_RE.fullmatch(inchi):
+        return inchi
+    mol = None
+    if inchi:
+        mol = Chem.MolFromInchi(inchi if inchi.startswith("InChI=") else f"InChI={inchi}")
+    if mol is None and smiles:
+        mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return None
+    key = Chem.MolToInchiKey(mol)
+    return key or None
+
+
+def _cas_number(value) -> str | None:
+    """A CAS number with its hyphens, checked against its check digit.
+
+    GNPS libraries often store it without hyphens (73223 for 73-22-3).
+    """
+    value = _clean(value)
+    if not value:
+        return None
+    m = CAS_RE.fullmatch(value)
+    if m:
+        body, check = m[1] + m[2], m[3]
+    elif value.isdigit() and 5 <= len(value) <= 10:
+        body, check = value[:-1], value[-1]
+    else:
+        return None
+    total = sum(i * int(d) for i, d in enumerate(reversed(body), 1))
+    if total % 10 != int(check):
+        return None
+    return f"{body[:-2]}-{body[-2:]}-{check}"
+
+
+def _pubchem_cid(value) -> str | None:
+    """GNPS's Pubmed_ID column holds PubChem CIDs, some written as floats."""
+    value = _clean(value)
+    if not value:
+        return None
+    value = value.removesuffix(".0")
+    return value if value.isdigit() else None
+
+
+def _candidate_names(value) -> list[str]:
+    """Plain compound names in a GNPS Compound_Name, none for analog hits."""
+    value = _clean(value)
+    if not value or ANALOG_NAME_RE.search(value):
+        return []
+    if m := NIST_NAME_RE.match(value):
+        value = m[1]
+    value = value.rsplit("!", 1)[-1]  # NCGC00169591-02!<name>
+    value = DB_PREFIX_RE.sub("", value)
+    value = value.split(";")[0]  # "PC(17:1/0:0); [M+H]+ C25H51N1O7P1"
+    value = re.sub(r"\s*\[[^\]]*\]\s*$", "", value)  # "[IIN-based: Match]"
+    value = re.sub(r"\s+CollisionEnergy:\S+$", "", value)
+    value = re.sub(r"\s+-\s+\d+(\.\d+)?\s*eV$", "", value)  # "THIAMINE - 20.0 eV"
+    return [n for n in (_normalize_name(v) for v in value.split("|")) if n]
+
+
+def _resolve_chebi(row, index: dict[str, dict]) -> tuple[int | None, str | None]:
+    """ChEBI compound of one library hit and the route that found it."""
+    key = _structure_inchikey(row["InChIKey"], row["INCHI"], row["Smiles"])
+    if key and (hit := index["inchikey"].get(key)):
+        return hit, "inchikey"
+    name = row["Compound_Name"] if isinstance(row["Compound_Name"], str) else ""
+    for m in CHEBI_ID_RE.finditer(name):
+        if hit := index["primary"].get(int(m[1])):
+            return hit, "chebi_id"
+    if (cas := _cas_number(row["CAS_Number"])) and (hit := index["cas"].get(cas)):
+        return hit, "cas"
+    if (cid := _pubchem_cid(row["Pubmed_ID"])) and (hit := index["pubchem_cid"].get(cid)):
+        return hit, "pubchem_cid"
+    if key and (hit := index["inchikey_planar"].get(key[:14])):
+        return hit, "inchikey_planar"
+    for n in _candidate_names(name):
+        if hit := index["name"].get(n):
+            return hit, "name"
+    return None, None
+
+
+CHEBI_INPUT_COLUMNS = ["InChIKey", "INCHI", "Smiles", "Compound_Name", "CAS_Number", "Pubmed_ID"]
+
+
+def add_chebi_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Add ``chebi``, ``chebi_close`` and ``chebi_match`` to a GNPS hits table.
+
+    ``chebi`` holds the ChEBI number of the library compound when it was
+    identified exactly (InChIKey, ChEBI ID in the name, CAS number);
+    ``chebi_close`` when only the PubChem CID, the stereo-free InChIKey or the
+    name matched. ``chebi_match`` names the route. Each library spectrum is
+    resolved once.
+    """
+    RDLogger.DisableLog("rdApp.*")
+    index = _chebi_index()
+    for col in CHEBI_INPUT_COLUMNS:
+        if col not in df.columns:
+            df[col] = None
+    keyed = df[CHEBI_INPUT_COLUMNS].drop_duplicates()
+    resolved = [_resolve_chebi(row, index) for row in keyed.to_dict("records")]
+    keyed = keyed.assign(
+        _chebi=pd.array([r[0] for r in resolved], dtype="Int64"),
+        chebi_match=[r[1] for r in resolved],
+    )
+    df = df.drop(columns=["chebi", "chebi_close", "chebi_match"], errors="ignore")
+    df = df.merge(keyed, on=CHEBI_INPUT_COLUMNS, how="left")
+    exact = df["chebi_match"].isin(CHEBI_EXACT_ROUTES)
+    df["chebi"] = df["_chebi"].where(exact)
+    df["chebi_close"] = df["_chebi"].where(~exact)
+    return df.drop(columns="_chebi")
+
+
+def add_chebi_columns_from(df: pd.DataFrame, columns: dict[str, str]) -> pd.DataFrame:
+    """``add_chebi_columns`` on a table whose columns have other names.
+
+    ``columns`` maps a resolver input (CHEBI_INPUT_COLUMNS) to the column of
+    ``df`` holding it; inputs left out are empty. Note that ``Pubmed_ID`` is
+    read as a PubChem CID, as in GNPS libraries.
+    """
+    keyed = pd.DataFrame(
+        {c: df[columns[c]] if c in columns else None for c in CHEBI_INPUT_COLUMNS},
+        index=df.index,
+    ).astype(object).where(lambda x: x.notna(), None)
+    resolved = add_chebi_columns(keyed.reset_index(drop=True))
+    out = df.copy()
+    for col in ("chebi", "chebi_close", "chebi_match"):
+        out[col] = resolved[col].array  # keeps chebi an Int64, not a float
+    return out
+
+
+def chebi_csv_source(root: Path = Path("mapping/csv_output/GNPS")) -> None:
+    """Add the ChEBI columns to every gnps_data.csv already written."""
+    files = sorted(root.glob("*/gnps_data.csv"))
+    counts: dict[str, int] = {}
+    for path in tqdm(files, desc="chebi", unit="file"):
+        # keep_default_na: the other columns are written back untouched
+        df = pd.read_csv(path, dtype=str, keep_default_na=False)
+        df = add_chebi_columns(df.replace("", None))
+        for route, n in df["chebi_match"].value_counts().items():
+            counts[route] = counts.get(route, 0) + n
+        df.to_csv(path, index=False)
+    tqdm.write(f"ChEBI routes over {len(files)} files: {counts}")
+
+
 # Headers in FBMN quantification CSVs that are NOT per-sample abundance.
 # Anything else (and not an "Unnamed: N" artefact) is treated as a sample column.
 GNPS_NON_ABUNDANCE_COLS = {
@@ -299,32 +601,21 @@ def _gnps_job_dir(file: Path) -> Path:
     return parent.parent if parent.name == "result_specnets_DB" else parent
 
 
-def _write_full_gnps_mapping(merge_mapping: str, extra_template: str) -> str:
-    with open(f"{MAPPING_FOLDER}{extra_template}") as f:
-        merge_mapping += f.read()
-    with open(f"{MAPPING_FOLDER}FULL_GNPS.ttl", "w") as f:
-        f.write(merge_mapping)
-    return "FULL_GNPS.ttl"
+# GNPS.ttl joined with the workflow mapping. One file per workflow, so that
+# parallel runs mapping an MN and an FBMN job do not overwrite each other's.
+FULL_GNPS_TEMPLATES = {"MN_GPNS.ttl": "FULL_GNPS_MN.ttl", "FBMN_GNPS.ttl": "FULL_GNPS_FBMN.ttl"}
 
 
-def _build_sources(
-    base: pd.DataFrame,
-    df: pd.DataFrame,
-    file: str,
-    id_meta: Metadata,
-    rename: dict[str, str],
-    feature_table: str | None = None,
-) -> pd.DataFrame:
-    sources_df = base.copy()
-    sources_df["annotation_file"] = file
-    sources_df.rename(columns=rename, inplace=True)
-    sources_df = sources_df.merge(
-        df[["#Scan#", "NumberHits"]],
-        left_on="id",
-        right_on="#Scan#",
-        how="inner",
-    ).drop(columns=["#Scan#"])
-    return build_sources_df(id_meta, sources_df, feature_table)
+def _write_full_gnps_mapping(merge_mapping: str, extra_template: str | None) -> str:
+    name = FULL_GNPS_TEMPLATES.get(extra_template, "FULL_GNPS.ttl")
+    if extra_template is not None:
+        merge_mapping += Path(f"{MAPPING_FOLDER}{extra_template}").read_text()
+    # written aside then renamed: a run reading it never sees a half-written file
+    target = Path(f"{MAPPING_FOLDER}{name}")
+    partial = target.with_name(f"{name}.{os.getpid()}.part")
+    partial.write_text(merge_mapping)
+    os.replace(partial, target)
+    return name
 
 
 def _annotate_gnps_df(df: pd.DataFrame, task_id: str) -> None:
@@ -347,7 +638,7 @@ def _annotate_gnps_df(df: pd.DataFrame, task_id: str) -> None:
 
 
 def gnps_to_dfs(
-    file: str, id_meta: Metadata, materialize_abundance: bool = True
+    file: str, id_meta: Metadata, materialize_abundance: bool = False
 ) -> tuple[dict[str, pd.DataFrame | dict], str]:
     with open(f"{MAPPING_FOLDER}GNPS.ttl") as f:
         merge_mapping = f.read() + "\n"
@@ -360,14 +651,25 @@ def gnps_to_dfs(
 
     if "#Scan#" not in df.columns:
         raise ValueError(f"#Scan# column is required for {id_meta}")
-    
+
+    # a stray field shifts every later column of the row, which leaves the CAS
+    # number under Charge: the name and scores of that row can't be trusted
+    if "Charge" in df.columns:
+        shifted = df["Charge"].notna() & pd.to_numeric(df["Charge"], errors="coerce").isna()
+        if shifted.any():
+            print(f"Dropping {shifted.sum()} shifted row(s) of {file}")
+            df = df[~shifted].copy()
+
     task_id = _gnps_job_dir(id_meta.file).name
     _annotate_gnps_df(df, task_id)
+    df = add_chebi_columns(df)
+    gnps2 = _is_gnps2(_gnps_job_dir(id_meta.file))
+    df["USI"] = [
+        _gnps_spectrum_usi(task_id, int(scan), gnps2) for scan in df["#Scan#"]
+    ]
 
     if id_meta.origin != "remote":
-        with open(f"{MAPPING_FOLDER}FULL_GNPS.ttl", "w") as f:
-            f.write(merge_mapping)
-        return {"gnps_data": df}, "FULL_GNPS.ttl"
+        return {"gnps_data": df}, _write_full_gnps_mapping(merge_mapping, None)
 
     is_mn = Path(file).parent.name == "result_specnets_DB"
 
@@ -387,7 +689,13 @@ def gnps_to_dfs(
         return pd.read_csv(summary_path, sep="\t", na_values=["", " ", "N/A"])
 
     def _read_params() -> ET.Element:
-        return ET.parse(job_folder / "params.xml").getroot()
+        # a few jobs were downloaded with an empty params.xml; it only gives
+        # optional values (upload names, software, feature table)
+        try:
+            return ET.parse(job_folder / "params.xml").getroot()
+        except (ET.ParseError, FileNotFoundError):
+            tqdm.write(f"Unreadable params.xml for {id_meta}")
+            return ET.Element("parameters")
 
     def _read_secondary() -> pd.DataFrame:
         if is_mn:
@@ -410,7 +718,12 @@ def gnps_to_dfs(
         )
         if quantification_path is None:
             return pd.DataFrame()
-        return pd.read_csv(quantification_path)
+        if materialize_abundance:
+            return pd.read_csv(quantification_path)
+        return pd.read_csv(
+            quantification_path,
+            usecols=["row ID", "row m/z", "row retention time"],
+        )
 
     with ThreadPoolExecutor(max_workers=3) as ex:
         summary_future = ex.submit(_read_summary)
@@ -421,6 +734,10 @@ def gnps_to_dfs(
         secondary_df = secondary_future.result()
 
     summary_df["task_id"] = task_id
+    # the cluster index is the scan of the clustered spectrum in the task MGF
+    summary_df["USI"] = [
+        _gnps_spectrum_usi(task_id, int(i), gnps2) for i in summary_df["cluster index"]
+    ]
     summary_df["cluster index"] = summary_df["cluster index"].astype(int)
     df["#Scan#"] = df["#Scan#"].astype(int)
 
@@ -444,22 +761,14 @@ def gnps_to_dfs(
             file_map[local] = real
         cluster_df.rename(columns={'#Filename': 'internal_filename'}, inplace=True)
         cluster_df["internal_filename"] = cluster_df["internal_filename"].apply(lambda x: x.replace("inputspectra/", ""))
-        cluster_df["#Filename"] = cluster_df["internal_filename"].apply(lambda x: file_map[x])
-
-        sources_df = _build_sources(
-            cluster_df[["#ClusterIdx", "#Filename", "internal_filename"]],
-            df,
-            file,
-            id_meta,
-            rename={"#Filename": "mzml", "#ClusterIdx": "id"},
-        )
+        cluster_df["#Filename"] = cluster_df["internal_filename"].map(file_map)
 
         template = _write_full_gnps_mapping(merge_mapping, "MN_GPNS.ttl")
         return {
             "gnps_data": df,
             "cluster_info": cluster_df,
             "cluster_summary": summary_df,
-            "sources": sources_df,
+            "sources": build_sources_df(id_meta, df),
         }, template
 
     quant_el = params_root.find(".//parameter[@name='QUANT_TABLE_SOURCE']")
@@ -472,58 +781,30 @@ def gnps_to_dfs(
     ft = params_root.find(".//parameter[@name='quantification_table']")
     feature_table = ft.text[2:] if ft is not None and ft.text is not None else None
 
+    id_cols = ["row ID", "row m/z", "row retention time"]
     abundance_df = secondary_df
-    # some quantification tables ship the row ids only, with no per-sample columns
-    abundance_cols: list[str] = []
-    if not abundance_df.empty:
+    if abundance_df.empty:
+        abundance_df = pd.DataFrame(columns=id_cols + ["mzml", "abundance"])
+    elif materialize_abundance:
         cols = abundance_df.columns.to_series()
         keep_mask = (
             ~cols.isin(GNPS_NON_ABUNDANCE_COLS)
-            & ~cols.str.match(r'^Unnamed:\s*\d+$')
+            & ~cols.str.match(r"^Unnamed:\s*\d+$")
         )
-        abundance_cols = abundance_df.columns[keep_mask].tolist()
-
-    if abundance_df.empty or not abundance_cols:
-        sources_df = df[["#Scan#"]].copy()
-        sources_df['mzml'] = None
-        sources_df = _build_sources(
-            sources_df,
-            df,
-            file,
-            id_meta,
-            rename={"#Scan#": "id"},
-            feature_table=feature_table,
-        )
-        abundance_df = pd.DataFrame(columns=["row ID", "row m/z", "row retention time", "mzml","abundance"])
-        
-    else:
-        id_cols = ['row ID', 'row m/z', 'row retention time']
-        abundance_df = abundance_df[[c for c in id_cols if c in abundance_df.columns] + abundance_cols]
+        abundance_df = abundance_df[id_cols + abundance_df.columns[keep_mask].tolist()]
         abundance_df.columns = abundance_df.columns.str.replace(
-            r'\s*Peak (?:area|height)\s*$', '', regex=True
+            r"\s*Peak (?:area|height)\s*$", "", regex=True
         ).str.strip()
         abundance_df = abundance_df.melt(
-            id_vars=["row ID", "row m/z", "row retention time"],
-            var_name="mzml",
-            value_name="abundance",
+            id_vars=id_cols, var_name="mzml", value_name="abundance"
         )
         abundance_df["abundance"] = pd.to_numeric(abundance_df["abundance"], errors="raise")
         abundance_df = abundance_df[abundance_df["abundance"] > 0]
-
-        sources_df = _build_sources(
-            abundance_df[["row ID", "mzml"]],
-            df,
-            file,
-            id_meta,
-            rename={"row ID": "id"},
-            feature_table=feature_table,
-        )
-
-        if not materialize_abundance:
-            # the sources table already carries the (row ID, mzml) pairs, so
-            # blanking these keeps the feature rows without the per-sample values
-            abundance_df["mzml"] = None
-            abundance_df["abundance"] = None
+    else:
+        # the features only: no sample column
+        abundance_df = abundance_df[id_cols].drop_duplicates("row ID").copy()
+        abundance_df["mzml"] = None
+        abundance_df["abundance"] = None
 
     abundance_df["task_id"] = task_id
     abundance_df["software"] = software_name
@@ -532,11 +813,163 @@ def gnps_to_dfs(
         "gnps_data": df,
         "fbmn_cluster_summary": summary_df,
         "fbmn_abundance": abundance_df,
-        "sources": sources_df,
+        "sources": build_sources_df(id_meta, df, feature_table),
     }, template
 
 
-def maf_to_dfs(maf_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
+# Columns of the MetaboLights MAF specification. MTBLS.ttl references them, so a
+# file lacking one gets it empty (an absent column aborts the
+# materialization). Every other column is a sample abundance column, apart
+# from the curation columns MetaboLights appends.
+MAF_COLUMNS = [
+    "database_identifier",
+    "chemical_formula",
+    "smiles",
+    "inchi",
+    "metabolite_identification",
+    "mass_to_charge",
+    "fragmentation",
+    "modifications",
+    "charge",
+    "retention_time",
+    "taxid",
+    "species",
+    "database",
+    "database_version",
+    "reliability",
+    "uri",
+    "search_engine",
+    "search_engine_score",
+    "smallmolecule_abundance_sub",
+    "smallmolecule_abundance_stdev_sub",
+    "smallmolecule_abundance_std_error_sub",
+]
+MAF_IDENTIFICATION_COLUMNS = [
+    "database_identifier",
+    "chemical_formula",
+    "smiles",
+    "inchi",
+    "metabolite_identification",
+]
+MAF_NON_SAMPLE_COLUMNS = re.compile(
+    r"^(Unnamed:\s*\d+|assigned_\w+|\w+_identifier_search_\w+|standard error|No)$"
+)
+
+
+# papers citing MetaboLights / Metabolomics Workbench studies, and their
+# markdown conversion (named after the "filename" column)
+MM_PAPERS_CSV = Path("data_retriever/MM_papers_summary.csv")
+MM_PAPERS_MD_DIR = Path("data_retriever/MM_papers_md")
+STUDY_PAPERS_COLUMNS = ["study_id", "pmid", "doi_url", "title", "full_text"]
+_MM_PAPERS: "pd.DataFrame | None" = None
+
+
+def _study_papers(study_id: str) -> pd.DataFrame:
+    """Papers of one study: pmid, doi_url (paper IRI, as in
+    spectrum_match.ttl), title and markdown full text."""
+    global _MM_PAPERS
+    if _MM_PAPERS is None:
+        if not MM_PAPERS_CSV.exists():
+            _MM_PAPERS = pd.DataFrame(columns=STUDY_PAPERS_COLUMNS)
+        else:
+            papers = pd.read_csv(
+                MM_PAPERS_CSV,
+                usecols=["pmid", "doi", "title", "filename", "studies"],
+                dtype=str,
+            )
+            papers["study_id"] = papers["studies"].str.split("|")
+            papers = papers.explode("study_id")
+            papers["study_id"] = papers["study_id"].str.strip()
+
+            def _full_text(filename) -> str | None:
+                if not isinstance(filename, str):
+                    return None
+                md = MM_PAPERS_MD_DIR / f"{Path(filename).stem}.md"
+                return md.read_text(errors="replace") if md.exists() else None
+
+            papers["doi_url"] = "https://doi.org/" + papers["doi"]
+            papers["full_text"] = papers["filename"].map(_full_text)
+            _MM_PAPERS = papers[STUDY_PAPERS_COLUMNS].drop_duplicates(
+                ["study_id", "doi_url"]
+            )
+    return _MM_PAPERS[_MM_PAPERS["study_id"] == study_id]
+
+
+_REPO_FILE_USIS: "RepoFileUsis | None" = None
+
+
+def _repo_files() -> "RepoFileUsis":
+    global _REPO_FILE_USIS
+    if _REPO_FILE_USIS is None:
+        _REPO_FILE_USIS = RepoFileUsis()
+    return _REPO_FILE_USIS
+
+
+def _repo_file_usi(study_id: str, path: str) -> str:
+    """USI of a MetaboLights or Metabolomics Workbench data file.
+
+    ``mzspec:<study>:<path in the study file tree>``, as Pan-ReDU builds it,
+    so the file IRI is the one PanRedu.ttl gives the same file.
+    """
+    return _repo_files()(study_id, path)
+
+
+def _add_usis(files: pd.DataFrame, study_id: str) -> pd.DataFrame:
+    """USI column, and in_pan_redu: whether Pan-ReDU lists that same USI
+    (the file node then merges with the Pan-ReDU one)."""
+    files["USI"] = [_repo_file_usi(study_id, f) for f in files["filename"]]
+    if _REPO_FILE_USIS is not None:
+        files["in_pan_redu"] = files["USI"].isin(_REPO_FILE_USIS.redu.usis)
+    else:  # no file: the resolver was never built
+        files["in_pan_redu"] = pd.Series(dtype=bool)
+    return files
+
+
+FILES_COLUMNS = ["study_id", "sample", "filename", "USI", "in_pan_redu"]
+
+
+def _mtbls_assay_files(maf_path: Path) -> pd.DataFrame:
+    """Raw and derived files of the assays whose metabolites the MAF holds.
+
+    The ISA assay file (a_*.txt) lists, per sample, its "MS Assay Name", its
+    "Raw Spectral Data File" and "Derived Spectral Data File" columns, and the
+    "Metabolite Assignment File" it was annotated in. A MAF sample column is
+    named after the assay name or the sample name.
+    """
+    study_id = maf_path.parent.name
+    frames = []
+    for assay_path in maf_path.parent.glob("a_*.txt"):
+        try:
+            assay = pd.read_csv(assay_path, sep="\t", dtype=str, encoding="latin-1")
+        except (pd.errors.ParserError, pd.errors.EmptyDataError):
+            continue
+        maf_cols = [c for c in assay.columns if c.startswith("Metabolite Assignment File")]
+        if not maf_cols or not assay[maf_cols].eq(maf_path.name).any(axis=None):
+            continue
+        assay = assay[assay[maf_cols].eq(maf_path.name).any(axis=1)]
+        file_cols = [
+            c for c in assay.columns
+            if c.startswith(("Raw Spectral Data File", "Derived Spectral Data File"))
+        ]
+        if not file_cols:  # e.g. NMR assays without spectral data file columns
+            continue
+        for name_col in ("MS Assay Name", "Sample Name"):
+            if name_col not in assay.columns:
+                continue
+            long = assay.melt(id_vars=[name_col], value_vars=file_cols, value_name="filename")
+            frames.append(long.rename(columns={name_col: "sample"})[["sample", "filename"]])
+    if not frames:
+        return pd.DataFrame(columns=FILES_COLUMNS)
+    files = pd.concat(frames).dropna().drop_duplicates()
+    files = files[files["filename"].astype(str).str.strip() != ""]
+    files["study_id"] = study_id
+    files = _add_usis(files, study_id)
+    return files[FILES_COLUMNS].reset_index(drop=True)
+
+
+def maf_to_dfs(
+    maf_file: str, id_meta: Metadata, materialize_abundance: bool = False
+) -> dict[str, pd.DataFrame | dict]:
     maf_path = Path(maf_file)
     for encoding in TEXT_ENCODINGS:
         try:
@@ -546,6 +979,9 @@ def maf_to_dfs(maf_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dic
             continue
     else:
         raise NothingToMap(f"{maf_path} is not readable as text")
+    if "metabolite_identification" not in df.columns:
+        # a few studies ship a raw peak table (XCMS/CAMERA) under the m_ name
+        raise NothingToMap(f"{maf_path} is not a metabolite assignment file")
     # SML_ID only counts rows within one MAF file, so on its own it makes row N
     # of every study collapse onto the same URIs once the KGs are merged.
     df["SML_ID"] = pd.Series(range(1, len(df) + 1))
@@ -553,7 +989,85 @@ def maf_to_dfs(maf_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dic
     df["maf_file"] = maf_path.stem
     df["annotation_file"] = str(maf_file)
 
-    return {"mtbls_data": df}
+    sample_cols = [
+        c
+        for c in df.columns
+        if c not in MAF_COLUMNS
+        and c not in ("SML_ID", "study_id", "maf_file", "annotation_file")
+        and not MAF_NON_SAMPLE_COLUMNS.match(str(c))
+    ]
+    for col in MAF_COLUMNS:
+        if col not in df.columns:
+            df[col] = None
+
+    # About a quarter of MAF lines are features nothing was assigned to. MTBLS.ttl
+    # keys the annotation on this column, so those lines give a feature only.
+    identified = (
+        df[MAF_IDENTIFICATION_COLUMNS]
+        .apply(lambda s: s.astype("string").str.strip())
+        .replace("", pd.NA)
+        .notna()
+        .any(axis=1)
+    )
+    df["annotation_key"] = (
+        df["study_id"] + "_" + df["maf_file"] + "_" + df["SML_ID"].astype(str)
+    ).where(identified)
+
+    # The ChEBI ID is the MAF's own database_identifier ("CHEBI:15422"), taken
+    # as is; lines citing another database (HMDB, ...) or none get no ChEBI node.
+    df["chebi"] = pd.to_numeric(
+        df["database_identifier"].astype("string").str.extract(r"CHEBI:(\d+)", flags=re.I)[0],
+        errors="coerce",
+    ).astype("Int64")
+    df["chebi_close"] = pd.NA
+    df["chebi_match"] = pd.Series("database_identifier", index=df.index).where(
+        df["chebi"].notna()
+    )
+    # unidentified lines carry no ChEBI node
+    for col in ("chebi", "chebi_close", "chebi_match"):
+        df[col] = df[col].where(df["annotation_key"].notna())
+
+    # Only MAFs giving abundances in sample columns that the assay ties to a
+    # data file are mapped: there a metabolite links to the files it was
+    # measured in. Many MAFs leave those columns empty (MTBLS13911) or name
+    # samples the assay does not list.
+    files_df = _mtbls_assay_files(maf_path).assign(maf_file=maf_path.stem)
+    linked_samples = set(files_df["sample"])
+    sample_cols = [
+        c for c in sample_cols
+        if c in linked_samples and pd.to_numeric(df[c], errors="coerce").notna().any()
+    ]
+    if not sample_cols:
+        raise NothingToMap(f"{maf_path} has no abundance linked to a data file")
+
+    # the presence only (feature measured in the sample's file), not the value
+    abundance_df = df[["SML_ID", "study_id", "maf_file", *sample_cols]].melt(
+        id_vars=["SML_ID", "study_id", "maf_file"],
+        var_name="sample",
+        value_name="abundance",
+    )
+    abundance = pd.to_numeric(abundance_df["abundance"], errors="coerce")
+    abundance_df = abundance_df[abundance.notna() & (abundance != 0)]
+    abundance_df["abundance"] = None  # empty: morph-kgc maps no value
+
+    # MTBLS.ttl types these as numbers; MAFs hold free text there at times
+    # (MTBLS5219 puts the ion mode, "negative", in charge)
+    for col in ("mass_to_charge", "retention_time"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    charge = pd.to_numeric(df["charge"], errors="coerce")
+    df["charge"] = charge.where(charge == charge.round()).astype("Int64")
+
+    return {
+        "mtbls_data": df[
+            [
+                *MAF_COLUMNS, "SML_ID", "study_id", "maf_file", "annotation_file",
+                "annotation_key", "chebi", "chebi_close", "chebi_match",
+            ]
+        ],
+        "mtbls_abundance": abundance_df,
+        "mtbls_files": files_df,
+        "mtbls_papers": _study_papers(maf_path.parent.name),
+    }
 
 
 # Metabolite columns MW.ttl references. Studies routinely ship only a subset,
@@ -579,41 +1093,135 @@ def _iter_mwtab_documents(mw_file: Path):
     every analysis but one, so decode the documents one by one.
     """
     text = mw_file.read_text()
-    decoder = json.JSONDecoder()
+    # strict=False: some exports carry raw control characters inside strings
+    decoder = json.JSONDecoder(strict=False)
     idx = 0
     found = False
     while idx < len(text):
         try:
-            _, end = decoder.raw_decode(text, idx)
+            doc, end = decoder.raw_decode(text, idx)
         except ValueError:
             break
-        mwtabfile = mwtab.mwtab.MWTabFile(str(mw_file))
-        mwtabfile.read_from_str(text[idx:end])
-        found = True
-        yield mwtabfile
+        # newer exports wrap the analyses in a JSON array instead of
+        # concatenating them
+        for analysis in doc if isinstance(doc, list) else [doc]:
+            # some exports pad the data sections with `false` placeholders,
+            # which mwtab rejects (its force=True drops the wrong indexes)
+            for key, section in analysis.items():
+                if "METABOLITE_DATA" in key or "BINNED_DATA" in key:
+                    for name in ("Data", "Metabolites", "Extended"):
+                        if isinstance(section.get(name), list):
+                            section[name] = [r for r in section[name] if isinstance(r, dict)]
+            mwtabfile = mwtab.mwtab.MWTabFile(str(mw_file))
+            mwtabfile.read_from_str(json.dumps(analysis))
+            found = True
+            yield mwtabfile
         idx = end
         while idx < len(text) and text[idx].isspace():
             idx += 1
 
     if not found:
         # not JSON at all: fall back to the plain mwTab reader
-        yield from mwtab.read_files([str(mw_file)])
+        try:
+            yield from mwtab.read_files([str(mw_file)])
+        except TypeError as exc:  # e.g. a truncated download
+            raise NothingToMap(f"{mw_file}: {exc}") from exc
 
 
 class NothingToMap(Exception):
     """The source file holds no annotation table to map."""
 
 
+# Submitters name the mwTab metabolite columns freely ("KEGG ID", "kegg_id",
+# "KEGG", "PubChem CID", "InChIKey", "Quantified m/z", ...). Keys are the
+# names lowercased with separators collapsed to one space (_mw_column_key);
+# the first alias found in a table wins. Precursor/product/calculated m/z
+# are other quantities and stay unmapped.
+MW_COLUMN_ALIASES = {
+    "Metabolite": ["metabolite", "metabolite name"],
+    "pubchem_id": ["pubchem id", "pubchem cid", "pubchem", "pubchemid", "pubchem code"],
+    "inchi_key": ["inchi key", "inchikey"],
+    "kegg_id": ["kegg id", "kegg", "keggid", "kegg compound id", "kegg code"],
+    "moverz_quant": [
+        "moverz quant", "quantified m z", "quantitated m z", "quant mz", "m z",
+        "mz", "average mz", "m z meas", "medmz", "mass m z", "m z ratio",
+    ],
+    "ri": ["ri", "retention index"],
+    "ri_type": ["ri type"],
+    "other_id": ["other id"],
+    "other_id_type": ["other id type"],
+}
+
+
+def _mw_column_key(name) -> str:
+    return re.sub(r"[\s_\-/()#.]+", " ", str(name).lower()).strip()
+
+
 def _normalize_mw_table(df: pd.DataFrame) -> pd.DataFrame:
-    """Some studies label the metabolite column ``metabolite_name``."""
-    if "Metabolite" not in df.columns and "metabolite_name" in df.columns:
-        df = df.rename(columns={"metabolite_name": "Metabolite"})
-    return df
+    """Rename the free-form mwTab metabolite columns to MW_COLUMN_ALIASES."""
+    keys = {}
+    for col in df.columns:
+        keys.setdefault(_mw_column_key(col), col)
+    renames = {}
+    for target, aliases in MW_COLUMN_ALIASES.items():
+        if target in df.columns:
+            continue
+        source = next((keys[a] for a in aliases if a in keys), None)
+        if source is not None and source not in renames and source not in MW_COLUMN_ALIASES:
+            renames[source] = target
+    return df.rename(columns=renames)
 
 
-def mw_to_dfs(mw_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]:
+def _split_raw_file_names(raw: str) -> list[str]:
+    """The raw files of one RAW_FILE_NAME entry.
+
+    Several files of a sample (polarities, columns) are listed separated by
+    commas, semicolons or spaces. A space-separated entry is split only when
+    every part is a data file (or when the parts repeat), since file names
+    can hold spaces themselves.
+    """
+    names = [n.strip() for n in re.split(r"[,;]", raw) if n.strip()]
+    out = []
+    for name in names:
+        tokens = name.split()
+        if len(tokens) > 1 and (
+            all(_strip_ext(t) != t.lower() for t in tokens) or len(set(tokens)) == 1
+        ):
+            out.extend(dict.fromkeys(tokens))
+        else:
+            out.append(name)
+    return list(dict.fromkeys(out))
+
+
+def _mw_sample_files(mwtabfile, study_id: str, analysis_id: str) -> pd.DataFrame:
+    """Raw file of each sample, from SUBJECT_SAMPLE_FACTORS' RAW_FILE_NAME.
+
+    About a third of the studies give it; the others have no sample to file
+    link.
+    """
+    rows = []
+    for factor in mwtabfile.get("SUBJECT_SAMPLE_FACTORS", []) or []:
+        extra = factor.get("Additional sample data") or {}
+        sample, raw = factor.get("Sample ID"), extra.get("RAW_FILE_NAME")
+        if sample and isinstance(raw, str) and raw.strip() not in ("", "-"):
+            rows.extend(
+                (sample, path)
+                for name in _split_raw_file_names(raw)
+                for path in _repo_files().expand(study_id, name)
+            )
+    files = pd.DataFrame(rows, columns=["sample", "filename"]).drop_duplicates()
+    files["study_id"] = study_id
+    files["analysis_id"] = analysis_id
+    files = _add_usis(files, study_id)
+    return files[[*FILES_COLUMNS, "analysis_id"]]
+
+
+def mw_to_dfs(
+    mw_file: str, id_meta: Metadata, materialize_abundance: bool = False
+) -> dict[str, pd.DataFrame | dict]:
     metabolite_frames: list[pd.DataFrame] = []
     data_frames: list[pd.DataFrame] = []
+    file_frames: list[pd.DataFrame] = []
 
     for mwtabfile in _iter_mwtab_documents(Path(mw_file)):
         header = mwtabfile.get("METABOLOMICS WORKBENCH", {})
@@ -632,22 +1240,34 @@ def mw_to_dfs(mw_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]
         metabolites["study_id"] = study_id
         metabolites["analysis_id"] = analysis_id
         metabolites["instrument"] = acquisition.get("INSTRUMENT_NAME", "")
-        metabolites["ion_mode"] = acquisition.get("ION_MODE", "")
+        # MW.ttl maps it through pan_mapping, which only knows POSITIVE and
+        # NEGATIVE; UNSPECIFIED and "POSITIVE and NEGATIVE" stay unmapped
+        ion_mode = str(acquisition.get("ION_MODE", "")).strip().upper()
+        metabolites["ion_mode"] = (
+            ion_mode.capitalize() if ion_mode in ("POSITIVE", "NEGATIVE") else None
+        )
         metabolites["annotation_file"] = str(mw_file)
         metabolite_frames.append(metabolites)
+        files = _mw_sample_files(mwtabfile, study_id, analysis_id)
+        file_frames.append(files)
 
+        # the presence only (metabolite measured in the sample's file), not
+        # the value, and only for the samples tied to a data file
         data = _normalize_mw_table(mwtabfile.get_table_as_pandas("Data"))
         if data.empty or "Metabolite" not in data.columns:
             continue
-        sample_cols = [c for c in data.columns if c != "Metabolite"]
+        sample_cols = [c for c in data.columns if c in set(files["sample"])]
+        if not sample_cols:
+            continue
         data_long = data.melt(
             id_vars=["Metabolite"],
             value_vars=sample_cols,
             var_name="sample",
             value_name="abundance",
         )
-        data_long["abundance"] = pd.to_numeric(data_long["abundance"], errors="coerce")
-        data_long.dropna(subset=["abundance"], inplace=True)
+        abundance = pd.to_numeric(data_long["abundance"], errors="coerce")
+        data_long = data_long[abundance.notna() & (abundance != 0)].copy()
+        data_long["abundance"] = None  # empty: morph-kgc maps no value
         data_long["study_id"] = study_id
         data_long["analysis_id"] = analysis_id
         data_frames.append(data_long)
@@ -664,41 +1284,67 @@ def mw_to_dfs(mw_file: str, id_meta: Metadata) -> dict[str, pd.DataFrame | dict]
         )
     )
 
+    metabolites = add_chebi_columns_from(
+        pd.concat(metabolite_frames, ignore_index=True),
+        {"InChIKey": "inchi_key", "Compound_Name": "Metabolite", "Pubmed_ID": "pubchem_id"},
+    )
+    # unlike GNPS's Pubmed_ID, MW's pubchem_id is a curated PubChem CID: its
+    # ChEBI entry (UniChem) identifies the compound itself
+    by_cid = metabolites["chebi_match"].eq("pubchem_cid")
+    metabolites["chebi"] = metabolites["chebi"].mask(by_cid, metabolites["chebi_close"])
+    metabolites["chebi_close"] = metabolites["chebi_close"].mask(by_cid, pd.NA)
+    # MW.ttl types these as numbers; the mwTab tables hold free text there at times
+    for col in ("moverz_quant", "ri"):
+        if col in metabolites:
+            metabolites[col] = pd.to_numeric(metabolites[col], errors="coerce")
     return {
-        "mw_metabolites": pd.concat(metabolite_frames, ignore_index=True),
+        "mw_metabolites": metabolites,
         "mw_data": mw_data,
+        "mw_files": pd.concat(file_frames, ignore_index=True),
+        "mw_papers": pd.concat(
+            [_study_papers(s) for s in metabolites["study_id"].unique()],
+            ignore_index=True,
+        ),
     }
+
+
+def _write_tables(dfs: dict[str, pd.DataFrame | dict], folder: Path) -> None:
+    """Write each table as <name>.csv (or <name>.json) in an emptied folder."""
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    for var, df in dfs.items():
+        if isinstance(df, dict):
+            with open(folder / f"{var}.json", "w") as fp:
+                json.dump(df, fp, indent=2)
+        else:
+            df.to_csv(folder / f"{var}.csv", index=False)
 
 
 def mapping_create_and_run(
     kg_path: Path,
     template: str,
-    dfs: dict[str, pd.DataFrame | dict],
+    source_dir: Path,
     file_id: str | None = None,
 ):
+    """Map the tables in ``source_dir`` with ``template`` into ``kg_path``.
+
+    The templates read "mapping/tmp/<table>.csv"; a copy of the template with
+    those sources pointing to ``source_dir`` is written there and mapped, so
+    that each file is mapped from its own folder and runs can go in parallel.
+    """
     if kg_path.exists():
         os.remove(kg_path)
 
-    folder_path = Path("mapping/tmp/")
-    if folder_path.exists():
-        shutil.rmtree(folder_path)
-    folder_path.mkdir()
-    for var, df in dfs.items():
-        if isinstance(df, dict):
-            csv_path = f"{folder_path}/{var}.json"
-            with open(csv_path, "w") as fp:
-                json.dump(df, fp, indent=2)
-        else:
-            csv_path = f"{folder_path}/{var}.csv"
-            df.to_csv(csv_path, index=False)
-
-    del dfs
+    text = Path(f"{MAPPING_FOLDER}{template}").read_text()
+    mappings = source_dir / template
+    mappings.write_text(text.replace('"mapping/tmp/', f'"{source_dir}/'))
 
     config = f"""
     [CONFIGURATION]
     # INPUT
     na_values=#N/A,N/A,#N/A N/A,n/a,NA,<NA>,#NA,NULL,null,NaN,nan,None,nul,missing value,not specified,,
-    # number_of_processes=8
+    {"number_of_processes=" + os.environ["METABOKG_MORPH_PROCESSES"] if "METABOKG_MORPH_PROCESSES" in os.environ else "# number_of_processes=8"}
 
     # LOGS
     logging_level={LOGS_LEVEL}
@@ -707,29 +1353,34 @@ def mapping_create_and_run(
     udfs=utils/udf.py
 
     [DataSource]
-    mappings: {MAPPING_FOLDER}{template}
+    mappings: {mappings}
     """
-    base = "https://ns.inria.fr/metaboKG/data/"
-
     _set_stage(file_id, "materializing")
-    final_kg = morph_kgc.materialize(config)
-
-    final_kg = bind_graph(final_kg)
+    # N-Triples lines straight from morph-kgc: no rdflib graph, no Turtle
+    # serializer (which took ~75% of the time of a MetaboLights file)
+    triples = morph_kgc.materialize_set(config)
 
     _set_stage(file_id, "serializing")
-    final_kg.serialize(kg_path, format="turtle", base=base)
+    # written aside then renamed: an interrupted run leaves no truncated graph
+    # that the next run would take as done
+    partial = kg_path.with_name(kg_path.name + ".part")
+    with gzip.open(partial, "wt", encoding="utf-8", compresslevel=5) as out:
+        for triple in triples:
+            out.write(triple)
+            out.write(" .\n")
+    os.replace(partial, kg_path)
 
 
-def router(file, id_meta: Metadata, materialize_abundance: bool = True):
+def router(file, id_meta: Metadata, materialize_abundance: bool = False):
     repo = id_meta.repo
     if repo == "GNPS":
         return gnps_to_dfs(file, id_meta, materialize_abundance)
     elif repo == "REDU":
         return pan_redu_to_dfs(file, id_meta), "PanRedu.ttl"
     elif repo == "MW":
-        return mw_to_dfs(file, id_meta), "MW.ttl"
+        return mw_to_dfs(file, id_meta, materialize_abundance), "MW.ttl"
     elif repo == "MTBLS":
-        return maf_to_dfs(file, id_meta), "MTBLS.ttl"
+        return maf_to_dfs(file, id_meta, materialize_abundance), "MTBLS.ttl"
     else:
         tqdm.write(f"Unsupported file format: {file}")
         sys.exit(1)
@@ -741,42 +1392,41 @@ def process_file(
     materialize: bool = True,
     save: bool = True,
     rewrite: bool = False,
-    materialize_abundance: bool = True,
+    materialize_abundance: bool = False,
 ) -> None:
-    kg_name = f"{id_meta.id}.ttl"
+    kg_name = f"{id_meta.id}.nt.gz"
     kg_path = Path(f"mapping/kg/{kg_name}")
+    # graphs written before the switch to N-Triples
+    legacy_kg_path = Path(f"mapping/kg/{id_meta.id}.ttl")
     csv_folder = Path(f"mapping/csv_output/{id_meta.repo}/{id_meta.id}")
 
     if (
         "38123557" in str(_gnps_job_dir(id_meta.file).parent)
     ):  # Open access repository-scale propagated nearest neighbor suspect spectral library for untargeted metabolomics
         kg_name = f"{id_meta.id}_GNPS.ttl"
-    done_path = kg_path if materialize else csv_folder
-    if done_path.exists() and not rewrite:
+    done = (kg_path.exists() or legacy_kg_path.exists()) if materialize else csv_folder.exists()
+    if done and not rewrite:
         return
+    if materialize and legacy_kg_path.exists():
+        legacy_kg_path.unlink()
     if "METABOLOMICS-SNETS-MZMINE" in str(id_meta.file):
         return
 
     _set_stage(id_meta.id, "preprocessing")
     try:
         dfs, template = router(file, id_meta, materialize_abundance)
-    except NothingToMap as exc:
+    except (NothingToMap, pd.errors.ParserError) as exc:
+        # ParserError: a malformed table, e.g. MTBLS12457's MAF has more
+        # fields on its data rows than in its header
         tqdm.write(f"Skipping {id_meta}: {exc}")
         return
-    if save:
+    # the mapping reads the saved tables, so materializing implies saving
+    if save or materialize:
         _set_stage(id_meta.id, "saving")
-        folder_path = str(csv_folder)
-        os.makedirs(folder_path, exist_ok=True)
-        for var, df in dfs.items():
-            if isinstance(df, dict):
-                csv_path = f"{folder_path}/{var}.json"
-                with open(csv_path, "w") as fp:
-                    json.dump(df, fp, indent=2)
-            else:
-                csv_path = f"{folder_path}/{var}.csv"
-                df.to_csv(csv_path, index=False)
+        _write_tables(dfs, csv_folder)
+    del dfs
     if materialize:
-        mapping_create_and_run(kg_path, template, dfs, file_id=id_meta.id)
+        mapping_create_and_run(kg_path, template, csv_folder, file_id=id_meta.id)
 
 
 def iterate_local_sources(
@@ -784,7 +1434,9 @@ def iterate_local_sources(
     save: bool = True,
     rewrite: bool = False,
     origin: str = "remote",
-    materialize_abundance: bool = True,
+    materialize_abundance: bool = False,
+    shard: tuple[int, int] = (0, 1),
+    repos: tuple[str, ...] = ("GNPS", "MTBLS", "MW"),
 ):
     processed_files: list[str] = []
 
@@ -795,28 +1447,27 @@ def iterate_local_sources(
         # result_specnets_DB/ instead of directly in the job folder.
         {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/result_specnets_DB/*.tsv"},
         {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/FEATURE-BASED*.tsv"},
-        #{"repo": "MTBLS", "root": MTBLS_DIR, "pattern": "*/*maf.tsv"},
-        #{"repo": "MW", "root": MW_DIR, "pattern": "*/*.json"},
+        {"repo": "MTBLS", "root": MTBLS_DIR, "pattern": "*/*maf.tsv"},
+        {"repo": "MW", "root": MW_DIR, "pattern": "*/*.json"},
     ]
-
-    # only jobs reconciled in metadata_recon/matching carry a collectionID
-    known_task_ids = set(MATCHED_SOURCES)
 
     tasks: list[tuple[str, Path]] = []
     for repo_info in repositories:
         repo_name = repo_info["repo"]
+        if repo_name not in repos:
+            continue
         for file_path in repo_info["root"].glob(repo_info["pattern"]):
             #print(file_path)
-            if not file_path.is_file() or not _has_header(file_path):
-                continue
-            # a job with no matching CSV has no collection to attach to
             if (
-                repo_name == "GNPS"
-                and _gnps_job_dir(file_path).name not in known_task_ids
+                not file_path.is_file()
+                or file_path.name == FILE_TREE_NAME
+                or not _has_header(file_path)
             ):
                 continue
             print(file_path)
             tasks.append((repo_name, file_path))
+    # --shard i/n: this process maps every n-th file, starting at the i-th
+    tasks = tasks[shard[0]::shard[1]]
 
     global _PBAR
     pbar = tqdm(
@@ -861,7 +1512,390 @@ def metadata_source(rewrite: bool = True, materialize: bool = True):
     process_file(metadata_path, id_meta, materialize=materialize, rewrite=rewrite)
 
 
-SOURCE_CHOICES = ("metadata", "local", "both")
+def _write_match_papers(pmids: set[str], out_csv: Path) -> None:
+    """Write pmid, doi_url, title and markdown full text of each paper once.
+
+    The full texts are kept out of the matches CSV: repeated on every hit
+    they would weigh about a terabyte.
+    """
+    papers = pd.read_csv(
+        PAPERS_CSV, usecols=["pmid", "doi", "title", "filename"], dtype=str
+    ).drop_duplicates("pmid")
+    papers = papers[papers["pmid"].isin(pmids)]
+    missing = pmids - set(papers["pmid"])
+    if missing:
+        papers = pd.concat([papers, pd.DataFrame({"pmid": sorted(missing)})])
+
+    def _full_text(filename) -> str | None:
+        if not isinstance(filename, str):
+            return None
+        md = PAPERS_MD_DIR / f"{Path(filename).stem}.md"
+        return md.read_text(errors="replace") if md.exists() else None
+
+    papers["doi_url"] = "https://doi.org/" + papers["doi"]
+    papers["full_text"] = papers["filename"].map(_full_text)
+    papers = papers[["pmid", "doi_url", "title", "full_text"]].sort_values("pmid")
+    papers.to_csv(out_csv, index=False)
+    tqdm.write(
+        f"{len(papers)} papers ({papers['full_text'].notna().sum()} with full text)"
+        f" -> {out_csv}"
+    )
+
+
+REDU_TSV = Path("test/data/redu_metadata.tsv")
+
+
+# Mass spectrometry data and archive extensions. Only these are stripped, and
+# repeatedly, so x.raw.zip, x.wiff.scan and x.mzML all key as x, while a dot
+# inside a sample name (S1.2) is kept.
+MS_FILE_EXTENSIONS = {
+    "raw", "wiff", "wiff2", "scan", "mzml", "mzxml", "mzdata", "mzdata.xml", "cdf",
+    "netcdf", "d", "mgf", "lcd", "qgd", "baf", "tdf", "yep", "fid", "ser", "ms",
+    "zip", "gz", "tar", "tgz", "7z", "rar",
+}
+_EXT_RE = re.compile(r"^(.+)\.([A-Za-z0-9]+)$")
+
+
+def _strip_ext(path: str) -> str:
+    path = path.lower()
+    while (m := _EXT_RE.match(path)) and m.group(2) in MS_FILE_EXTENSIONS:
+        path = m.group(1)
+    return path
+
+
+def _vendor_dir(path: str) -> str:
+    """Cut a path inside a vendor folder (Agilent/Bruker x.d/) at that folder.
+
+    MetaboLights lists the files inside (x.D/AcqData/..., x.D/data.ms) where
+    ReDU lists the folder or its conversion (x.mzML).
+    """
+    parts = path.split("/")
+    for i, part in enumerate(parts[:-1]):
+        if part.lower().endswith(".d"):
+            return "/".join(parts[: i + 1])
+    return path
+
+
+def _redu_path_key(path: str) -> str:
+    """A MASSIVE file path without its top folder nor extension.
+
+    The same file is ``peak/x.mzXML``, ``spectrum/x.mzXML`` or
+    ``ccms_peak/x.mzML`` depending on who lists it.
+    """
+    path = _vendor_dir(path)
+    return _strip_ext(path.split("/", 1)[1] if "/" in path else path)
+
+
+def _redu_stem_key(path: str) -> str:
+    return _strip_ext(_vendor_dir(path).rsplit("/", 1)[-1])
+
+
+def _redu_parent_stem_key(path: str) -> str:
+    """Parent folder and file name: tells apart a NEG/x and a POS/x whose
+    paths differ above (RAW_FILES against DERIVED_FILES)."""
+    parts = _vendor_dir(path).rsplit("/", 2)
+    return "/".join([parts[-2].lower(), _strip_ext(parts[-1])]) if len(parts) > 1 else _strip_ext(parts[-1])
+
+
+class ReduFileUsis:
+    """Find the Pan-ReDU USI of a MASSIVE raw file.
+
+    The file is looked up by dataset and path (top folder and extension
+    aside), then by parent folder and file name, then by file name alone. A key held by two ReDU files of a
+    dataset is dropped rather than guessed. A file ReDU does not list (often
+    a blank or a wash) gets ``mzspec:<dataset>:<path>``, the ReDU format.
+    """
+
+    def __init__(self, redu_tsv: Path = REDU_TSV, accession_prefix: str | tuple = "MSV"):
+        redu = pd.read_csv(
+            redu_tsv, sep="\t", usecols=["ATTRIBUTE_DatasetAccession", "USI"], dtype=str
+        ).dropna().drop_duplicates()
+        redu = redu[redu["ATTRIBUTE_DatasetAccession"].str.startswith(accession_prefix)]
+        self.usis = set(redu["USI"])
+        path = redu["USI"].str.split(":", n=2).str[2]
+        self.by_path = self._unique(redu, path.map(_redu_path_key))
+        self.by_parent_stem = self._unique(redu, path.map(_redu_parent_stem_key))
+        self.by_stem = self._unique(redu, path.map(_redu_stem_key))
+        self.cache: dict[tuple[str, str], str] = {}
+
+    @staticmethod
+    def _unique(redu: pd.DataFrame, key: pd.Series) -> dict[tuple[str, str], str]:
+        keyed = redu.assign(key=key).drop_duplicates(
+            ["ATTRIBUTE_DatasetAccession", "key"], keep=False
+        )
+        return dict(zip(zip(keyed["ATTRIBUTE_DatasetAccession"], keyed["key"]), keyed["USI"]))
+
+    def __call__(self, massive_id: str, path: str) -> str:
+        usi = self.cache.get((massive_id, path))
+        if usi is None:
+            usi = (
+                self.by_path.get((massive_id, _redu_path_key(path)))
+                or self.by_parent_stem.get((massive_id, _redu_parent_stem_key(path)))
+                or self.by_stem.get((massive_id, _redu_stem_key(path)))
+                or f"mzspec:{massive_id}:{path}"
+            )
+            self.cache[(massive_id, path)] = usi
+        return usi
+
+
+# data file paths of a study, written by data_retriever/download_studies.py
+FILE_TREE_NAME = "file_tree.json"
+
+
+_ARCHIVE_EXTENSIONS = (".zip", ".gz", ".tar.gz", ".tgz", ".tar", ".7z", ".rar")
+
+# what follows a sample name in the files of its polarities: x+.raw, x-.raw,
+# x_pos.mzML, x-negative.mzML
+_POLARITY_MARK = re.compile(r"^[-_ .]?([+-]|pos(itive)?|neg(ative)?)$", re.IGNORECASE)
+
+
+class RepoFileUsis:
+    """Find the USI of a file an ISA assay or a mwTab RAW_FILE_NAME names.
+
+    Pan-ReDU's USI is ``mzspec:<study>:<path>`` with the path of the file in
+    the study tree (MetaboLights FILES/..., Workbench archive path), which
+    the metadata gives only partly: a file name without its folder, another
+    extension (x.raw for the x.mzML of the tree), or none. The name is
+    looked up in the study's FILE_TREE_NAME by exact path, then by path
+    suffix, then by parent folder and stem, then by stem. When several tree
+    files fit, the one Pan-ReDU lists is taken; if that leaves several, none
+    is. A study without a tree, or a name the tree lacks, falls back on the
+    Pan-ReDU listing (ReduFileUsis).
+    """
+
+    def __init__(self, roots: tuple[Path, ...] = (MTBLS_DIR, MW_DIR)):
+        self.roots = roots
+        self.redu = ReduFileUsis(accession_prefix=("MTBLS", "ST"))
+        self.trees: dict[str, dict | None] = {}
+        self.cache: dict[tuple[str, str], str] = {}
+
+    def _tree(self, study_id: str) -> dict | None:
+        if study_id not in self.trees:
+            tree = None
+            for root in self.roots:
+                path = root / study_id / FILE_TREE_NAME
+                files = json.loads(path.read_text())["files"] if path.exists() else []
+                # an empty listing (some Workbench archives) is no tree
+                if files:
+                    tree = {"paths": set(files), "by_name": {}, "by_parent_stem": {}, "by_stem": {}}
+                    for f in files:
+                        tree["by_name"].setdefault(f.rsplit("/", 1)[-1].lower(), []).append(f)
+                        tree["by_parent_stem"].setdefault(_redu_parent_stem_key(f), []).append(f)
+                        tree["by_stem"].setdefault(_redu_stem_key(f), []).append(f)
+                    break
+            self.trees[study_id] = tree
+        return self.trees[study_id]
+
+    def _pick(self, study_id: str, candidates: list[str]) -> str | None:
+        if len(candidates) == 1:
+            return candidates[0]
+        listed = [c for c in candidates if f"mzspec:{study_id}:{c}" in self.redu.usis]
+        return listed[0] if len(listed) == 1 else None
+
+    def _resolve(self, study_id: str, name: str) -> str | None:
+        tree = self._tree(study_id)
+        if tree is None:
+            return None
+        if name in tree["paths"]:
+            return name
+        lower = name.lower()
+        base = lower.rsplit("/", 1)[-1]
+        suffix = [
+            p for p in tree["by_name"].get(base, [])
+            if p.lower() == lower or p.lower().endswith("/" + lower)
+        ]
+        return (
+            self._pick(study_id, suffix)
+            or ("/" in name and self._pick(study_id, tree["by_parent_stem"].get(_redu_parent_stem_key(name), [])))
+            or self._pick(study_id, tree["by_stem"].get(_redu_stem_key(name), []))
+            or None
+        )
+
+    def expand(self, study_id: str, name: str) -> list[str]:
+        """The tree files a mwTab RAW_FILE_NAME entry stands for.
+
+        A name the tree holds stands for itself. Otherwise it may be several
+        names separated by spaces without extension ("5_neg 5_neg2 5_Pos"),
+        taken when the tree holds each of them, or a sample name whose files
+        carry a polarity mark ("DS1-28-02" for DS1-28-02-.raw and
+        DS1-28-02+.raw). Anything else is kept as is.
+        """
+        tree = self._tree(study_id)
+        clean = name.strip()
+        if tree is None or self._resolve(study_id, clean):
+            return [name]
+        tokens = clean.split()
+        if len(tokens) > 1:
+            paths = [self._resolve(study_id, t) for t in tokens]
+            if all(paths):
+                return list(dict.fromkeys(paths))
+        stem = _redu_stem_key(clean)
+        marked = [
+            p for key, paths in tree["by_stem"].items()
+            if key.startswith(stem) and _POLARITY_MARK.match(key[len(stem):])
+            for p in paths
+        ]
+        return marked or [name]
+
+    def __call__(self, study_id: str, name: str) -> str:
+        key = (study_id, name)
+        usi = self.cache.get(key)
+        if usi is None:
+            clean = re.sub(r"^(\./|/)+", "", str(name).strip().replace("\\", "/"))
+            path = self._resolve(study_id, clean)
+            if path:
+                usi = f"mzspec:{study_id}:{path}"
+                # Pan-ReDU lists x.raw.zip where the repository now holds
+                # the unzipped x.raw: the file is the same, so is its node
+                for ext in _ARCHIVE_EXTENSIONS:
+                    if usi not in self.redu.usis and usi + ext in self.redu.usis:
+                        usi += ext
+            else:
+                usi = self.redu(study_id, clean)
+            self.cache[key] = usi
+        return usi
+
+
+def spectrum_matches_source(
+    matches_json: Path = ALL_MATCHES_JSON,
+    out_csv: Path = SPECTRUM_MATCHES_CSV,
+    papers_csv: Path = SPECTRUM_MATCH_PAPERS_CSV,
+) -> int:
+    """Write one CSV row per (GNPS task spectrum, MASSIVE dataset spectrum) hit.
+
+    Each hit carries the PMID of the paper its task was found in, the
+    GNPS task and the MASSIVE dataset searched: each record is one (pmid,
+    task_id, massive_id) row of ``data_retriever/job_massive_llm.csv``. The
+    papers themselves go to ``papers_csv``.
+
+    The combined JSON is several GB, but batch_similar_spectra writes one
+    task record per line, so it is decoded one record at a time. Query keys
+    that are not scan numbers (an MGF title fallback) cannot form a USI and
+    are skipped.
+    """
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    n_rows = n_skipped = 0
+    pmids: set[str] = set()
+    file_usi = ReduFileUsis()
+    with open(matches_json) as src, open(out_csv, "w", newline="") as dst:
+        writer = csv.writer(dst)
+        writer.writerow(
+            [
+                "gnps_usi",
+                "cosine",
+                "massive_usi_scan",
+                "massive_mzml_usi",
+                "pmid",
+                "task_id",
+                "massive_id",
+            ]
+        )
+        for line in tqdm(src, desc="spectrum matches", unit="task"):
+            line = line.strip().strip(",")
+            if line in ("", "[", "]"):
+                continue
+            record = json.loads(line)
+            task_id, massive_id = record["task_id"], record["massive_id"]
+            gnps2 = record["query_mgf"].endswith("nf_output/clustering/specs_ms.mgf")
+            pmid = str(record["pmid"])
+            pmids.add(pmid)
+            for query, hits in record["matches"].items():
+                if not query.isdigit():
+                    n_skipped += 1
+                    continue
+                gnps_usi = _gnps_spectrum_usi(task_id, query, gnps2)
+                writer.writerows(
+                    (
+                        gnps_usi,
+                        hit["score"],
+                        f"mzspec:{massive_id}:{hit['file']}:scan:{hit['scan']}",
+                        file_usi(massive_id, hit["file"]),
+                        pmid,
+                        task_id,
+                        massive_id,
+                    )
+                    for hit in hits
+                )
+                n_rows += len(hits)
+            del record
+    tqdm.write(
+        f"{n_rows} spectrum matches -> {out_csv}"
+        + (f" ({n_skipped} non-scan queries skipped)" if n_skipped else "")
+    )
+    _write_match_papers(pmids, papers_csv)
+    return n_rows
+
+
+SPECTRUM_MATCH_TEMPLATE = "spectrum_match.ttl"
+KG_DIR = Path("mapping/kg")
+SPECTRUM_MATCH_TMP = Path("mapping/tmp_spectrum_match")
+SPECTRUM_MATCH_CHUNK_ROWS = 1_000_000
+
+
+def spectrum_match_kg(chunk_rows: int = SPECTRUM_MATCH_CHUNK_ROWS) -> int:
+    """Materialize spectrum_match.ttl into gzipped N-Triples parts.
+
+    The matches CSV holds tens of millions of rows: as one rdflib graph it
+    needs hours and a ~25 GB Turtle file. Each chunk is instead written by
+    morph-kgc straight to N-Triples and gzipped into
+    ``mapping/kg/spectrum_match_<n>.nt.gz``, which Virtuoso's bulk loader
+    reads as is. A chunk only carries the papers its rows cite, so the full
+    texts are not repeated in every part; triples shared by two parts
+    (datasets, tasks, files) are merged on load.
+    """
+    for old in KG_DIR.glob("spectrum_match_*.nt.gz"):
+        old.unlink()
+    if SPECTRUM_MATCH_TMP.exists():
+        shutil.rmtree(SPECTRUM_MATCH_TMP)
+    SPECTRUM_MATCH_TMP.mkdir(parents=True)
+    matches_csv = SPECTRUM_MATCH_TMP / "spectrum_matches.csv"
+    papers_csv = SPECTRUM_MATCH_TMP / "spectrum_match_papers.csv"
+    nt_path = SPECTRUM_MATCH_TMP / "part.nt"
+
+    mapping = (Path(MAPPING_FOLDER) / SPECTRUM_MATCH_TEMPLATE).read_text()
+    for name, chunk_path in (
+        ("spectrum_matches.csv", matches_csv),
+        ("spectrum_match_papers.csv", papers_csv),
+    ):
+        mapping, n = re.subn(
+            rf'rml:source "[^"]*{re.escape(name)}"', f'rml:source "{chunk_path}"', mapping
+        )
+        if not n:
+            raise ValueError(f"{SPECTRUM_MATCH_TEMPLATE} has no rml:source for {name}")
+    mapping_path = SPECTRUM_MATCH_TMP / SPECTRUM_MATCH_TEMPLATE
+    mapping_path.write_text(mapping)
+    config_path = SPECTRUM_MATCH_TMP / "config.ini"
+    config_path.write_text(
+        "[CONFIGURATION]\n"
+        f"logging_level={LOGS_LEVEL}\n"
+        "udfs=utils/udf.py\n"
+        f"output_file={nt_path}\n"
+        "output_format=N-TRIPLES\n"
+        "[DataSource]\n"
+        f"mappings: {mapping_path}\n"
+    )
+
+    papers = pd.read_csv(SPECTRUM_MATCH_PAPERS_CSV, dtype=str)
+    # ~360 bytes a row: a rough total for the progress bar
+    total = SPECTRUM_MATCHES_CSV.stat().st_size // 360 // chunk_rows + 1
+    n_parts = 0
+    chunks = pd.read_csv(SPECTRUM_MATCHES_CSV, dtype=str, chunksize=chunk_rows)
+    for n_parts, chunk in enumerate(tqdm(chunks, total=total, desc="spectrum match KG", unit="part"), 1):
+        chunk.to_csv(matches_csv, index=False)
+        papers[papers["pmid"].isin(chunk["pmid"])].to_csv(papers_csv, index=False)
+        subprocess.run([sys.executable, "-m", "morph_kgc", str(config_path)], check=True)
+        part = KG_DIR / f"spectrum_match_{n_parts:04d}.nt.gz"
+        with open(nt_path, "rb") as src, gzip.open(part, "wb", compresslevel=5) as dst:
+            shutil.copyfileobj(src, dst, length=16 * 1024 * 1024)
+        nt_path.unlink()
+    shutil.rmtree(SPECTRUM_MATCH_TMP)
+    tqdm.write(f"{n_parts} spectrum match parts -> {KG_DIR}/spectrum_match_*.nt.gz")
+    return n_parts
+
+
+SOURCE_CHOICES = (
+    "metadata", "local", "both", "spectrum-matches", "spectrum-match-kg", "chebi"
+)
 
 
 def main() -> int:
@@ -874,7 +1908,13 @@ def main() -> int:
         choices=SOURCE_CHOICES,
         default="local",
         help="Which source(s) to map: 'metadata' (ReDU metadata), "
-             "'local' (GNPS jobs), or 'both'. Default: local.",
+             "'local' (GNPS jobs), 'both', or 'spectrum-matches' (GNPS task "
+             "spectrum to MASSIVE spectrum cosine hits, written to "
+             f"{SPECTRUM_MATCHES_CSV}), or 'spectrum-match-kg' (that CSV "
+             "mapped by spectrum_match.ttl into gzipped N-Triples parts in "
+             f"{KG_DIR}), or 'chebi' (add the ChEBI columns to the "
+             "gnps_data.csv files already in mapping/csv_output/GNPS). "
+             "Default: local.",
     )
     parser.add_argument(
         "--rewrite",
@@ -889,24 +1929,54 @@ def main() -> int:
              "materialization.",
     )
     parser.add_argument(
-        "--no-abundance",
+        "--abundance",
         action="store_true",
-        help="Do not materialize the per-sample abundance values of FBMN "
-             "quantification tables; the feature rows are still mapped, but "
-             "without their sample and abundance columns.",
+        help="Also materialize the per-sample abundance values of FBMN "
+             "quantification tables. Off by default: the feature rows are "
+             "mapped without their sample and abundance columns. "
+             "MetaboLights and Metabolomics Workbench always map which "
+             "data file each feature was measured in, never the values.",
+    )
+    parser.add_argument(
+        "--shard",
+        default="0/1",
+        help="i/n: map only every n-th local file, starting at the i-th, to "
+             "run n processes side by side. "
+             "Default: 0/1, all files.",
+    )
+    parser.add_argument(
+        "--repos",
+        default="GNPS,MTBLS,MW",
+        help="Comma-separated local repositories to map (GNPS, MTBLS, MW). "
+             "Default: all.",
     )
     args = parser.parse_args()
+    shard = tuple(int(x) for x in args.shard.split("/"))
+    repos = tuple(r.strip().upper() for r in args.repos.split(","))
 
     materialize = not args.csv_only
 
-    if args.source in ("metadata", "both"):
-        metadata_source(rewrite=args.rewrite, materialize=materialize)
+    if args.source == "spectrum-matches":
+        spectrum_matches_source()
+        return 0
+    if args.source == "chebi":
+        chebi_csv_source()
+        return 0
+    if args.source == "spectrum-match-kg":
+        spectrum_match_kg()
+        return 0
+
+    # jobs first: the metadata keeps only the samples they reached
     if args.source in ("local", "both"):
         iterate_local_sources(
             rewrite=args.rewrite,
             materialize=materialize,
-            materialize_abundance=not args.no_abundance,
+            materialize_abundance=args.abundance,
+            shard=shard,
+            repos=repos,
         )
+    if args.source in ("metadata", "both"):
+        metadata_source(rewrite=args.rewrite, materialize=materialize)
     return 0
 
 

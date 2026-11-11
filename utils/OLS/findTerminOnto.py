@@ -23,7 +23,7 @@ Preprocessing (applied to every sub-term before querying)
 
 Usage
 -----
-python utils/findTerminOnto.py \\
+python utils/OLS/findTerminOnto.py \\
     --terms    data/terms.csv \\
     --column   term \\
     --output   output/matched_terms.csv \\

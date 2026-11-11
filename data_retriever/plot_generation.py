@@ -4,31 +4,13 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
-def info(path1:Path, path2:Path):
-    df1 = pd.read_csv(path1)
-    df1['PMID_cited'] = '32839597'
-    df2 = pd.read_csv(path2)
-    df2['PMID_cited'] = '27504778'
-    df = pd.concat([df1,df2], join='inner')
-    df.to_csv(merge,index=False)
+def downloaded_papers(path: Path) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    return df[df['downloaded'] == 'yes']
 
-    original_len = len(df)
-
-    df = df.drop_duplicates(subset=['pmid'])
-
-    unique_len = len(df)
-    stat_duplicated = unique_len / original_len 
-
-    df = df[df['downloaded']== 'yes']
-    stat_download = len(df) / unique_len
-
-    df.to_csv(merge_clean,index=False)
-
-    print(f'Unique {stat_duplicated}, Downloaded {stat_download}')
-    # Unique 0.8702962369895917, Downloaded 0.6562404170499847
 
 def task_info():
-    df = pd.read_csv(merge_clean)
+    df = downloaded_papers(papers)
     task_find_df = df[df['gnps_task_ids'].notna()]
 
     stat_task_find = len(task_find_df) / len(df)
@@ -45,7 +27,7 @@ def task_info():
 
 def generate_merged_plots(csv_file_path, folder_path=None):
     try:
-        df = pd.read_csv(csv_file_path)
+        df = downloaded_papers(csv_file_path)
     except Exception as e:
         print(f"Error loading CSV: {e}")
         return
@@ -115,13 +97,5 @@ def generate_merged_plots(csv_file_path, folder_path=None):
 if __name__ == "__main__":
 
     folder = Path('data_retriever')
-    path1 = folder / 'papers_summary_FBMN.csv'
-    path2 = folder / 'papers_summary.csv'
-    merge = folder/'merge.csv'
-    merge_clean = folder/'merge_clean.csv'
-    # Ensure your file is named correctly here
-    generate_merged_plots(merge_clean,folder)
-
-
-    #info(path1,path2)
-    #task_info()
+    papers = folder / 'papers_summary.csv'
+    generate_merged_plots(papers, folder)

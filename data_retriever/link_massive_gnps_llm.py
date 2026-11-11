@@ -1,8 +1,9 @@
 """
 Link GNPS task IDs to MASSIVE accessions using paper-paragraph context + LLM.
 
-For every row of merge_clean.csv with both a non-empty ``gnps_task_ids`` column
-and a non-empty ``MASSIVE`` column, this script:
+For every row of papers_summary.csv with both a non-empty ``gnps_task_ids`` column
+and a non-empty ``MASSIVE`` column, this script (only for task IDs marked
+``downloaded=yes`` in gnps_jobs_checked.csv):
 
   1. Loads the converted markdown from ``papers_md/<filename stem>.md``.
   2. Extracts each blank-line-delimited paragraph that mentions at least one
@@ -13,9 +14,9 @@ and a non-empty ``MASSIVE`` column, this script:
         pmid, filename, task_id, massive_ids, reason
 
 Usage:
-    export OPENAI_API_KEY=sk-...
-    python data_retriever/link_massive_gnps_llm.py
+    python data_retriever/link_massive_gnps_llm.py    # OPENAI_API_KEY from env or .env
     python data_retriever/link_massive_gnps_llm.py --limit 5
+    python data_retriever/link_massive_gnps_llm.py --resume   # skip pairs already in --out
     python data_retriever/link_massive_gnps_llm.py --workers 4 --model gpt-4.1-mini
 """
 
@@ -33,6 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from dotenv import load_dotenv
 from litellm import completion
 
 # ---------------------------------------------------------------------------
@@ -41,9 +43,11 @@ from litellm import completion
 
 HERE = Path(__file__).parent
 
-DEFAULT_CSV    = HERE / "merge_clean.csv"
+DEFAULT_CSV    = HERE / "papers_summary.csv"
 DEFAULT_MD_DIR = HERE / "papers_md"
 DEFAULT_OUT    = HERE / "job_massive_llm.csv"
+# Written by job_download.py; only tasks with downloaded=yes are linked.
+DEFAULT_CHECKED = HERE / "gnps_jobs_checked.csv"
 
 DEFAULT_MODEL  = "gpt-4.1-mini"
 
@@ -348,11 +352,27 @@ def _split_pipe(value: str) -> list[str]:
     return [p for p in (s.strip() for s in ROW_SEP_RE.split(value)) if p]
 
 
-def gather_jobs(csv_path: Path, md_dir: Path) -> list[PaperJob]:
+def load_downloaded_tasks(checked_path: Path) -> set[str]:
+    """Task IDs marked downloaded=yes in gnps_jobs_checked.csv (lower-case)."""
+    if not checked_path.exists():
+        print(f"ERROR: {checked_path} not found (run job_download.py first).", file=sys.stderr)
+        sys.exit(2)
+    with checked_path.open(newline="", encoding="utf-8") as fh:
+        return {
+            r["task_id"].strip().lower()
+            for r in csv.DictReader(fh)
+            if (r.get("downloaded") or "").strip() == "yes"
+        }
+
+
+def gather_jobs(csv_path: Path, md_dir: Path, downloaded: set[str]) -> list[PaperJob]:
     jobs: list[PaperJob] = []
     with csv_path.open(newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            gids = _split_pipe(row.get("gnps_task_ids", ""))
+            gids = [
+                g for g in _split_pipe(row.get("gnps_task_ids", ""))
+                if g.lower() in downloaded
+            ]
             mids = [m.upper() for m in _split_pipe(row.get("MASSIVE", "")) if m.upper().startswith("MSV")]
             if not gids or not mids:
                 continue
@@ -428,29 +448,54 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--csv",     type=Path, default=DEFAULT_CSV)
     p.add_argument("--md-dir",  type=Path, default=DEFAULT_MD_DIR)
     p.add_argument("--out",     type=Path, default=DEFAULT_OUT)
+    p.add_argument("--checked-csv", type=Path, default=DEFAULT_CHECKED,
+                   help="gnps_jobs_checked.csv; only tasks with downloaded=yes are "
+                        "linked (default: %(default)s).")
     p.add_argument("--model",   type=str,  default=DEFAULT_MODEL)
     p.add_argument("--workers", type=int,  default=4,
                    help="Parallel LLM calls (default 4). Each call is one paper.")
     p.add_argument("--limit",   type=int,  default=None,
                    help="Only process the first N eligible papers (debug).")
+    p.add_argument("--resume",  action="store_true",
+                   help="Keep existing rows of --out without error and only process "
+                        "(filename, task_id) pairs not already present; merge results.")
     return p.parse_args()
+
+
+def load_existing(out_path: Path) -> list[dict]:
+    """Return rows of a previous run that completed without error."""
+    if not out_path.exists():
+        return []
+    with out_path.open(newline="", encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if not (r.get("error") or "").strip()]
 
 
 def main() -> None:
     args = parse_args()
 
+    load_dotenv()
     if not os.environ.get("OPENAI_API_KEY"):
-        print("ERROR: OPENAI_API_KEY is not set in the environment.", file=sys.stderr)
+        print("ERROR: OPENAI_API_KEY is not set (env or .env).", file=sys.stderr)
         sys.exit(2)
 
-    jobs = gather_jobs(args.csv, args.md_dir)
+    downloaded = load_downloaded_tasks(args.checked_csv)
+    jobs = gather_jobs(args.csv, args.md_dir, downloaded)
+
+    out_rows: list[dict] = []
+    if args.resume:
+        out_rows = [r for r in load_existing(args.out) if r["task_id"].lower() in downloaded]
+        done_pairs = {(r["filename"], r["task_id"].lower()) for r in out_rows}
+        for j in jobs:
+            j.task_ids = [t for t in j.task_ids if (j.filename, t) not in done_pairs]
+        jobs = [j for j in jobs if j.task_ids]
+        print(f"[resume] kept {len(out_rows)} existing row(s) from {args.out}")
+
     if args.limit:
         jobs = jobs[: args.limit]
 
     print(f"[plan] {len(jobs)} paper(s) with both gnps_task_ids and MASSIVE")
     print(f"[plan] model={args.model}  workers={args.workers}  out={args.out}")
 
-    out_rows: list[dict] = []
     print_lock = threading.Lock()
 
     def _run(job: PaperJob) -> tuple[PaperJob, list[LinkResult], Optional[str]]:

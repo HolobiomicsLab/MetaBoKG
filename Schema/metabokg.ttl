@@ -27,11 +27,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
 
-dct:distribution a owl:ObjectProperty ;
+dcat:distribution a owl:ObjectProperty ;
     rdfs:label "Distribution"@en ;
-    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
-    rdfs:domain MS:1000878 ;
-    rdfs:range MS:1003083 .
+    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
 
 dct:title a owl:ObjectProperty ;
     rdfs:label "title";
@@ -214,17 +212,34 @@ prov:wasAssociatedWith a owl:ObjectProperty ;
 prov:wasDerivedFrom a owl:ObjectProperty ;
     rdfs:label "wasDerivedFrom" ;
     rdfs:comment "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en ;
-    rdfs:domain MS:1001405,
-        MS:1003067,
-        MS:1003265,
-        SIO:001050,
-        MBS:MolecularAnnotation ;
-    rdfs:range MS:1000580,
-        MS:1003067,
-        MS:1003265,
-        NCBITaxon:131567,
-        MBS:Feature,
-        MBS:UAI .
+    rdfs:subPropertyOf MBS:hasProvenanceAncestor .
+
+dct:abstract a owl:AnnotationProperty ;
+    rdfs:label "abstract"@en .
+
+dct:isReferencedBy a owl:ObjectProperty ;
+    rdfs:label "is referenced by"@en ;
+    rdfs:comment "Links a dataset or a GNPS job to the paper describing it."@en ;
+    rdfs:range dct:BibliographicResource .
+
+dcat:landingPage a owl:ObjectProperty ;
+    rdfs:label "landing page"@en ;
+    rdfs:comment "Links a dataset to its public MassIVE page, or a GNPS job to its status page."@en .
+
+MBS:spectrumMatchedFrom a owl:ObjectProperty ;
+    rdfs:label "spectrum matched from" ;
+    rdfs:comment "Links a GNPS spectrum to a raw file holding the scan most similar to it. Inferred by spectral similarity, unlike prov:wasDerivedFrom links recorded by GNPS. Several raw files can tie."@en ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+MBS:hasProvenanceAncestor a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "has provenance ancestor" ;
+    rdfs:comment "Transitive closure of derivation, and of generation followed by usage. Kept apart from prov:wasDerivedFrom, which PROV leaves non-transitive."@en ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    owl:propertyChainAxiom ( prov:wasGeneratedBy prov:used ) .
+
+MBS:hasProvenanceDescendant a owl:ObjectProperty ;
+    rdfs:label "has provenance descendant" ;
+    owl:inverseOf MBS:hasProvenanceAncestor .
 
 prov:wasGeneratedBy a owl:ObjectProperty ;
     rdfs:label "wasGeneratedBy" ;

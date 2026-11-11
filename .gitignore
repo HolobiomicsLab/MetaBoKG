@@ -9,7 +9,7 @@ Ontology
 
 *.csv
 !data_retriever/job_massive_llm.csv
-!data_retriever/merge_clean.csv
+!data_retriever/papers_summary.csv
 .roo
 data_retriever/papers
 data_retriever/papers_md
@@ -17,6 +17,7 @@ data_retriever/gnps_jobs
 data_retriever/tmp_zip
 data_retriever/mtbls_study
 data_retriever/mw_study
+data_retriever/chebi
 data_retriever/remove_gnps_unwanted_folders.sh
 data_retriever/fix_json_failures.py
 data_retriever/download_studies.py
@@ -68,3 +69,8 @@ metadata_recon/capsules
 metadata_recon/cap_extraction
 mapping/kg (Copie)
 mapping/rml_UAI
+utils/reDU_mapping/sample_type
+data_retriever/MM_papers_md
+data_retriever/MM_papers
+spectral_matching/similarity_results
+mapping/kg (Copie).zip
