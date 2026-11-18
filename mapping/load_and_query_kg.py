@@ -129,8 +129,12 @@ def main() -> int:
         help="Run only these CQ ids (e.g. --only CQ1 CQ3 CQ8).",
     )
     parser.add_argument(
-        "--timeout", type=float, default=180.0,
+        "--timeout", type=float, default=1200.0,
         help="Per-query timeout in seconds",
+    )
+    parser.add_argument(
+        "--rewrite", action="store_true",
+        help="Rewrite output files if they already exist",
     )
     args = parser.parse_args()
 
@@ -150,7 +154,7 @@ def main() -> int:
     rows: list[dict] = []
     for rq in files:
         name = rq.stem
-        if (CQ_OUTPUT_DIR / f"{name}.csv").exists():
+        if not args.rewrite and(CQ_OUTPUT_DIR / f"{name}.csv").exists():
             print(f"\n[{name}] SKIPPED (output file already exists)")
             continue
 

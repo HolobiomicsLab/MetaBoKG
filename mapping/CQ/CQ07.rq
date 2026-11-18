@@ -1,0 +1,69 @@
+# CQ07 — Study quality and statistics
+#        (competency question 007-study-quality-and-statistics)
+#
+# Which studies, samples, or observations are associated with particular
+# quality characteristics or statistical analyses?
+#
+# Quality characteristics are kept apart from the annotation they qualify:
+# the GNPS library quality class (Gold/Silver/Bronze/Insilico, on the
+# library spectrum) with the MQScore of the match (on the identification
+# result), and the MSI identification reliability level declared in
+# MetaboLights MAF files with the search engine score (on the identification
+# result).
+# Both are returned as one reliability (?level / ?reliability) but from two
+# points of view: MetaboLights gives the reliability of the search (MSI
+# level of the identification), GNPS the reliability of the reference
+# spectrum in the library (its quality class, shared by every annotation
+# matching it; the match itself is scored by the MQScore). Do not compare
+# the two scales. Per analysis (GNPS job or study) and level it
+# gives the number of annotations and their mean score. Metabolomics
+# Workbench exports no confidence, and no source exports statistical
+# analyses.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?database ?analysis ?qualityCharacteristic ?level
+       (COUNT(DISTINCT ?annotation) AS ?nAnnotations)
+       (AVG(xsd:double(?score)) AS ?meanScore)
+WHERE {
+  {
+    # GNPS: library spectrum quality class, MQScore of the match
+    ?task prov:hadMember ?annotation ; dct:identifier ?analysis .
+    ?annotation a MBS:MolecularAnnotation ;
+                SIO:000008 ?lib ;
+                prov:hadPrimarySource ?result .
+    ?lib a MS:1003172 ; SIO:000008 ?q .
+    ?q a MBS:LibrarySpecrumQuality ; prov:value ?level .
+    OPTIONAL { ?result prov:hadMember ?mq . ?mq a MBS:MQScore ; prov:value ?score }
+    BIND ("MassIVE / GNPS" AS ?database)
+    BIND ("library quality class (score: MQScore)" AS ?qualityCharacteristic)
+  } UNION {
+    # MetaboLights: MSI identification reliability, search engine score
+    ?annotation prov:hadPrimarySource ?result .
+    ?result prov:hadMember ?rel .
+    ?rel a MS:1002896 ; prov:value ?level .
+    OPTIONAL { ?result prov:hadMember ?s . ?s a MS:1001153 ; prov:value ?score }
+    ?annotation prov:wasDerivedFrom ?feature .
+    ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
+    ?study dcat:distribution ?annotationFile ; dct:identifier ?analysis .
+    BIND ("MetaboLights" AS ?database)
+    BIND ("identification reliability, MSI level (score: search engine score)" AS ?qualityCharacteristic)
+  }
+}
+GROUP BY ?database ?analysis ?qualityCharacteristic ?level
+ORDER BY ?database ?analysis ?level

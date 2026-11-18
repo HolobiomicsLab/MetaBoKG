@@ -1,0 +1,96 @@
+# CQ07bis — Verification of CQ07: are the quality levels real levels?
+#        (competency question 007-study-quality-and-statistics)
+#
+# Per database and quality characteristic, the valid levels with the number
+# of values, then (afterwards) ?reliabilityShare: the share of values that
+# are a valid level, over all values of that database and characteristic.
+# Valid levels are, for GNPS, the library quality classes Gold, Silver,
+# Bronze and Insilico ("Challenge" is not one); for MetaboLights, an MSI
+# level, i.e. 1-5 with an optional MSI / level / identification level
+# prefix (MSI:3, level4, 3.0, MSI level 1 (...)), or one of the four MSI
+# wordings (Sumner et al. 2007). Vendor levels ("vendor annotation level 5",
+# "BGI level5"), sub-levels (level3.1, 2a), free text and numbers are not.
+# Metabolomics Workbench exports no quality characteristic.
+# Both are returned as one reliability (?level / ?reliability) but from two
+# points of view: MetaboLights gives the reliability of the search (MSI
+# level of the identification), GNPS the reliability of the reference
+# spectrum in the library (its quality class, shared by every annotation
+# matching it; the match itself is scored by the MQScore). Do not compare
+# the two scales.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?database ?qualityCharacteristic ?level
+       (COUNT(*) AS ?nValues)
+       (SAMPLE(?share) AS ?reliabilityShare)
+       (SAMPLE(?nAll) AS ?nValuesInDatabase)
+WHERE {
+  {
+    SELECT (?D AS ?database) (?C AS ?qualityCharacteristic) (?L AS ?level) WHERE {
+      {
+        # GNPS: quality class of the library spectrum an annotation matched
+        ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib .
+        ?lib a MS:1003172 ; SIO:000008 ?q .
+        ?q a MBS:LibrarySpecrumQuality ; prov:value ?L .
+        BIND ("MassIVE / GNPS" AS ?D)
+        BIND ("library quality class" AS ?C)
+      } UNION {
+        # MetaboLights / MW: identification reliability on the result,
+        # database from the catalog of the study the activity generated a file for
+        ?ann prov:hadPrimarySource ?res ; prov:wasGeneratedBy ?act .
+        ?res prov:hadMember ?rel . ?rel a MS:1002896 ; prov:value ?L .
+        ?act prov:generated ?fl . ?st dcat:distribution ?fl .
+        ?cat dcat:dataset ?st ; dct:title ?D .
+        BIND ("identification reliability (MSI level)" AS ?C)
+      }
+      FILTER (REGEX(STR(?L), "^ *(msi)?[ _:-]*(identification)?[ _:-]*(level)?[ _:-]*[1-5]([.]0)? *$", "i")
+             || REGEX(STR(?L), "^ *msi[ _:-]*(level)?[ _:-]*[1-5] *[(;,:-]", "i")
+             || REGEX(STR(?L), "^ *(identified compounds?|putatively annotated compounds?|putatively characteri[sz]ed compound class(es)?|unknown compounds?) *$", "i")
+             || ?L IN ("Gold", "Silver", "Bronze", "Insilico"))
+    }
+  }
+  # afterwards: share of valid levels per database and characteristic
+  {
+    SELECT (?D AS ?database) (?C AS ?qualityCharacteristic)
+           (COUNT(*) AS ?nAll) ((SUM(?ok) * 1.0) / COUNT(*) AS ?share)
+    WHERE {
+      {
+        # GNPS: quality class of the library spectrum an annotation matched
+        ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib .
+        ?lib a MS:1003172 ; SIO:000008 ?q .
+        ?q a MBS:LibrarySpecrumQuality ; prov:value ?L .
+        BIND ("MassIVE / GNPS" AS ?D)
+        BIND ("library quality class" AS ?C)
+      } UNION {
+        # MetaboLights / MW: identification reliability on the result,
+        # database from the catalog of the study the activity generated a file for
+        ?ann prov:hadPrimarySource ?res ; prov:wasGeneratedBy ?act .
+        ?res prov:hadMember ?rel . ?rel a MS:1002896 ; prov:value ?L .
+        ?act prov:generated ?fl . ?st dcat:distribution ?fl .
+        ?cat dcat:dataset ?st ; dct:title ?D .
+        BIND ("identification reliability (MSI level)" AS ?C)
+      }
+      BIND (IF((REGEX(STR(?L), "^ *(msi)?[ _:-]*(identification)?[ _:-]*(level)?[ _:-]*[1-5]([.]0)? *$", "i")
+             || REGEX(STR(?L), "^ *msi[ _:-]*(level)?[ _:-]*[1-5] *[(;,:-]", "i")
+             || REGEX(STR(?L), "^ *(identified compounds?|putatively annotated compounds?|putatively characteri[sz]ed compound class(es)?|unknown compounds?) *$", "i")
+             || ?L IN ("Gold", "Silver", "Bronze", "Insilico")), 1, 0) AS ?ok)
+    } GROUP BY ?D ?C
+  }
+}
+GROUP BY ?database ?qualityCharacteristic ?level
+ORDER BY ?database DESC(?nValues)

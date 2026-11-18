@@ -1,0 +1,82 @@
+# CQ05 — Process and workflow traceability
+#        (competency question 005-process-and-workflow-traceability)
+#
+# How did a given entity move through the laboratory or analysis workflow,
+# and which processes transformed it?
+#
+# For one MetaboLights annotation (MTBLS1051) it reconstructs the lineage,
+# from the claim back to the organism: identification activity and
+# result, consensus spectrum, feature (and the software that detected it),
+# annotation file, raw data files, samples, the sampling activity that used
+# the source organism and followed the experimental protocol. Each step gives
+# the number of entities and an example, as an annotation fans out over many
+# raw files and samples. No annotation has every step: MetaboLights / MW
+# ones have no spectrum, GNPS ones no annotation file. Samples come from the
+# annotation -> sample link, so the raw files, organism and protocol are
+# reached the same way in every repository.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?annotation ?step ?process
+       (COUNT(DISTINCT ?entity) AS ?nEntities) (SAMPLE(?entity) AS ?exampleEntity)
+WHERE {
+  VALUES ?annotation {
+    <https://ns.inria.fr/metaboKG/data/molecular_annotation/2zU2EEfYoGoHDmbG6rw6xN>  # MetaboLights (MTBLS1051)
+  }
+  {
+    ?annotation prov:wasGeneratedBy ?act . ?act a ?actType .
+    FILTER (?actType != owl:NamedIndividual)
+    BIND (?act AS ?entity) BIND (STR(?actType) AS ?process)
+    BIND ("identification activity" AS ?step)
+  } UNION {
+    ?annotation prov:hadPrimarySource ?entity .
+    BIND ("identification result" AS ?step) BIND ("" AS ?process)
+  } UNION {
+    # GNPS: consensus spectrum (FBMN) or spectrum cluster (MN)
+    ?annotation prov:wasDerivedFrom ?entity .
+    { ?entity a MS:1003067 } UNION { ?entity a MS:1003265 }
+    BIND ("spectrum" AS ?step) BIND ("" AS ?process)
+  } UNION {
+    { ?annotation prov:wasDerivedFrom ?entity . ?entity a MBS:Feature }
+    UNION
+    { ?annotation prov:wasDerivedFrom ?spec . ?spec a MS:1003067 ; prov:wasDerivedFrom ?entity . ?entity a MBS:Feature }
+    OPTIONAL { ?entity prov:wasAssociatedWith ?software }
+    BIND (COALESCE(STR(?software), "") AS ?process)
+    BIND ("feature" AS ?step)
+  } UNION {
+    ?annotation prov:wasDerivedFrom ?feature . ?feature a MBS:Feature ;
+                prov:wasDerivedFrom ?entity .
+    BIND ("annotation file" AS ?step) BIND ("" AS ?process)
+  } UNION {
+    # samples: annotation -> sample (every repository)
+    ?annotation prov:wasDerivedFrom ?entity . ?entity a SIO:001050 .
+    BIND ("sample" AS ?step) BIND ("" AS ?process)
+  } UNION {
+    # raw files, source organism and protocol hang off the samples
+    ?annotation prov:wasDerivedFrom ?sample . ?sample a SIO:001050 .
+    { ?entity prov:wasDerivedFrom ?sample ; a MS:1003083 .
+      BIND ("raw data file" AS ?step) BIND ("" AS ?process) }
+    UNION
+    { ?sample prov:wasGeneratedBy ?sampling . ?sampling prov:used ?entity .
+      BIND ("source organism" AS ?step) BIND ("sampling" AS ?process) }
+    UNION
+    { ?sample prov:wasGeneratedBy ?sampling . ?sampling prov:hadPlan ?entity .
+      BIND ("experimental protocol" AS ?step) BIND ("sampling" AS ?process) }
+  }
+}
+GROUP BY ?annotation ?step ?process

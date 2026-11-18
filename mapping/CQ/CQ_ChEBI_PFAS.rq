@@ -1,0 +1,75 @@
+# CQ ChEBI — PFAS in public metabolomics data
+#
+# Which papers and datasets report per- and polyfluoroalkyl substances
+# (PFAS), identified through the ChEBI hierarchy?
+#
+# Annotations typed by a ChEBI class are collected below the PFAS roots
+# (CHEBI:134091, CHEBI:172406, CHEBI:83814, CHEBI:63922) with
+# rdfs:subClassOf*. For each class it returns the database, the analysis
+# (study accession or GNPS job), the MassIVE dataset of GNPS spectra, the
+# paper referencing the study or job, the number of annotations and,
+# optionally, an example USI (raw file for MetaboLights / Metabolomics
+# Workbench, annotated spectrum for GNPS).
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?chebi ?chebiLabel ?database ?analysis ?massiveDataset ?paper ?paperTitle
+       (COUNT(DISTINCT ?annotation) AS ?nAnnotations)
+       (SAMPLE(?usi) AS ?exampleUSI)
+WHERE {
+  {
+    # the PFAS annotations first (a few hundred), so the joins below start
+    # from them: every ChEBI class below the four PFAS roots (Virtuoso needs
+    # a constant start for a property path, hence one branch per root)
+    SELECT DISTINCT ?chebi ?annotation WHERE {
+      { ?chebi rdfs:subClassOf* CHEBI:134091 } UNION
+      { ?chebi rdfs:subClassOf* CHEBI:172406 } UNION
+      { ?chebi rdfs:subClassOf* CHEBI:83814 } UNION
+      { ?chebi rdfs:subClassOf* CHEBI:63922 }
+      ?annotation SIO:000008 ?chebi ;
+                  a MBS:MolecularAnnotation .
+    }
+  }
+  OPTIONAL { ?chebi rdfs:label ?chebiLabel }
+  {
+    # MetaboLights / Metabolomics Workbench: study of the annotation file
+    ?annotation prov:wasDerivedFrom ?feature .
+    ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
+    ?study dcat:distribution ?annotationFile ; dct:identifier ?analysis .
+    ?catalog dcat:dataset ?study ; dct:title ?database .
+    OPTIONAL { ?study dct:isReferencedBy ?paper . OPTIONAL { ?paper dct:title ?paperTitle } }
+    OPTIONAL { ?annotation prov:wasDerivedFrom ?raw . ?raw a MS:1003083 ; SIO:000673 ?usi }
+  } UNION {
+    # GNPS: job of the annotation, its paper, the MassIVE dataset of the
+    # annotation's samples and the USI of the annotated spectrum
+    ?task prov:hadMember ?annotation ; dct:identifier ?analysis .
+    BIND ("MassIVE / GNPS" AS ?database)
+    OPTIONAL { ?task dct:isReferencedBy ?paper . OPTIONAL { ?paper dct:title ?paperTitle } }
+    OPTIONAL {
+      { ?annotation prov:wasDerivedFrom ?spec . ?spec a MS:1003067 }
+      UNION
+      { ?annotation prov:wasDerivedFrom ?cl . ?cl a MS:1003265 ; prov:wasDerivedFrom ?spec }
+      ?spec SIO:000673 ?usi .
+    }
+    OPTIONAL { ?annotation prov:wasDerivedFrom ?samp . ?samp a SIO:001050 .
+               ?raw prov:wasDerivedFrom ?samp .
+               ?ds dcat:distribution ?raw ; dct:identifier ?massiveDataset }
+  }
+}
+GROUP BY ?chebi ?chebiLabel ?database ?analysis ?massiveDataset ?paper ?paperTitle
+ORDER BY ?chebiLabel ?database ?analysis

@@ -1,0 +1,51 @@
+# CQ8 (adapted) — Study quality and statistics.
+#
+# Which studies, samples, or observations are associated with particular
+# quality characteristics or statistical analyses?
+#
+# Adapted from the deleted CQ8 to the new schema: the library spectrum
+# quality class hangs off the library spectrum the annotation points to
+# (annotation SIO:000008 library spectrum SIO:000008 quality), the MQScore is
+# a member of the identification result (prov:hadPrimarySource), and the
+# collection is now the GNPS task holding the annotation (prov:hadMember).
+# Tasks are ranked by quality-weighted MQScore (Gold 4, Silver 2, Bronze 1,
+# other 0.25) times log(number of annotations + 1).
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?analysis
+       (SUM(?weightedQualityScore) AS ?totalScore)
+       (COUNT(DISTINCT ?ann) AS ?annotationCount)
+       (AVG(xsd:decimal(?mq)) AS ?avgMQScore)
+       ((SUM(?weightedQualityScore) * bif:LOG(COUNT(DISTINCT ?ann) + 1)) AS ?finalScore)
+WHERE {
+  ?task prov:hadMember ?ann ; dct:identifier ?analysis .
+  ?ann a MBS:MolecularAnnotation ;
+       SIO:000008 ?lib ;
+       prov:hadPrimarySource ?ir .
+  ?lib a MS:1003172 ; SIO:000008 ?quality .
+  ?quality a MBS:LibrarySpecrumQuality ; prov:value ?qualityLabel .
+  BIND (IF(?qualityLabel = "Gold", 4, IF(?qualityLabel = "Silver", 2,
+        IF(?qualityLabel = "Bronze", 1, 0.25))) AS ?qualityWeight)
+  ?ir prov:hadMember ?mqNode .
+  ?mqNode a MBS:MQScore ; prov:value ?mq .
+  BIND (xsd:decimal(?mq) * ?qualityWeight AS ?weightedQualityScore)
+}
+GROUP BY ?analysis
+HAVING (COUNT(DISTINCT ?ann) > 10)
+ORDER BY DESC(?finalScore)

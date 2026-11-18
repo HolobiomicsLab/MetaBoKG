@@ -1,0 +1,74 @@
+# CQ06bis — Verification of CQ06: are the declared search engines real?
+#        (competency question 006-software-reproducibility-and-pipeline-lineage)
+#
+# The true search engines declared for identification activities, by
+# database (catalog of the study whose annotation file the activity
+# generated). Every search engine declared for an identification activity
+# (dct:description, from the MetaboLights MAF "search_engine" column; GNPS
+# and Metabolomics Workbench declare none). Each value is flagged as false
+# when it is not a software name: a feature ID such as "M190.087T156.810"
+# (m/z + retention time) or a bare number, i.e. another MAF column shifted
+# into search_engine; only the true ones are listed. Each MetaboLights search activity carries every value
+# of its MAF column, so two shares are given: ?falseShareOfValues over all
+# (activity, search engine) pairs, ?falseShareOfActivities over activities
+# with at least one false value, both per database. Versions appear only when the
+# submitter wrote them into the name (e.g. "MS-DIAL 4.9.221218").
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?database ?searchEngine
+       (COUNT(DISTINCT ?activity) AS ?nActivities)
+       (SAMPLE(?nAct) AS ?nActivitiesInDatabase)
+       (SAMPLE(?pValues) AS ?falseShareOfValues)
+       (SAMPLE(?pActivities) AS ?falseShareOfActivities)
+WHERE {
+  # the true search engines, by database
+  ?activity a MS:1001080 ;
+            dct:description ?searchEngine ;
+            prov:generated ?file .
+  ?study dcat:distribution ?file .
+  ?catalog dcat:dataset ?study ; dct:title ?database .
+  FILTER (!(REGEX(STR(?searchEngine), "^M?[0-9]+([.][0-9]+)?[_@T/ ][0-9]+([.][0-9]+)?")
+            || REGEX(STR(?searchEngine), "^[-+]?[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$")))
+
+  # afterwards, per database: share of false values among all (activity,
+  # search engine) pairs, and share of activities with a false value
+  {
+    SELECT ?database (COUNT(DISTINCT ?a) AS ?nAct)
+           ((SUM(?f) * 1.0) / COUNT(?f) AS ?pValues)
+    WHERE {
+      ?a a MS:1001080 ; dct:description ?se ; prov:generated ?fl .
+      ?st dcat:distribution ?fl . ?cat dcat:dataset ?st ; dct:title ?database .
+      BIND (IF((REGEX(STR(?se), "^M?[0-9]+([.][0-9]+)?[_@T/ ][0-9]+([.][0-9]+)?")
+             || REGEX(STR(?se), "^[-+]?[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$")), 1, 0) AS ?f)
+    } GROUP BY ?database
+  }
+  {
+    SELECT ?database ((SUM(?g) * 1.0) / COUNT(?g) AS ?pActivities)
+    WHERE {
+      { SELECT ?database ?a (MAX(?f) AS ?g) WHERE {
+          ?a a MS:1001080 ; dct:description ?se ; prov:generated ?fl .
+          ?st dcat:distribution ?fl . ?cat dcat:dataset ?st ; dct:title ?database .
+          BIND (IF((REGEX(STR(?se), "^M?[0-9]+([.][0-9]+)?[_@T/ ][0-9]+([.][0-9]+)?")
+             || REGEX(STR(?se), "^[-+]?[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$")), 1, 0) AS ?f)
+      } GROUP BY ?database ?a }
+    } GROUP BY ?database
+  }
+}
+GROUP BY ?database ?searchEngine
+ORDER BY ?database DESC(?nActivities) ?searchEngine

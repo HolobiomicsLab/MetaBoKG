@@ -1,0 +1,88 @@
+# CQ09 — Spectra-to-spectra relationships
+#        (competency question 009-spectra-to-spectra-relationships)
+#
+# Which spectra are related to a given spectrum, and which shared spectral
+# features or acquisition conditions support each relationship?
+#
+# Three typed relationships are returned for a GNPS spectrum: the spectral
+# match to scans of MassIVE raw files (with the file and its dataset), the
+# other members of its molecular networking spectrum cluster, and the
+# spectra of other jobs matched to the same library spectrum (an inferred
+# relationship through the annotation). Each spectral match carries its
+# cosine (MS:1003304, spectral dot product) on an RDF 1.2 reifier of the
+# SIO:000482 triple, written by virtuoso/spectrum_match_cosine.sql.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?usi ?relationship ?cosine ?relatedSpectrum ?relatedUSI ?rawFile ?dataset
+WHERE {
+  VALUES ?usi {
+    "mzspec:MassIVE:TASK-ceb28a199d6b4f4fbf08490d9c96d631-spectra/specs_ms.mgf:scan:900"     # FBMN consensus spectrum
+    "mzspec:MassIVE:TASK-00de48872c8b4d76b108a40fdfb7ea0a-spectra/specs_ms.mgf:scan:564"     # MN spectrum
+  }
+  ?spectrum SIO:000673 ?usi .
+  {
+    # spectral match: GNPS spectrum <-> most similar scan of a MassIVE raw file.
+    # The cosine sits on the reifier ?match rdf:reifies <<( ?spectrum SIO:000482
+    # ?relatedSpectrum )>> (virtuoso/spectrum_match_cosine.sql). Virtuoso 7.2
+    # cannot use an index for a <<( )>> pattern (even with constants it scans
+    # the 56.7 M reifiers), so the reifier IRI is rebuilt the way the loader
+    # mints it: spectrum-match/md5("<gnps usi> <massive usi>"). The MassIVE USI
+    # is only in the percent-encoded spectrum IRI, hence the REPLACE chain:
+    # every character the USIs hold that quote(usi, safe='') encodes, %25 last
+    # (%3D covers mzML scan ids such as "scan=96", ~22 M matches).
+    # The subquery makes Virtuoso compute ?match before the lookup.
+    { SELECT ?spectrum ?relatedSpectrum ?relatedUSI
+             (IRI(CONCAT("https://ns.inria.fr/metaboKG/data/spectrum-match/",
+                         bif:md5(CONCAT(?u, " ", ?relatedUSI)))) AS ?match)
+      WHERE {
+        ?spectrum SIO:000673 ?u ; SIO:000482 ?relatedSpectrum .
+        BIND (REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(
+              REPLACE(REPLACE(REPLACE(
+                STRAFTER(STR(?relatedSpectrum), "/msn-spectrum/"),
+                "%3A", ":"), "%2F", "/"), "%20", " "), "%2B", "+"),
+                "%28", "("), "%29", ")"), "%2C", ","), "%3D", "="),
+                "%23", "#"), "%27", "'"), "%25", "%") AS ?relatedUSI)
+      } }
+    OPTIONAL { ?match a MS:1003304 ; prov:value ?cosine }
+    ?rawFile prov:hadMember ?relatedSpectrum .
+    OPTIONAL { ?ds dcat:distribution ?rawFile ; dct:identifier ?dataset }
+    BIND ("spectral match to a MassIVE scan" AS ?relationship)
+  } UNION {
+    # molecular networking: other spectra of the same spectrum cluster
+    ?cluster a MS:1003265 ;
+             prov:wasDerivedFrom ?spectrum , ?relatedSpectrum .
+    FILTER (?relatedSpectrum != ?spectrum)
+    OPTIONAL { ?relatedSpectrum SIO:000673 ?relatedUSI }
+    BIND ("same spectrum cluster" AS ?relationship)
+  } UNION {
+    # annotation transfer: spectra annotated with the same library spectrum
+    { ?ann prov:wasDerivedFrom ?spectrum }
+    UNION
+    { ?ann prov:wasDerivedFrom ?c . ?c a MS:1003265 ; prov:wasDerivedFrom ?spectrum }
+    ?ann SIO:000008 ?lib . ?lib a MS:1003172 .
+    ?other SIO:000008 ?lib ; a MBS:MolecularAnnotation ; prov:wasDerivedFrom ?relatedSpectrum .
+    ?relatedSpectrum a MS:1003067 .
+    FILTER (?relatedSpectrum != ?spectrum)
+    OPTIONAL { ?relatedSpectrum SIO:000673 ?relatedUSI }
+    BIND ("matched to the same library spectrum" AS ?relationship)
+  }
+}
+ORDER BY ?usi ?relationship DESC(?cosine)
+LIMIT 1000

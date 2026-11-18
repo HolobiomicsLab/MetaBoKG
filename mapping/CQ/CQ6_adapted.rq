@@ -1,0 +1,59 @@
+# CQ6 (adapted) — Annotation provenance and workflow traceability.
+#
+# Which annotations were asserted for a given entity, by which workflow, and
+# with what supporting evidence?
+#
+# Adapted from the deleted CQ6 to the new schema: the annotation points to
+# the InChIKey node directly, and is linked to its samples
+# (prov:wasDerivedFrom) instead of a collection. Each lineage row gives the
+# compound, the identification workflow (GNPS MN / FBMN activity label) and
+# the software it was associated with, then the dataset of the sample raw files, the source
+# organism taxon, and the mass spectrometer of the sampling protocol.
+#
+# Restricted to MassIVE / GNPS: only annotations held by a GNPS task
+# (FILTER EXISTS { ?task prov:hadMember ?ann }); MetaboLights and Metabolomics Workbench
+# annotations are left out.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT DISTINCT ?ik ?dataset ?taxon ?msInstrument ?toolLabel ?software
+WHERE {
+  {
+    SELECT DISTINCT ?ik ?toolLabel ?software ?samp WHERE {
+      ?ann a MBS:MolecularAnnotation ;
+           prov:wasGeneratedBy ?tool ;
+           SIO:000008 ?ikn ;
+           prov:wasDerivedFrom ?samp .
+      FILTER EXISTS { ?task prov:hadMember ?ann }
+      ?ikn a MS:1002894 ; prov:value ?ik .
+      ?tool rdfs:label ?toolLabel ;
+            prov:wasAssociatedWith ?software .
+    }
+  }
+  ?samp a SIO:001050 ;
+        prov:wasGeneratedBy ?sampling ;
+        prov:wasDerivedFrom ?src .
+  ?src a ?taxon .
+  FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
+  ?sampling a SIO:001049 ; prov:hadPlan ?prot .
+  ?prot SIO:000008 ?msInstrument .
+  ?msInstrument a ?msType .
+  ?msType rdfs:subClassOf* MS:1000031 .
+  ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+  ?ds dcat:distribution ?raw ; dct:identifier ?dataset .
+}

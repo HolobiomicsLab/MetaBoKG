@@ -25,11 +25,29 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix widoco: <https://w3id.org/widoco/vocab#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix npc: <http://purl.obolibrary.org/obo/NPC_> .
+@prefix npc: <https://w3id.org/emi/npc#> .
+@prefix isa: <http://purl.org/isaterms/> .
 
 dcat:distribution a owl:ObjectProperty ;
     rdfs:label "Distribution"@en ;
-    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
+    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
+    rdfs:domain dcat:Dataset ;
+    rdfs:range dcat:Distribution .
+
+dcat:Catalog a owl:Class ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources. In MetaboKG, a public repository listing studies (MassIVE, MetaboLights, Metabolomics Workbench)."@en .
+
+dcat:dataset a owl:ObjectProperty ;
+    rdfs:label "dataset"@en ;
+    rdfs:comment "Relates a catalog to a dataset that is part of the catalog: a repository to one of its studies."@en ;
+    rdfs:domain dcat:Catalog ;
+    rdfs:range dcat:Dataset .
+
+foaf:homepage a owl:ObjectProperty ;
+    rdfs:label "homepage"@en ;
+    rdfs:comment "Links a catalog to the home page of the repository."@en ;
+    rdfs:domain dcat:Catalog .
 
 dct:title a owl:ObjectProperty ;
     rdfs:label "title";
@@ -37,7 +55,18 @@ dct:title a owl:ObjectProperty ;
     rdfs:domain MS:1000878,
         MS:1003083,
         dcat:Dataset,
-        dcat:Distribution ;
+        dcat:Distribution,
+        dct:BibliographicResource ;
+    rdfs:range xsd:string .
+
+dct:BibliographicResource a owl:Class ;
+    rdfs:label "Bibliographic Resource"@en ;
+    rdfs:comment "A book, article, or other documentary resource. In MetaboKG, a paper describing a dataset or a GNPS job. Its IRI is the DOI URL (https://doi.org/<doi>), so a paper cited by several studies or jobs is a single node."@en .
+
+dct:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "An unambiguous reference to the resource within a given context. In MetaboKG, the PubMed identifier (PMID) of a paper; the DOI is the paper's IRI."@en ;
+    rdfs:domain dct:BibliographicResource ;
     rdfs:range xsd:string .
 
 SIO:000008 a owl:ObjectProperty ;
@@ -365,6 +394,16 @@ MBS:FeatureAbundance a owl:Class ;
     rdfs:comment "A class representing the abundance of a feature, typically measured as intensity or area under the curve in mass spectrometry data."@en ;
     rdfs:subClassOf AFR:0001073 .
 
+AFR:0001073 a owl:Class ;
+    rdfs:label "peak area" ;
+    rdfs:subClassOf AFR:0000947,
+        AFR:0003009 ;
+    rdfs:isDefinedBy <http://purl.allotrope.org/voc/afo/REC/2026/09/aft> ;
+    skos:changeNote "2018-07-19 Definition changed. [Allotrope]",
+        "2024-06-16 Changed parent term. [Allotrope]" ;
+    skos:definition "A peak facet that quantitates the area enclosed by a peak and the selected baseline. [Allotrope]" ;
+    skos:prefLabel "peak area" .
+
 MBS:LibrarySpecrumQuality a owl:Class ;
     rdfs:label "Library spectrum quality" ;
     rdfs:comment "A class representing the quality of a library spectrum, which can be used to assess the reliability of spectral annotations. Gold, Silver, and Bronze are commonly used categories to indicate the confidence level of spectral matches."@en ;
@@ -378,7 +417,7 @@ MBS:MQScore a owl:Class ;
 
 MBS:MeanRT a owl:Class ;
     rdfs:label "Mean retention time" ;
-    rdfs:comment "A class representing the mean retention time of a feature across multiple samples."@en ;
+    rdfs:comment "A class representing the mean retention time of a feature across multiple scans."@en ;
     rdfs:subClassOf MS:1000894,
         MS:1002962 .
 
@@ -428,6 +467,7 @@ MBS:CF_Kingdom a owl:Class ;
     rdfs:subClassOf skos:Concept .
 
 MBS:CF_Level5 a owl:Class ;
+    rdfs:label "Classyfire Level 5" ;
     rdfs:comment "The direct ChemOnt parent concept for a compound, representing its immediate hierarchical placement." ;
     rdfs:subClassOf skos:Concept ;
     skos:broader MBS:CF_Subclass .
@@ -444,4 +484,61 @@ MBS:CF_Superclass a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     skos:broader MBS:CF_Kingdom ;
     skos:closeMatch npc:Superclass .
+
+# Alignment of the MetaboKG schema (Schema/metabokg.ttl) to the ISA ontology
+# (isaterms 1.0, Ontology/isaterms.owl). Subjects are terms used in metabokg.ttl.
+
+# ---------------------------------------------------------------- Classes
+
+SIO:001050 skos:exactMatch isa:sample .               # sample
+SIO:001043 skos:exactMatch isa:protocol .             # experimental protocol; isa:protocol = OBI:0000272
+SIO:000115 skos:exactMatch isa:identifier .           # identifier
+
+dcat:Dataset skos:closeMatch isa:ISA_dataset ,        # isa:ISA_dataset is_a dctypes:Dataset
+        isa:study .                                   # a MetaboKG dataset is one repository study (MSV / MTBLS / ST)
+dcat:Distribution skos:closeMatch isa:file .          # MetaboKG distributions are data files
+MS:1003083 skos:closeMatch isa:raw_spectral_data_file . # raw data file (MS-specific)
+dct:BibliographicResource skos:closeMatch isa:publication .
+MS:1000463 skos:closeMatch isa:technology_platform .  # instrument; both are material entities
+NCBITaxon:131567 skos:closeMatch isa:source .         # source organism, input of the sampling process
+MS:1001080 skos:closeMatch isa:data_transformation .  # used in MetaboKG as the GNPS job (MN / FBMN) producing derived files
+
+# ---------------------------------------------------------------- Properties
+
+SIO:000671 skos:exactMatch isa:identified_by .        # has identifier
+dct:identifier skos:closeMatch isa:identified_by .    # paper -> PMID; literal, where ISA points to an identifier node
+
+prov:used skos:closeMatch isa:has_input .
+prov:wasGeneratedBy skos:closeMatch isa:is_output_of .
+prov:hadPlan skos:closeMatch isa:executes .           # process -> protocol
+prov:wasAssociatedWith skos:closeMatch isa:performed_by . # ISA restricts the range to persons
+prov:hadMember skos:closeMatch isa:has_member .
+prov:value skos:closeMatch isa:has_value .
+SIO:000008 skos:closeMatch isa:qualified_by .         # material -> characteristic (n-ary attribute)
+dcat:distribution skos:closeMatch isa:has_ISA_file .  # dataset -> its files
+
+# ---------------------------------------------------------------- Narrower MetaboKG terms
+# Subject is the broader isaterms term.
+
+isa:process skos:narrowMatch SIO:001049 ,             # sampling
+        MS:1001080 .                                  # GNPS job
+isa:data_transformation skos:narrowMatch MBS:MolecularNetworking ,
+        MBS:FBMN .
+isa:raw_data_file skos:narrowMatch MS:1003083 .       # MS raw data file
+isa:identifier skos:narrowMatch MBS:UAI .
+isa:characteristic skos:narrowMatch SIO:001013 ,      # age
+        SIO:010029 ,                                  # biological sex
+        SIO:010057 .                                  # life status
+isa:parameter skos:narrowMatch MS:1000008 ,           # ionization type (MS protocol parameter)
+        MS:1003776 .                                  # acquisition polarity
+
+# Not mapped:
+# - isa:assay. MetaboKG has no assay node: the ISA path
+#   sample -> (MS assay) -> raw spectral data file is shortened to
+#   <raw file> prov:wasDerivedFrom <sample> (mapping/rml/PanRedu.ttl).
+# - isa:doi. The DOI is the IRI of the dct:BibliographicResource node, not a separate node.
+# - isa:pubmed_identifier. A class (the PMID as a node); MetaboKG stores the PMID as a
+#   dct:identifier literal, so only the property is mapped (dct:identifier ~ isa:identified_by).
+# - isa:factor / isa:factor_value. Pan-ReDU carries no experimental factors.
+
 

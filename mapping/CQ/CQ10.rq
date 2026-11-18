@@ -1,0 +1,61 @@
+# CQ10 — Study overview
+#        (competency question 010-metabolights-study-overview, applied to
+#        every repository: MetaboLights, Metabolomics Workbench, MassIVE,
+#        and GNPS jobs)
+#
+# What is the overview metadata for a given study, including identifiers,
+# landing page, associated files and publications?
+#
+# For a study accession of any repository it returns the catalog it belongs
+# to, its landing page, the number of raw data files and annotation files it
+# distributes, and its publications (PubMed ID, DOI, title). Study titles,
+# descriptions, dates, design descriptors and contacts are not extracted
+# from the repositories yet.
+#
+# A GNPS job is matched on its task ID (dct:identifier of the gnps_job
+# dcat:Dataset, GNPS.ttl). That identifier was added to the mapping after the
+# last load: the GNPS jobs must be remapped (mapping/script.py) and reloaded
+# into Virtuoso before the task row returns anything. A GNPS job belongs to
+# the GNPS catalog (also added to GNPS.ttl), its landing page is the job
+# status page, and it distributes no raw file; its publication comes from
+# spectrum_match.ttl.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?datasetID ?catalog ?landingPage
+       (COUNT(DISTINCT ?raw) AS ?nRawFiles)
+       (COUNT(DISTINCT ?annotationFile) AS ?nAnnotationFiles)
+       (GROUP_CONCAT(DISTINCT ?pmid; separator="|") AS ?pubmedIDs)
+       (GROUP_CONCAT(DISTINCT STR(?paper); separator="|") AS ?dois)
+       (SAMPLE(?paperTitle) AS ?publicationTitle)
+WHERE {
+  VALUES ?datasetID { "MTBLS1051" "ST001922" "MSV000078568"
+                     "0837888b3dab43efa5bf9a50254c7c8f" }
+  ?dataset a dcat:Dataset ;
+           dct:identifier ?datasetID .
+  OPTIONAL { ?cat dcat:dataset ?dataset ; dct:title ?catalog }
+  OPTIONAL { ?dataset dcat:landingPage ?landingPage }
+  OPTIONAL { ?dataset dct:isReferencedBy ?paper .
+             OPTIONAL { ?paper dct:identifier ?pmid }
+             OPTIONAL { ?paper dct:title ?paperTitle } }
+  OPTIONAL { ?dataset dcat:distribution ?raw . ?raw a MS:1003083 }
+  OPTIONAL { ?dataset dcat:distribution ?annotationFile .
+             ?annotationFile dcat:downloadURL ?url }
+}
+GROUP BY ?datasetID ?catalog ?landingPage
+ORDER BY ?datasetID

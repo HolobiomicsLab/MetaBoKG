@@ -1,0 +1,60 @@
+# CQ5 (adapted) — Taxon and chemical context.
+#
+# Which chemical entities are known from a given taxon, and how are they
+# linked to relevant biological context?
+#
+# Adapted from the deleted CQ5 to the new schema: annotations no longer carry
+# MBS:collectionID and point to the InChIKey node directly (SIO:000008).
+# A compound is linked to a taxon through observation (annotation
+# prov:wasDerivedFrom sample, sample prov:wasDerivedFrom its Pan-ReDU source
+# organism, typed by an NCBITaxon class). A "study" is the MassIVE dataset
+# distributing a raw file of that sample. Instantiated with four biologically important compounds
+# (linoleic, cholic and pantothenic acids, and riboflavin); only pairs seen in
+# more than one study are kept.
+#
+# Restricted to MassIVE / GNPS: only annotations held by a GNPS task
+# (FILTER EXISTS { ?task prov:hadMember ?ann }); MetaboLights and Metabolomics Workbench
+# annotations are left out.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?ik ?taxon ?taxonLabel (COUNT(DISTINCT ?dataset) AS ?nStudies)
+WHERE {
+  {
+    SELECT DISTINCT ?ik ?samp WHERE {
+      VALUES ?ik { "OYHQOLUKZRVURQ-HZJYTTRNSA-N"   # linoleic acid
+                   "RFDAIACWWDREDC-FRVQLJSFSA-N"   # cholic acid
+                   "GHOKWGTUZJEAQD-ZETCQYMHSA-N"   # pantothenic acid
+                   "AUNGANRZJHBGPY-SCRDCRAPSA-N" } # riboflavin
+      ?ikn  a MS:1002894 ; prov:value ?ik .
+      ?ann  a MBS:MolecularAnnotation ; SIO:000008 ?ikn ;
+            prov:wasDerivedFrom ?samp .
+      FILTER EXISTS { ?task prov:hadMember ?ann }
+    }
+  }
+  ?samp a SIO:001050 ; prov:wasDerivedFrom ?src .
+  ?src  a ?taxon .
+  FILTER STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_")
+  FILTER (?taxon != NCBITaxon:131567)
+  ?raw  a MS:1003083 ; prov:wasDerivedFrom ?samp .
+  ?dataset dcat:distribution ?raw .
+  OPTIONAL { ?taxon rdfs:label ?taxonLabel }
+}
+GROUP BY ?ik ?taxon ?taxonLabel
+HAVING (COUNT(DISTINCT ?dataset) > 1)
+ORDER BY DESC(?nStudies)

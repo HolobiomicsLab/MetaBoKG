@@ -1,0 +1,60 @@
+# CQ08 — Ontology alignment and external concepts
+#        (competency question 008-ontology-alignment-and-external-concepts)
+#
+# Which local schema concepts are aligned to external ontology terms, and how
+# can those alignments be used to retrieve semantically related information?
+#
+# Lists every MetaboKG class or property aligned to an external term (MS,
+# Allotrope, SIO, PROV, EMI, NPC...) and the kind of alignment (subclass,
+# equivalence, SKOS exact/close match), with the external label from the
+# ontology graph. These alignments are what lets a query on an external term
+# reach local data, e.g. rdfs:subClassOf* MS:1001129 also returns
+# MBS:Feature instances.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?localConcept (SAMPLE(?lLabel) AS ?localLabel) ?relation ?externalTerm
+       (SAMPLE(?eLabel) AS ?externalLabel) ?externalVocabulary
+WHERE {
+  GRAPH <https://ns.inria.fr/metaboKG/graph/schema> {
+    {
+      # MetaboKG's own terms placed under an external class or property
+      VALUES ?relation { rdfs:subClassOf rdfs:subPropertyOf owl:equivalentClass
+                         owl:equivalentProperty }
+      ?localConcept ?relation ?externalTerm .
+      FILTER (STRSTARTS(STR(?localConcept), "https://ns.inria.fr/metaboKG/schema/")
+              && isIRI(?externalTerm)
+              && !STRSTARTS(STR(?externalTerm), "https://ns.inria.fr/metaboKG/schema/"))
+    } UNION {
+      # SKOS mappings, including those of reused terms (SIO, DCAT, PROV, MS)
+      # to ISA (isaterms); for skos:narrowMatch the broader term is the subject
+      VALUES ?relation { skos:exactMatch skos:closeMatch skos:broadMatch
+                         skos:narrowMatch skos:relatedMatch }
+      ?localConcept ?relation ?externalTerm .
+      FILTER (isIRI(?externalTerm))
+    }
+  }
+  # English or untagged labels only (DCAT labels its terms in many languages)
+  OPTIONAL { ?localConcept rdfs:label ?ll . FILTER (LANG(?ll) IN ("", "en")) }
+  OPTIONAL { ?externalTerm rdfs:label ?el . FILTER (LANG(?el) IN ("", "en")) }
+  BIND (STR(?ll) AS ?lLabel)
+  BIND (STR(?el) AS ?eLabel)
+  BIND (REPLACE(STR(?externalTerm), "[^/#]+$", "") AS ?externalVocabulary)
+}
+GROUP BY ?localConcept ?relation ?externalTerm ?externalVocabulary
+ORDER BY ?externalVocabulary ?localConcept

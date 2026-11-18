@@ -1,0 +1,70 @@
+# CQ7 (adapted) — Sample preparation and instrument context.
+#
+# Which sample preparation steps and instruments were used to generate a
+# given measurement?
+#
+# Adapted from the deleted CQ7 to the new schema: protocols are no longer
+# matched by MBS:collectionID; each annotated compound is followed through
+# its samples (annotation prov:wasDerivedFrom sample) to the sampling activity
+# and its protocol (prov:hadPlan), which carries extraction solvent, internal
+# standard, sample collection, chromatography and the mass spectrometer with
+# its polarity and ionization source. The dataset is the MassIVE dataset
+# distributing a raw file of the sample.
+#
+# Restricted to MassIVE / GNPS: only annotations held by a GNPS task
+# (FILTER EXISTS { ?task prov:hadMember ?ann }); MetaboLights and Metabolomics Workbench
+# annotations are left out.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT DISTINCT ?ik ?dataset ?extractionMethod ?acquisitionPolarity ?internalStandard
+       ?chromatography ?specimenCollection ?msInstrument ?ionizationSource
+WHERE {
+  {
+    SELECT DISTINCT ?ik ?samp WHERE {
+      ?ann a MBS:MolecularAnnotation ;
+           SIO:000008 ?ikn ;
+           prov:wasDerivedFrom ?samp .
+      FILTER EXISTS { ?task prov:hadMember ?ann }
+      ?ikn a MS:1002894 ; prov:value ?ik .
+    }
+  }
+  ?samp a SIO:001050 ; prov:wasGeneratedBy ?sampling .
+  ?sampling a SIO:001049 ; prov:hadPlan ?prot .
+  ?prot a SIO:001043 .
+  OPTIONAL { ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+             ?ds dcat:distribution ?raw ; dct:identifier ?dataset . }
+
+  OPTIONAL { ?prot SIO:000008 ?extractionMethod .
+             ?extractionMethod a CHEBI:46787 . }
+  OPTIONAL { ?prot SIO:000008 ?internalStandard .
+             ?internalStandard a AFO:0000432 . }
+  OPTIONAL { ?prot SIO:000008 ?specimenCollection .
+             ?specimenCollection a OBI:1110095 . }
+  OPTIONAL { ?prot SIO:000008 ?chromatography .
+             ?chromatography rdfs:subClassOf* CHMO:0001000 . }
+  OPTIONAL {
+    ?prot SIO:000008 ?msInstrument .
+    ?msInstrument a ?msType .
+    ?msType rdfs:subClassOf* MS:1000031 .
+    OPTIONAL { ?msInstrument SIO:000008 ?acquisitionPolarity .
+               ?acquisitionPolarity rdfs:subClassOf MS:1003776 . }
+    OPTIONAL { ?msInstrument SIO:000008 ?ionizationSource .
+               ?ionizationSource rdfs:subClassOf* MS:1000008 . }
+  }
+}

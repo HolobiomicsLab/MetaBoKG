@@ -1,0 +1,55 @@
+# CQ13 — Protocols of a study
+#        (competency question 013-metabolights-protocols, applied to every
+#        repository)
+#
+# For a given study, what protocols were used for sample preparation,
+# chromatography, mass spectrometry acquisition, and data processing?
+#
+# Summarizes the Pan-ReDU experimental protocols of the study samples,
+# ordered by step (collection, extraction, internal standard,
+# chromatography, acquisition, mass spectrometer, classification), each
+# parameter value being an ontology term or a harmonized MetaboKG individual,
+# with the number of samples that used it. Free-text protocol descriptions
+# and data processing parameters are not in the sources.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?datasetID ?step ?value ?valueLabel (COUNT(DISTINCT ?sample) AS ?nSamples)
+WHERE {
+  VALUES ?datasetID { "MTBLS1051" "ST001922" "MSV000078568" }
+  ?dataset dct:identifier ?datasetID ;
+           dcat:distribution ?raw .
+  ?raw a MS:1003083 ; prov:wasDerivedFrom ?sample .
+  ?sample prov:wasGeneratedBy ?sampling .
+  ?sampling a SIO:001049 ; prov:hadPlan ?protocol .
+  ?protocol a SIO:001043 ; SIO:000008 ?value .
+  BIND (
+    IF(EXISTS { ?value a OBI:1110095 }, "1 sample collection",
+    IF(EXISTS { ?value a CHEBI:46787 }, "2 extraction",
+    IF(EXISTS { ?value a AFO:0000432 }, "3 internal standard",
+    IF(EXISTS { ?value rdfs:subClassOf* CHMO:0001000 }, "4 chromatography",
+    IF(EXISTS { ?value rdfs:subClassOf* MS:1003213 }, "5 acquisition",
+    IF(STRSTARTS(STR(?value), "https://ns.inria.fr/metaboKG/data/mass_spectrometer/"), "6 mass spectrometer",
+       "7 classification")))))) AS ?step)
+  OPTIONAL { ?value rdfs:label ?l0 }
+  OPTIONAL { ?value a ?model . ?model rdfs:label ?modelLabel .
+             FILTER STRSTARTS(STR(?model), "http://purl.obolibrary.org/obo/MS_") }
+  BIND (COALESCE(?modelLabel, ?l0, STRAFTER(STR(?value), "/schema/")) AS ?valueLabel)
+}
+GROUP BY ?datasetID ?step ?value ?valueLabel
+ORDER BY ?datasetID ?step DESC(?nSamples)

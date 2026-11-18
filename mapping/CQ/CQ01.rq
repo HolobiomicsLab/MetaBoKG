@@ -1,0 +1,65 @@
+# CQ01 — Chemical entity / spectrum linkage
+#        (competency question 001-chemical-entity-spectrum-linkage)
+#
+# Which chemical entities are associated with a given mass spectrum, and what
+# evidence supports each association?
+#
+# Starts from a spectrum USI (GNPS consensus spectrum for FBMN, or MSn
+# spectrum of a spectrum cluster for molecular networking) and returns every
+# library match: compound name, InChIKey, ChEBI class, the library spectrum
+# and its quality class, and the identification result details used as
+# evidence (MQScore, shared peaks, m/z error). The spectrum, the annotation
+# (claim) and its evidence are separate nodes. MetaboLights and Metabolomics
+# Workbench publish annotations without spectra, so this question only covers
+# the GNPS side.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
+PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?usi ?compound ?inchikey ?chebi ?workflow ?libraryID ?libraryQuality
+       ?mqScore ?sharedPeaks ?mzErrorPPM ?gnpsTask
+WHERE {
+  VALUES ?usi { "mzspec:MassIVE:TASK-ceb28a199d6b4f4fbf08490d9c96d631-spectra/specs_ms.mgf:scan:900" }
+  ?spectrum SIO:000673 ?usi .
+
+  # FBMN: annotation <- consensus spectrum; MN: annotation <- spectrum cluster <- MSn spectrum
+  { ?ann prov:wasDerivedFrom ?spectrum }
+  UNION
+  { ?ann prov:wasDerivedFrom ?cluster .
+    ?cluster a MS:1003265 ; prov:wasDerivedFrom ?spectrum }
+
+  ?ann a MBS:MolecularAnnotation ;
+       rdfs:label ?compound ;
+       prov:wasGeneratedBy ?search ;
+       prov:hadPrimarySource ?result .
+  ?search a ?searchType .
+  FILTER (?searchType IN (MBS:FBMN, MBS:MolecularNetworking))
+  BIND (IF(?searchType = MBS:FBMN, "FBMN", "Molecular networking") AS ?workflow)
+
+  OPTIONAL { ?ann SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey }
+  OPTIONAL { ?ann SIO:000008 ?chebi .
+             FILTER STRSTARTS(STR(?chebi), "http://purl.obolibrary.org/obo/CHEBI_") }
+  OPTIONAL { ?ann SIO:000008 ?lib . ?lib a MS:1003172 ; SIO:000671 ?libraryID .
+             OPTIONAL { ?lib SIO:000008 ?q . ?q a MBS:LibrarySpecrumQuality ; prov:value ?libraryQuality } }
+
+  # evidence: the identification result details
+  OPTIONAL { ?result prov:hadMember ?mq . ?mq a MBS:MQScore ; prov:value ?mqScore }
+  OPTIONAL { ?result prov:hadMember ?sp . ?sp a MS:1003306 ; prov:value ?sharedPeaks }
+  OPTIONAL { ?result prov:hadMember ?err . ?err a MS:4000072 ; prov:value ?mzErrorPPM }
+  OPTIONAL { ?task prov:hadMember ?ann ; dct:identifier ?gnpsTask }
+}
+ORDER BY DESC(xsd:double(?mqScore))
