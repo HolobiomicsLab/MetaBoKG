@@ -74,3 +74,8 @@ data_retriever/MM_papers_md
 data_retriever/MM_papers
 spectral_matching/similarity_results
 mapping/kg (Copie).zip
+data_retriever/scihub_download.py
+virtuoso/fix_catalogs.sql
+
+# LibreOffice lock files
+.~lock.*#
