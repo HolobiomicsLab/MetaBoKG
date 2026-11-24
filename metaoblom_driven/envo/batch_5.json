@@ -1,0 +1,400 @@
+[
+ {
+  "study": "MTBLS1051",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32433479_Integration_of_whole-body_18FFDG_PETMRI_with_non-targeted_metabolomics_can_provi.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 126,
+   "subcutaneous adipose tissue": 126
+  },
+  "country": [
+   "Sweden"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS12814",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID41801539_Characterizing_Human_Oxidative_Anabolic_and_Glycolytic_Metabolism_in_Athletes_wi.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 210
+  },
+  "country": [
+   "Germany"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS158",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32419906_Multi-omics_systems_toxicology_study_of_mouse_lung_assessing_the_effects_of_aero.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "lung": 360
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS1991",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38454639_A_molecular_index_for_biological_age_identified_from_the_metabolome_and_senescen.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 784
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS219",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID26416971_Deletion_of_glycerol_channel_aquaporin-9_Aqp9_impairs_long-term_blood_glucose_co.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "liver": 30,
+   "blood plasma": 26
+  },
+  "country": [
+   "Sweden"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2436",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33772024_Brown_and_beige_adipose_tissue_regulate_systemic_metabolism_through_a_metabolite.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "adipocyte": 12
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS266",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 60
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2945",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34489732_Changes_and_Correlations_of_the_Intestinal_Flora_and_Liver_Metabolite_Profiles_i.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "liver": 40
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS334",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27471436_Treatment_of_lean_and_diet-induced_obesity_DIO_mice_with_a_novel_stable_obestati.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 68
+  },
+  "country": [
+   "United Kingdom"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS3786",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34936866_ATAD3A_has_a_scaffolding_role_regulating_mitochondria_inner_membrane_structure_a.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "brain": 172
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS449",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID28633455_Fetal_Metabolic_Stress_Disrupts_Immune_Homeostasis_and_Induces_Proinflammatory_R.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 80
+  },
+  "country": [
+   "Netherlands"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS495",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID30830317_Absolute_quantitative_lipidomics_reveals_lipidome-wide_alterations_in_aging_brai.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "brain": 40
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS5665",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37461343_Transcriptomic_and_Metabolomic_Analysis_of_Liver_Cirrhosis.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 104
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS608",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29497074_Metabolic_characterization_of_directly_reprogrammed_renal_tubular_epithelial_cel.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "MISSING": 36,
+   "embryonic fibroblast": 12,
+   "kidney": 6
+  },
+  "country": [
+   "Germany"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS6736",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36814581_Effects_of_Yulin_Tong_Bu_formula_on_modulating_gut_microbiota_and_fecal_metaboli.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 36
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS717",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34645809_Direct_on-swab_metabolic_profiling_of_vaginal_microbiome_host_interactions_durin.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "cervical mucus": 3507
+  },
+  "country": [
+   "United Kingdom"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS7753",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37727659_Untargeted_plasma_metabolome_identifies_biomarkers_in_patients_with_extracranial.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 124
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS8183",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37882579_Landscape_of_gut_microbiota_and_metabolites_and_their_interaction_in_comorbid_he.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 95
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS90",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25502724_Large-scale_metabolomic_profiling_identifies_novel_biomarkers_for_incident_coron.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 3846
+  },
+  "country": [
+   "Sweden"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "ST000984",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29064229_Validating_Quantitative_Untargeted_Lipidomics_Across_Nine_Liquid_Chromatography-.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 138
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ }
+]

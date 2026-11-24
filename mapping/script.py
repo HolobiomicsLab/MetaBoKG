@@ -4,12 +4,14 @@ import csv
 from dataclasses import dataclass, field
 import gc
 import gzip
+import io
 import json
 import re
 import resource
 import shutil
 import subprocess
 import sys
+import time
 import morph_kgc
 import mwtab
 import numpy as np
@@ -273,13 +275,10 @@ UNICHEM_CHEBI_PUBCHEM = (
     "wholeSourceMapping/src_id7/src7src22.txt.gz"
 )
 
-# How the ChEBI entry was found, strongest first. The exact routes identify
-# the compound itself and fill ``chebi``; the others fill ``chebi_close``.
+# How the ChEBI entry was found, strongest first; every route fills ``chebi``.
 # Pubmed_ID mostly holds PubChem CIDs, but where an InChIKey allows a check,
-# 16% of its ChEBI hits have another skeleton (vs 3% for CAS and names), so
-# it only gives a close match, like the stereo-free InChIKey and the name.
-CHEBI_EXACT_ROUTES = ("inchikey", "chebi_id", "cas")
-CHEBI_CLOSE_ROUTES = ("pubchem_cid", "inchikey_planar", "name")
+# 16% of its ChEBI hits have another skeleton (vs 3% for CAS and names).
+CHEBI_ROUTES = ("inchikey", "chebi_id", "cas", "pubchem_cid", "name")
 
 _CHEBI_INDEX: dict[str, dict[str, int]] | None = None
 
@@ -353,9 +352,6 @@ def _chebi_index() -> dict[str, dict[str, int]]:
         best.drop_duplicates("standard_inchi_key")[["standard_inchi_key", "compound_id"]]
         .itertuples(index=False)
     )
-    planar = _unique_map(
-        structures["standard_inchi_key"].str[:14], structures["compound_id"]
-    )
 
     accessions = read("database_accession", ["compound_id", "accession_number", "type"])
     cas = accessions[accessions["type"] == "CAS"]
@@ -382,7 +378,6 @@ def _chebi_index() -> dict[str, dict[str, int]]:
 
     _CHEBI_INDEX = {
         "inchikey": inchikey,
-        "inchikey_planar": planar,
         "cas": cas_map,
         "pubchem_cid": cid_map,
         "name": name_map,
@@ -476,8 +471,6 @@ def _resolve_chebi(row, index: dict[str, dict]) -> tuple[int | None, str | None]
         return hit, "cas"
     if (cid := _pubchem_cid(row["Pubmed_ID"])) and (hit := index["pubchem_cid"].get(cid)):
         return hit, "pubchem_cid"
-    if key and (hit := index["inchikey_planar"].get(key[:14])):
-        return hit, "inchikey_planar"
     for n in _candidate_names(name):
         if hit := index["name"].get(n):
             return hit, "name"
@@ -488,12 +481,11 @@ CHEBI_INPUT_COLUMNS = ["InChIKey", "INCHI", "Smiles", "Compound_Name", "CAS_Numb
 
 
 def add_chebi_columns(df: pd.DataFrame) -> pd.DataFrame:
-    """Add ``chebi``, ``chebi_close`` and ``chebi_match`` to a GNPS hits table.
+    """Add ``chebi`` and ``chebi_match`` to a GNPS hits table.
 
-    ``chebi`` holds the ChEBI number of the library compound when it was
-    identified exactly (InChIKey, ChEBI ID in the name, CAS number);
-    ``chebi_close`` when only the PubChem CID, the stereo-free InChIKey or the
-    name matched. ``chebi_match`` names the route. Each library spectrum is
+    ``chebi`` holds the ChEBI number of the library compound, found by
+    InChIKey, ChEBI ID in the name, CAS number, PubChem CID or name
+    (CHEBI_ROUTES); ``chebi_match`` names the route. Each library spectrum is
     resolved once.
     """
     RDLogger.DisableLog("rdApp.*")
@@ -504,15 +496,11 @@ def add_chebi_columns(df: pd.DataFrame) -> pd.DataFrame:
     keyed = df[CHEBI_INPUT_COLUMNS].drop_duplicates()
     resolved = [_resolve_chebi(row, index) for row in keyed.to_dict("records")]
     keyed = keyed.assign(
-        _chebi=pd.array([r[0] for r in resolved], dtype="Int64"),
+        chebi=pd.array([r[0] for r in resolved], dtype="Int64"),
         chebi_match=[r[1] for r in resolved],
     )
     df = df.drop(columns=["chebi", "chebi_close", "chebi_match"], errors="ignore")
-    df = df.merge(keyed, on=CHEBI_INPUT_COLUMNS, how="left")
-    exact = df["chebi_match"].isin(CHEBI_EXACT_ROUTES)
-    df["chebi"] = df["_chebi"].where(exact)
-    df["chebi_close"] = df["_chebi"].where(~exact)
-    return df.drop(columns="_chebi")
+    return df.merge(keyed, on=CHEBI_INPUT_COLUMNS, how="left")
 
 
 def add_chebi_columns_from(df: pd.DataFrame, columns: dict[str, str]) -> pd.DataFrame:
@@ -528,7 +516,7 @@ def add_chebi_columns_from(df: pd.DataFrame, columns: dict[str, str]) -> pd.Data
     ).astype(object).where(lambda x: x.notna(), None)
     resolved = add_chebi_columns(keyed.reset_index(drop=True))
     out = df.copy()
-    for col in ("chebi", "chebi_close", "chebi_match"):
+    for col in ("chebi", "chebi_match"):
         out[col] = resolved[col].array  # keeps chebi an Int64, not a float
     return out
 
@@ -655,6 +643,14 @@ def gnps_to_dfs(
     # a stray field shifts every later column of the row, which leaves the CAS
     # number under Charge: the name and scores of that row can't be trusted
     if "Charge" in df.columns:
+        # some libraries write the charge with its sign after it ("1+", "2-",
+        # GNPS2 job bf9e7840): a valid charge, made a signed integer for
+        # xsd:integer, not a shifted row
+        signed = df["Charge"].astype("string").str.strip().str.extract(r"^(\d+)([+-])$")
+        is_signed = signed[0].notna()
+        df.loc[is_signed, "Charge"] = (
+            signed.loc[is_signed, 1].map({"+": 1, "-": -1}) * signed.loc[is_signed, 0].astype(int)
+        )
         shifted = df["Charge"].notna() & pd.to_numeric(df["Charge"], errors="coerce").isna()
         if shifted.any():
             print(f"Dropping {shifted.sum()} shifted row(s) of {file}")
@@ -1013,18 +1009,40 @@ def maf_to_dfs(
         df["study_id"] + "_" + df["maf_file"] + "_" + df["SML_ID"].astype(str)
     ).where(identified)
 
+    # InChIKey computed by RDKit from the MAF's InChI, or from its SMILES where
+    # the InChI is absent or unreadable (MAFs give no InChIKey)
+    RDLogger.DisableLog("rdApp.*")
+    structures = (
+        df[["inchi", "smiles"]].astype("string").where(df["annotation_key"].notna())
+    )
+    keys = {
+        (i, s): _structure_inchikey(None, i, s)
+        for i, s in structures.dropna(how="all").drop_duplicates().itertuples(index=False)
+    }
+    df["inchikey"] = [keys.get(pair) for pair in structures.itertuples(index=False)]
+
     # The ChEBI ID is the MAF's own database_identifier ("CHEBI:15422"), taken
-    # as is; lines citing another database (HMDB, ...) or none get no ChEBI node.
-    df["chebi"] = pd.to_numeric(
+    # as is; lines citing another database (HMDB, ...) or none get the ChEBI
+    # entry of their structure (by that InChIKey), else the one named as
+    # their metabolite_identification. chebi_match names the route.
+    index = _chebi_index()
+    own = pd.to_numeric(
         df["database_identifier"].astype("string").str.extract(r"CHEBI:(\d+)", flags=re.I)[0],
         errors="coerce",
     ).astype("Int64")
-    df["chebi_close"] = pd.NA
-    df["chebi_match"] = pd.Series("database_identifier", index=df.index).where(
-        df["chebi"].notna()
-    )
+    by_structure = df["inchikey"].map(index["inchikey"]).astype("Int64")
+    names = df["metabolite_identification"].where(own.isna() & by_structure.isna())
+    named = {
+        n: next((hit for c in _candidate_names(n) if (hit := index["name"].get(c))), None)
+        for n in names.dropna().unique()
+    }
+    by_name = names.map(named).astype("Int64")
+    df["chebi"] = own.fillna(by_structure).fillna(by_name)
+    df["chebi_match"] = pd.Series(None, index=df.index, dtype="string")
+    for route, found in (("name", by_name), ("inchikey", by_structure), ("chebi_id", own)):
+        df["chebi_match"] = df["chebi_match"].mask(found.notna(), route)
     # unidentified lines carry no ChEBI node
-    for col in ("chebi", "chebi_close", "chebi_match"):
+    for col in ("chebi", "chebi_match"):
         df[col] = df[col].where(df["annotation_key"].notna())
 
     # Only MAFs giving abundances in sample columns that the assay ties to a
@@ -1041,8 +1059,8 @@ def maf_to_dfs(
         raise NothingToMap(f"{maf_path} has no abundance linked to a data file")
 
     # the presence only (feature measured in the sample's file), not the value
-    abundance_df = df[["SML_ID", "study_id", "maf_file", *sample_cols]].melt(
-        id_vars=["SML_ID", "study_id", "maf_file"],
+    abundance_df = df[["SML_ID", "study_id", "maf_file", "annotation_key", *sample_cols]].melt(
+        id_vars=["SML_ID", "study_id", "maf_file", "annotation_key"],
         var_name="sample",
         value_name="abundance",
     )
@@ -1061,7 +1079,7 @@ def maf_to_dfs(
         "mtbls_data": df[
             [
                 *MAF_COLUMNS, "SML_ID", "study_id", "maf_file", "annotation_file",
-                "annotation_key", "chebi", "chebi_close", "chebi_match",
+                "annotation_key", "inchikey", "chebi", "chebi_match",
             ]
         ],
         "mtbls_abundance": abundance_df,
@@ -1082,6 +1100,122 @@ MW_METABOLITE_COLUMNS = [
     "other_id",
     "other_id_type",
 ]
+
+
+# SMILES, InChI and InChIKey of the PubChem CIDs MW studies give, and of the
+# InChIKeys of the metabolites they give no CID for, fetched once from PUG
+# REST and kept here (one cache per identifier kind)
+PUBCHEM_PROPERTY_URL = (
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/{by}/property/SMILES,InChI,InChIKey/CSV"
+)
+PUBCHEM_PROPERTY_COLUMNS = ["CID", "SMILES", "InChI", "InChIKey"]
+# identifier kind (PUG REST namespace) -> its cache and the column holding it
+PUBCHEM_CACHES = {
+    "cid": (Path("data_retriever/pubchem/cid_properties.csv"), "CID"),
+    "inchikey": (Path("data_retriever/pubchem/inchikey_properties.csv"), "InChIKey"),
+}
+_PUBCHEM_PROPERTIES: dict[str, pd.DataFrame] = {}
+
+
+def _read_pubchem_cache(by: str) -> pd.DataFrame:
+    path, key = PUBCHEM_CACHES[by]
+    cached = (
+        pd.read_csv(path, dtype=str)
+        if path.exists()
+        else pd.DataFrame(columns=PUBCHEM_PROPERTY_COLUMNS, dtype=str)
+    )
+    return cached.drop_duplicates(key).set_index(key)
+
+
+def pubchem_properties(ids, by: str = "cid", batch: int = 200) -> pd.DataFrame:
+    """SMILES, InChI and InChIKey of PubChem compounds, indexed by the
+    identifier they are asked by (str): the CID, or the InChIKey (by="inchikey").
+
+    Identifiers the cache lacks are fetched in batches and appended to it
+    under a lock, so parallel shards share it. One PubChem does not know is
+    kept with empty properties, so that it is not asked again. An InChIKey
+    shared by several CIDs takes the properties of the lowest one.
+    """
+    import fcntl
+
+    path, key = PUBCHEM_CACHES[by]
+    cols = PUBCHEM_PROPERTY_COLUMNS
+    if by not in _PUBCHEM_PROPERTIES:
+        _PUBCHEM_PROPERTIES[by] = _read_pubchem_cache(by)
+    if by == "cid":
+        # PubChem rejects the whole batch for one ID out of its range
+        ids = {c for c in ids if 0 < int(c) < 2**31}
+        missing = sorted(ids - set(_PUBCHEM_PROPERTIES[by].index), key=int)
+    else:
+        missing = sorted(set(ids) - set(_PUBCHEM_PROPERTIES[by].index))
+    if missing:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path.with_suffix(".lock"), "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.exists():  # another shard may have fetched them
+                _PUBCHEM_PROPERTIES[by] = _read_pubchem_cache(by)
+                missing = [c for c in missing if c not in _PUBCHEM_PROPERTIES[by].index]
+            frames = []
+            chunks = [missing[i:i + batch] for i in range(0, len(missing), batch)]
+            while chunks:
+                chunk = chunks.pop(0)
+                try:
+                    r = requests.post(
+                        PUBCHEM_PROPERTY_URL.format(by=by),
+                        data={by: ",".join(chunk)}, timeout=120,
+                    )
+                except requests.RequestException:
+                    continue  # asked again next time
+                if r.status_code == 400 and len(chunk) > 1:  # one bad ID: ask one by one
+                    chunks[:0] = [[c] for c in chunk]
+                    continue
+                if r.status_code in (400, 404):  # not known to PubChem
+                    got = pd.DataFrame(columns=cols, dtype=str)
+                elif r.ok:
+                    got = pd.read_csv(io.StringIO(r.text), dtype=str)
+                    got = got.reindex(columns=cols)
+                    got = got.sort_values("CID", key=lambda c: c.astype(int)).drop_duplicates(key)
+                else:
+                    continue
+                unknown = sorted(set(chunk) - set(got[key]))
+                frames.append(pd.concat([got, pd.DataFrame({key: unknown})], ignore_index=True))
+                time.sleep(0.25)  # PubChem asks for at most 5 requests a second
+            if frames:
+                new = pd.concat(frames, ignore_index=True)[cols]
+                new.to_csv(path, mode="a", index=False, header=not path.exists())
+                _PUBCHEM_PROPERTIES[by] = pd.concat(
+                    [_PUBCHEM_PROPERTIES[by], new.drop_duplicates(key).set_index(key)]
+                )
+    return _PUBCHEM_PROPERTIES[by]
+
+
+def _add_pubchem_structures(metabolites: pd.DataFrame) -> pd.DataFrame:
+    """pubchem_cid (the cleaned pubchem_id), and the SMILES, InChI and
+    InChIKey PubChem gives for it. The study's own InChIKey is kept; PubChem's
+    fills it where the study gives none. A metabolite with an InChIKey but no
+    CID gets the SMILES and InChI PubChem gives for that InChIKey;
+    structure_cid is the CID the structure comes from, either way."""
+    metabolites["pubchem_cid"] = metabolites["pubchem_id"].map(_pubchem_cid)
+    cids = metabolites["pubchem_cid"].dropna().unique()
+    props = pubchem_properties(cids) if len(cids) else pd.DataFrame(
+        columns=["SMILES", "InChI", "InChIKey"]
+    )
+    cid = metabolites["pubchem_cid"]
+    metabolites["smiles"] = cid.map(props["SMILES"])
+    metabolites["inchi"] = cid.map(props["InChI"])
+    given = metabolites["inchi_key"].map(_clean)
+    given = given.where(given.map(lambda k: bool(k) and bool(INCHIKEY_RE.fullmatch(k))))
+    metabolites["inchi_key"] = given.fillna(cid.map(props["InChIKey"]))
+    # no structure through the CID: ask PubChem by the InChIKey
+    key = metabolites["inchi_key"].where(metabolites["smiles"].isna())
+    keys = key.dropna().unique()
+    metabolites["structure_cid"] = cid
+    if len(keys):
+        by_key = pubchem_properties(keys, by="inchikey")
+        metabolites["smiles"] = metabolites["smiles"].fillna(key.map(by_key["SMILES"]))
+        metabolites["inchi"] = metabolites["inchi"].fillna(key.map(by_key["InChI"]))
+        metabolites["structure_cid"] = cid.fillna(key.map(by_key["CID"]))
+    return metabolites
 
 
 def _iter_mwtab_documents(mw_file: Path):
@@ -1193,22 +1327,66 @@ def _split_raw_file_names(raw: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def _mw_sample_files(mwtabfile, study_id: str, analysis_id: str) -> pd.DataFrame:
-    """Raw file of each sample, from SUBJECT_SAMPLE_FACTORS' RAW_FILE_NAME.
+# a SUBJECT_SAMPLE_FACTORS column naming raw files besides RAW_FILE_NAME:
+# RAW_FILE_NAME(C8-POS), RAW_FILE_NAME_1, raw_file, Raw files, RPN_Filename
+_RAW_FILE_KEY = re.compile(r"raw.?files?|file.?names?|raw.?data|raw.?source", re.IGNORECASE)
 
-    About a third of the studies give it; the others have no sample to file
-    link.
+
+def _mw_sample_files(
+    mwtabfile, study_id: str, analysis_id: str, ion_mode: str | None = None
+) -> pd.DataFrame:
+    """Raw files of each sample, from SUBJECT_SAMPLE_FACTORS.
+
+    RAW_FILE_NAME names them; newer studies label it (RAW_FILE_NAME(Raw
+    file name), RAW_FILE_NAME(C18-NEG)) or use another column (raw_file,
+    Raw files). A value of those other columns is kept only when it is a
+    file of the study tree (without a tree, a file Pan-ReDU lists), and a column whose label carries the other
+    polarity than the analysis is skipped. A sample no column links to a
+    file Pan-ReDU lists is also linked to the file of the tree its Sample ID
+    names, if any (S01 for Neg/S01.mzML).
     """
+    factors = mwtabfile.get("SUBJECT_SAMPLE_FACTORS", []) or []
+    repo = _repo_files()
+    tree = repo._tree(study_id)
+    mode = (ion_mode or "").strip().lower()[:3]
     rows = []
-    for factor in mwtabfile.get("SUBJECT_SAMPLE_FACTORS", []) or []:
-        extra = factor.get("Additional sample data") or {}
-        sample, raw = factor.get("Sample ID"), extra.get("RAW_FILE_NAME")
-        if sample and isinstance(raw, str) and raw.strip() not in ("", "-"):
+    for factor in factors:
+        sample = str(factor.get("Sample ID") or "").strip()
+        if not sample:
+            continue
+        for key, raw in (factor.get("Additional sample data") or {}).items():
+            exact = key.strip() == "RAW_FILE_NAME"
+            if not (exact or _RAW_FILE_KEY.search(key)):
+                continue
+            if not isinstance(raw, str) or raw.strip() in ("", "-"):
+                continue
+            polarity = repo._polarity(key)
+            if not exact and polarity and mode in ("pos", "neg") and polarity != mode:
+                continue
+            # a single file name may hold commas or spaces itself
+            names = [raw] if repo._resolve(study_id, raw.strip()) else _split_raw_file_names(raw)
             rows.extend(
                 (sample, path)
-                for name in _split_raw_file_names(raw)
-                for path in _repo_files().expand(study_id, name)
+                for name in names
+                for path in repo.expand(study_id, name, ion_mode)
+                if exact or (path in tree["paths"] if tree else repo(study_id, path) in repo.redu.usis)
             )
+    # Sample ID = file name, for the samples no column links to a file
+    # Pan-ReDU lists: none at all, or a multi-sample .wiff whose per-sample
+    # mzML Pan-ReDU lists (ST004487)
+    if tree:
+        listed = {
+            sample for sample, path in rows
+            if repo(study_id, path) in repo.redu.usis
+        }
+        for factor in factors:
+            sample = str(factor.get("Sample ID") or "").strip()
+            if sample and sample not in listed:
+                rows.extend(
+                    (sample, path)
+                    for path in repo.expand(study_id, sample, ion_mode)
+                    if path in tree["paths"]
+                )
     files = pd.DataFrame(rows, columns=["sample", "filename"]).drop_duplicates()
     files["study_id"] = study_id
     files["analysis_id"] = analysis_id
@@ -1248,7 +1426,7 @@ def mw_to_dfs(
         )
         metabolites["annotation_file"] = str(mw_file)
         metabolite_frames.append(metabolites)
-        files = _mw_sample_files(mwtabfile, study_id, analysis_id)
+        files = _mw_sample_files(mwtabfile, study_id, analysis_id, ion_mode)
         file_frames.append(files)
 
         # the presence only (metabolite measured in the sample's file), not
@@ -1284,15 +1462,12 @@ def mw_to_dfs(
         )
     )
 
+    metabolites = _add_pubchem_structures(pd.concat(metabolite_frames, ignore_index=True))
     metabolites = add_chebi_columns_from(
-        pd.concat(metabolite_frames, ignore_index=True),
-        {"InChIKey": "inchi_key", "Compound_Name": "Metabolite", "Pubmed_ID": "pubchem_id"},
-    )
-    # unlike GNPS's Pubmed_ID, MW's pubchem_id is a curated PubChem CID: its
-    # ChEBI entry (UniChem) identifies the compound itself
-    by_cid = metabolites["chebi_match"].eq("pubchem_cid")
-    metabolites["chebi"] = metabolites["chebi"].mask(by_cid, metabolites["chebi_close"])
-    metabolites["chebi_close"] = metabolites["chebi_close"].mask(by_cid, pd.NA)
+        metabolites,
+        # the study's CID, else the one PubChem gives for its InChIKey
+        {"InChIKey": "inchi_key", "Compound_Name": "Metabolite", "Pubmed_ID": "structure_cid"},
+    ).drop(columns="structure_cid")
     # MW.ttl types these as numbers; the mwTab tables hold free text there at times
     for col in ("moverz_quant", "ri"):
         if col in metabolites:
@@ -1409,8 +1584,6 @@ def process_file(
         return
     if materialize and legacy_kg_path.exists():
         legacy_kg_path.unlink()
-    if "METABOLOMICS-SNETS-MZMINE" in str(id_meta.file):
-        return
 
     _set_stage(id_meta.id, "preprocessing")
     try:
@@ -1447,6 +1620,10 @@ def iterate_local_sources(
         # result_specnets_DB/ instead of directly in the job folder.
         {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/result_specnets_DB/*.tsv"},
         {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/FEATURE-BASED*.tsv"},
+        # METABOLOMICS-SNETS-MZMINE: the MZmine feature networking that
+        # preceded FBMN. Same annotation table and clusterinfo_summary as FBMN
+        # (it takes the FBMN mapping), but no quantification table.
+        {"repo": "GNPS", "root": GNPS_JOBS_DIR, "pattern": "*/*/METABOLOMICS-SNETS-MZMINE*view_all_annotations_DB*.tsv"},
         {"repo": "MTBLS", "root": MTBLS_DIR, "pattern": "*/*maf.tsv"},
         {"repo": "MW", "root": MW_DIR, "pattern": "*/*.json"},
     ]
@@ -1647,6 +1824,16 @@ _ARCHIVE_EXTENSIONS = (".zip", ".gz", ".tar.gz", ".tgz", ".tar", ".7z", ".rar")
 # what follows a sample name in the files of its polarities: x+.raw, x-.raw,
 # x_pos.mzML, x-negative.mzML
 _POLARITY_MARK = re.compile(r"^[-_ .]?([+-]|pos(itive)?|neg(ative)?)$", re.IGNORECASE)
+# a polarity word in a folder or file name: Neg/, HILIC_pos_QE/, x-NEG1.raw
+_POLARITY_WORD = re.compile(r"(?<![a-z])(pos|neg)(?=itive|ative|[^a-z]|$)")
+# the end of one file name in a list of several: "a (1).mzML b (1).mzML"
+_AFTER_DATA_EXT = re.compile(
+    r"(\.(?:mzml|mzxml|mzdata|raw|wiff|cdf|d))(?:\s*[,;/]\s*|\s+)(?=\S)", re.IGNORECASE
+)
+
+
+def _split_after_data_ext(names: str) -> list[str]:
+    return _AFTER_DATA_EXT.sub("\\1\0", names).split("\0")
 
 
 class RepoFileUsis:
@@ -1711,31 +1898,79 @@ class RepoFileUsis:
             or None
         )
 
-    def expand(self, study_id: str, name: str) -> list[str]:
+    def _listed(self, study_id: str, path: str) -> bool:
+        return f"mzspec:{study_id}:{path}" in self.redu.usis
+
+    def _siblings(self, study_id: str, paths: list[str]) -> list[str]:
+        """Paths, plus the converted copy Pan-ReDU lists of a file it does
+        not (x.raw named, x.mzML listed): same folder and stem first, else
+        same stem anywhere in the tree when that is a single file."""
+        tree = self._tree(study_id)
+        out = list(paths)
+        for path in paths:
+            if self._listed(study_id, path):
+                continue
+            listed = [
+                p for p in tree["by_parent_stem"].get(_redu_parent_stem_key(path), [])
+                if p != path and self._listed(study_id, p)
+            ]
+            if not listed:
+                listed = [
+                    p for p in tree["by_stem"].get(_redu_stem_key(path), [])
+                    if p != path and self._listed(study_id, p)
+                ]
+                listed = listed if len(listed) == 1 else []
+            out.extend(listed)
+        return list(dict.fromkeys(out))
+
+    @staticmethod
+    def _polarity(path: str) -> str | None:
+        hit = _POLARITY_WORD.findall(path.lower())
+        return hit[-1][:3] if hit else None
+
+    def expand(self, study_id: str, name: str, ion_mode: str | None = None) -> list[str]:
         """The tree files a mwTab RAW_FILE_NAME entry stands for.
 
         A name the tree holds stands for itself. Otherwise it may be several
-        names separated by spaces without extension ("5_neg 5_neg2 5_Pos"),
-        taken when the tree holds each of them, or a sample name whose files
-        carry a polarity mark ("DS1-28-02" for DS1-28-02-.raw and
-        DS1-28-02+.raw). Anything else is kept as is.
+        names, separated after their extension ("a (1).mzML b (1).mzML",
+        "a.wiff/b.wiff") or by spaces without extension ("5_neg 5_neg2
+        5_Pos"), taken when the tree holds each of them; a sample name whose
+        files carry a polarity mark ("DS1-28-02" for DS1-28-02-.raw and
+        DS1-28-02+.raw); or a stem several folders hold (Neg/x.mzXML,
+        Pos/x.mzXML), narrowed to the analysis ``ion_mode``. A file Pan-ReDU
+        lists only as a converted copy brings that copy along. Anything else
+        is kept as is.
         """
         tree = self._tree(study_id)
-        clean = name.strip()
-        if tree is None or self._resolve(study_id, clean):
+        clean = re.sub(r"^(\./|/)+", "", name.strip().replace("\\", "/"))
+        if tree is None:
             return [name]
-        tokens = clean.split()
-        if len(tokens) > 1:
-            paths = [self._resolve(study_id, t) for t in tokens]
-            if all(paths):
-                return list(dict.fromkeys(paths))
+        path = self._resolve(study_id, clean)
+        if path:
+            return self._siblings(study_id, [path])
+        for parts in (_split_after_data_ext(clean), clean.split()):
+            parts = [p.strip() for p in parts if p.strip()]
+            if len(parts) > 1:
+                paths = [self._resolve(study_id, p) for p in parts]
+                if all(paths):
+                    return self._siblings(study_id, list(dict.fromkeys(paths)))
         stem = _redu_stem_key(clean)
         marked = [
             p for key, paths in tree["by_stem"].items()
             if key.startswith(stem) and _POLARITY_MARK.match(key[len(stem):])
             for p in paths
         ]
-        return marked or [name]
+        if marked:
+            return marked
+        same = tree["by_stem"].get(stem, [])
+        mode = (ion_mode or "").strip().lower()[:3]
+        if mode in ("pos", "neg"):
+            same = [p for p in same if self._polarity(p) == mode]
+        listed = [p for p in same if self._listed(study_id, p)]
+        same = listed or same
+        if 0 < len(same) <= 2:
+            return self._siblings(study_id, same)
+        return [name]
 
     def __call__(self, study_id: str, name: str) -> str:
         key = (study_id, name)

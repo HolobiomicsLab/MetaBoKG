@@ -28,7 +28,7 @@ PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
-SELECT ?chebi ?chebiLabel ?database ?analysis ?massiveDataset ?paper ?paperTitle
+SELECT ?chebiLabel ?chebi ?database ?analysis ?massiveDataset ?paper ?paperTitle
        (COUNT(DISTINCT ?annotation) AS ?nAnnotations)
        (SAMPLE(?usi) AS ?exampleUSI)
 WHERE {
@@ -47,16 +47,18 @@ WHERE {
   }
   OPTIONAL { ?chebi rdfs:label ?chebiLabel }
   {
-    # MetaboLights / Metabolomics Workbench: study of the annotation file
-    ?annotation prov:wasDerivedFrom ?feature .
-    ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
-    ?study dcat:distribution ?annotationFile ; dct:identifier ?analysis .
+    # MetaboLights / Metabolomics Workbench: study holding the raw file of
+    # the annotation's sample (GNPS annotations are left to the next branch)
+    FILTER NOT EXISTS { ?anyTask prov:hadMember ?annotation }
+    ?annotation prov:wasDerivedFrom ?sample .
+    ?rawFile prov:wasDerivedFrom ?sample ; a dcat:Distribution .
+    ?study dcat:distribution ?rawFile ; dct:identifier ?analysis .
     ?catalog dcat:dataset ?study ; dct:title ?database .
+    OPTIONAL { ?rawFile SIO:000673 ?usi }
     OPTIONAL { ?study dct:isReferencedBy ?paper . OPTIONAL { ?paper dct:title ?paperTitle } }
-    OPTIONAL { ?annotation prov:wasDerivedFrom ?raw . ?raw a MS:1003083 ; SIO:000673 ?usi }
   } UNION {
-    # GNPS: job of the annotation, its paper, the MassIVE dataset of the
-    # annotation's samples and the USI of the annotated spectrum
+    # GNPS: job of the annotation, its paper, the USI of the annotated
+    # spectrum and, when the annotation has samples, their MassIVE dataset
     ?task prov:hadMember ?annotation ; dct:identifier ?analysis .
     BIND ("MassIVE / GNPS" AS ?database)
     OPTIONAL { ?task dct:isReferencedBy ?paper . OPTIONAL { ?paper dct:title ?paperTitle } }
@@ -71,5 +73,5 @@ WHERE {
                ?ds dcat:distribution ?raw ; dct:identifier ?massiveDataset }
   }
 }
-GROUP BY ?chebi ?chebiLabel ?database ?analysis ?massiveDataset ?paper ?paperTitle
+GROUP BY ?chebiLabel ?chebi ?database ?analysis ?massiveDataset ?paper ?paperTitle
 ORDER BY ?chebiLabel ?database ?analysis

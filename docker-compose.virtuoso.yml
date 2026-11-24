@@ -2,23 +2,27 @@ services:
   virtuoso:
     image: openlink/virtuoso-opensource-7:latest
     container_name: metabokg-virtuoso
+    # time for a clean shutdown, which checkpoints, on docker stop or a
+    # daemon restart (the default 10 s kills it and loses the load since
+    # the last checkpoint)
+    stop_grace_period: 10m
     ports:
       - "8890:8890"
       - "1111:1111"
     environment:
       DBA_PASSWORD: dba
-      VIRT_Parameters_NumberOfBuffers: "5450000"
-      VIRT_Parameters_MaxDirtyBuffers: "4000000"
-      VIRT_Parameters_DirsAllowed: ., /opt/virtuoso-opensource/share/virtuoso/vad, /data, /schema, /ontology
+      VIRT_Parameters_NumberOfBuffers: "2720000"
+      VIRT_Parameters_MaxDirtyBuffers: "2000000"
+      VIRT_Parameters_DirsAllowed: ., /opt/virtuoso-opensource/share/virtuoso/vad, /data, /csv, /schema, /ontology
       VIRT_SPARQL_ResultSetMaxRows: "100000000"
       VIRT_SPARQL_MaxQueryExecutionTime: "1800"
       VIRT_SPARQL_MaxConstructTriples : "100000000"
     volumes:
       - virtuoso-db:/database
       - ./mapping/kg:/data:ro
+      - ./mapping/csv_output:/csv:ro
       - ./Schema:/schema:ro
       - ./Ontology:/ontology:ro
-      - ./virtuoso/initdb.d:/initdb.d:ro
 
 volumes:
   virtuoso-db:

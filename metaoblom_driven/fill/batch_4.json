@@ -1,0 +1,1654 @@
+[
+ {
+  "study": "MTBLS1124",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32184446_Sex_Differences_in_Colon_Cancer_Metabolism_Reveal_A_Novel_Subphenotype.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 236,
+  "body_parts": {
+   "colon": 236
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male",
+     "female"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.17,
+    "existing_values": [
+     "descending colon cancer",
+     "ascending colon cancer"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS1381",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32345972_LipidCreator_workbench_to_probe_the_lipidomic_landscape.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 154,
+  "body_parts": {
+   "platelet": 154
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS1693",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32859911_Ion_mobility_collision_cross-section_atlas_for_known_and_unknown_metabolite_anno.md"
+  ],
+  "organism": [
+   "7227|Drosophila melanogaster",
+   "10090|Mus musculus",
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 33,
+  "body_parts": {
+   "head": 12,
+   "MISSING": 12,
+   "blood plasma": 9
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.73,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS201",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33618670_An_ambient-temperature_storage_and_stabilization_device_performs_comparably_to_f.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 256,
+  "body_parts": {
+   "feces": 256
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS2245",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35700570_Maternal_steroids_during_pregnancy_and_their_associations_with_ambient_air_pollu.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 2000,
+  "body_parts": {
+   "blood serum": 2000
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS2542",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34315889_The_trans-omics_landscape_of_COVID-19.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 642,
+  "body_parts": {
+   "blood serum": 642
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male",
+     "female"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "unhealthy (NOS)"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "Early Adulthood (18 yrs < x <= 45 yrs)",
+     "Middle Adulthood (45 yrs < x <= 65 yrs)",
+     "Later Adulthood (>65 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "COVID-19"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "38.0",
+     "57.0",
+     "49.0",
+     "24.0",
+     "37.0",
+     "48.0"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MTBLS2772",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34645808_Finger_sweat_analysis_enables_short_interval_metabolic_biomonitoring_in_humans.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 761,
+  "body_parts": {
+   "sweat": 761
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "female",
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "Early Adulthood (18 yrs < x <= 45 yrs)",
+     "Middle Adulthood (45 yrs < x <= 65 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "30.0",
+     "28.0",
+     "26.0",
+     "52.0",
+     "35.0",
+     "39.0"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MTBLS315",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID26943791_Towards_Improving_Point-of-Care_Diagnosis_of_Non-malaria_Febrile_Illness_A_Metab.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 244,
+  "body_parts": {
+   "blood plasma": 244
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)",
+     "reverse phase (C18)",
+     "reverse phase (C8)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization",
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male",
+     "female"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.44,
+    "existing_values": [
+     "unhealthy (NOS)"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "Infancy (<2 yrs)",
+     "Early Childhood (2 yrs < x <=8 yrs)",
+     "Adolescence (8 yrs < x <= 18 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.44,
+    "existing_values": [
+     "malaria"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "1.25",
+     "3.083333333333333",
+     "6.666666666666667",
+     "5.833333333333333",
+     "5.25",
+     "0.5"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MTBLS3345",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37367877_Effect_of_Genetically_Reduced_Maternal_Myostatin_on_Late_Gestation_Maternal_Feta.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 236,
+  "body_parts": {
+   "placenta": 108,
+   "blood serum": 64,
+   "MISSING": 64
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.73,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS3852",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34878333_Amino_Acid_Metabolism_is_Significantly_Altered_at_the_Time_of_Admission_in_Hospi.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 105,
+  "body_parts": {
+   "blood serum": 105
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.37,
+    "existing_values": [
+     "severe COVID-19"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS4579",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35803927_Cardiac_disruption_of_SDHAF4-mediated_mitochondrial_complex_II_assembly_promotes.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 14,
+  "body_parts": {
+   "heart left ventricle": 14
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS5289",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36686470_A_new_perspective_on_semen_quality_of_aged_male_The_characteristics_of_metabolom.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 120,
+  "body_parts": {
+   "semen": 120
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acetonitrile-methanol-water (2:2:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS580",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29491435_Explaining_combinatorial_effects_of_mycotoxins_Deoxynivalenol_and_Zearalenone_in.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 24,
+  "body_parts": {
+   "urine": 24
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "urine, NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acetonitrile-isopropanol-water (3:3:2)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS6279",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38072933_Mesenchymal_stromal_cells_secretome_restores_bioenergetic_and_redox_homeostasis_.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 78,
+  "body_parts": {
+   "proximal tubule": 78
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acetonitrile-methanol-water (2:2:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (alternating)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS6831",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37621874_The_crosstalk_between_microbiota_and_metabolites_in_AP_mice_an_analysis_based_on.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 12,
+  "body_parts": {
+   "feces": 12
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (alternating)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "unhealthy (NOS)"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "acute pancreatitis"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS729",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID31082858_Persistent_Alterations_in_Plasma_Lipid_Profiles_Before_Introduction_of_Gluten_in.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 233,
+  "body_parts": {
+   "blood plasma": 233
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "Infancy (<2 yrs)",
+     "Early Childhood (2 yrs < x <=8 yrs)",
+     "Adolescence (8 yrs < x <= 18 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.48,
+    "existing_values": [
+     "celiac disease"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "0.0",
+     "0.25",
+     "2.75",
+     "6.333333333333333",
+     "5.666666666666667",
+     "4.083333333333333"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MTBLS78",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34226721_SpaceM_reveals_metabolic_states_of_single_cells.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens",
+   "10090|Mus musculus"
+  ],
+  "n_samples": 70,
+  "body_parts": {
+   "MISSING": 52,
+   "liver": 18
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.31,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.31,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 0.87,
+    "existing_values": [
+     "Western diet"
+    ]
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS8390",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38283348_Association_between_altered_tryptophan_metabolism_plasma_aryl_hydrocarbon_recept.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 73,
+  "body_parts": {
+   "blood plasma": 73
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.34,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.7,
+    "existing_values": [
+     "Chagas disease"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MTBLS9134",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38596683_L-fucose_and_fucoidan_alleviate_high-salt_diet-promoted_acute_inflammation.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 40,
+  "body_parts": {
+   "feces": 40
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acetonitrile-methanol-water (2:2:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "control diet",
+     "high-sugar diet"
+    ]
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "ST000987",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29064229_Validating_Quantitative_Untargeted_Lipidomics_Across_Nine_Liquid_Chromatography-.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 137,
+  "body_parts": {
+   "blood plasma": 137
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ }
+]

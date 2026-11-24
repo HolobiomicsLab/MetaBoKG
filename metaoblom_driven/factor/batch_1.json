@@ -1,0 +1,1185 @@
+[
+ {
+  "study": "MSV000080450",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34606502_Spatial_metabolomics_identifies_localized_chemical_changes_in_heart_tissue_durin.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID28892370_Mass_Spectrometry-Based_Chemical_Cartography_of_a_Cardiac_Parasitic_Infection.md"
+  ],
+  "organism": [
+   "10088|Mus",
+   "5693|Trypanosoma cruzi"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "10088|Mus": 24,
+    "5693|Trypanosoma cruzi": 6
+   },
+   "SampleType": {
+    "animal": 15,
+    "culture_mammalian": 9,
+    "culture_multiplespecies": 6
+   },
+   "SampleTypeSub1": {
+    "tissue": 15,
+    "culture_mammalian": 9,
+    "culture_multiplespecies": 6
+   },
+   "HealthStatus": {
+    "chronic illness": 6,
+    "healthy": 5,
+    "acute illness": 4
+   },
+   "SampleExtractionMethod": {
+    "methanol-water (1:1)": 15,
+    "dichloromethane-methanol (3:1)": 15
+   },
+   "SubjectIdentifierAsRecorded": {
+    "C2C12": 9,
+    "4": 5,
+    "EPI": 5,
+    "2": 4,
+    "1": 3,
+    "5": 2,
+    "6": 1,
+    "TRYP": 1
+   }
+  },
+  "filenames": [
+   "P1-B12_GB12_01_836.mzXML",
+   "P2-A5_GA5_01_1064.mzXML",
+   "P2-C3_GC3_01_1050.mzXML",
+   "P2-G12_RG12_01_849.mzXML",
+   "P2-G5_GG5_01_1070.mzXML",
+   "P2-H1_RH1_01_850.mzXML",
+   "P2-H3_RH3_01_856.mzXML",
+   "P2-H3_RH3_01_858.mzXML",
+   "P3-A5_GA5_01_890.mzXML",
+   "P3-E1_GE1_01_877.mzXML",
+   "P4-E10_RE10_01_1008.mzXML",
+   "P4-F10_RF10_01_1009.mzXML",
+   "P4-F9_RF9_01_1002.mzXML",
+   "P4-G11_RG11_01_928.mzXML",
+   "P4-G5_RG5_01_972.mzXML",
+   "P4-H1_RH1_01_930.mzXML",
+   "P4-H2_RH2_01_931.mzXML",
+   "P5-B9_GB9_01_1166.mzXML",
+   "P5-C12_GC12_01_1176.mzXML",
+   "P6-F3_RF3_01_1178.mzXML",
+   "P6-F5_RF5_01_1180.mzXML",
+   "P6-F6_RF6_01_1181.mzXML",
+   "P6-F7_RF7_01_1182.mzXML",
+   "P7-A4_GA4_01_1459.mzXML",
+   "P7-C3_GC3_01_1458.mzXML",
+   "P7-D1_GD1_01_1452.mzXML",
+   "P8-F3_RF3_01_1490.mzXML",
+   "P8-F5_RF5_01_1492.mzXML",
+   "P8-F6_RF6_01_1493.mzXML",
+   "P8-F7_RF7_01_1494.mzXML"
+  ]
+ },
+ {
+  "study": "MSV000080918",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42813088_X-Align_annotation-independent_cross-platform_alignment_of_untargeted_metabolomi.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31686038_Learning_representations_of_microbe-metabolite_interactions.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37577622_A_Taxonomically-informed_Mass_Spectrometry_Search_Tool_for_Microbial_Metabolomic.md"
+  ],
+  "organism": [
+   "10088|Mus"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "Diet": {
+    "high-fat diet": 12,
+    "chow diet": 3
+   },
+   "AgeInYears": {
+    "0.054794521": 3,
+    "0.073972603": 2,
+    "0.120547945": 2,
+    "0.131506849": 1,
+    "0.123287671": 1,
+    "0.134246575": 1,
+    "0.128767123": 1,
+    "0.071232877": 1,
+    "0.030136986": 1,
+    "0.043835616": 1,
+    "0.139726027": 1
+   }
+  },
+  "filenames": [
+   "SS111_RB6_01_7436.mzML",
+   "SS14_RB2_01_7322.mzML",
+   "SS16_RB4_01_7324.mzML",
+   "SS212_RC2_01_7556.mzML",
+   "SS221_RC11_01_7565.mzML",
+   "SS242_RE8_01_7588.mzML",
+   "SS249_RF3_01_7596.mzML",
+   "SS308_RC5_01_7664.mzML",
+   "SS342_RF3_01_7701.mzML",
+   "SS346_RF7_01_7705.mzML",
+   "SS365_RH2_01_7726.mzML",
+   "SS391_RB7_01_7758.mzML",
+   "SS417_RD9_01_7788.mzML",
+   "SS427_RE7_01_7799.mzML",
+   "SS444_RF12_01_7817.mzML"
+  ]
+ },
+ {
+  "study": "MSV000081432",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36043481_An_untargeted_metabolomics_analysis_of_exogenous_chemicals_in_human_milk_and_tra.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38123557_Open_access_repository-scale_propagated_nearest_neighbor_suspect_spectral_librar.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "blank_QC": 15,
+    "animal": 15
+   },
+   "SampleTypeSub1": {
+    "blank_QC": 15,
+    "biofluid": 15
+   },
+   "SubjectIdentifierAsRecorded": {
+    "BM_S6_RA7_01_29445": 1,
+    "BM_S8_RA9_01_29449": 1,
+    "BM_S52_RE9_01_29504": 1,
+    "BM_S55_RE12_01_29507": 1,
+    "BM_S56_RF2_01_29509": 1,
+    "BM_S61_RF7_01_29517": 1,
+    "BM_S77_RG12_01_29535": 1,
+    "BM_S79_RH3_01_29572": 1,
+    "BM_S80_RH4_01_29573": 1,
+    "BM_S90_RA3_01_29586": 1,
+    "BM_S108_RB10_01_29615": 1,
+    "BM_S109_RB11_01_29616": 1,
+    "BM_S113_RC3_01_29620": 1,
+    "BM_S123_RD3_01_29633": 1,
+    "BM_S137_RE6_01_29650": 1
+   }
+  },
+  "filenames": [
+   "BM_S108_RB10_01_29615.mzML",
+   "BM_S109_RB11_01_29616.mzML",
+   "BM_S113_RC3_01_29620.mzML",
+   "BM_S123_RD3_01_29633.mzML",
+   "BM_S137_RE6_01_29650.mzML",
+   "BM_S52_RE9_01_29504.mzML",
+   "BM_S55_RE12_01_29507.mzML",
+   "BM_S56_RF2_01_29509.mzML",
+   "BM_S61_RF7_01_29517.mzML",
+   "BM_S6_RA7_01_29445.mzML",
+   "BM_S77_RG12_01_29535.mzML",
+   "BM_S79_RH3_01_29572.mzML",
+   "BM_S80_RH4_01_29573.mzML",
+   "BM_S8_RA9_01_29449.mzML",
+   "BM_S90_RA3_01_29586.mzML",
+   "blank_noinj_RA11_01_29454.mzML",
+   "blank_noinj_RA11_01_29603.mzML",
+   "blank_noinj_RA1_01_29433.mzML",
+   "blank_noinj_RA1_01_29582.mzML",
+   "blank_noinj_RA2_01_29514.mzML",
+   "blank_noinj_RA2_01_29516.mzML",
+   "blank_noinj_RA3_01_29587.mzML",
+   "blank_noinj_RA6_01_29444.mzML",
+   "blank_noinj_RA7_01_29446.mzML",
+   "blank_noinj_RA7_01_29595.mzML",
+   "blank_noinj_RA8_01_29448.mzML",
+   "blank_noinj_RA8_01_29597.mzML",
+   "blank_noinj_RA9_01_29450.mzML",
+   "blank_noinj_RC6_01_29624.mzML",
+   "blank_noinj_RE4_01_29648.mzML"
+  ]
+ },
+ {
+  "study": "MSV000082083",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40108841_Microbial_Community_Metabolism_of_Coral_Reef_Exometabolomes_Broadens_the_Chemodi.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35101918_Distinguishing_the_molecular_diversity_nutrient_content_and_energetic_potential_.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36557313_ConCISE_Consensus_Annotation_Propagation_of_Ion_Features_in_Untargeted_Tandem_Ma.md"
+  ],
+  "organism": [],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "environmental": 14,
+    "blank_extraction": 1
+   },
+   "SampleTypeSub1": {
+    "dissolvedorganicmatter_water_saline": 14,
+    "blank_extraction": 1
+   }
+  },
+  "filenames": [
+   "Mo_2017_DOM_205_MSMS.mzML",
+   "Mo_2017_DOM_207_MSMS.mzML",
+   "Mo_2017_DOM_210_MSMS.mzML",
+   "Mo_2017_DOM_211_MSMS.mzML",
+   "Mo_2017_DOM_212_MSMS.mzML",
+   "Mo_2017_DOM_215_MSMS.mzML",
+   "Mo_2017_DOM_216_MSMS.mzML",
+   "Mo_2017_DOM_220_MSMS.mzML",
+   "Mo_2017_DOM_224_MSMS.mzML",
+   "Mo_2017_DOM_225_MSMS.mzML",
+   "Mo_2017_DOM_229_MSMS.mzML",
+   "Mo_2017_DOM_230_MSMS.mzML",
+   "Mo_2017_DOM_235_MSMS.mzML",
+   "Mo_2017_DOM_239_MSMS.mzML",
+   "Mo_2017_DOM_245_MSMS.mzML"
+  ]
+ },
+ {
+  "study": "MSV000082402",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31015472_The_extracellular_matrix_protects_Bacillus_subtilis_colonies_from_Pseudomonas_in.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34533933_Chemical_Proportionality_within_Molecular_Networks.md"
+  ],
+  "organism": [
+   "2|Bacteria"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {},
+  "filenames": [
+   "1606-3610_24h_3.mzML",
+   "1606-3610_72h_2.mzML",
+   "1606-3610_LB_24h_01.mzML",
+   "1606-3610_LB_24h_03.mzML",
+   "1606-Triple_LB_96h_02.mzML",
+   "1606_LB_24h_02.mzML",
+   "3610_LB_24h_02.mzML",
+   "3610_LB_96h_03.mzML",
+   "T6SS-3610_LB_96h_01.mzML",
+   "T6SS-Triple_LB_96h_01.mzML",
+   "T6SS-Triple_LB_96h_01x.mzML",
+   "T6SS-Triple_LB_96h_03.mzML",
+   "T6SS_48h_3_180511221355.mzML",
+   "Triple_LB_24h_02.mzML",
+   "Triple_LB_96h_03x.mzML"
+  ]
+ },
+ {
+  "study": "MSV000082630",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35419692_Molecular_networking_and_collision_cross_section_prediction_for_structural_isome.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34650271_High-confidence_structural_annotation_of_metabolites_absent_from_spectral_librar.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34158495_Ion_identity_molecular_networking_for_mass_spectrometry-based_metabolomics_in_th.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "animal": 15,
+    "reference material": 15
+   },
+   "SampleTypeSub1": {
+    "biofluid": 15,
+    "reference material_collectionmaterial_wellplates": 13,
+    "reference material_chemicalstandard": 2
+   },
+   "BiologicalSex": {
+    "male": 11,
+    "female": 4
+   },
+   "HealthStatus": {
+    "unhealthy (NOS)": 13,
+    "healthy": 2
+   },
+   "AgeInYears": {
+    "22.0": 3,
+    "31.0": 2,
+    "21.0": 2,
+    "23.0": 2,
+    "25.0": 2,
+    "24.0": 1,
+    "27.0": 1,
+    "30.0": 1,
+    "29.0": 1
+   },
+   "SubjectIdentifierAsRecorded": {
+    "17NAVY24.2.plasma.met": 1,
+    "17NAVY25.2.plasma.met": 1,
+    "18NAVY27.12.plasma.met": 1,
+    "18NAVY28.12.plasma.met": 1,
+    "15NAVY03.1.plasma.met": 1,
+    "16NAVY04.5.plasma.met": 1,
+    "16NAVY05.11.plasma.met": 1,
+    "16NAVY05.12.plasma.met": 1,
+    "16NAVY13.4.plasma.met": 1,
+    "16NAVY14.2.plasma.met": 1,
+    "16NAVY14.7.plasma.met": 1,
+    "16NAVY15.4.plasma.met": 1,
+    "16NAVY15.16.plasma.met": 1,
+    "18NAVY32.17.plasma.met": 1,
+    "16NAVY10.3.plasma.met": 1
+   }
+  },
+  "filenames": [
+   "15NAVY03_1_plasma.mzML",
+   "16NAVY04_5_plasma.mzML",
+   "16NAVY05_11_plasma.mzML",
+   "16NAVY05_12_plasma.mzML",
+   "16NAVY10_3_plasma.mzML",
+   "16NAVY13_4_plasma.mzML",
+   "16NAVY14_2_plasma.mzML",
+   "16NAVY14_7_plasma.mzML",
+   "16NAVY15_16_plasma.mzML",
+   "16NAVY15_4_plasma.mzML",
+   "17NAVY24_2_plasma.mzML",
+   "17NAVY25_2_plasma.mzML",
+   "18NAVY27_12_plasma.mzML",
+   "18NAVY28_12_plasma.mzML",
+   "18NAVY32_17_plasma.mzML",
+   "WPpos_Solvent_Blank_04.mzML",
+   "WPpos_Solvent_Blank_05.mzML",
+   "WPpos_Solvent_Blank_10.mzML",
+   "WPpos_Solvent_Blank_13.mzML",
+   "WPpos_Solvent_Blank_15.mzML",
+   "WPpos_Solvent_Blank_17.mzML",
+   "WPpos_Solvent_Blank_20.mzML",
+   "WPpos_Solvent_Blank_23.mzML",
+   "WPpos_Solvent_Blank_24.mzML",
+   "WPpos_Solvent_Blank_25.mzML",
+   "WPpos_Solvent_Blank_29.mzML",
+   "WPpos_Solvent_Blank_30.mzML",
+   "WPpos_Solvent_Blank_34.mzML",
+   "WPpos_Std_MIx_06.mzML",
+   "Wppos_Std_MIx_04.mzML"
+  ]
+ },
+ {
+  "study": "MSV000083002",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34698546_Building_Natural_Product_Libraries_Using_Quantitative_Clade-Based_and_Chemical_C.md"
+  ],
+  "organism": [
+   "119947|Alternaria sect. Ulocladium",
+   "5598|Alternaria"
+  ],
+  "n_samples": 19,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "119947|Alternaria sect. Ulocladium": 15,
+    "5598|Alternaria": 4
+   }
+  },
+  "filenames": [
+   "6-mix_end.mzML",
+   "6-mix_mid.mzML",
+   "Vicky1-a3-152-B2A.mzML",
+   "Vicky1-a9-180-B9A.mzML",
+   "Vicky1-d11-236-G1B.mzML",
+   "Vicky1-d7-170-E12B.mzML",
+   "Vicky1-e11-267-B12B.mzML",
+   "Vicky1-f9-147-C6A.mzML",
+   "Vicky1-g11-389-H2A.mzML",
+   "Vicky1-g11-389-H2B.mzML",
+   "Vicky1-h2-268-B1B.mzML",
+   "Vicky1-h4-269-E9A.mzML",
+   "Vicky2-f12-387-A9A.mzML",
+   "Vicky2-f4-360-C1A.mzML",
+   "Vicky2-f5-362-C3A.mzML",
+   "Vicky2-f5-362-C3B.mzML",
+   "Vicky2-g7-390-D4B.mzML",
+   "Vicky2-h1-310-A12B.mzML",
+   "Vicky3-a11-139-F2B.mzML"
+  ]
+ },
+ {
+  "study": "MSV000083664",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32994287_Depression_in_Individuals_Coinfected_with_HIV_and_HCV_Is_Associated_with_Systema.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33051377_Reduced_Independence_in_Daily_Living_Is_Associated_with_the_Gut_Microbiome_in_Pe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {},
+  "filenames": [
+   "S08_BA9_01_42041.mzML",
+   "S110_RB12_01_42167.mzML",
+   "S125_RD5_01_42188.mzML",
+   "S130_RD10_01_42193.mzML",
+   "S138_RE7_01_42204.mzML",
+   "S140_RE9_01_42206.mzML",
+   "S142_RE11_01_42208.mzML",
+   "S151_RF9_01_42219.mzML",
+   "S16_BB6_01_42051.mzML",
+   "S25_BC4_01_42062.mzML",
+   "S35_BD3_01_42074.mzML",
+   "S44_BD12_01_42083.mzML",
+   "S60_BF6_01_42107.mzML",
+   "S87_BH11_01_42138.mzML",
+   "S93_RA6_01_42148.mzML"
+  ]
+ },
+ {
+  "study": "MSV000084112",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40297700_Glucuronidation_Metabolomic_Fingerprinting_to_Map_Host-Microbe_Metabolism.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34158495_Ion_identity_molecular_networking_for_mass_spectrometry-based_metabolomics_in_th.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "BiologicalSex": {
+    "male": 10,
+    "female": 5
+   },
+   "DOIDCommonName": {
+    "diabetes mellitus": 6,
+    "obesity": 4
+   },
+   "LifeStage": {
+    "Adolescence (8 yrs < x <= 18 yrs)": 12,
+    "Early Childhood (2 yrs < x <=8 yrs)": 2,
+    "Early Adulthood (18 yrs < x <= 45 yrs)": 1
+   },
+   "AgeInYears": {
+    "18.0": 2,
+    "8.8": 1,
+    "7.3": 1,
+    "8.2": 1,
+    "13.5": 1,
+    "8.7": 1,
+    "18.1": 1,
+    "13.0": 1,
+    "16.8": 1,
+    "10.5": 1,
+    "9.8": 1,
+    "13.2": 1,
+    "7.4": 1,
+    "16.2": 1
+   }
+  },
+  "filenames": [
+   "11129_NH003_JJK_Ur.mzML",
+   "11129_NH008_JJK_Ur.mzML",
+   "11129_NH015_JJK_Ur.mzML",
+   "11129_NH019_JJK_Ur.mzML",
+   "11129_NH029_JJK_Ur.mzML",
+   "11129_NT1D026_JJK_Ur.mzML",
+   "11129_NT1D027_JJK_Ur.mzML",
+   "11129_NT1D028_JJK_Ur.mzML",
+   "11129_OH008_JJK_Ur.mzML",
+   "11129_OH011_JJK_Ur.mzML",
+   "11129_OH016_JJK_Ur.mzML",
+   "11129_OH023_JJK_Ur.mzML",
+   "11129_OT1D002_JJK_Ur.mzML",
+   "11129_OT1D006_JJK_Ur.mzML",
+   "11129_OT1D016_JJK_Ur.mzML"
+  ]
+ },
+ {
+  "study": "MSV000084325",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32766448_Mapping_of_host-parasite-microbiome_interactions_reveals_metabolic_determinants_.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "HealthStatus": {
+    "acute illness": 8,
+    "healthy": 4
+   },
+   "SubjectIdentifierAsRecorded": {
+    "M31": 2,
+    "M2": 1,
+    "M18": 1,
+    "M19": 1,
+    "M3": 1,
+    "M5": 1,
+    "M13": 1,
+    "M25": 1,
+    "M32": 1,
+    "M33": 1,
+    "M34": 1
+   }
+  },
+  "filenames": [
+   "Pos_P33_A11_oesophagus_benznidazole.mzML",
+   "Pos_P33_A2_oesophagus_vehicle.mzML",
+   "Pos_P33_A8_oesophagus_carnitine.mzML",
+   "Pos_P33_A9_oesophagus_carnitine.mzML",
+   "Pos_P34_A3_oesophagus_vehicle.mzML",
+   "Pos_P34_A5_oesophagus_vehicle.mzML",
+   "Pos_P34_A8_oesophagus_carnitine.mzML",
+   "Pos_P34_B2_oesophagus_benznidazole.mzML",
+   "Pos_P34_B3_oesophagus_uninfected.mzML",
+   "Pos_P34_B4_oesophagus_uninfected.mzML",
+   "Pos_P34_B5_oesophagus_uninfected.mzML",
+   "Pos_P34_B6_oesophagus_uninfected.mzML",
+   "Pos_heartQC-start_190910161858.mzML",
+   "Pos_heartQC_mid_190910201227.mzML",
+   "Pos_heartQC_mid_190911020252.mzML"
+  ]
+ },
+ {
+  "study": "MSV000084794",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42708764_MetaboAnnotate_An_AI-powered_Multiagent_Framework_for_Integrating_Annotation_Too.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36416540_Untargeted_Fecal_Metabolomic_Analyses_across_an_Industrialization_Gradient_Revea.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "BiologicalSex": {
+    "female": 8,
+    "male": 2
+   },
+   "LifeStage": {
+    "Early Adulthood (18 yrs < x <= 45 yrs)": 8,
+    "Adolescence (8 yrs < x <= 18 yrs)": 4,
+    "Early Childhood (2 yrs < x <=8 yrs)": 2,
+    "Middle Adulthood (45 yrs < x <= 65 yrs)": 1
+   },
+   "AgeInYears": {
+    "13.0": 2,
+    "40.0": 2,
+    "36.0": 2,
+    "7.0": 1,
+    "24.0": 1,
+    "16.0": 1,
+    "34.0": 1,
+    "63.0": 1,
+    "11.0": 1,
+    "44.0": 1,
+    "20.0": 1,
+    "6.0": 1
+   },
+   "SubjectIdentifierAsRecorded": {
+    "11GU": 1,
+    "12GU": 1,
+    "18TM": 1,
+    "19GU": 1,
+    "4TM": 1,
+    "HCO01": 1,
+    "HCO09": 1,
+    "HCO11": 1,
+    "HCO14": 1,
+    "HCO15": 1,
+    "HCO16": 1,
+    "HCO53": 1,
+    "HCO61": 1,
+    "SM39": 1,
+    "SM41": 1
+   }
+  },
+  "filenames": [
+   "11GU.mzML",
+   "12GU.mzML",
+   "18TM.mzML",
+   "19GU.mzML",
+   "4TM.mzML",
+   "HCO01.mzML",
+   "HCO09.mzML",
+   "HCO11.mzML",
+   "HCO14.mzML",
+   "HCO15.mzML",
+   "HCO16.mzML",
+   "HCO53.mzML",
+   "HCO61.mzML",
+   "SM39.mzML",
+   "SM41.mzML"
+  ]
+ },
+ {
+  "study": "MSV000085129",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37653089_Microbiomes_and_metabolomes_of_dominant_coral_reef_primary_producers_illustrate_.md"
+  ],
+  "organism": [
+   "36668|Formicidae",
+   "39376|Stachytarpheta cayennensis",
+   "46704|Montipora capitata"
+  ],
+  "n_samples": 60,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "39376|Stachytarpheta cayennensis": 32,
+    "36668|Formicidae": 15,
+    "104759|Porites lobata": 1,
+    "46732|Pocillopora meandrina": 1
+   },
+   "SampleType": {
+    "plant": 32,
+    "animal": 17,
+    "environmental": 11
+   },
+   "SampleTypeSub1": {
+    "plant_angiospermae": 30,
+    "tissue": 15,
+    "plant_NOS": 1
+   },
+   "UBERONBodyPartName": {
+    "multicellular organism": 15,
+    "root": 15,
+    "shoot system": 15
+   },
+   "SampleExtractionMethod": {
+    "methanol-water (4:1)": 49,
+    "methanol-water (7:3)": 11
+   },
+   "ENVOEnvironmentMaterial": {
+    "soil": 6,
+    "stream sediment": 4,
+    "marine sediment": 1
+   },
+   "SubjectIdentifierAsRecorded": {
+    "3397.0": 1,
+    "3400.0": 1,
+    "3403.0": 1,
+    "3405.0": 1,
+    "3406.0": 1,
+    "3408.0": 1,
+    "3409.0": 1,
+    "3411.0": 1,
+    "3412.0": 1,
+    "3417.0": 1,
+    "3418.0": 1,
+    "3419.0": 1,
+    "3420.0": 1,
+    "3422.0": 1,
+    "3424.0": 1
+   }
+  },
+  "filenames": [
+   "01790_No_2.mzML",
+   "01854_No_1.mzML",
+   "01858_No_1_20200305214837.mzML",
+   "01908_No_8.mzML",
+   "01974_No_7.mzML",
+   "01988_No_9.mzML",
+   "02058_No_8.mzML",
+   "02062_No_9.mzML",
+   "02066_No_9.mzML",
+   "02170_No_4.mzML",
+   "02298_Pl_6.mzML",
+   "02304_Pl_6.mzML",
+   "02321_Pl_1.mzML",
+   "02327_Pl_1.mzML",
+   "02345_Pl_9.mzML",
+   "02346_Pl_9.mzML",
+   "02351_Pl_9.mzML",
+   "02352_Pl_9.mzML",
+   "02393_Pl_1.mzML",
+   "02399_Pl_1.mzML",
+   "02406_Pl_5.mzML",
+   "02412_Pl_5.mzML",
+   "02417_Pl_9.mzML",
+   "02423_Pl_9.mzML",
+   "02428_Pl_1.mzML",
+   "02429_Pl_1.mzML",
+   "02430_Pl_1.mzML",
+   "02434_Pl_1.mzML",
+   "02435_Pl_1.mzML",
+   "02436_Pl_1.mzML",
+   "02440_Pl_5.mzML",
+   "02446_Pl_5.mzML",
+   "02476_Pl_5.mzML",
+   "02482_Pl_5.mzML",
+   "02488_Pl_9.mzML",
+   "02494_Pl_9.mzML",
+   "02512_Pl_5.mzML",
+   "02518_Pl_5.mzML",
+   "02526_Pl_9.mzML",
+   "02532_Pl_9.mzML",
+   "02615_No_M3.mzML",
+   "03397_An_5.mzML",
+   "03400_An_1.mzML",
+   "03403_An_8.mzML",
+   "03405_An_3.mzML",
+   "03406_An_1.mzML",
+   "03408_An_3.mzML",
+   "03409_An_5.mzML",
+   "03411_An_6.mzML",
+   "03412_An_9.mzML",
+   "03417_An_8.mzML",
+   "03418_An_8.mzML",
+   "03419_An_8.mzML",
+   "03420_An_1.mzML",
+   "03422_An_5.mzML",
+   "03424_An_2.mzML",
+   "2609_An_M3.mzML",
+   "2654_Pl_M3.mzML",
+   "2743_An_M5.mzML",
+   "2857_Pl_M6.mzML"
+  ]
+ },
+ {
+  "study": "MSV000085900",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37425694_Persistent_biofluid_small_molecule_alterations_induced_by.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37883691_Persistent_Biofluid_Small-Molecule_Alterations_Induced_by_Trypanosoma_cruzi_Infe.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 66,
+  "redu_columns_that_vary": {
+   "UBERONBodyPartName": {
+    "saliva": 15,
+    "blood plasma": 15,
+    "urine": 15,
+    "blood serum": 6
+   }
+  },
+  "filenames": [
+   "humanserum_1.mzXML",
+   "humanserum_10000x.mzXML",
+   "humanserum_10000x_20200709104901.mzXML",
+   "humanserum_10000x_20200715190616.mzXML",
+   "humanserum_10000x_20200716073951.mzXML",
+   "humanserum_1000x.mzXML",
+   "humanserum_1000x_20200709103544.mzXML",
+   "humanserum_1000x_20200715185303.mzXML",
+   "humanserum_100x.mzXML",
+   "humanserum_100x_20200709102231.mzXML",
+   "humanserum_100x_20200715183951.mzXML",
+   "humanserum_100x_20200716071325.mzXML",
+   "humanserum_10x.mzXML",
+   "humanserum_10x_20200709100918.mzXML",
+   "humanserum_10x_20200715182638.mzXML",
+   "humanserum_10x_20200716070013.mzXML",
+   "humanserum_x.mzXML",
+   "humanserum_x_20200716064700.mzXML",
+   "pos_6-mix_01.mzXML",
+   "pos_6-mix_02.mzXML",
+   "pos_6-mix_03.mzXML",
+   "positive_13_Oct_11_plasma_early_chronic_infected_20200714191312.mzXML",
+   "positive_13_Oct_21_urine_early_chronic_infected.mzXML",
+   "positive_13_Oct_29_saliva_mid_chronic_infected.mzXML",
+   "positive_13_Sept_13_plasma_Acute_infected.mzXML",
+   "positive_13_Sept_26_plasma_Acute_infected.mzXML",
+   "positive_14_Oct_1_saliva_Acute_infected.mzXML",
+   "positive_14_Sept_23_urine_Acute_infected.mzXML",
+   "positive_15_Oct_4_plasma_Acute_infected_20200714211228.mzXML",
+   "positive_18_Sept_16_urine_Acute_uninfected.mzXML",
+   "positive_19_Dec_6_plasma_chronic_uninfected.mzXML",
+   "positive_19_Sept_20_plasma_Acute_uninfected.mzXML",
+   "positive_20_Sept_24_saliva_Acute_uninfected.mzXML",
+   "positive_20_Sept_30_urine_Acute_uninfected.mzXML",
+   "positive_22_Oct_29_plasma_mid_chronic_uninfected.mzXML",
+   "positive_22_Oct_29_saliva_mid_chronic_uninfected.mzXML",
+   "positive_23_Oct_28_urine_mid_chronic_uninfected.mzXML",
+   "positive_24_Nov_12_saliva_chronic_uninfected.mzXML",
+   "positive_24_Sept_30_urine_Acute_uninfected.mzXML",
+   "positive_26_Sept_16_urine_Acute_uninfected.mzXML",
+   "positive_27_Oct_1_saliva_Acute_uninfected.mzXML",
+   "positive_29_Oct_1_saliva_Acute_uninfected.mzXML",
+   "positive_29_Sept_24_saliva_Acute_uninfected.mzXML",
+   "positive_2_Sept_17_saliva_Acute_infected.mzXML",
+   "positive_30_Nov_12_urine_chronic_uninfected.mzXML",
+   "positive_30_Sept_10_saliva_Acute_uninfected.mzXML",
+   "positive_3_Oct_4_plasma_Acute_infected.mzXML",
+   "positive_43_Nov_25_urine_chronic_isoproterenol.mzXML",
+   "positive_43_Oct_11_plasma_early_chronic_isoproterenol.mzXML",
+   "positive_43_Oct_1_saliva_Acute_isoproterenol.mzXML",
+   "positive_43_Oct_28_urine_mid_chronic_isoproterenol.mzXML",
+   "positive_44_Nov_25_urine_chronic_isoproterenol.mzXML",
+   "positive_4_Oct_8_saliva_early_chronic_infected.mzXML",
+   "positive_5_Dec_6_plasma_chronic_infected.mzXML",
+   "positive_5_Nov_12_urine_chronic_infected.mzXML",
+   "positive_5_Sept_10_saliva_Acute_infected.mzXML",
+   "positive_5_Sept_16_urine_Acute_infected.mzXML",
+   "positive_5_Sept_30_urine_Acute_infected.mzXML",
+   "positive_7_Sept_20_plasma_Acute_infected_20200714185957.mzXML",
+   "positive_7_Sept_23_urine_Acute_infected.mzXML",
+   "positive_8_Oct_4_plasma_Acute_infected.mzXML",
+   "positive_8_Sept_17_saliva_Acute_infected.mzXML",
+   "positive_9_Dec_6_plasma_chronic_infected.mzXML",
+   "positive_9_Nov_25_saliva_chronic_infected.mzXML",
+   "positive_9_Sept_13_plasma_Acute_infected_20200714193944.mzXML",
+   "positive_9_Sept_20_plasma_Acute_infected_20200714215213.mzXML"
+  ]
+ },
+ {
+  "study": "MSV000086161",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36030263_Mass_spectrometry_data_on_specialized_metabolome_of_medicinal_plants_used_in_Eas.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38123557_Open_access_repository-scale_propagated_nearest_neighbor_suspect_spectral_librar.md"
+  ],
+  "organism": [
+   "287721|Aralia continentalis",
+   "3262|Equisetum hyemale",
+   "105907|Valeriana fauriei"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "273621|Euphorbia pekinensis": 2,
+    "41568|Chrysanthemum x morifolium": 2,
+    "39271|Agastache rugosa": 2,
+    "48101|Angelica dahurica": 2,
+    "94286|Platycodon grandiflorus": 2,
+    "4164|Digitalis purpurea": 2,
+    "228586|Humulus scandens": 2,
+    "146995|Chrysanthemum indicum": 2,
+    "627609|Cynomorium songaricum": 2,
+    "13331|Akebia quinata": 2,
+    "213255|Lysimachia christinae": 1,
+    "161756|Isatis tinctoria": 1,
+    "483143|Biancaea sappan": 1,
+    "3670|Luffa aegyptiaca": 1,
+    "128608|Cinnamomum verum": 1
+   },
+   "SampleTypeSub1": {
+    "plant_angiospermae": 29,
+    "plant_NOS": 1
+   },
+   "IonizationSourceAndPolarity": {
+    "electrospray ionization (negative)": 15,
+    "electrospray ionization (positive)": 15
+   },
+   "SubjectIdentifierAsRecorded": {
+    "KPN016": 1,
+    "KPN053": 1,
+    "KPN055": 1,
+    "KPN057": 1,
+    "KPN064": 1,
+    "KPN067": 1,
+    "KPN075": 1,
+    "KPN077": 1,
+    "KPN107": 1,
+    "KPN201": 1,
+    "KPN215": 1,
+    "KPN237": 1,
+    "KPN273": 1,
+    "KPN277": 1,
+    "KPN319": 1
+   }
+  },
+  "filenames": [
+   "KP016_Negative.mzML",
+   "KP016_Positive.mzML",
+   "KP053_Negative.mzML",
+   "KP053_Positive.mzML",
+   "KP055_Negative.mzML",
+   "KP055_Positive.mzML",
+   "KP057_Negative.mzML",
+   "KP057_Positive.mzML",
+   "KP064_Negative.mzML",
+   "KP064_Positive.mzML",
+   "KP067_Negative.mzML",
+   "KP067_Positive.mzML",
+   "KP075_Negative.mzML",
+   "KP075_Positive.mzML",
+   "KP077_Negative.mzML",
+   "KP077_Positive.mzML",
+   "KP107_Negative.mzML",
+   "KP107_Positive.mzML",
+   "KP200_Positive.mzML",
+   "KP201_Negative.mzML",
+   "KP214_Positive.mzML",
+   "KP215_Negative.mzML",
+   "KP236_Positive.mzML",
+   "KP237_Negative.mzML",
+   "KP272_Positive.mzML",
+   "KP273_Negative.mzML",
+   "KP276_Positive.mzML",
+   "KP277_Negative.mzML",
+   "KP319_Negative.mzML",
+   "KP319_Positive.mzML"
+  ]
+ },
+ {
+  "study": "MSV000088742",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "36817|Streptomyces pseudogriseolus",
+   "1817|Nocardia",
+   "58340|Streptomyces lavendulae subsp. lavendulae"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "1883|Streptomyces": 22,
+    "58340|Streptomyces lavendulae subsp. lavendulae": 1,
+    "67263|Streptomyces griseus subsp. griseus": 1,
+    "1906|Streptomyces fradiae": 1,
+    "66886|Streptomyces fasiculatus": 1,
+    "67269|Streptomyces alboviridis": 1,
+    "67350|Streptomyces pseudovenezuelae": 1
+   },
+   "SampleType": {
+    "culture_bacterial": 28,
+    "blank_QC": 2
+   },
+   "SampleTypeSub1": {
+    "culture_bacterial": 28,
+    "blank_QC": 2
+   },
+   "SubjectIdentifierAsRecorded": {
+    "P610107-11P-002": 1,
+    "P610112-11Z-002": 1,
+    "P610118-11K-002": 1,
+    "P610121-11S-002": 1,
+    "P610131-11P-002": 1,
+    "P610150-11C-002": 1,
+    "P610153-11L-002": 1,
+    "P610156-11R-002": 1,
+    "P610161-11B-002": 1,
+    "P610166-11K-002": 1,
+    "P610167-11M-002": 1,
+    "P610171-11W-002": 1,
+    "P610191-11M-002": 1
+   }
+  },
+  "filenames": [
+   "PLT1_A11.mzML",
+   "PLT1_A5.mzML",
+   "PLT1_B10.mzML",
+   "PLT1_B2.mzML",
+   "PLT1_C4.mzML",
+   "PLT1_C7.mzML",
+   "PLT1_E12.mzML",
+   "PLT1_E6.mzML",
+   "PLT1_F10.mzML",
+   "PLT1_F11.mzML",
+   "PLT1_G2.mzML",
+   "PLT1_G5.mzML",
+   "PLT1_G6.mzML",
+   "PLT1_H5.mzML",
+   "PLT1_H9.mzML",
+   "PLT2_A3.mzML",
+   "PLT2_A7.mzML",
+   "PLT2_A8.mzML",
+   "PLT2_C1.mzML",
+   "PLT2_C4.mzML",
+   "PLT2_C9.mzML",
+   "PLT2_D7.mzML",
+   "PLT2_F2.mzML",
+   "PLT2_F6.mzML",
+   "PLT2_F8.mzML",
+   "PLT2_G11.mzML",
+   "PLT2_G8.mzML",
+   "PLT2_H1.mzML",
+   "QC_1.mzML",
+   "QC_4.mzML"
+  ]
+ },
+ {
+  "study": "MSV000090940",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38975760_Impact_of_diet_change_on_the_gut_microbiome_of_common_marmosets_.md"
+  ],
+  "organism": [
+   "9483|Callithrix jacchus"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "animal": 15,
+    "food": 15
+   },
+   "SampleTypeSub1": {
+    "biofluid": 18,
+    "food_source_complex": 12
+   },
+   "SubjectIdentifierAsRecorded": {
+    "ellen_mac": 4,
+    "reba_chrome ": 4,
+    "rene_johnny": 2,
+    "pellet": 2,
+    "beryl_asami": 2,
+    "tammy_bane ": 1,
+    "toph_kenny ": 1,
+    "gel_sample_02": 1,
+    "gadget_kirk": 1,
+    "ensure": 1,
+    "yogurt_drops ": 1,
+    "fruity_bites": 1,
+    "gum_arabic_sample ": 1,
+    "cheerios ": 1,
+    "marshmallow ": 1
+   }
+  },
+  "filenames": [
+   "mrmst_fecal_03.mzML",
+   "mrmst_fecal_08.mzML",
+   "mrmst_fecal_14.mzML",
+   "mrmst_fecal_17.mzML",
+   "mrmst_fecal_31.mzML",
+   "mrmst_fecal_34.mzML",
+   "mrmst_fecal_52.mzML",
+   "mrmst_fecal_57.mzML",
+   "mrmst_fecal_62.mzML",
+   "mrmst_fecal_63.mzML",
+   "mrmst_fecal_77.mzML",
+   "mrmst_fecal_79.mzML",
+   "mrmst_fecal_80.mzML",
+   "mrmst_fecal_90.mzML",
+   "mrmst_fecal_94.mzML",
+   "mrmst_food_02.mzML",
+   "mrmst_food_03.mzML",
+   "mrmst_food_06.mzML",
+   "mrmst_food_11.mzML",
+   "mrmst_food_12.mzML",
+   "mrmst_food_14.mzML",
+   "mrmst_food_15.mzML",
+   "mrmst_food_17.mzML",
+   "mrmst_food_18.mzML",
+   "mrmst_food_21.mzML",
+   "mrmst_food_23.mzML",
+   "mrmst_food_25.mzML",
+   "mrmst_water_01.mzML",
+   "mrmst_water_02.mzML",
+   "mrmst_water_03.mzML"
+  ]
+ },
+ {
+  "study": "MSV000096943",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40777448_Environmental_and_Maternal_Imprints_on_Infant_Gut_Metabolic_Programming.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41308639_Environmental_and_maternal_imprints_on_infant_gut_metabolic_development.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41959195_Pan-Metabolomics_Repository_Mapping_of_the_Carnitine_Landscape.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 56,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "animal": 45,
+    "blank_QC": 11
+   },
+   "SampleTypeSub1": {
+    "biofluid": 45,
+    "blank_QC": 11
+   },
+   "UBERONBodyPartName": {
+    "blood plasma": 15,
+    "feces": 15,
+    "milk": 15
+   },
+   "BiologicalSex": {
+    "female": 31,
+    "male": 14
+   },
+   "LifeStage": {
+    "Infancy (<2 yrs)": 30,
+    "Early Adulthood (18 yrs < x <= 45 yrs)": 14,
+    "Adolescence (8 yrs < x <= 18 yrs)": 1
+   },
+   "SampleGroupFreeText": {
+    "Intervention: early_life_0": 23,
+    "Intervention: early_life_30": 7,
+    "Intervention: early_life_60": 6,
+    "Intervention: early_life_15": 4,
+    "Intervention: early_life_90": 4,
+    "Intervention: early_life_180": 1
+   },
+   "AgeInYears": {
+    "0.003": 13,
+    "0.005": 2,
+    "0.027": 2,
+    "0.014": 2,
+    "0.077": 2,
+    "30.0": 2,
+    "32.0": 2,
+    "19.0": 2,
+    "27.0": 2,
+    "0.096": 1,
+    "0.197": 1,
+    "0.019": 1,
+    "0.011": 1,
+    "0.247": 1,
+    "0.164": 1
+   },
+   "SampleExtractionMethod": {
+    "ethanol-water (19:1)": 30,
+    "methyltertbutylether-methanol (3:1)": 15
+   },
+   "SubjectIdentifierAsRecorded": {
+    "123471.0": 2,
+    "102281.0": 2,
+    "103141.0": 2,
+    "105211.0": 2,
+    "100770.0": 2,
+    "103951.0": 2,
+    "120851.0": 1,
+    "123231.0": 1,
+    "106841.0": 1,
+    "110901.0": 1,
+    "111991.0": 1,
+    "111961.0": 1,
+    "102681.0": 1,
+    "100581.0": 1,
+    "120381.0": 1
+   }
+  },
+  "filenames": [
+   "23426.mzML",
+   "23960.mzML",
+   "28194.mzML",
+   "30096.mzML",
+   "30122.mzML",
+   "30126.mzML",
+   "30206.mzML",
+   "30290.mzML",
+   "30408.mzML",
+   "30441.mzML",
+   "30524.mzML",
+   "30556.mzML",
+   "30572.mzML",
+   "30579.mzML",
+   "30697.mzML",
+   "31863.mzML",
+   "31962.mzML",
+   "32821.mzML",
+   "32961.mzML",
+   "33327.mzML",
+   "39348.mzML",
+   "39549.mzML",
+   "39776.mzML",
+   "41644.mzML",
+   "43409.mzML",
+   "44131.mzML",
+   "48011.mzML",
+   "48159.mzML",
+   "48174.mzML",
+   "48616.mzML",
+   "49941.mzML",
+   "50240.mzML",
+   "50710.mzML",
+   "51917.mzML",
+   "52201.mzML",
+   "52205.mzML",
+   "59488.mzML",
+   "60970.mzML",
+   "69750.mzML",
+   "74513.mzML",
+   "74531.mzML",
+   "75245.mzML",
+   "94116.mzML",
+   "95574.mzML",
+   "97985.mzML",
+   "QC_Mix1.mzML",
+   "QC_Mix10.mzML",
+   "QC_Mix11.mzML",
+   "QC_Mix2.mzML",
+   "QC_Mix3.mzML",
+   "QC_Mix4.mzML",
+   "QC_Mix5.mzML",
+   "QC_Mix6.mzML",
+   "QC_Mix7.mzML",
+   "QC_Mix8.mzML",
+   "QC_Mix9.mzML"
+  ]
+ }
+]

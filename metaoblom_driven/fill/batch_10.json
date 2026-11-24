@@ -1,0 +1,1283 @@
+[
+ {
+  "study": "MSV000080630",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32078624_Repeated_sleep_disruption_in_mice_leads_to_persistent_shifts_in_the_fecal_microb.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 56,
+  "body_parts": {
+   "feces": 56
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000080976",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29529084_Experimental_Chagas_disease-induced_perturbations_of_the_fecal_microbiome_and_me.md"
+  ],
+  "organism": [
+   "10088|Mus"
+  ],
+  "sample_type": [
+   "reference material",
+   "animal"
+  ],
+  "n_samples": 517,
+  "body_parts": {
+   "feces": 508,
+   "MISSING": 9
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, frozen"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine;sulfachloropyridazine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.02,
+    "existing_values": [
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.02,
+    "existing_values": [
+     "healthy",
+     "chronic illness"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.52,
+    "existing_values": [
+     "Chagas disease"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MSV000081482",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31058230_Intermittent_Hypoxia_and_Hypercapnia_Reproducibly_Change_the_Gut_Microbiome_and_.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29896566_Intermittent_Hypoxia_and_Hypercapnia_a_Hallmark_of_Obstructive_Sleep_Apnea_Alter.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 208,
+  "body_parts": {
+   "feces": 208
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "obstructive sleep apnea"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MSV000082387",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md"
+  ],
+  "organism": [
+   "9913|Bos taurus"
+  ],
+  "sample_type": [
+   "beverage",
+   "food"
+  ],
+  "n_samples": 126,
+  "body_parts": {
+   "MISSING": 126
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "liquid",
+     "solid material, frozen"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "ethanol-water (9:1)",
+     "ethanol-water (19:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000082423",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "food"
+  ],
+  "n_samples": 119,
+  "body_parts": {
+   "MISSING": 119
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, frozen"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "ethanol-water (19:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000082891",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID30844581_Heavy_metal_exposure_causes_changes_in_the_metabolic_health-associated_gut_micro.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 52,
+  "body_parts": {
+   "feces": 52
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000083134",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33532571_Multiomics_Analysis_Provides_Insight_into_the_Laboratory_Evolution_of.md"
+  ],
+  "organism": [
+   "562|Escherichia coli"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "n_samples": 21,
+  "body_parts": {
+   "MISSING": 21
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000083729",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID39078674_Identification_and_characterization_of_a_small-molecule_metallophore_involved_in.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38781236_Environmental_metabolomics_characterization_of_modern_stromatolites_and_annotati.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36557313_ConCISE_Consensus_Annotation_Propagation_of_Ion_Features_in_Untargeted_Tandem_Ma.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "environmental"
+  ],
+  "n_samples": 130,
+  "body_parts": {
+   "MISSING": 130
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, dried",
+     "solid material, fresh"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "South Africa",
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000084297",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32766448_Mapping_of_host-parasite-microbiome_interactions_reveals_metabolic_determinants_.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 155,
+  "body_parts": {
+   "jejunum": 62,
+   "ileum": 62,
+   "duodenum": 31
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, frozen"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine;sulfachloropyridazine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C8)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acute illness",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.16,
+    "existing_values": [
+     "Chagas disease"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MSV000084556",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42241703_Exploring_Acylcarnitine_Metabolism_Using_Reverse_Metabolomics.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41659560_MSMS_Mass_Spectrometry_Filtering_Tree_for_Bile_Acid_Isomer_Annotation.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal",
+   "food",
+   "beverage"
+  ],
+  "n_samples": 132,
+  "body_parts": {
+   "blood plasma": 60,
+   "feces": 51,
+   "MISSING": 21
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.07,
+    "existing_values": [
+     "solid material, fresh",
+     "blood draw, venous",
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfamethazine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.16,
+    "existing_values": [
+     "female",
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.16,
+    "existing_values": [
+     "chronic illness"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 0.16,
+    "existing_values": [
+     "Middle Adulthood (45 yrs < x <= 65 yrs)",
+     "Early Adulthood (18 yrs < x <= 45 yrs)",
+     "Later Adulthood (>65 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.16,
+    "existing_values": [
+     "rheumatoid arthritis"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MSV000084900",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41701920_An_Open-Source_Platform_for_Reference_Data-Driven_Analysis_of_Untargeted_Metabol.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35444218_foodMASST_a_mass_spectrometry_search_tool_for_foods_and_beverages.md"
+  ],
+  "organism": [
+   "9913|Bos taurus",
+   "3655|Cucumis",
+   "4107|Solanum"
+  ],
+  "sample_type": [
+   "food",
+   "beverage",
+   "plant"
+  ],
+  "n_samples": 3522,
+  "body_parts": {
+   "MISSING": 2058,
+   "fruit": 805,
+   "leaf": 369,
+   "seed": 168,
+   "root": 39,
+   "flower": 25,
+   "stem": 24,
+   "tuber": 19
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.05,
+    "existing_values": [
+     "United States of America",
+     "Belgium",
+     "Malawi",
+     "Poland",
+     "Italy"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000085142",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32766448_Mapping_of_host-parasite-microbiome_interactions_reveals_metabolic_determinants_.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 102,
+  "body_parts": {
+   "colon": 102
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "acute illness",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.15,
+    "existing_values": [
+     "Chagas disease"
+    ]
+   }
+  }
+ },
+ {
+  "study": "MSV000086107",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33167332_Mining_Public_Mass_Spectrometry_Data_to_Characterize_the_Diversity_and_Ubiquity_.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38619244_Secondary_metabolite_profiling_of.md"
+  ],
+  "organism": [
+   "287|Pseudomonas aeruginosa"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "n_samples": 24,
+  "body_parts": {
+   "MISSING": 24
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088436",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37883691_Persistent_Biofluid_Small-Molecule_Alterations_Induced_by_Trypanosoma_cruzi_Infe.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37425694_Persistent_biofluid_small_molecule_alterations_induced_by.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 135,
+  "body_parts": {
+   "urine": 135
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088763",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41850296_From_Molecules_to_Metabolomes_Understanding_Symbiosis_through_Small_Molecules.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "33900|Streptomyces murinus",
+   "66369|Streptomyces carpinensis",
+   "66376|Streptomyces spiralis"
+  ],
+  "sample_type": [
+   "culture_bacterial",
+   "blank_QC"
+  ],
+  "n_samples": 185,
+  "body_parts": {
+   "MISSING": 185
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "solid material, dried",
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "sulfadimethoxine",
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.14,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000092652",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42374604_Perinatal_ampicillin_exposure_alters_murine_maternal_fecal_bile_acid_and_acylcar.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40631287_Influence_of_perinatal_ampicillin_exposure_on_maternal_fecal_microbial_and_metab.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "n_samples": 30,
+  "body_parts": {
+   "feces": 30
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ }
+]

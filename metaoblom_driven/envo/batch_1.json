@@ -1,0 +1,402 @@
+[
+ {
+  "study": "MTBLS1041",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32183365_Metabolic_Phenotypes_of_Hypoxic-Ischemic_Encephalopathy_with_Normal_vs_Pathologi.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 204
+  },
+  "country": [
+   "Spain"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS126",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25506824_Metabolism_of_skin-absorbed_resveratrol_into_its_glucuronized_form_in_mouse_skin.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood": 24,
+   "MISSING": 24,
+   "liver": 24
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS1540",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32295884_Frailty_markers_comprise_blood_metabolites_involved_in_antioxidation_cognition_a.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "venous blood": 38
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS1903",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34862403_ProMetIS_deep_phenotyping_of_mouse_models_by_combined_proteomics_and_metabolomic.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 168,
+   "liver": 84
+  },
+  "country": [
+   "France"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2109",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34493657_Whole-blood_metabolomics_of_dementia_patients_reveal_classes_of_disease-linked_m.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood": 48
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2419",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID39242646_Untargeted_metabolomic_analysis_of_human_milk_from_healthy_mothers_reveals_drive.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "milk": 124
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS265",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood": 60
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS292",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID28380384_Clock_Regulation_of_Metabolites_Reveals_Coupling_between_Transcription_and_Metab.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens",
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "MISSING": 200,
+   "liver": 192
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS3317",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38831751_Obesogenic_High-Fat_Diet_and_MYC_Cooperate_to_Promote_Lactate_Accumulation_and_T.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "prostate gland dorsolateral lobe": 192
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS3750",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35071031_Diallyl_Disulfide_DADS_Ameliorates_Intestinal_Candida_albicans_Infection_by_Modu.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 60
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS442",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35292630_Gut_microbiota_and_fermentation-derived_branched_chain_hydroxy_acids_mediate_hea.md"
+  ],
+  "organism": [
+   "10090|Mus musculus",
+   "9913|Bos taurus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "liver": 160,
+   "milk": 20,
+   "MISSING": 20
+  },
+  "country": [
+   "Canada"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS4895",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37486920_Alignment_of_multiple_metabolomics_LC-MS_datasets_from_disparate_diseases_to_rev.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 170
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS5568",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36992769_The_impact_of_ethnicity_and_intra-pancreatic_fat_on_the_postprandial_metabolome_.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 716
+  },
+  "country": [
+   "New Zealand"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS6039",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36685547_Serum_organic_acid_metabolites_can_be_used_as_potential_biomarkers_to_identify_p.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 160
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS6661",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36717749_Extracellular_acidosis_restricts_one-carbon_metabolism_and_preserves_T_cell_stem.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "peripheral blood mononuclear cell": 16
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS71",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25254001_A_Statistical_Analysis_of_the_Effects_of_Urease_Pre-treatment_on_the_Measurement.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "urine": 235
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS7736",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38529471_Gallbladder_microbial_species_and_host_bile_acids_biosynthesis_linked_to_cholest.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 42
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS816",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32648737_Correlation-Based_Deconvolution_CorrDec_To_Generate_High-Quality_MS2_Spectra_fro.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "urine": 224
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS89",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID39033506_The_HuMet_Repository_Watching_human_metabolism_at_work.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 3230
+  },
+  "country": [
+   "Germany"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "ST000983",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29064229_Validating_Quantitative_Untargeted_Lipidomics_Across_Nine_Liquid_Chromatography-.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 136
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ }
+]

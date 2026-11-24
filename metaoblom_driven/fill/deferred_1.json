@@ -1,0 +1,149 @@
+[
+ {
+  "study": "MSV000080502",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29668671_Propagating_annotations_of_molecular_networks_using_in_silico_fragmentation.md",
+  "sentences": [
+   "We now set out to test NAP against previously published public fecal and plant metabolomics data sets from GNPS (MassIVE IDs: MSV000081120 and MSV000080502) [35-37] and a new fungal data set",
+   "To further highlight the potential of NAP to aid structural annotation, we also processed a previously described data set [36] from extracts of the plant Euphorbia dendroides"
+  ]
+ },
+ {
+  "study": "MSV000082386",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md",
+  "sentences": [
+   "Matches against the reference libraries constitute level 2 or 3 annotations according to the 2007 metabolomics standards initiative (Sumner et al",
+   "All annotations are level 2 or 3 according to the 2007 metabolomics standards initiative (Sumner et al",
+   "All annotations shown are level 2 or 3 according to the 2007 metabolomics standards guidelines (Sumner et al",
+   "annotations shown are level 2 or 3 according to the 2007 metabolomics standards guidelines (Sumner et al"
+  ]
+ },
+ {
+  "study": "MSV000084322",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID38347104_A_conserved_interdomain_microbial_network_underpins_cadaver_decomposition_despit.md",
+  "sentences": [
+   "com/ cdanielmachado/smetana) to compute several metrics that describe the potential for metabolic cooperative and competitive interactions between community members as described in refs",
+   "Samples were collected, shipped, stored, DNA extracted and 16S rRNA V4 sequenced using the previously described methods"
+  ]
+ },
+ {
+  "study": "MSV000086131",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34903850_Mammalian_gut_metabolomes_mirror_microbiome_composition_and_host_phylogeny.md",
+  "sentences": [
+   "The DNA extraction was performed as previously described by Stevenson et al",
+   "en, the V4 region of the 16S rRNA gene was ampli fi ed for the extracted DNA in each sample separately, using barcoded primers 515F 5 \u2032 -GTGCCAGCMGCCGCGGTAA-3 \u2032 and 806R 5 \u2032 -GGACTACHVGGGTWTCTAAT-3 \u2032 as described in Caporaso et al",
+   "These results indicate that in addition to the phylosymbiosis previously reported between the host phylogeny and the gut microbiome, there is a strong degree of agreement between the host phylogeny and the gut metabolome",
+   "For the GC -MS metabolomics data, the differential metabolites covered a range of polar metabolites, including a number of known microbial degradation products as described below"
+  ]
+ },
+ {
+  "study": "MSV000089813",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+  "sentences": [
+   "uctures contain incorrect structures, as long as they are similar enough to the correct NRP to generate significant spectral matches (high scores and low p -values) using variable metabolomics search as described in the subsections below",
+   "Samples were submitted to simultaneous metabolite, protein, and lipid extraction (MPLEx) as described previously"
+  ]
+ },
+ {
+  "study": "MTBLS1540",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32295884_Frailty_markers_comprise_blood_metabolites_involved_in_antioxidation_cognition_a.md",
+  "sentences": [
+   "Five frailty-related metabolites that decreased -1,5-anhydroglucitol, acetyl-carnosine, ophthalmic acid, leucine, and isoleucine -have been previously reported as markers of aging, providing a metabolic link between human aging and frailty",
+   "Preparation of human blood samples for metabolomic analysis has been described previously (9, 10, 40)",
+   "Untargeted, comprehensive analysis by LC-MS was carried out as described previously (9, 10, 40)"
+  ]
+ },
+ {
+  "study": "MTBLS201",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33618670_An_ambient-temperature_storage_and_stabilization_device_performs_comparably_to_f.md",
+  "sentences": [
+   "The homogenates were subjected to automated biochemical extraction and analysis by liquid chromatography and high-resolution tandem mass spectrometry (LC-MS/MS) on Metabolon ' s Global Platform, as previously described [22 -24]",
+   "extracted, peak-identified, and processed by Metabolon as previously described [13, 25 -27]"
+  ]
+ },
+ {
+  "study": "MTBLS2573",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID40166030_Altered_milk_tryptophan_and_tryptophan_metabolites_and_health_of_children_born_t.md",
+  "sentences": [
+   "To assess the generalizability of these findings, global metabolomics profiling was performed on the milk from a previously described cohort of 22 WWH and 25 WWoH from HaiG (Table 1) 43"
+  ]
+ },
+ {
+  "study": "MTBLS265",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md",
+  "sentences": [
+   "CVs of 46 compounds, mostly standard amino acids and their derivatives, analyzed by LCMS, GC-MS, and NMR have been previously reported (12, 15, 25) (Dataset S1)",
+   "Ten blood metabolites, such as CDP-choline and phosphocreatine, which have not been reported previously, showed moderate 0",
+   "Metabolomic samples were prepared as reported previously (4)"
+  ]
+ },
+ {
+  "study": "MTBLS2774",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34750528_Altered_metabolome_and_microbiome_features_provide_clues_in_understanding_irrita.md",
+  "sentences": [
+   "Metabolites were extracted from serum and fecal samples as described previously [16, 17]"
+  ]
+ },
+ {
+  "study": "MTBLS3341",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34492634_Reduced_uremic_metabolites_are_prominent_feature_of_sarcopenia_distinct_from_ant.md",
+  "sentences": [
+   "We previously reported findings of non-targeted comprehensive  metabolomic  analysis  of  whole  blood based on frailty  diagnosis  using  the  EFS  in  19  elderly participants (7 males and 12 females; average age; 84",
+   "The 131 metabolites  detected  were  confirmed  using  standard compounds or by MS/MS, as previously reported [28]",
+   "Third, we  observed that 10 decreased metabolites overlapped with previously reported markers for uremia",
+   "As we noticed that 22 sarcopenia markers are distinct from 15 previously reported frailty markers (Figure  4)  [28],  we  assessed  the  correlation  analysis between 25 sarcopenia-related metabolites and Edmonton frail scale (EFS), and that between 22 frailtyrelated markers and S",
+   "Blood samples were prepared for metabolomic analysis as previously reported [25, 26]"
+  ]
+ },
+ {
+  "study": "MTBLS3476",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38307490_A_Murine_Model_of_Maternal_Micronutrient_Deficiencies_and_Gut_Inflammatory_Host-.md",
+  "sentences": [
+   "Meconium metabolic pro fi les were characterized in the CHILD cohort as previously described",
+   "For the ' total vitamins ' approach, raw abundances of individual metabolites were fi rst scaled to ensure that higher and lower abundant metabolites had similar in fl uences on the total sum as described previously"
+  ]
+ },
+ {
+  "study": "MTBLS404",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID26088811_Analysis_of_the_Human_Adult_Urinary_Metabolome_Variations_with_Age_Body_Mass_Ind.md",
+  "sentences": [
+   "The experimental protocol (chemicals, biological material, sample preparation, liquid chromatography, mass spectrometry conditions, compound identi fi cation) has been described previously ( ' 439020 ' study)",
+   "Cluster 2 included some of the ageconcentration increasing metabolites with some of them having higher concentration in females described previously (Table 1 and Figure 5): metabolites originating from food (ca ff eine and its metabolites, quinic acid), some aromatic compounds, and carbohydrates"
+  ]
+ },
+ {
+  "study": "MTBLS4497",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36311795_Branched-chain_ketoacids_derived_from_cancer_cells_modulate_macrophage_polarizat.md",
+  "sentences": [
+   "ysis of cellular acetyl-CoA and succinyl-CoA was performed using micro fl ow liquid chromatography in combination with an Orbitrap Elite mass spectrometer (LCMS/MS, Thermo Fisher Scienti fi c) system according to Neubauer et al"
+  ]
+ },
+ {
+  "study": "MTBLS4894",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37636040_Intergenerational_association_of_gut_microbiota_and_metabolism_with_perinatal_fo.md",
+  "sentences": [
+   "Metabolomic experiments were performed as previously described"
+  ]
+ },
+ {
+  "study": "MTBLS6661",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36717749_Extracellular_acidosis_restricts_one-carbon_metabolism_and_preserves_T_cell_stem.md",
+  "sentences": [
+   "Metabolomic analysis and sample collection were performed as in previous reports 77",
+   "The 13 C metabolic flux was performed on T cells using previously described methods 60,78,79"
+  ]
+ },
+ {
+  "study": "MTBLS8090",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37772396_Metabolomics_analyses_of_cancer_tissue_from_patients_with_colorectal_cancer.md",
+  "sentences": [
+   "The 24 differential metabolites identified in the present study were examined in public databases, which revealed that 11 of the metabolites had been reported previously (Table iV)"
+  ]
+ },
+ {
+  "study": "MTBLS850",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38172101_Features_of_acute_COVID-19_associated_with_post-acute_sequelae_of_SARS-CoV-2_phe.md",
+  "sentences": [
+   "- Plasma global metabolomics was assessed using liquid chromatography-mass spectrometry technique as described (Supplementary Methods)"
+  ]
+ }
+]

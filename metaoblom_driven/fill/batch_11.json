@@ -1,0 +1,1540 @@
+[
+ {
+  "study": "MSV000080502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29668671_Propagating_annotations_of_molecular_networks_using_in_silico_fragmentation.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32839597_Feature-based_molecular_networking_in_the_GNPS_analysis_environment.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33186010_Studying_Charge_Migration_Fragmentation_of_Sodiated_Precursor_Ions_in_Collision-.md"
+  ],
+  "organism": [
+   "38845|Euphorbia dendroides"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "n_samples": 14,
+  "body_parts": {
+   "MISSING": 14
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "extract, solid phase extraction (C18)"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "ethyl acetate (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "France"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000082386",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md"
+  ],
+  "organism": [
+   "13442|Coffea"
+  ],
+  "sample_type": [
+   "beverage",
+   "food"
+  ],
+  "n_samples": 150,
+  "body_parts": {
+   "MISSING": 150
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "liquid",
+     "solid material, frozen"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "ethanol-water (9:1)",
+     "ethanol-water (19:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000082969",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32156796_Metabolome-Informed_Microbiome_Analysis_Refines_Metadata_Classifications_and_Rev.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33199911_Chemically_informed_analyses_of_metabolomics_mass_spectrometry_data_with_Qemistr.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36712343_NPOmix_A_machine_learning_classifier_to_connect_mass_spectrometry_fragmentation_.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "beverage",
+   "reference material",
+   "animal"
+  ],
+  "n_samples": 556,
+  "body_parts": {
+   "feces": 545,
+   "MISSING": 11
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, dried"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.02,
+    "existing_values": [
+     "female",
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.02,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000083387",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34853318_Siderophore-mediated_zinc_acquisition_enhances_enterobacterial_colonization_of_t.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34795435_Native_mass_spectrometry-based_metabolomics_identifies_metal-binding_compounds.md"
+  ],
+  "organism": [
+   "316435|Escherichia coli Nissle 1917"
+  ],
+  "sample_type": [
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 13,
+  "body_parts": {
+   "MISSING": 13
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "liquid, solid phase extraction (PPL)"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "methanol-water (4:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.46,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000084355",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32121389_Local_Phenomena_Shape_Backyard_Soil_Metabolite_Composition.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "environmental"
+  ],
+  "n_samples": 261,
+  "body_parts": {
+   "MISSING": 261
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfachloropyridazine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000084945",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32212725_Differences_in_Cystic_Fibrosis-Associated_Burkholderia_spp_Bacteria_Metabolomes_.md"
+  ],
+  "organism": [
+   "32008|Burkholderia",
+   "216591|Burkholderia cenocepacia J2315",
+   "985075|Burkholderia cenocepacia K56-2Sokol"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "n_samples": 514,
+  "body_parts": {
+   "MISSING": 514
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000085480",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40479063_Tropical_cyclones_drive_oxygen_minimum_zone_shoaling_and_simultaneously_alter_or.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "environmental",
+   "blank_extraction"
+  ],
+  "n_samples": 491,
+  "body_parts": {
+   "MISSING": 491
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "liquid, solid phase extraction (PPL)"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000087728",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40271414_Prioritization_of_novel_anti-infective_stilbene_derivatives_by_combining_metabol.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36649739_Open_and_reusable_annotated_mass_spectrometry_dataset_of_a_chemodiverse_collecti.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40184432_Defining_the_limits_of_plant_chemical_space_challenges_and_estimations.md"
+  ],
+  "organism": [
+   "45171|Paeonia suffruticosa",
+   "714454|Buddleja officinalis",
+   "463880|Ficus tikoua"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "n_samples": 1600,
+  "body_parts": {
+   "MISSING": 1600
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "liquid, solid phase extraction (C18)"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "ethyl acetate (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088196",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "2512182|Bacillus sp. BK450",
+   "1761784|Flavobacterium sp. fv08",
+   "1144330|Pseudomonas sp. GM48"
+  ],
+  "sample_type": [
+   "culture_bacterial",
+   "blank_culturemedia",
+   "blank_QC"
+  ],
+  "n_samples": 492,
+  "body_parts": {
+   "MISSING": 492
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, dried",
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "sulfadimethoxine",
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088332",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34822449_Feature-Based_Molecular_Networking-An_Exciting_Tool_to_Spot_Species_of_the_Genus.md"
+  ],
+  "organism": [
+   "70561|Cortinarius traganus",
+   "47346|Cortinarius cinnamomeus",
+   "86074|Cortinarius trivialis"
+  ],
+  "sample_type": [
+   "culture_fungal"
+  ],
+  "n_samples": 16,
+  "body_parts": {
+   "MISSING": 16
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.56,
+    "existing_values": [
+     "solid material, dried"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.56,
+    "existing_values": [
+     "none"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.56,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.56,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.56,
+    "existing_values": [
+     "Italy"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088690",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35449929_Insights_into_the_Chemical_Diversity_of_Selected_Fungi_from_the_Tza_Itz\u00e1_Cenote_.md"
+  ],
+  "organism": [
+   "4751|Fungi"
+  ],
+  "sample_type": [
+   "culture_fungal"
+  ],
+  "n_samples": 8,
+  "body_parts": {
+   "MISSING": 8
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000088801",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41850296_From_Molecules_to_Metabolomes_Understanding_Symbiosis_through_Small_Molecules.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 185,
+  "body_parts": {
+   "MISSING": 185
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.95,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000089090",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "blank_culturemedia",
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 212,
+  "body_parts": {
+   "MISSING": 212
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.99,
+    "existing_values": [
+     "solid, solid phase extraction (C18)",
+     "solid material, dried"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.9,
+    "existing_values": [
+     "sulfadimethoxine"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.9,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.9,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.9,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000089502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36467926_Diving_into_the_Molecular_Diversity_of.md"
+  ],
+  "organism": [
+   "121477|Aplysina cavernicola"
+  ],
+  "sample_type": [
+   "animal",
+   "environmental"
+  ],
+  "n_samples": 42,
+  "body_parts": {
+   "MISSING": 42
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "solid material, dried",
+     "liquid, solid phase extraction (polymeric resin)"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (polar-C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "France"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000089813",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 291,
+  "body_parts": {
+   "MISSING": 291
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000089816",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 291,
+  "body_parts": {
+   "MISSING": 291
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000089818",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "blank_QC",
+   "culture_bacterial"
+  ],
+  "n_samples": 291,
+  "body_parts": {
+   "MISSING": 291
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "liquid"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "methanol-water (1:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "sulfamethizole;sulfachloropyridazine;sulfadimethoxine;sulfamethazine;coumarin-314;amitryptiline"
+    ]
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 0.91,
+    "existing_values": [
+     "United States of America"
+    ]
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000094202",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41610168_Retrieval-Augmented_Language_Models_Enable_Scalable_Chemical_Source_Classificati.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40020666_The_International_Space_Station_has_a_unique_and_extreme_microbial_and_chemical_.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "built_environment"
+  ],
+  "n_samples": 959,
+  "body_parts": {
+   "MISSING": 959
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ },
+ {
+  "study": "MSV000097152",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40695381_Adding_value_to_botanical_resources_Metabolic_network_analysis_along_with_high-r.md"
+  ],
+  "organism": [
+   "39270|Agastache mexicana",
+   "13337|Annona muricata",
+   "86312|Artemisia ludoviciana"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "n_samples": 71,
+  "body_parts": {
+   "MISSING": 71
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  }
+ }
+]

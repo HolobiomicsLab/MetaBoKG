@@ -1,0 +1,132 @@
+{"study": "MSV000081082", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081082", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "a processing workflow for LC-MS/MS untargeted metabolomics"}
+{"study": "MSV000081082", "field": "PAPER_Focus", "value": "other: specialized metabolites (Euphorbia diterpenoids)", "scope_body_part": "all", "evidence": "specialized metabolite diversity in relation to the evolutionary and biogeographic history of Euphorbia"}
+{"study": "MSV000081082", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "In silico structure annotation was performed by submitting the preprocessed ms1-2.mgf output file"}
+{"study": "MSV000081082", "field": "PAPER_Instrument", "value": "qTOF Maxis II (Bruker Daltonics) with ESI source", "scope_body_part": "all", "evidence": "MS analysis was performed on a qTOF Maxis II (Bruker Daltonics) mass spectrometer"}
+{"study": "MSV000081082", "field": "PAPER_ExtractionFreeText", "value": "Frozen plant material extracted with ethyl acetate (sonication, 40 C), dried, re-extracted with acetonitrile; redissolved in 3/7 methanol/acetonitrile", "scope_body_part": "all", "evidence": "extracted with 975 ml ethyl acetate"}
+{"study": "MSV000082388", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082388", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "untargeted mass spectrometry"}
+{"study": "MSV000082388", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": "we performed a temporal analysis of the chemical changes in foods"}
+{"study": "MSV000082388", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "correctly annotated through GNPS library matching"}
+{"study": "MSV000082388", "field": "PAPER_Instrument", "value": "Maxis Q-TOF mass spectrometer (Bruker Daltonics) with ESI source", "scope_body_part": "all", "evidence": "Maxis Q-TOF mass spectrometer (Bruker Daltonics, Bremen, Germany)"}
+{"study": "MSV000082388", "field": "PAPER_ExtractionFreeText", "value": "Food samples (tea): solid tea extracted with room-temperature ethanol solution; brewed tea aliquots in 95C water; sulfadimethoxine internal standard", "scope_body_part": "all", "evidence": "prepared using room temperature ethanol solution and 95°C water"}
+{"study": "MSV000083295", "field": "SampleExtractionMethod", "value": "ethyl acetate (100%)", "scope_body_part": "all", "evidence": "macerated with 100 mL of ethyl acetate"}
+{"study": "MSV000083295", "field": "InternalStandardsUsed", "value": "sulfamethazine", "scope_body_part": "all", "evidence": "sulfamethazine as internal standard"}
+{"study": "MSV000083295", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "Scherzo SM-C18"}
+{"study": "MSV000083295", "field": "IonizationSourceAndPolarity", "value": "electrospray ionization (positive)", "scope_body_part": "all", "evidence": "MS spectra were acquired in positive ion mode"}
+{"study": "MSV000083295", "field": "Country", "value": "Panama", "scope_body_part": "all", "evidence": "isolated from octocorals collected at Coiba National Park, Panama, in 2009"}
+{"study": "MSV000083295", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083295", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "analyzed using MS/MS molecular networking"}
+{"study": "MSV000083295", "field": "PAPER_Focus", "value": "other: secondary metabolites (siderophores, bromoalterochromides)", "scope_body_part": "all", "evidence": "Organic extracts obtained from these strains"}
+{"study": "MSV000083295", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "bromoaltherochromides A / A' (identified by GNPS)"}
+{"study": "MSV000083295", "field": "PAPER_Instrument", "value": "Maxis Q-TOF mass spectrometer (Bruker Daltonics)", "scope_body_part": "all", "evidence": "Maxis Q-TOF mass spectrometer (Bruker Daltonics, Billerica, MA, USA)"}
+{"study": "MSV000083295", "field": "PAPER_ExtractionFreeText", "value": "Agar inhibition halo macerated with ethyl acetate (24 h), filtered, evaporated, dissolved in methanol; resuspended in 80% MeOH/water with 2 uM sulfamethazine", "scope_body_part": "all", "evidence": "macerated with 100 mL of ethyl acetate"}
+{"study": "MSV000083500", "field": "NOTE", "value": "paper mismatch: paper profiles P. aeruginosa CF isolates in SCFM2; MSV000083500 (PA14 and rhlR deletion mutant in LB) is only reused as a public dataset and its LC-MS methods are not described", "scope_body_part": "all", "evidence": "the publicly available metabolomics data set MSV000083500 was downloaded"}
+{"study": "MSV000084475", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084475", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "All untargeted LC-MS/MS data used in this study"}
+{"study": "MSV000084475", "field": "PAPER_Focus", "value": "bile acids", "scope_body_part": "all", "evidence": "MSV000084475 (LC-MS/MS data for bacterial culture extracts"}
+{"study": "MSV000084475", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "in comparison to the synthetic standards"}
+{"study": "MSV000084475", "field": "PAPER_Instrument", "value": "Bruker MaXis HD Q-ToF mass spectrometer (Thermo UltiMate 3000 UPLC)", "scope_body_part": "all", "evidence": "high-resolution Q-ToF mass spectrometer (Bruker Daltonics MaXis HD)"}
+{"study": "MSV000084475", "field": "PAPER_ExtractionFreeText", "value": "Cultures freeze-thawed 3x, ~180 ul culture + 600 ul LC-MS-grade methanol, sonicated, centrifuged; dried and resuspended in 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "LC-MS-grade methanol was added to each well"}
+{"study": "MSV000085121", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085121", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "aiming to cover a large number of metabolites in these samples"}
+{"study": "MSV000085121", "field": "PAPER_Focus", "value": "other: plant specialized metabolites (Malpighiaceae)", "scope_body_part": "all", "evidence": "analysis of complex natural products"}
+{"study": "MSV000085121", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "standards were used for compound annotations"}
+{"study": "MSV000085121", "field": "PAPER_Instrument", "value": "Xevo G2-XS QToF mass spectrometer (Waters), Acquity UPLC H-Class", "scope_body_part": "all", "evidence": "a Xevo G2-XS QToF mass spectrometer (Waters, USA)"}
+{"study": "MSV000085121", "field": "PAPER_ExtractionFreeText", "value": "20 mg powdered leaves in 1 mL EtOH-H2O (80:20), sonicated 15 min, dried; redissolved in MeOH-H2O (1:1)", "scope_body_part": "all", "evidence": "1 mL of EtOH -H2O (80:20)"}
+{"study": "MSV000087141", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000087141", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Extracts of the swabs were subjected to untargeted metabolomics analysis"}
+{"study": "MSV000087141", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": "untargeted metabolomics"}
+{"study": "MSV000087141", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "inferred from spectral matches level 2/3"}
+{"study": "MSV000087141", "field": "PAPER_Instrument", "value": "Q Exactive Orbitrap (Thermo Fisher Scientific) with Vanquish UHPLC", "scope_body_part": "all", "evidence": "Thermo Vanquish ultra-HPLC (UHPLC) system coupled to a Q Exactive Orbitrap mass spectrometer"}
+{"study": "MSV000087141", "field": "PAPER_ExtractionFreeText", "value": "Culture (spent coffee grounds/agar) aliquots extracted with methanol, sonicated, dried, resuspended in 80% methanol-water with 1 uM sulfamethazine", "scope_body_part": "all", "evidence": "These samples were extracted with methanol, followed by sonication for 15 min"}
+{"study": "MSV000087970", "field": "SampleCollectionMethod", "value": "solid material, dried", "scope_body_part": "all", "evidence": "A mass of 200 mg of dry plant material was extracted"}
+{"study": "MSV000087970", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000087970", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "considering untargeted mass spectrometry data, spectral annotation, and literature reports"}
+{"study": "MSV000087970", "field": "PAPER_Focus", "value": "other: plant specialized metabolites (Celastraceae)", "scope_body_part": "all", "evidence": "Celastraceae family"}
+{"study": "MSV000087970", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "The set was subjected to the taxonomically informed metabolite annotation pipeline"}
+{"study": "MSV000087970", "field": "PAPER_Instrument", "value": "Q-Exactive Focus (Thermo Scientific) with Acquity I-Class UPLC, HESI-II", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive Focus mass spectrometer (Thermo Scientific, Bremen, Germany)"}
+{"study": "MSV000087970", "field": "PAPER_ExtractionFreeText", "value": "200 mg dry plant material extracted 3x with 3 mL ethyl acetate (ultrasound), dried, dissolved in methanol, C18 SPE filtration; enriched extract in DMSO at 5 mg/mL", "scope_body_part": "all", "evidence": "extracted three times with 3 mL of ethyl acetate"}
+{"study": "MSV000088218", "field": "NOTE", "value": "SampleExtractionMethod: chloroform-methanol (1:1) not in vocabulary", "scope_body_part": "all", "evidence": "extracted with 60 mL of 1:1 CH3OH-CHCl3"}
+{"study": "MSV000088218", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "Acquity BEH C18 column"}
+{"study": "MSV000088218", "field": "Country", "value": "Mexico", "scope_body_part": "all", "evidence": "29 cultivable fungal strains isolated from deep-sea sediments of the Gulf of Mexico"}
+{"study": "MSV000088218", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088218", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "GNPS molecular networking and untargeted metabolomics"}
+{"study": "MSV000088218", "field": "PAPER_Focus", "value": "other: fungal secondary metabolites", "scope_body_part": "all", "evidence": "chemical diversity and antimicrobial potential of 29 cultivable fungi"}
+{"study": "MSV000088218", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "GNPS molecular networking and manual dereplication"}
+{"study": "MSV000088218", "field": "PAPER_Instrument", "value": "Q Exactive Plus (Thermo Fisher Scientific) with Acquity UPLC", "scope_body_part": "all", "evidence": "coupled to a Q Exactive Plus (Thermo Fisher Scientific, Waltham, MA, USA) mass spectrometer"}
+{"study": "MSV000088218", "field": "PAPER_ExtractionFreeText", "value": "Rice cultures extracted with 1:1 CH3OH-CHCl3, partitioned with CHCl3/H2O, organic layer dried, dissolved in 1:1 CH3CN-CH3OH and defatted with n-hexane", "scope_body_part": "all", "evidence": "extracted with 60 mL of 1:1 CH3OH-CHCl3"}
+{"study": "MSV000088606", "field": "SampleExtractionMethod", "value": "ethyl acetate (100%)", "scope_body_part": "all", "evidence": "EtOAc extracts (10 mg/mL in DMSO) from an in-house library"}
+{"study": "MSV000088606", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "Acquity BEH C18 column"}
+{"study": "MSV000088606", "field": "IonizationSourceAndPolarity", "value": "electrospray ionization (positive)", "scope_body_part": "all", "evidence": "source voltage, 3.5 kV (positive)"}
+{"study": "MSV000088606", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088606", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "advanced UHPLC-HRMS/ MS metabolite pro fi ling"}
+{"study": "MSV000088606", "field": "PAPER_Focus", "value": "other: plant natural products (brevipolides, methoxylated flavonoids)", "scope_body_part": "all", "evidence": "Combining Activity Profiling with Advanced Annotation"}
+{"study": "MSV000088606", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "Annotations were highly consistent within both the brevipolide and methoxylated fl avonoid molecular families"}
+{"study": "MSV000088606", "field": "PAPER_Instrument", "value": "Q-Exactive Focus (Thermo Scientific) with Waters Acquity UPLC, HESI-II", "scope_body_part": "all", "evidence": "interfaced to a Q-Exactive Focus mass spectrometer (Thermo Scienti fi c, Bremen, Germany)"}
+{"study": "MSV000088606", "field": "PAPER_ExtractionFreeText", "value": "Ethyl acetate extracts (in-house library), 10 mg/mL in DMSO", "scope_body_part": "all", "evidence": "EtOAc extracts (10 mg/mL in DMSO)"}
+{"study": "MSV000088800", "field": "SampleExtractionMethod", "value": "methanol (100%)", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000088800", "field": "InternalStandardsUsed", "value": "sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μ M sulfadimethoxine as internal standard"}
+{"study": "MSV000088800", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "C18 reversed phase UHPLC column"}
+{"study": "MSV000088800", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088800", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed"}
+{"study": "MSV000088800", "field": "PAPER_Focus", "value": "other: microbial specialized metabolites (Actinomycetes)", "scope_body_part": "all", "evidence": "metabolomics datasets for 948 microbial strains"}
+{"study": "MSV000088800", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Number of annotated spectra using GNPS spectral libraries"}
+{"study": "MSV000088800", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher Scientific) with Vanquish UPLC", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive TM Hybrid Quadrupole-Orbitrap TM"}
+{"study": "MSV000088800", "field": "PAPER_ExtractionFreeText", "value": "Agar cultures (14 d, Czapek agar) freeze-thawed 3x, 1 mL methanol per well, sonicated 15 min, centrifuged, dried; redissolved in 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000088816", "field": "SampleExtractionMethod", "value": "methanol (100%)", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000088816", "field": "InternalStandardsUsed", "value": "sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μ M sulfadimethoxine as internal standard"}
+{"study": "MSV000088816", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "C18 reversed phase UHPLC column"}
+{"study": "MSV000088816", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088816", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed"}
+{"study": "MSV000088816", "field": "PAPER_Focus", "value": "other: microbial specialized metabolites (Actinomycetes)", "scope_body_part": "all", "evidence": "metabolomics datasets for 948 microbial strains"}
+{"study": "MSV000088816", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Number of annotated spectra using GNPS spectral libraries"}
+{"study": "MSV000088816", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher Scientific) with Vanquish UPLC", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive TM Hybrid Quadrupole-Orbitrap TM"}
+{"study": "MSV000088816", "field": "PAPER_ExtractionFreeText", "value": "Agar cultures (14 d, ISP-4 agar) freeze-thawed 3x, 1 mL methanol per well, sonicated 15 min, centrifuged, dried; redissolved in 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000089815", "field": "SampleExtractionMethod", "value": "methanol (100%)", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000089815", "field": "InternalStandardsUsed", "value": "sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μ M sulfadimethoxine as internal standard"}
+{"study": "MSV000089815", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "C18 reversed phase UHPLC column"}
+{"study": "MSV000089815", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089815", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed"}
+{"study": "MSV000089815", "field": "PAPER_Focus", "value": "other: microbial specialized metabolites (Actinomycetes)", "scope_body_part": "all", "evidence": "metabolomics datasets for 948 microbial strains"}
+{"study": "MSV000089815", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Number of annotated spectra using GNPS spectral libraries"}
+{"study": "MSV000089815", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher Scientific) with Vanquish UPLC", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive TM Hybrid Quadrupole-Orbitrap TM"}
+{"study": "MSV000089815", "field": "PAPER_ExtractionFreeText", "value": "Agar cultures (14 d, NSG agar) freeze-thawed 3x, 1 mL methanol per well, sonicated 15 min, centrifuged, dried; redissolved in 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000089817", "field": "SampleExtractionMethod", "value": "methanol (100%)", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000089817", "field": "InternalStandardsUsed", "value": "sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μ M sulfadimethoxine as internal standard"}
+{"study": "MSV000089817", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "C18 reversed phase UHPLC column"}
+{"study": "MSV000089817", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089817", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed"}
+{"study": "MSV000089817", "field": "PAPER_Focus", "value": "other: microbial specialized metabolites (Actinomycetes)", "scope_body_part": "all", "evidence": "metabolomics datasets for 948 microbial strains"}
+{"study": "MSV000089817", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Number of annotated spectra using GNPS spectral libraries"}
+{"study": "MSV000089817", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher Scientific) with Vanquish UPLC", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive TM Hybrid Quadrupole-Orbitrap TM"}
+{"study": "MSV000089817", "field": "PAPER_ExtractionFreeText", "value": "Agar cultures (14 d, TSA) freeze-thawed 3x, 1 mL methanol per well, sonicated 15 min, centrifuged, dried; redissolved in 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "1 mL of methanol was added to each well"}
+{"study": "MSV000089742", "field": "InternalStandardsUsed", "value": "sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μ M sulfadimethoxine as internal standard"}
+{"study": "MSV000089742", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "C18 reversed phase UHPLC column"}
+{"study": "MSV000089742", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089742", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed"}
+{"study": "MSV000089742", "field": "PAPER_Focus", "value": "other: microbial specialized metabolites (Actinomycetes)", "scope_body_part": "all", "evidence": "metabolomics datasets for 948 microbial strains"}
+{"study": "MSV000089742", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Number of annotated spectra using GNPS spectral libraries"}
+{"study": "MSV000089742", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher Scientific) with Vanquish UPLC", "scope_body_part": "all", "evidence": "coupled to a Q-Exactive TM Hybrid Quadrupole-Orbitrap TM"}
+{"study": "MSV000089742", "field": "PAPER_ExtractionFreeText", "value": "not stated for liquid-medium cultures (paper only describes agar cultures: 1 mL methanol per well)", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089481", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089481", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Comparative LC-MS/ MS-based untargeted computational metabolomics"}
+{"study": "MSV000089481", "field": "PAPER_Focus", "value": "other: seagrass (eelgrass) exometabolome in seawater and leaf extracts", "scope_body_part": "all", "evidence": "to identify seagrass exometabolites"}
+{"study": "MSV000089481", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "putatively annotated using the public spectral libraries available in the GNPS platform"}
+{"study": "MSV000089481", "field": "PAPER_Instrument", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000089481", "field": "PAPER_ExtractionFreeText", "value": "Seawater: Bond Elut PPL solid-phase extraction; whole eelgrass leaves: accelerated solvent extraction (25% MeOH increments in water); leaf surface extraction (details in supplement)", "scope_body_part": "all", "evidence": "extracted by a Bond Elut PPL (Priority PolLutant) solid phase extraction (SPE) cartridge"}
+{"study": "MSV000091465", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000091465", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted MS-based metabolomics was performed on enriched EM extracts"}
+{"study": "MSV000091465", "field": "PAPER_Focus", "value": "other: sponge exometabolites enriched from seawater (SPE)", "scope_body_part": "all", "evidence": "sponge-specialized EMs"}
+{"study": "MSV000091465", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "MS-based dereplication was performed using spectral data available either from previously identified compounds or in GNPS libraries"}
+{"study": "MSV000091465", "field": "PAPER_Instrument", "value": "ESI-Q-ToF, Bruker Impact II", "scope_body_part": "all", "evidence": "ESI-Q-ToF, Bruker Impact II"}
+{"study": "MSV000091465", "field": "PAPER_ExtractionFreeText", "value": "Seawater: in situ SPE on DVB disks eluted with MeOH, MeOH/EtOAc (50:50) and EtOAc; sponge crude extracts: freeze-dried powder in MeOH, sonicated", "scope_body_part": "all", "evidence": "eluting the DVB disks with 10 mL of MeOH, followed by 10 mL of MeOH/EtOAc (50:50 v/v)"}
+{"study": "MSV000094203", "field": "SampleCollectionMethod", "value": "swabs, dry", "scope_body_part": "all", "evidence": "dual headed sampling devices with a dry swabbing technique"}
+{"study": "MSV000094203", "field": "SampleExtractionMethod", "value": "ethanol-water (1:1)", "scope_body_part": "all", "evidence": "swabs were extracted with 500 μL of 50:50 ethanol:water"}
+{"study": "MSV000094203", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "Kinetex C18 column (50 × 2.1 mm"}
+{"study": "MSV000094203", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000094203", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "We used untargeted metabolomics to inventory detectable molecules on ISS surfaces"}
+{"study": "MSV000094203", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": "untargeted metabolomics to inventory detectable molecules"}
+{"study": "MSV000094203", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "By matching to the GNPS community spectral library (level 2/3"}
+{"study": "MSV000094203", "field": "PAPER_Instrument", "value": "Q Exactive quadrupole orbitrap (Thermo Fisher Scientific) with Vanquish UHPLC", "scope_body_part": "all", "evidence": "coupled to a Q Exactive quadrupole orbitrap mass spectrometer"}
+{"study": "MSV000094203", "field": "PAPER_ExtractionFreeText", "value": "Swabs extracted with 500 ul 50:50 ethanol:water, 10 min sonication, overnight 4 C; dried and redissolved in 50:50 acetonitrile:water with internal standard", "scope_body_part": "all", "evidence": "swabs were extracted with 500 μL of 50:50 ethanol:water"}

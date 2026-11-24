@@ -1,0 +1,861 @@
+[
+ {
+  "study": "MSV000080502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29668671_Propagating_annotations_of_molecular_networks_using_in_silico_fragmentation.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32839597_Feature-based_molecular_networking_in_the_GNPS_analysis_environment.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33186010_Studying_Charge_Migration_Fragmentation_of_Sodiated_Precursor_Ions_in_Collision-.md"
+  ],
+  "organism": [
+   "38845|Euphorbia dendroides"
+  ],
+  "n_samples": 14,
+  "redu_columns_that_vary": {
+   "SubjectIdentifierAsRecorded": {
+    "Euphorbia dendroides fraction": 13,
+    "Euphorbia dendroides extract": 1
+   }
+  },
+  "filenames": [
+   "140221_LF420101_4.mzML",
+   "140221_ME_14_10.mzML",
+   "140221_ME_14_11.mzML",
+   "140221_ME_14_12.mzML",
+   "140221_ME_14_13.mzML",
+   "140221_ME_14_14.mzML",
+   "140221_ME_14_15.mzML",
+   "140221_ME_14_16.mzML",
+   "140221_ME_14_17.mzML",
+   "140221_ME_14_5.mzML",
+   "140221_ME_14_6.mzML",
+   "140221_ME_14_7.mzML",
+   "140221_ME_14_8.mzML",
+   "140221_ME_14_9.mzML"
+  ]
+ },
+ {
+  "study": "MSV000082386",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md"
+  ],
+  "organism": [
+   "13442|Coffea"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "beverage": 9,
+    "food": 6
+   },
+   "SampleTypeSub1": {
+    "beverage_nonalcoholic": 9,
+    "food_source_plant": 6
+   },
+   "SampleExtractionMethod": {
+    "ethanol-water (9:1)": 9,
+    "ethanol-water (19:1)": 6
+   },
+   "SubjectIdentifierAsRecorded": {
+    "G96424": 1,
+    "G96452": 1,
+    "G96471": 1,
+    "G96642": 1,
+    "G96645": 1,
+    "G96704": 1,
+    "G96705": 1,
+    "G96714": 1,
+    "G96716": 1,
+    "G95989": 1,
+    "G95999": 1,
+    "G96013": 1,
+    "G96020": 1,
+    "G96053": 1,
+    "G96293": 1
+   }
+  },
+  "filenames": [
+   "G95989_20x_RA6_01_32014.mzML",
+   "G95999_20x_BD8_01_31947.mzML",
+   "G96013_20x_BH3_01_31997.mzML",
+   "G96020_20x_BC12_01_31937.mzML",
+   "G96053_20x_BF2_01_31968.mzML",
+   "G96293_20x_BH4_01_31998.mzML",
+   "G96424_RC4_01_31788.mzML",
+   "G96452_1x_RH6_01_31889.mzML",
+   "G96471_RE5_01_31827.mzML",
+   "G96642_RE3_01_31823.mzML",
+   "G96645_RD9_01_31815.mzML",
+   "G96704_1x_RH2_01_31883.mzML",
+   "G96705_RC3_01_31787.mzML",
+   "G96714_RE9_01_31833.mzML",
+   "G96716_RD2_01_31804.mzML"
+  ]
+ },
+ {
+  "study": "MSV000082969",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32156796_Metabolome-Informed_Microbiome_Analysis_Refines_Metadata_Classifications_and_Rev.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33199911_Chemically_informed_analyses_of_metabolomics_mass_spectrometry_data_with_Qemistr.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36712343_NPOmix_A_machine_learning_classifier_to_connect_mass_spectrometry_fragmentation_.md"
+  ],
+  "organism": [],
+  "n_samples": 26,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "animal": 15,
+    "reference material": 7,
+    "beverage": 4
+   },
+   "SampleTypeSub1": {
+    "biofluid": 15,
+    "reference material_animalfeedorsupplement": 7,
+    "beverage_nonalcoholic": 4
+   },
+   "BiologicalSex": {
+    "male": 8,
+    "female": 7
+   },
+   "HealthStatus": {
+    "healthy": 14,
+    "unhealthy (NOS)": 1
+   },
+   "AgeInYears": {
+    "11.25": 4,
+    "8.25": 3,
+    "4.0": 3,
+    "3.91": 2,
+    "9.08": 1,
+    "11.08": 1,
+    "3.66": 1
+   },
+   "SubjectIdentifierAsRecorded": {
+    "G85329": 1,
+    "G85330": 1,
+    "G85338": 1,
+    "G84721": 1,
+    "G84750": 1,
+    "G84755": 1,
+    "G84786": 1,
+    "G84789": 1,
+    "G84857": 1,
+    "G84986": 1,
+    "G85058": 1,
+    "G85191": 1,
+    "G85195": 1,
+    "G85252": 1,
+    "G85266": 1
+   }
+  },
+  "filenames": [
+   "G84721_RC8_01_36492.mzML",
+   "G84750_BA6_01_37105.mzML",
+   "G84755_BB9_01_36584.mzML",
+   "G84786_RF2_01_37060.mzML",
+   "G84789_BC7_01_36679.mzML",
+   "G84857_RE9_01_36944.mzML",
+   "G84986_RH10_01_36980.mzML",
+   "G85058_RG11_01_36547.mzML",
+   "G85191_RB9_01_36481.mzML",
+   "G85195_RD6_01_36502.mzML",
+   "G85252_RE8_01_36803.mzML",
+   "G85266_RE4_01_37051.mzML",
+   "G85299_RD10_01_36790.mzML",
+   "G85317_RA11_01_37012.mzML",
+   "G85328_10x_cwp_BC6_01_36738.mzML",
+   "G85329_BA7_01_36677.mzML",
+   "G85330_BB7_01_36678.mzML",
+   "G85331_10x_cwp_BB6_01_36733.mzML",
+   "G85332_10x_cwp_BF6_01_36732.mzML",
+   "G85333_10x_cwp_BE6_01_36734.mzML",
+   "G85335_10x_1ul_BA6_01_36689.mzML",
+   "G85336_10x_cwp_BD6_01_36735.mzML",
+   "G85337_10x_cwp_BH6_01_36736.mzML",
+   "G85338_BD7_01_36680.mzML",
+   "G85358_RA5_01_37006.mzML",
+   "G85359_rerun_gas_BC2_01_37206.mzML"
+  ]
+ },
+ {
+  "study": "MSV000083387",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34853318_Siderophore-mediated_zinc_acquisition_enhances_enterobacterial_colonization_of_t.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34795435_Native_mass_spectrometry-based_metabolomics_identifies_metal-binding_compounds.md"
+  ],
+  "organism": [
+   "316435|Escherichia coli Nissle 1917"
+  ],
+  "n_samples": 13,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "culture_bacterial": 12,
+    "blank_QC": 1
+   },
+   "SampleTypeSub1": {
+    "culture_bacterial": 12,
+    "blank_QC": 1
+   }
+  },
+  "filenames": [
+   "Hui_N1.mzML",
+   "Hui_N1_fe.mzML",
+   "Hui_N2.mzML",
+   "Hui_N2_fe.mzML",
+   "Hui_N3.mzML",
+   "Hui_N3_fe.mzML",
+   "QC1.mzML",
+   "S_N1.mzXML",
+   "S_N2.mzML",
+   "S_N3.mzXML",
+   "S_P1.mzXML",
+   "S_P2.mzXML",
+   "S_P3.mzXML"
+  ]
+ },
+ {
+  "study": "MSV000084355",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32121389_Local_Phenomena_Shape_Backyard_Soil_Metabolite_Composition.md"
+  ],
+  "organism": [],
+  "n_samples": 15,
+  "redu_columns_that_vary": {},
+  "filenames": [
+   "P35_A6_no_no_no_unknown.mzML",
+   "P35_D1_no_no_no_unknown.mzML",
+   "P35_E4_no_yes_yes_yes.mzML",
+   "P35_F9_no_no_no_unknown.mzML",
+   "P35_G2_no_yes_no_unknown.mzML",
+   "P36_A9_no_no_no_unknown.mzML",
+   "P36_B4_no_no_no_unknown.mzML",
+   "P37_C9_no_yes_no_unknown.mzML",
+   "P37_D1_no_no_no_unknown.mzML",
+   "P37_E10_no_no_no_unknown.mzML",
+   "P37_E4_no_no_no_unknown.mzML",
+   "P37_F11_no_yes_no_unknown.mzML",
+   "P38_A10_no_no_no_unknown_190919193029.mzML",
+   "P38_A7_no_no_no_unknown.mzML",
+   "P38_C12_no_no_no_unknown.mzML"
+  ]
+ },
+ {
+  "study": "MSV000084945",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32212725_Differences_in_Cystic_Fibrosis-Associated_Burkholderia_spp_Bacteria_Metabolomes_.md"
+  ],
+  "organism": [
+   "32008|Burkholderia",
+   "216591|Burkholderia cenocepacia J2315",
+   "985075|Burkholderia cenocepacia K56-2Sokol"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "32008|Burkholderia": 8,
+    "350701|Burkholderia dolosa AU0158": 2,
+    "271848|Burkholderia thailandensis E264": 2,
+    "985075|Burkholderia cenocepacia K56-2Sokol": 1,
+    "395019|Burkholderia multivorans ATCC 17616": 1,
+    "216591|Burkholderia cenocepacia J2315": 1
+   }
+  },
+  "filenames": [
+   "BcC5424_EA+acid_48_P1-B-1_01_4979.mzML",
+   "BcH14274_EA_48_2_P1-D-2_01_2859.mzML",
+   "BcH14274_SPE_48_3_P1-D-4_01_2863.mzML",
+   "BcK562_EA_24_P1-E-1_01_2672.mzML",
+   "BcK562_LB_EA_24_2_P1-A-1_01_4040.mzML",
+   "BdAU1058_LB_SPE_48_1_P1-D-4_01_3906.mzML",
+   "Bdolosa_EA_24_P1-C-1_01_2661.mzML",
+   "Bdolosa_SPE_24_3_P1-A-3_01_2849.mzML",
+   "Bdolosa_SPE_48_P1-C-4_01_2664.mzML",
+   "BmvATCC17616_LB_EA_24_1_P1-B-1_01_3864.mzML",
+   "BmvCF1_LB_SPE_24_Tri_1_P1-A-7_01_3824.mzML",
+   "BmvCF1_LB_SPE_24_Tri_2_P1-A-7_01_3825.mzML",
+   "C5424_EA_24_Tri_2_P2-B-2_01_6323.mzML",
+   "J2315_EA_48_P1-B-2_01_2651.mzML",
+   "K56_2_hmgA_SPE_1_P2-A-5_01_4736.mzML"
+  ]
+ },
+ {
+  "study": "MSV000085480",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40479063_Tropical_cyclones_drive_oxygen_minimum_zone_shoaling_and_simultaneously_alter_or.md"
+  ],
+  "organism": [],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "environmental": 14,
+    "blank_extraction": 1
+   }
+  },
+  "filenames": [
+   "ETNP18_Experiments_117.mzML",
+   "ETNP18_Experiments_161.mzML",
+   "ETNP18_Experiments_168.mzML",
+   "ETNP18_OMZ_12_B.mzML",
+   "ETNP18_OMZ_5_A.mzML",
+   "ETNP18_Oxycline_5_A_2.mzML",
+   "ETNP18_Profiles_13.mzML",
+   "ETNP18_Profiles_42.mzML",
+   "ETNP18_Profiles_53.mzML",
+   "ETNP18_Profiles_84.mzML",
+   "ETNP18_Profiles_89.mzML",
+   "ETNP_11.mzML",
+   "ETNP_1_36.mzML",
+   "ETNP_57.mzML",
+   "ETNP_72.mzML"
+  ]
+ },
+ {
+  "study": "MSV000087728",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40271414_Prioritization_of_novel_anti-infective_stilbene_derivatives_by_combining_metabol.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36649739_Open_and_reusable_annotated_mass_spectrometry_dataset_of_a_chemodiverse_collecti.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40184432_Defining_the_limits_of_plant_chemical_space_challenges_and_estimations.md"
+  ],
+  "organism": [
+   "45171|Paeonia suffruticosa",
+   "714454|Buddleja officinalis",
+   "463880|Ficus tikoua"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "344832|Pilea plataniflora": 1,
+    "225833|Artabotrys hexapetalus": 1,
+    "152390|Dipterocarpus retusus": 1,
+    "103966|Cupressus duclouxiana": 1,
+    "1084667|Thalictrum delavayi": 1,
+    "324555|Halopegia blumei": 1,
+    "306515|Aglaia simplicifolia": 1,
+    "261451|Coptis omeiensis": 1,
+    "1173008|Commiphora lamii": 1,
+    "658448|Megistostegium nodulosum": 1,
+    "289731|Operculicarya decaryi": 1,
+    "1879238|Solanum heteracanthum": 1,
+    "2082994|Embelia basaal": 1,
+    "241862|Bagassa guianensis": 1,
+    "1679265|Sapium baccatum": 1
+   }
+  },
+  "filenames": [
+   "VGF138_F05_pos.mzML",
+   "VGF138_H08_pos.mzML",
+   "VGF141_G05_pos.mzML",
+   "VGF142_B09_pos.mzML",
+   "VGF143_H05_pos.mzML",
+   "VGF144_A08_pos.mzML",
+   "VGF146_B11_pos.mzML",
+   "VGF147_B06_pos.mzML",
+   "VGF150_D10_pos.mzML",
+   "VGF152_B06_pos.mzML",
+   "VGF152_E07_pos.mzML",
+   "VGF153_D05_pos.mzML",
+   "VGF157_G08_pos.mzML",
+   "VGF159_D09_pos.mzML",
+   "VGF159_H06_pos.mzML"
+  ]
+ },
+ {
+  "study": "MSV000088196",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "2512182|Bacillus sp. BK450",
+   "1761784|Flavobacterium sp. fv08",
+   "1144330|Pseudomonas sp. GM48"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "2135755|Pseudomonas sp. GV077": 1,
+    "1144334|Pseudomonas sp. GM60": 1,
+    "1761771|Bradyrhizobium sp. cf659": 1,
+    "1884385|Variovorax sp. YR634": 1,
+    "2135586|Pseudomonas sp. OV184": 1,
+    "2135748|Pseudomonas sp. GV012": 1,
+    "1884380|Paenibacillus sp. OK003": 1,
+    "1882826|Variovorax sp. OV700": 1,
+    "1144324|Pseudomonas sp. GM18": 1,
+    "2135756|Pseudomonas sp. GV085": 1,
+    "1144339|Pseudomonas sp. GM80": 1,
+    "2512127|Streptomyces sp. BK215": 1
+   },
+   "SampleType": {
+    "culture_bacterial": 12,
+    "blank_QC": 2,
+    "blank_culturemedia": 1
+   },
+   "SampleTypeSub1": {
+    "culture_bacterial": 12,
+    "blank_QC": 2,
+    "blank_culturemedia": 1
+   },
+   "SubjectIdentifierAsRecorded": {
+    "Pseudomonas sp. GV077_P1R1B7": 1,
+    "Pseudomonas sp. GM60_P1R1C4": 1,
+    "Bradyrhizobium sp. CF659_P2R1D4": 1,
+    "Variovorax sp. YR634_P2R1D8": 1,
+    "Pseudomonas sp. OV184_P1R2A10": 1,
+    "Pseudomonas sp. GV012_P1R2B5": 1,
+    "Paenibacillus sp. OK003_P1R2B8": 1,
+    "Variovorax sp. OV700_P1R2C11": 1,
+    "Pseudomonas sp. GM18_P1R3D3": 1,
+    "Pseudomonas sp. GV085_P1R3D7": 1,
+    "Pseudomonas sp. GM80_P1R3H4": 1,
+    "Streptomyces sp. BK215_P2R3G1": 1
+   }
+  },
+  "filenames": [
+   "P1R1B7.mzML",
+   "P1R1C4.mzML",
+   "P1R2A1.mzML",
+   "P1R2A10.mzML",
+   "P1R2B5.mzML",
+   "P1R2B8.mzML",
+   "P1R2C11.mzML",
+   "P1R3D3.mzML",
+   "P1R3D7.mzML",
+   "P1R3H4.mzML",
+   "P2R1D4.mzML",
+   "P2R1D8.mzML",
+   "P2R3G1.mzML",
+   "QC_20.mzML",
+   "QC_3.mzML"
+  ]
+ },
+ {
+  "study": "MSV000088332",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34822449_Feature-Based_Molecular_Networking-An_Exciting_Tool_to_Spot_Species_of_the_Genus.md"
+  ],
+  "organism": [
+   "70561|Cortinarius traganus",
+   "47346|Cortinarius cinnamomeus",
+   "86074|Cortinarius trivialis"
+  ],
+  "n_samples": 16,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "304761|Cortinarius uliginosus": 6,
+    "47346|Cortinarius cinnamomeus": 2,
+    "70561|Cortinarius traganus": 2,
+    "86074|Cortinarius trivialis": 2,
+    "222058|Calonarius xanthophyllus": 2,
+    "169515|Cortinarius tophaceus": 1,
+    "165405|Cortinarius venetus": 1
+   }
+  },
+  "filenames": [
+   "190225_AR_BS_13_Neg.mzXML",
+   "190225_AR_BS_14_Neg.mzXML",
+   "190225_AR_BS_15_Neg.mzXML",
+   "190225_AR_BS_15_Pos.mzML",
+   "190225_AR_BS_16_Neg.mzXML",
+   "190225_AR_BS_16_Pos.mzML",
+   "190225_AR_BS_17_Neg.mzXML",
+   "190225_AR_BS_17_Pos.mzML",
+   "190225_AR_BS_18_Neg.mzXML",
+   "190225_AR_BS_18_Pos.mzML",
+   "190225_AR_BS_21_Neg.mzXML",
+   "190225_AR_BS_21_Pos.mzML",
+   "190225_AR_BS_22_Neg.mzXML",
+   "190225_AR_BS_22_Pos.mzML",
+   "190225_AR_BS_23_Neg.mzXML",
+   "190225_AR_BS_23_Pos.mzML"
+  ]
+ },
+ {
+  "study": "MSV000088690",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35449929_Insights_into_the_Chemical_Diversity_of_Selected_Fungi_from_the_Tza_Itz\u00e1_Cenote_.md"
+  ],
+  "organism": [
+   "4751|Fungi"
+  ],
+  "n_samples": 8,
+  "redu_columns_that_vary": {},
+  "filenames": [
+   "100218031.mzML",
+   "10021901.mzML",
+   "10021902.mzXML",
+   "10021903.mzML",
+   "10021904.mzML",
+   "10021905.mzXML",
+   "10030046.mzML",
+   "10030081.mzML"
+  ]
+ },
+ {
+  "study": "MSV000088801",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41850296_From_Molecules_to_Metabolomes_Understanding_Symbiosis_through_Small_Molecules.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "n_samples": 24,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "culture_bacterial": 15,
+    "blank_QC": 9
+   },
+   "SampleTypeSub1": {
+    "culture_bacterial": 15,
+    "blank_QC": 9
+   }
+  },
+  "filenames": [
+   "PLT1_A4.mzML",
+   "PLT1_A6.mzML",
+   "PLT1_E9.mzML",
+   "PLT1_F1.mzML",
+   "PLT1_F7.mzML",
+   "PLT2_A10.mzML",
+   "PLT2_A8.mzML",
+   "PLT2_B11.mzML",
+   "PLT2_D10.mzML",
+   "PLT2_D8.mzML",
+   "PLT2_E6.mzML",
+   "PLT2_F10.mzML",
+   "PLT2_F5.mzML",
+   "PLT2_G3.mzML",
+   "PLT2_H10.mzML",
+   "QC_0.mzML",
+   "QC_1.mzML",
+   "QC_2.mzML",
+   "QC_3.mzML",
+   "QC_4.mzML",
+   "QC_5.mzML",
+   "QC_6.mzML",
+   "QC_7.mzML",
+   "QC_8.mzML"
+  ]
+ },
+ {
+  "study": "MSV000089090",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "culture_bacterial": 15,
+    "blank_QC": 14,
+    "blank_culturemedia": 1
+   },
+   "SampleTypeSub1": {
+    "culture_bacterial": 15,
+    "blank_QC": 14,
+    "blank_culturemedia": 1
+   }
+  },
+  "filenames": [
+   "P610104-13N-002.mzML",
+   "P610202-11L-002.mzML",
+   "P610203-11N-002.mzML",
+   "P610209-11Z-001.mzML",
+   "P610235-11D-002.mzML",
+   "P610237-11H-001.mzML",
+   "P610247-11E-002.mzML",
+   "P610254-11T-001.mzML",
+   "P610261-11H-002.mzML",
+   "P610262-11K-001.mzML",
+   "P610271-11E-002.mzML",
+   "P610278-11T-001.mzML",
+   "P610280-11X-002.mzML",
+   "P610284-11F-001.mzML",
+   "P610292-11Y-002.mzML",
+   "P610293-11A-002.mzML",
+   "QC_0.mzML",
+   "QC_10.mzML",
+   "QC_11.mzML",
+   "QC_12.mzML",
+   "QC_14.mzML",
+   "QC_16.mzML",
+   "QC_17.mzML",
+   "QC_19.mzML",
+   "QC_2.mzML",
+   "QC_4.mzML",
+   "QC_5.mzML",
+   "QC_7.mzML",
+   "QC_8.mzML",
+   "QC_9.mzML"
+  ]
+ },
+ {
+  "study": "MSV000089502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36467926_Diving_into_the_Molecular_Diversity_of.md"
+  ],
+  "organism": [
+   "121477|Aplysina cavernicola"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "environmental": 13,
+    "animal": 2
+   },
+   "SampleTypeSub1": {
+    "water_seawater": 13,
+    "marine_invertebrates": 2
+   }
+  },
+  "filenames": [
+   "AC_CTRL_A3_16_05mgmL_inj2_BB7_1_2224.mzXML",
+   "AC_CTRL_A3_32_05mgmL_inj1_BB3_1_2213.mzXML",
+   "AC_CTRL_A3_32_05mgmL_inj2_BB3_1_2226.mzXML",
+   "AC_CTRL_A3_32_05mgmL_inj3_BB3_1_2234.mzXML",
+   "AC_CTRL_A3_48_05mgmL_inj1_BB5_1_2215.mzXML",
+   "AC_CTRL_A3_48_05mgmL_inj2_BB5_1_2227.mzXML",
+   "AC_CTRL_A7_32_05mgmL_inj1_BB6_1_2216.mzXML",
+   "AC_CTRL_A7_32_05mgmL_inj2_BB6_1_2222.mzXML",
+   "AC_CTRL_A7_48_05mgmL_inj1_BB8_1_2219.mzXML",
+   "AC_CTRL_A7_48_05mgmL_inj3_BB8_1_2231.mzXML",
+   "AC_EM_A4_32_05mgmL_inj2_BA4_1_2194.mzXML",
+   "AC_EM_A4_32_05mgmL_inj3_BA4_1_2207.mzXML",
+   "AC_EM_A8_32_05mgmL_inj3_BA7_1_2206.mzXML",
+   "AC_MT_A4_6328_05mgmL_inj2_BC2_1_2243.mzXML",
+   "AC_MT_A8_11105_05mgmL_inj3_BC3_1_2245.mzXML"
+  ]
+ },
+ {
+  "study": "MSV000089813",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   },
+   "SampleTypeSub1": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   }
+  },
+  "filenames": [
+   "PLT3_ISP2_A7.mzML",
+   "PLT3_ISP2_D3.mzML",
+   "PLT3_ISP2_F1.mzML",
+   "PLT4_ISP2_B11.mzML",
+   "PLT4_ISP2_E3.mzML",
+   "PLT4_ISP2_G10.mzML",
+   "PLT4_ISP2_G11.mzML",
+   "PLT4_ISP2_G5.mzML",
+   "PLT5_ISP2_A4.mzML",
+   "PLT5_ISP2_B1.mzML",
+   "PLT5_ISP2_C5.mzML",
+   "PLT5_ISP2_F1.mzML",
+   "PLT5_ISP2_F8.mzML",
+   "PLT5_ISP2_G10.mzML",
+   "PLT5_ISP2_G11.mzML",
+   "QC_1.mzML",
+   "QC_10.mzML",
+   "QC_13.mzML",
+   "QC_18.mzML",
+   "QC_19.mzML",
+   "QC_20.mzML",
+   "QC_21.mzML",
+   "QC_23.mzML",
+   "QC_24.mzML",
+   "QC_26.mzML",
+   "QC_3.mzML",
+   "QC_6.mzML",
+   "QC_7.mzML",
+   "QC_8.mzML",
+   "QC_9.mzML"
+  ]
+ },
+ {
+  "study": "MSV000089816",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   },
+   "SampleTypeSub1": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   }
+  },
+  "filenames": [
+   "PLT3_CZP_A7.mzML",
+   "PLT3_CZP_D3.mzML",
+   "PLT3_CZP_F1.mzML",
+   "PLT4_CZP_B11.mzML",
+   "PLT4_CZP_E3.mzML",
+   "PLT4_CZP_G10.mzML",
+   "PLT4_CZP_G11.mzML",
+   "PLT4_CZP_G5.mzML",
+   "PLT5_CZP_A4.mzML",
+   "PLT5_CZP_B1.mzML",
+   "PLT5_CZP_C5.mzML",
+   "PLT5_CZP_F1.mzML",
+   "PLT5_CZP_F8.mzML",
+   "PLT5_CZP_G10.mzML",
+   "PLT5_CZP_G11.mzML",
+   "QC_1.mzML",
+   "QC_10.mzML",
+   "QC_13.mzML",
+   "QC_18.mzML",
+   "QC_19.mzML",
+   "QC_20.mzML",
+   "QC_21.mzML",
+   "QC_23.mzML",
+   "QC_24.mzML",
+   "QC_26.mzML",
+   "QC_3.mzML",
+   "QC_6.mzML",
+   "QC_7.mzML",
+   "QC_8.mzML",
+   "QC_9.mzML"
+  ]
+ },
+ {
+  "study": "MSV000089818",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "n_samples": 30,
+  "redu_columns_that_vary": {
+   "SampleType": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   },
+   "SampleTypeSub1": {
+    "blank_QC": 15,
+    "culture_bacterial": 15
+   }
+  },
+  "filenames": [
+   "PLT3_ISP4_A7.mzML",
+   "PLT3_ISP4_D3.mzML",
+   "PLT3_ISP4_F1.mzML",
+   "PLT4_ISP4_B11.mzML",
+   "PLT4_ISP4_E3.mzML",
+   "PLT4_ISP4_G10.mzML",
+   "PLT4_ISP4_G11.mzML",
+   "PLT4_ISP4_G5.mzML",
+   "PLT5_ISP4_A4.mzML",
+   "PLT5_ISP4_B1.mzML",
+   "PLT5_ISP4_C5.mzML",
+   "PLT5_ISP4_F1.mzML",
+   "PLT5_ISP4_F8.mzML",
+   "PLT5_ISP4_G10.mzML",
+   "PLT5_ISP4_G11.mzML",
+   "QC_1.mzML",
+   "QC_10.mzML",
+   "QC_13.mzML",
+   "QC_18.mzML",
+   "QC_19.mzML",
+   "QC_20.mzML",
+   "QC_21.mzML",
+   "QC_23.mzML",
+   "QC_24.mzML",
+   "QC_26.mzML",
+   "QC_3.mzML",
+   "QC_6.mzML",
+   "QC_7.mzML",
+   "QC_8.mzML",
+   "QC_9.mzML"
+  ]
+ },
+ {
+  "study": "MSV000094202",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41610168_Retrieval-Augmented_Language_Models_Enable_Scalable_Chemical_Source_Classificati.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40020666_The_International_Space_Station_has_a_unique_and_extreme_microbial_and_chemical_.md"
+  ],
+  "organism": [],
+  "n_samples": 15,
+  "redu_columns_that_vary": {},
+  "filenames": [
+   "P1_C2.mzML",
+   "P1_D12.mzML",
+   "P1_H3.mzML",
+   "P2_G4.mzML",
+   "P3_A1.mzML",
+   "P3_F4.mzML",
+   "P5_E10.mzML",
+   "P5_G5.mzML",
+   "P7_A9.mzML",
+   "P8_D10.mzML",
+   "P8_D9.mzML",
+   "P8_E7.mzML",
+   "P9_A2.mzML",
+   "P9_A7.mzML",
+   "P9_E12.mzML"
+  ]
+ },
+ {
+  "study": "MSV000097152",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40695381_Adding_value_to_botanical_resources_Metabolic_network_analysis_along_with_high-r.md"
+  ],
+  "organism": [
+   "39270|Agastache mexicana",
+   "13337|Annona muricata",
+   "86312|Artemisia ludoviciana"
+  ],
+  "n_samples": 15,
+  "redu_columns_that_vary": {
+   "NCBITaxonomy": {
+    "76120|Clarkia amoena": 2,
+    "3649|Carica papaya": 1,
+    "53751|Echinacea purpurea": 1,
+    "3467|Eschscholzia californica": 1,
+    "3990|Euphorbia": 1,
+    "3398158|Pseudognaphalium canescens": 1,
+    "4121|Ipomoea purpurea": 1,
+    "89664|Ipomoea tricolor": 1,
+    "3538|Mirabilis jalapa": 1,
+    "93793|Pseudobombax ellipticum": 1,
+    "396733|Rosa x centifolia": 1,
+    "62884|Swietenia humilis": 1,
+    "69904|Tecoma stans": 1,
+    "454108|Heliotropium verdcourtii": 1
+   }
+  },
+  "filenames": [
+   "A08_GB1_01_76.mzML",
+   "B11_GC8_01_95.mzML",
+   "C03_GD4_01_99.mzML",
+   "C04_GD5_01_100.mzML",
+   "C05_GD6_01_101.mzML",
+   "C07_GD8_01_105.mzML",
+   "C08_GE1_01_106.mzML",
+   "C10_GE3_01_108.mzML",
+   "C11_GE4_01_109.mzML",
+   "D07_BA4_01_119.mzML",
+   "E01_BB2_01_125.mzML",
+   "E04_BB5_01_130.mzML",
+   "E09_BC2_01_135.mzML",
+   "E12_BC5_01_138.mzML",
+   "F11_BD8_01_151.mzML"
+  ]
+ }
+]

@@ -1,0 +1,402 @@
+[
+ {
+  "study": "MTBLS1122",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32184446_Sex_Differences_in_Colon_Cancer_Metabolism_Reveal_A_Novel_Subphenotype.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35208238_Asparagine_Metabolism_in_Tumors_Is_Linked_to_Poor_Survival_in_Females_with_Color.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "colon": 236
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS136",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID30830410_Serum_metabolomic_profiles_associated_with_postmenopausal_hormone_use.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 6186
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS1622",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32859911_Ion_mobility_collision_cross-section_atlas_for_known_and_unknown_metabolite_anno.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "liver": 20
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS20",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID22770225_Annotation_of_the_human_adult_urinary_metabolome_and_metabolite_identification_u.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "urine": 62
+  },
+  "country": [
+   "France"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2224",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33841749_Metabolomics_reveals_sex-specific_metabolic_shifts_and_predicts_the_duration_fro.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 240
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS2531",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34313459_Ecological_Adaptation_and_Succession_of_Human_Fecal_Microbial_Communities_in_an_.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 82,
+   "MISSING": 3
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS267",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "erythrocyte": 60
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS310",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36205549_A_red_wine_intervention_does_not_modify_plasma_trimethylamine_N-oxide_but_is_ass.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 320
+  },
+  "country": [
+   "Brazil"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS3341",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34492634_Reduced_uremic_metabolites_are_prominent_feature_of_sarcopenia_distinct_from_ant.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "venous blood": 38
+  },
+  "country": [
+   "Japan"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS3839",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35198888_Impact_of_myocardial_reperfusion_on_human_plasma_lipidome.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 27
+  },
+  "country": [
+   "Canada"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS4497",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36311795_Branched-chain_ketoacids_derived_from_cancer_cells_modulate_macrophage_polarizat.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "macrophage": 28
+  },
+  "country": [
+   "Austria"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS5204",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36295858_Paeonol_Ameliorates_Ulcerative_Colitis_in_Mice_by_Modulating_the_Gut_Microbiota_.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 39
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS579",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29373578_Diagnostic_metabolite_biomarkers_of_chronic_typhoid_carriage.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 37
+  },
+  "country": [
+   "Nepal"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS627",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32046443_Metabolic_Changes_of_Maternal_Uterine_Fluid_Uterus_and_Plasma_during_the_Peri-im.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "uterus": 35,
+   "blood plasma": 21
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS680",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29930022_Cyclooxygenase-2_Asymmetric_Dimethylarginine_and_the_Cardiovascular_Hazard_From_.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 35,
+   "cortex of kidney": 21,
+   "renal medulla": 21
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS726",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID31150625_Human_Gut_Microbiota_from_Autism_Spectrum_Disorder_Promote_Behavioral_Symptoms_i.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "feces": 35,
+   "blood plasma": 32
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS7766",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37576955_Characteristics_of_steroid_hormones_in_systemic_lupus_erythematosus_revealed_by_.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "urine": 30
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS833",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36357675_Rare_and_common_genetic_determinants_of_metabolic_individuality_and_their_effect.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 252
+  },
+  "country": [
+   "United Kingdom"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MTBLS9119",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID38873983_Serum_metabolomics_analysis_of_patients_with_chronic_obstructive_pulmonary_disea.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood serum": 60
+  },
+  "country": [
+   "China"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "ST000986",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29064229_Validating_Quantitative_Untargeted_Lipidomics_Across_Nine_Liquid_Chromatography-.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "sample_type": [
+   "animal"
+  ],
+  "body_parts": {
+   "blood plasma": 138
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ }
+]

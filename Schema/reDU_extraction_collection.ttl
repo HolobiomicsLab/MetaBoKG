@@ -1,13 +1,20 @@
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix EFO: <http://www.ebi.ac.uk/efo/EFO_> .
 @prefix GENEPIO: <http://purl.obolibrary.org/obo/GENEPIO_> .
+@prefix isa: <http://purl.org/isaterms/> .
 @prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
+@prefix MS: <http://purl.obolibrary.org/obo/MS_> .
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
 @prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
-@prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix SIO: <http://semanticscience.org/resource/SIO_> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 MBS:acetone_hydrochloric_acid__99_1_ a CHEBI:46787,
@@ -882,4 +889,3 @@ MBS:water_acetonitrile__3_2__CHEBI_38472 a SIO:001088,
         SIO:010427 ;
     SIO:000008 CHEBI:38472 ;
     SIO:000300 "2" .
-

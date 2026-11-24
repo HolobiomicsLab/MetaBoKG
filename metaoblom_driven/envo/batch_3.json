@@ -1,0 +1,387 @@
+[
+ {
+  "study": "MSV000080502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29668671_Propagating_annotations_of_molecular_networks_using_in_silico_fragmentation.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32839597_Feature-based_molecular_networking_in_the_GNPS_analysis_environment.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33186010_Studying_Charge_Migration_Fragmentation_of_Sodiated_Precursor_Ions_in_Collision-.md"
+  ],
+  "organism": [
+   "38845|Euphorbia dendroides"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "body_parts": {
+   "MISSING": 14
+  },
+  "country": [
+   "France"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000082386",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID31404873_Untargeted_mass_spectrometry-based_metabolomics_approach_unveils_molecular_chang.md"
+  ],
+  "organism": [
+   "13442|Coffea"
+  ],
+  "sample_type": [
+   "beverage",
+   "food"
+  ],
+  "body_parts": {
+   "MISSING": 150
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000082969",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32156796_Metabolome-Informed_Microbiome_Analysis_Refines_Metadata_Classifications_and_Rev.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID33199911_Chemically_informed_analyses_of_metabolomics_mass_spectrometry_data_with_Qemistr.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36712343_NPOmix_A_machine_learning_classifier_to_connect_mass_spectrometry_fragmentation_.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "animal",
+   "reference material"
+  ],
+  "body_parts": {
+   "feces": 545,
+   "MISSING": 11
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000083387",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34853318_Siderophore-mediated_zinc_acquisition_enhances_enterobacterial_colonization_of_t.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34795435_Native_mass_spectrometry-based_metabolomics_identifies_metal-binding_compounds.md"
+  ],
+  "organism": [
+   "316435|Escherichia coli Nissle 1917"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 13
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000084355",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32121389_Local_Phenomena_Shape_Backyard_Soil_Metabolite_Composition.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "environmental"
+  ],
+  "body_parts": {
+   "MISSING": 261
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {
+   "soil": 7
+  }
+ },
+ {
+  "study": "MSV000084945",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32212725_Differences_in_Cystic_Fibrosis-Associated_Burkholderia_spp_Bacteria_Metabolomes_.md"
+  ],
+  "organism": [
+   "32008|Burkholderia",
+   "216591|Burkholderia cenocepacia J2315",
+   "985075|Burkholderia cenocepacia K56-2Sokol"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 514
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000085480",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40479063_Tropical_cyclones_drive_oxygen_minimum_zone_shoaling_and_simultaneously_alter_or.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "blank_extraction",
+   "environmental"
+  ],
+  "body_parts": {
+   "MISSING": 491
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {
+   "marine biome": 7
+  },
+  "existing_ENVOEnvironmentMaterial": {
+   "sea water": 7
+  }
+ },
+ {
+  "study": "MSV000087728",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40271414_Prioritization_of_novel_anti-infective_stilbene_derivatives_by_combining_metabol.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36649739_Open_and_reusable_annotated_mass_spectrometry_dataset_of_a_chemodiverse_collecti.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40184432_Defining_the_limits_of_plant_chemical_space_challenges_and_estimations.md"
+  ],
+  "organism": [
+   "45171|Paeonia suffruticosa",
+   "714454|Buddleja officinalis",
+   "463880|Ficus tikoua"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "body_parts": {
+   "MISSING": 1600
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000088196",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "2512182|Bacillus sp. BK450",
+   "1761784|Flavobacterium sp. fv08",
+   "1144330|Pseudomonas sp. GM48"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 492
+  },
+  "country": [
+   "United States of America"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000088332",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34822449_Feature-Based_Molecular_Networking-An_Exciting_Tool_to_Spot_Species_of_the_Genus.md"
+  ],
+  "organism": [
+   "70561|Cortinarius traganus",
+   "47346|Cortinarius cinnamomeus",
+   "86074|Cortinarius trivialis"
+  ],
+  "sample_type": [
+   "culture_fungal"
+  ],
+  "body_parts": {
+   "MISSING": 16
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000088690",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35449929_Insights_into_the_Chemical_Diversity_of_Selected_Fungi_from_the_Tza_Itz\u00e1_Cenote_.md"
+  ],
+  "organism": [
+   "4751|Fungi"
+  ],
+  "sample_type": [
+   "culture_fungal"
+  ],
+  "body_parts": {
+   "MISSING": 8
+  },
+  "country": [
+   "Mexico"
+  ],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000088801",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41850296_From_Molecules_to_Metabolomes_Understanding_Symbiosis_through_Small_Molecules.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 185
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000089090",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 212
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000089502",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID36467926_Diving_into_the_Molecular_Diversity_of.md"
+  ],
+  "organism": [
+   "121477|Aplysina cavernicola"
+  ],
+  "sample_type": [
+   "environmental"
+  ],
+  "body_parts": {
+   "MISSING": 42
+  },
+  "country": [
+   "France"
+  ],
+  "existing_ENVOEnvironmentBiome": {
+   "marine pelagic biome": 11
+  },
+  "existing_ENVOEnvironmentMaterial": {
+   "sea water": 11
+  }
+ },
+ {
+  "study": "MSV000089813",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 291
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000089816",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 291
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000089818",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41331045_The_undiscovered_natural_product_potential_of_Actinomycetes.md"
+  ],
+  "organism": [
+   "1883|Streptomyces"
+  ],
+  "sample_type": [
+   "culture_bacterial"
+  ],
+  "body_parts": {
+   "MISSING": 291
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000094202",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID41610168_Retrieval-Augmented_Language_Models_Enable_Scalable_Chemical_Source_Classificati.md",
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40020666_The_International_Space_Station_has_a_unique_and_extreme_microbial_and_chemical_.md"
+  ],
+  "organism": [],
+  "sample_type": [
+   "built_environment"
+  ],
+  "body_parts": {
+   "MISSING": 959
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ },
+ {
+  "study": "MSV000097152",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40695381_Adding_value_to_botanical_resources_Metabolic_network_analysis_along_with_high-r.md"
+  ],
+  "organism": [
+   "39270|Agastache mexicana",
+   "13337|Annona muricata",
+   "86312|Artemisia ludoviciana"
+  ],
+  "sample_type": [
+   "plant"
+  ],
+  "body_parts": {
+   "MISSING": 71
+  },
+  "country": [],
+  "existing_ENVOEnvironmentBiome": {},
+  "existing_ENVOEnvironmentMaterial": {}
+ }
+]

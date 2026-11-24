@@ -1,0 +1,146 @@
+[
+ {
+  "study": "MSV000079949",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID32103176_Global_chemical_effects_of_the_microbiome_include_new_bile-acid_conjugations.md",
+  "sentences": [
+   "Fecal samples were collected and extracted in 50:50 methanol water and analyzed with LC-MS/MS metabolomics as described in the methods"
+  ]
+ },
+ {
+  "study": "MSV000082083",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40108841_Microbial_Community_Metabolism_of_Coral_Reef_Exometabolomes_Broadens_the_Chemodi.md",
+  "sentences": [
+   ", exometabolites, as described by Wegley Kelly et\u00a0al"
+  ]
+ },
+ {
+  "study": "MSV000083387",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34853318_Siderophore-mediated_zinc_acquisition_enhances_enterobacterial_colonization_of_t.md",
+  "sentences": [
+   "MS was run as described in the LC-MS/MS data acquisition section"
+  ]
+ },
+ {
+  "study": "MSV000085900",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID37425694_Persistent_biofluid_small_molecule_alterations_induced_by.md",
+  "sentences": [
+   "Samples were extracted according to Dunn et al",
+   "An initial untargeted data acquisition run was performed as described above, to obtain total 447 metabolite signal for each sample, and to assess whether any retention time drift occurred 448 compared to the discovery cohort, followed by targeted data acquisition in pa"
+  ]
+ },
+ {
+  "study": "MSV000088801",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID42385700_Large-scale_discovery_platform_enables_identification_of_peptides_targeting_drug.md",
+  "sentences": [
+   "uctures contain incorrect structures, as long as they are similar enough to the correct NRP to generate significant spectral matches (high scores and low p -values) using variable metabolomics search as described in the subsections below",
+   "Samples were submitted to simultaneous metabolite, protein, and lipid extraction (MPLEx) as described previously"
+  ]
+ },
+ {
+  "study": "MTBLS1041",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32183365_Metabolic_Phenotypes_of_Hypoxic-Ischemic_Encephalopathy_with_Normal_vs_Pathologi.md",
+  "sentences": [
+   "lactate and pyruvate was carried out in plasma samples employing a two-step oximation-silylation procedure and a validated GC-MS method, employing a 6890 GC 5973N electron impact quadrupole MS system as described elsewhere [20]"
+  ]
+ },
+ {
+  "study": "MTBLS1903",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34862403_ProMetIS_deep_phenotyping_of_mouse_models_by_combined_proteomics_and_metabolomic.md",
+  "sentences": [
+   "for further analysis under HILIC and Hypersil C18 conditions : mouse plasma metabolite extraction was performed twice from 50 \u00b5 l of plasma following methanol-assisted protein precipitation as previously described 38",
+   "Prior to LC-MS analysis, dried extracts were resuspended to reach a fixed protein concentration (equivalent to 20 mg/mL) as described above for plasma-derived metabolites using mobile phase mixtures containing external standards (internal standards were not added for liver metabolomics)"
+  ]
+ },
+ {
+  "study": "MTBLS2109",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34493657_Whole-blood_metabolomics_of_dementia_patients_reveal_classes_of_disease-linked_m.md",
+  "sentences": [
+   "Using comprehensive metabolomics, we identified five groups of 33 metabolites (A to E), 13 of them previously reported, possibly useful for diagnosis and therapy of forms of dementia, such as Alzheimer ' s disease",
+   "Two of the seven metabolites were previously reported as AD-related markers (18, 19)",
+   "Twelve group D metabolites (Table 1) are enriched in blood plasma and seven of them were previously reported to be dementia or AD markers",
+   "Standards for metabolite identification were purchased from commercial sources, as described previously (14, 15, 53, 68)",
+   "Metabolomic samples were prepared as described previously (14)",
+   "After sample concentration by vacuum evaporation, each sample was resuspended in 40 \u03bc L of 50% acetonitrile, and 1 \u03bc L was used for each injection into the LCMS system, as described"
+  ]
+ },
+ {
+  "study": "MTBLS264",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md",
+  "sentences": [
+   "CVs of 46 compounds, mostly standard amino acids and their derivatives, analyzed by LCMS, GC-MS, and NMR have been previously reported (12, 15, 25) (Dataset S1)",
+   "Ten blood metabolites, such as CDP-choline and phosphocreatine, which have not been reported previously, showed moderate 0",
+   "Metabolomic samples were prepared as reported previously (4)"
+  ]
+ },
+ {
+  "study": "MTBLS267",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md",
+  "sentences": [
+   "CVs of 46 compounds, mostly standard amino acids and their derivatives, analyzed by LCMS, GC-MS, and NMR have been previously reported (12, 15, 25) (Dataset S1)",
+   "Ten blood metabolites, such as CDP-choline and phosphocreatine, which have not been reported previously, showed moderate 0",
+   "Metabolomic samples were prepared as reported previously (4)"
+  ]
+ },
+ {
+  "study": "MTBLS2945",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34489732_Changes_and_Correlations_of_the_Intestinal_Flora_and_Liver_Metabolite_Profiles_i.md",
+  "sentences": [
+   "Extraction and sample preparation were performed according to a protocol described previously (Sun et al"
+  ]
+ },
+ {
+  "study": "MTBLS3449",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37833304_Gut_Bacteroides_act_in_a_microbial_consortium_to_cause_susceptibility_to_severe_.md",
+  "sentences": [
+   "About 200 \u03bc l samples were used for DNA extraction, as described below"
+  ]
+ },
+ {
+  "study": "MTBLS3786",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID34936866_ATAD3A_has_a_scaffolding_role_regulating_mitochondria_inner_membrane_structure_a.md",
+  "sentences": [
+   "uted using dye-less buffer, precipitated with methanol/ chloroform, and analyzed by mass spectrometry at the Keck Biotechnology Resource Laboratory (Yale University School of Medicine, New Haven, CT) as described (Tu and Barrientos, 2015)",
+   "Generation of isogenic cell lines with the ATAD3 wild-type and mutated protein baits, purification, and identification by mass spectrometry of biotinylated proteins, was performed as described previously (Antonicka et al"
+  ]
+ },
+ {
+  "study": "MTBLS414",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID28473744_Untargeted_metabolomics_reveals_a_mild_impact_of_remote_ischemic_conditioning_on.md",
+  "sentences": [
+   "Using  the  untargeted  metabolomics  method  described earlier, the intracellular content of AHB, BHB, and MHB was measured in cells treated with MHB during stabilization,  ischemia and reperfusion"
+  ]
+ },
+ {
+  "study": "MTBLS4893",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37636040_Intergenerational_association_of_gut_microbiota_and_metabolism_with_perinatal_fo.md",
+  "sentences": [
+   "Metabolomic experiments were performed as previously described"
+  ]
+ },
+ {
+  "study": "MTBLS656",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29215023_A_Pilot_Characterization_of_the_Human_Chronobiome.md",
+  "sentences": [
+   "Plasma and saliva metabolites were analyzed using LC-MS as previously described 25 , a pre-specified protein panel was run on the SomaLogic platform 26 , the microbiomic analysis in saliva and from buccal and rectal swabs\u00a0was conducted as established earlier 27,28 , and in-house"
+  ]
+ },
+ {
+  "study": "MTBLS726",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID31150625_Human_Gut_Microbiota_from_Autism_Spectrum_Disorder_Promote_Behavioral_Symptoms_i.md",
+  "sentences": [
+   "Prior to analysis, the stored extracts were completely dried under speed-vacuum to remove moisture and were subsequently derivatized chemically, by methoxyamination and trimethylsilyation (TMS), as reported previously (Snijders et al"
+  ]
+ },
+ {
+  "study": "MTBLS833",
+  "paper": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36357675_Rare_and_common_genetic_determinants_of_metabolic_individuality_and_their_effect.md",
+  "sentences": [
+   "(Metabolon HD4), as previously described 8 (Supplementary Table 1)",
+   "For those metabolites, our conditional analyses identified a further 212 conditionally independent variant-metabolite associations independent of the previously reported associations",
+   "In addition, within previously reported regions we identified associations with an additional 424 metabolites (1,046 conditionally independent variant-metabolite associations), acid associated in this cluster)",
+   "Association statistics ( P values from linear mixed models) for levels of plasma metabolites were derived from linear regression models as described in the text, and summary statistics for male-pattern baldness and depression were extracted from the literature 17,19",
+   "Genes were mapped to metabolic regions using two methods: (1) manual annotation of likely causal genes based on the biochemical literature as previously described and (2) a gene set consisting of the closest gene to any conditionally independent variant",
+   "Associations for which the phenotypes were related to one or more symptoms of the corresponding IEMs, orthostatic hypotension (OMIM #223360) and Segawa syndrome (OMIM #605407), as reported in IEMBase and other relevant literature, were tested for colocalization with metabolite levels"
+  ]
+ }
+]

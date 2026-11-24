@@ -1,0 +1,18 @@
+{
+ "out_0.jsonl:1": {
+  "study": "MTBLS1015",
+  "field": "Country",
+  "value": "Finland",
+  "verdict": "ok",
+  "comment": "",
+  "updated": "2026-11-20T13:49:31.178Z"
+ },
+ "out_0.jsonl:2": {
+  "study": "MTBLS1015",
+  "field": "NOTE",
+  "value": "SampleExtractionMethod: modified Folch procedure not in vocabulary",
+  "verdict": "ok",
+  "comment": "previous procedure",
+  "updated": "2026-11-20T13:51:40.838Z"
+ }
+}

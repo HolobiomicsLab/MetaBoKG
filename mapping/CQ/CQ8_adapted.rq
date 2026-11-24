@@ -10,6 +10,8 @@
 # collection is now the GNPS task holding the annotation (prov:hadMember).
 # Tasks are ranked by quality-weighted MQScore (Gold 4, Silver 2, Bronze 1,
 # other 0.25) times log(number of annotations + 1).
+#
+# Results: 731 GNPS tasks ranked; runtime 16.7 s.
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>

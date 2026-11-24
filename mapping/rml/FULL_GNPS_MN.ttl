@@ -13,6 +13,7 @@
 @prefix sd: <https://w3id.org/okn/o/sd#>.
 @prefix dcat: <http://www.w3.org/ns/dcat#>.
 @prefix dct: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
 @prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
 @prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
@@ -566,12 +567,12 @@
   ] ;
   rml:class MS:1002894, owl:NamedIndividual. # InChIKey
 
-# ChEBI entity of the library compound, resolved by mapping/script.py. The
-# value is part of the IRI so that a spectrum with no ChEBI entry gets no node.
+# ChEBI class of the library compound (http://purl.obolibrary.org/obo/
+# CHEBI_<id>), resolved by mapping/script.py. A spectrum with no ChEBI entry
+# gets no link.
 # chebi: identified exactly (InChIKey, ChEBI ID, CAS number)
 <#GNPS_ChEBI_URI>
-  rml:template "https://ns.inria.fr/metaboKG/data/library_spectrum/{SpectrumID}/chebi/{chebi}" ;
-  rml:class owl:NamedIndividual.
+  rml:template "http://purl.obolibrary.org/obo/CHEBI_{chebi}" .
 
 #################################################################
 # Molecular Annotation
@@ -1015,39 +1016,6 @@
     rml:objectMap [ rml:reference "InChIKey" ];
   ].
 
-<#GNPS_ChEBI_Mapping> a rml:TriplesMap;
-  rml:logicalSource <#GNPS_LogicalSource>;
-  rml:subjectMap <#GNPS_ChEBI_URI>;
-  rml:predicateObjectMap [
-    rml:predicate rdfs:label;
-    rml:objectMap [
-      rml:constant "ChEBI entity";
-      rml:datatype xsd:string
-    ];
-  ];
-  # an instance of the ChEBI class itself
-  rml:predicateObjectMap [
-    rml:predicate rdf:type;
-    rml:objectMap [
-      rml:template "http://purl.obolibrary.org/obo/CHEBI_{chebi}";
-      rml:termType rml:IRI
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate oboInOwl:hasDbXref;
-    rml:objectMap [
-      rml:template "CHEBI:{chebi}";
-      rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate prov:value;
-    rml:objectMap [
-      rml:reference "chebi_match";
-      rml:datatype xsd:string
-    ];
-  ].
-
 
 
 #################################################################
@@ -1359,11 +1327,38 @@
   rml:logicalSource <#Sources_LogicalSource>;
   rml:subjectMap <Task_URI> ;
   rml:predicateObjectMap [
+    rml:predicate dct:identifier ;
+    rml:objectMap [ rml:reference "task_id"; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
     rml:predicate dcat:landingPage;
     rml:objectMap [
       rml:reference "download_url";
       rml:termType rml:IRI
     ];
+  ].
+
+# GNPS catalog: every job is one of its datasets, as MassIVE datasets are of
+# the MassIVE catalog (spectrum_match.ttl), so queries read the repository
+# of any analysis from ?catalog dcat:dataset ?analysis ; dct:title ?database.
+<#GNPS_Catalog_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#Sources_LogicalSource>;
+  rml:subjectMap [
+    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/GNPS> ;
+    rml:class dcat:Catalog
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:title ;
+    rml:objectMap [ rml:constant "GNPS" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate foaf:homepage ;
+    rml:objectMap [ rml:constant <https://gnps.ucsd.edu/> ; rml:termType rml:IRI ],
+                  [ rml:constant <https://gnps2.org/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dcat:dataset ;
+    rml:objectMap <Task_URI> ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries

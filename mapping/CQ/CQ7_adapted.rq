@@ -14,6 +14,8 @@
 # Restricted to MassIVE / GNPS: only annotations held by a GNPS task
 # (FILTER EXISTS { ?task prov:hadMember ?ann }); MetaboLights and Metabolomics Workbench
 # annotations are left out.
+#
+# Results: none, the query exceeded the 1800 s timeout.
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>

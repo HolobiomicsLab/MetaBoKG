@@ -1,0 +1,126 @@
+{"study": "MSV000079949", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "PAPER_Approach", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "PAPER_Focus", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "PAPER_AnnotationMethod", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "PAPER_Instrument", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "PAPER_ExtractionFreeText", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000079949", "field": "NOTE", "value": "paper matches dataset (GF vs SPF mice, 29 organs) but contains no methods section (no extraction, LC, instrument or diet details)", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000080673", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000080673", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "a tandem mass spectrometry (MS/MS) based resource designed for drug screening with untargeted metabolomics"}
+{"study": "MSV000080673", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000080673", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "643 were annotated with the GNPS Drug Library"}
+{"study": "MSV000080673", "field": "PAPER_Instrument", "value": "LC-qTOF-MS/MS", "scope_body_part": "all", "evidence": "The data ( n =2440 fecal samples; n =67 laboratory blanks) were originally acquired with LC-qTOF-MS/MS"}
+{"study": "MSV000080673", "field": "PAPER_ExtractionFreeText", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000080673", "field": "NOTE", "value": "papers re-analyse MSV000080673 (American Gut Project fecal samples) and give no acquisition methods other than 'LC-qTOF-MS/MS'", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081379", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081379", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "detectable with an untargeted approach used in this study"}
+{"study": "MSV000081379", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081379", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "searched against all GNPS spectral libraries"}
+{"study": "MSV000081379", "field": "PAPER_Instrument", "value": "Maxis Impact II (Bruker Daltonics) UPLC-quadrupole time of flight MS/MS", "scope_body_part": "all", "evidence": "a Maxis Impact II mass spectrometer (Bruker Daltonics)"}
+{"study": "MSV000081379", "field": "PAPER_ExtractionFreeText", "value": "skin swabs extracted in 200 uL 50:50 ethanol-water for 2 h on ice then overnight at -20 C, dried, resuspended in 50:50 ethanol-water with two ISTDs", "scope_body_part": "all", "evidence": "All samples were extracted in 200 m L of 50:50 ethanol-water solution for 2 h on ice and then overnight at 2 20°C."}
+{"study": "MSV000081832", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081832", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "we performed untargeted liquid chromatography-tandem mass spectrometry (LC-MS/MS) analysis of the same saliva samples"}
+{"study": "MSV000081832", "field": "PAPER_Focus", "value": "other: nonpolar molecules", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081832", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081832", "field": "PAPER_Instrument", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000081832", "field": "PAPER_ExtractionFreeText", "value": "150 ul saliva lyophilized, ethyl acetate added to extract nonpolar molecules", "scope_body_part": "all", "evidence": "Approximately 150 𝛍 l of saliva was lyophilized, and ethyl acetate was added to extract nonpolar molecules."}
+{"study": "MSV000082391", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082391", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082391", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082391", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "correctly annotated through GNPS library matching"}
+{"study": "MSV000082391", "field": "PAPER_Instrument", "value": "Maxis Q-TOF (Bruker Daltonics) with UltiMate 3000 UPLC (Thermo)", "scope_body_part": "all", "evidence": "The UPLC system was coupled with a Maxis Q-TOF mass spectrometer (Bruker Daltonics, Bremen, Germany)"}
+{"study": "MSV000082391", "field": "PAPER_ExtractionFreeText", "value": "varies by food type (solid extracted with room-temperature ethanol solution, tea brewed in 95 C water); not uniform", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082614", "field": "ColonizationStatus", "value": "specific-pathogen-free", "scope_body_part": "all", "evidence": "in specific pathogen-free facilities"}
+{"study": "MSV000082614", "field": "PAPER_PlatformProvider", "value": "in-house: University of California San Diego", "scope_body_part": "all", "evidence": "the University of California San Diego Institutional Animal Care and Use Committee (protocol S14187)"}
+{"study": "MSV000082614", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082614", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082614", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082614", "field": "PAPER_Instrument", "value": "Q Exactive Plus (Thermo Scientific) with Vanquish UHPLC", "scope_body_part": "all", "evidence": "Data­dependent MS/MS experiments were performed on a Q Exactive Plus (Thermo Scientific) high-resolution MS"}
+{"study": "MSV000082614", "field": "PAPER_ExtractionFreeText", "value": "tissue homogenized in water, then methanol (50% final) with sulfachloropyridazine; pellet re-extracted with 3:1 dichloromethane:methanol; aqueous and organic extracts merged", "scope_body_part": "all", "evidence": "to a final concentration of 50% methanol"}
+{"study": "MSV000082614", "field": "NOTE", "value": "SampleExtractionMethod: two-step extraction (water homogenization + 50% methanol, then 3:1 dichloromethane:methanol of the pellet, extracts merged) not in vocabulary", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082972", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "A  C18  core  shell  column  (Kinetex,  50  by  2 mm"}
+{"study": "MSV000082972", "field": "Country", "value": "United States of America", "scope_body_part": "all", "evidence": "All animal protocols  were  approved  by  the  Animal  Care Committee  of  the  University  of California  San Diego"}
+{"study": "MSV000082972", "field": "PAPER_PlatformProvider", "value": "in-house: University of California San Diego", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082972", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted metabolomics analysis"}
+{"study": "MSV000082972", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082972", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000082972", "field": "PAPER_Instrument", "value": "Vanquish UHPLC coupled to a Q Exactive mass spectrometer (Thermo Fisher Scientific)", "scope_body_part": "all", "evidence": "Vanquish ultrahigh-performance liquid chromatography (UHPLC) system coupled to a Q Exactive mass spectrometer"}
+{"study": "MSV000082972", "field": "PAPER_ExtractionFreeText", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083475", "field": "InternalStandardsUsed", "value": "amitriptyline", "scope_body_part": "all", "evidence": "containing 0.2 µM of amitriptyline as an internal standard"}
+{"study": "MSV000083475", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "Kinetex C 18 1.7 µm (Phenomenex)"}
+{"study": "MSV000083475", "field": "IonizationSourceAndPolarity", "value": "electrospray ionization (positive)", "scope_body_part": "all", "evidence": "ionization mode, positive"}
+{"study": "MSV000083475", "field": "PAPER_PlatformProvider", "value": "in-house: University of California San Diego", "scope_body_part": "all", "evidence": "Collaborative Mass Spectrometry Innovation Center, University of California San Diego"}
+{"study": "MSV000083475", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "untargeted metabolomics data"}
+{"study": "MSV000083475", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083475", "field": "PAPER_AnnotationMethod", "value": "mixed", "scope_body_part": "all", "evidence": "Spectral library matching was performed against public fragmentation spectra"}
+{"study": "MSV000083475", "field": "PAPER_Instrument", "value": "quadrupole-Orbitrap Q Exactive (Thermo Fisher) with Vanquish UHPLC", "scope_body_part": "all", "evidence": "quadrupole-Orbitrap mass spectrometer (Q Exactive, Thermo Fisher)"}
+{"study": "MSV000083475", "field": "PAPER_ExtractionFreeText", "value": "bulk samples in 7:3 MeOH:H2O, swabs in 9:1 ethanol:H2O, filters in 7:3 MeOH:H2O, followed by Oasis HLB SPE; varies by sampling method", "scope_body_part": "all", "evidence": "dissolved in 7:3 MeOH:H 2 O using a volume varying from 600 µl to 1.5 ml"}
+{"study": "MSV000083475", "field": "NOTE", "value": "SampleExtractionMethod varies by sample type (bulk 7:3 MeOH:H2O, swabs 9:1 ethanol:H2O, filters 7:3 MeOH:H2O), not uniform", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083734", "field": "ChromatographyAndPhase", "value": "reverse phase (C18)", "scope_body_part": "all", "evidence": "reverse phase (RP) Kinetex C18 1.7-μm, 100-Å ultrahigh-performance liquid chromatography (UHPLC) column"}
+{"study": "MSV000083734", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083734", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "The untargeted metabolomics analysis using high-performance LC-MS/MS (HPLC-MS)"}
+{"study": "MSV000083734", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000083734", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "The annotations and visualizations of chemical distributions were explored on GNPS using molecular networking"}
+{"study": "MSV000083734", "field": "PAPER_Instrument", "value": "Bruker Impact HD qTOF with Dionex UltiMate 3000 HPLC", "scope_body_part": "all", "evidence": "coupled to a Bruker Impact HD quadrupole time of flight (qTOF) mass spectrometer"}
+{"study": "MSV000083734", "field": "PAPER_ExtractionFreeText", "value": "culture supernatant (ISP-2 + 1% arginine, 72 h) solid phase extracted with Waters Oasis HLB 96-well plate", "scope_body_part": "all", "evidence": "Cells were removed via centrifugation at 5000 g for 20 min at 4°C and solid phase extracted with a Waters Oasis HLB 96-well plate"}
+{"study": "MSV000083734", "field": "NOTE", "value": "SampleExtractionMethod: solid phase extraction (Oasis HLB) of culture supernatant, not in vocabulary; ionization polarity not explicitly stated for acquisition", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084322", "field": "SampleExtractionMethod", "value": "methanol-water (4:1)", "scope_body_part": "all", "evidence": "Skin and soil swab samples were extracted using a solution of 80% methanol."}
+{"study": "MSV000084322", "field": "InternalStandardsUsed", "value": "sulfamethazine", "scope_body_part": "all", "evidence": "80% methanol with 0.5 μM sulfamethazine"}
+{"study": "MSV000084322", "field": "Country", "value": "United States of America", "scope_body_part": "all", "evidence": "three willed-body donation anthropological facilities in terrestrial environments across two climate types within the United States"}
+{"study": "MSV000084322", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084322", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted metabolomics LC-MS/MS data were generated from each sample."}
+{"study": "MSV000084322", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084322", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Molecules were annotated with the GNPS reference libraries"}
+{"study": "MSV000084322", "field": "PAPER_Instrument", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084322", "field": "PAPER_ExtractionFreeText", "value": "skin swab tips extracted in 500 uL 80% methanol with 0.5 uM sulfamethazine; vortex, sonication, 4 C 2 h, -20 C 12 h, lyophilised", "scope_body_part": "all", "evidence": "500 μl of solvent (80% methanol with 0.5 μM sulfamethazine) was added"}
+{"study": "MSV000084783", "field": "ColonizationStatus", "value": "specific-pathogen-free", "scope_body_part": "all", "evidence": "Wild-type specific pathogen-free C57BL/6 mice were purchased from the Jackson Laboratory"}
+{"study": "MSV000084783", "field": "PAPER_PlatformProvider", "value": "in-house: University of California San Diego", "scope_body_part": "all", "evidence": "under protocols and guidelines approved by the Institutional Animal Care and Use Committee of the University of California, San Diego"}
+{"study": "MSV000084783", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "using a combination of untargeted metabolomics and metagenomic sequencing"}
+{"study": "MSV000084783", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000084783", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": "Twenty features could be annotated as spectral matches to peptides in GNPS"}
+{"study": "MSV000084783", "field": "PAPER_Instrument", "value": "Vanquish UHPLC coupled to Q-Exactive orbitrap (Thermo Fisher Scientific)", "scope_body_part": "all", "evidence": "Vanquish UHPLC system coupled to a Q-Exactive orbitrap mass spectrometer"}
+{"study": "MSV000084783", "field": "PAPER_ExtractionFreeText", "value": "fecal samples homogenized in 80% MeOH (1 mg per 10 uL), reconstituted in 80% MeOH + 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "80% MeOH solvent was added to each sample to maintain a mass-to-volume ratio of 1 mg"}
+{"study": "MSV000085119", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085119", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085119", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085119", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085119", "field": "PAPER_Instrument", "value": "Maxis Impact QTOF (Bruker Daltonics) with UltiMate 3000 UHPLC (Thermo)", "scope_body_part": "all", "evidence": "coupled to a Maxis Impact QTOF mass spectrometer (Bruker Daltonics, Germany)"}
+{"study": "MSV000085119", "field": "PAPER_ExtractionFreeText", "value": "EtOH:H2O (4:1) or EtOAc (100%), 20 mg plant material per 1 mL solvent, TissueLyser 5 min + 30 min extraction", "scope_body_part": "all", "evidence": "extracted with EtOH:H2O  (4:1,  v/v)  or  EtOAc  (100%)  in  a  proportion  of 20 mg  of  plant  material  to  1 mL  of  extraction  solvent"}
+{"study": "MSV000085119", "field": "NOTE", "value": "second paper (PMID39311834, traditional Chinese medicine LC-QTOF) does not describe this dataset and was ignored", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000085256", "field": "NOTE", "value": "paper mismatch: GNPS quick-start methods paper only uses MSV000085256 as an example (plasma from Alzheimer's study) and gives no sample or LC-MS methods", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000086131", "field": "PAPER_PlatformProvider", "value": "in-house: Ben-Gurion University of the Negev", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000086131", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "using an untargeted metabolomics platform together with 16S rRNA gene amplicon sequencing"}
+{"study": "MSV000086131", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000086131", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000086131", "field": "PAPER_Instrument", "value": "Acquity UPLC I-Class (Waters) coupled to qExactive hybrid quadrupole-Orbitrap (Thermo Fisher)", "scope_body_part": "all", "evidence": "coupled to a qExactive hybrid quadrupole-Orbitrap mass spectrometer (Thermo Fisher Scienti fi c, Waltham, MA, USA)"}
+{"study": "MSV000086131", "field": "PAPER_ExtractionFreeText", "value": "fecal samples extracted overnight in 50% methanol (modified Melnik et al.)", "scope_body_part": "all", "evidence": "samples were extracted overnight in 50% methanol using a protocol modi fi ed from Melnik et al."}
+{"study": "MSV000086131", "field": "NOTE", "value": "dataset contains many species with differing diets (carnivore/herbivore/omnivore), so Diet/BiologicalSex not uniform; LC-MS instrument for deposited run also described in PMID41642850 as Vanquish + Q-Exactive Orbitrap (reanalysis)", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088646", "field": "InternalStandardsUsed", "value": "sulfamethazine;sulfadimethoxine", "scope_body_part": "all", "evidence": "1 μM of sulfamethazine as internal standard"}
+{"study": "MSV000088646", "field": "ChromatographyAndPhase", "value": "reverse phase (polar-C18)", "scope_body_part": "all", "evidence": "A Kinetex polar C18 column (150 × 2.1 mm, 2.6 μm particle size"}
+{"study": "MSV000088646", "field": "IonizationSourceAndPolarity", "value": "electrospray ionization (positive)", "scope_body_part": "all", "evidence": "The mass spectrometer  was  operated  in  positive  heated  electrospray  ionization"}
+{"study": "MSV000088646", "field": "Country", "value": "United States of America", "scope_body_part": "all", "evidence": "The Institutional Review Board at Rush University Medical Center approved the study protocol"}
+{"study": "MSV000088646", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088646", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088646", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088646", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088646", "field": "PAPER_Instrument", "value": "Vanquish UHPLC coupled to Q Exactive quadrupole orbitrap (Thermo Fisher Scientific)", "scope_body_part": "all", "evidence": "Vanquish ultra -highperformance liquid chromatography (UHPLC) system coupled to a Q Exactive quadrupole orbitrap mass spectrometer"}
+{"study": "MSV000088646", "field": "PAPER_ExtractionFreeText", "value": "fecal samples homogenized in solvent (1:1) with 1 uM sulfamethazine (TissueLyzer), -20 C protein precipitation, dried, redissolved in 50% acetonitrile with sulfadimethoxine", "scope_body_part": "all", "evidence": "(1:1) with 1 μM of sulfamethazine as internal standard, and the samples were homogenized in a Qiagen TissueLyzer II for 5 min at 25 MHz."}
+{"study": "MSV000088646", "field": "NOTE", "value": "SampleExtractionMethod: solvent composition cut off in the paper text (only '(1:1)' visible), not emitted", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088764", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088764", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Untargeted LC-MS/MS acquisition was performed on a Vanquish"}
+{"study": "MSV000088764", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088764", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000088764", "field": "PAPER_Instrument", "value": "Q-Exactive Hybrid Quadrupole-Orbitrap (Thermo Fisher) with Vanquish UPLC", "scope_body_part": "all", "evidence": "Q-Exactive TM Hybrid Quadrupole-Orbitrap TM (Thermo Fisher Scienti fi c, Bremen, Germany)"}
+{"study": "MSV000088764", "field": "PAPER_ExtractionFreeText", "value": "agar cultures: 1 mL methanol per well, sonication 15 min, centrifugation; dried, redissolved in 50% methanol, then 200 uL 50% methanol with 1 uM sulfadimethoxine", "scope_body_part": "all", "evidence": "For agar-based media cultures, 1 mL of methanol was added to each well, and plates were submitted to sonication for 15 min"}
+{"study": "MSV000095605", "field": "InternalStandardsUsed", "value": "sulfachloropyridazine;sulfadimethoxine", "scope_body_part": "all", "evidence": "spiked with 4 µM sulfachloropyridazine"}
+{"study": "MSV000095605", "field": "ChromatographyAndPhase", "value": "reverse phase (C8)", "scope_body_part": "all", "evidence": "C8  LC  column  (Phenomenex"}
+{"study": "MSV000095605", "field": "IonizationSourceAndPolarity", "value": "electrospray ionization (positive)", "scope_body_part": "all", "evidence": "LC-MS/MS acquisition in positive mode (Thermo Scientific Vanquish UHPLC system and Q Exactive Plus MS)"}
+{"study": "MSV000095605", "field": "BiologicalSex", "value": "male", "scope_body_part": "all", "evidence": "male  mice  were  purchased from  the  Jackson  Laboratory"}
+{"study": "MSV000095605", "field": "Country", "value": "United States of America", "scope_body_part": "all", "evidence": "Mice were  housed  in  the  University  of  Virginia  animal facility"}
+{"study": "MSV000095605", "field": "PAPER_PlatformProvider", "value": "not stated", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000095605", "field": "PAPER_Approach", "value": "untargeted", "scope_body_part": "all", "evidence": "Metabolite  extraction  was  performed  as  described  in  Want  et  al."}
+{"study": "MSV000095605", "field": "PAPER_Focus", "value": "global", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000095605", "field": "PAPER_AnnotationMethod", "value": "MS/MS library match", "scope_body_part": "all", "evidence": ""}
+{"study": "MSV000095605", "field": "PAPER_Instrument", "value": "Thermo Scientific Vanquish UHPLC + Q Exactive Plus", "scope_body_part": "all", "evidence": "Thermo Scientific Vanquish UHPLC system and Q Exactive Plus MS"}
+{"study": "MSV000095605", "field": "PAPER_ExtractionFreeText", "value": "tissue homogenized in water; methanol to 50% (sulfachloropyridazine), supernatant dried; pellet re-extracted with 3:1 dichloromethane:methanol; extracts merged in 50% MeOH", "scope_body_part": "all", "evidence": "LC-MS-grade methanol (Fisher Optima) spiked with 4 µM sulfachloropyridazine (Sigma-Aldrich) was added"}
+{"study": "MSV000095605", "field": "NOTE", "value": "SampleExtractionMethod: two-step aqueous methanol (50%) plus 3:1 dichloromethane:methanol extraction merged, not in vocabulary", "scope_body_part": "all", "evidence": ""}

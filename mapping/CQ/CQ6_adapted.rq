@@ -13,6 +13,8 @@
 # Restricted to MassIVE / GNPS: only annotations held by a GNPS task
 # (FILTER EXISTS { ?task prov:hadMember ?ann }); MetaboLights and Metabolomics Workbench
 # annotations are left out.
+#
+# Results: 115,333 annotation lineages; runtime 588.6 s.
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>

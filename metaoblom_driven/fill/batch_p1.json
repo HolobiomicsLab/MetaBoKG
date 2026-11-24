@@ -1,0 +1,2114 @@
+[
+ {
+  "study": "MSV000082972",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40025767_Gut_microbiota_and_derived_metabolites_mediate_obstructive_sleep_apnea_induced_a.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 179,
+  "body_parts": {
+   "feces": 179
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.01,
+    "existing_values": [
+     "male"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 0.01,
+    "existing_values": [
+     "chow diet",
+     "high-fat diet"
+    ]
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID29896566_Intermittent_Hypoxia_and_Hypercapnia_a_Hallmark_of_Obstructive_Sleep_Apnea_Alter.md",
+    "reference": "Tripathi 2018",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Fecal samples were analyzed via untargeted liquid chromatography coupled with tandem mass spectrometry (LC-MS/MS) as previously described."
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/zuffaHumanUntargetedMetabolomics2024.md",
+    "reference": "Zuffa 2024",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Fecal samples were analyzed via untargeted liquid chromatography coupled with tandem mass spectrometry (LC-MS/MS) as previously described."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "ChromatographyAndPhase",
+    "value": "reverse phase (C18)",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "United States of America",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: University of California San Diego",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "MS/MS library match",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "Vanquish UHPLC coupled to a Q Exactive mass spectrometer (Thermo Fisher Scientific)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MSV000088690",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID35449929_Insights_into_the_Chemical_Diversity_of_Selected_Fungi_from_the_Tza_Itz\u00e1_Cenote_.md"
+  ],
+  "organism": [
+   "4751|Fungi"
+  ],
+  "n_samples": 8,
+  "body_parts": {
+   "MISSING": 8
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34500798_Genome_Mining_and_Molecular_Networking-Based_Metabolomics_of_the_Marine_Facultat.md",
+    "reference": "Mart\u00ednez-C\u00e1rdenas 2021",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "Each extract from the mono and cocultures was analyzed by LC-HRMS-MS/MS using a previously described methodology."
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID34885908_Chemical_Diversity_and_Antimicrobial_Potential_of_Cultivable_Fungi_from_Deep-Sea.md",
+    "reference": "Villanueva-Silva 2021",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "Each extract from the mono and cocultures was analyzed by LC-HRMS-MS/MS using a previously described methodology."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "Country",
+    "value": "Mexico",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: UNAM, Facultad de Quimica (Mexico)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "MS/MS library match",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "Q Exactive Plus (Thermo Fisher Scientific), Acquity UPLC (Waters)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (organic extracts of mono- and cocultures; details in Supporting Information)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MSV000097152",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/papers_md/PMID40695381_Adding_value_to_botanical_resources_Metabolic_network_analysis_along_with_high-r.md"
+  ],
+  "organism": [
+   "39270|Agastache mexicana",
+   "13337|Annona muricata",
+   "86312|Artemisia ludoviciana"
+  ],
+  "n_samples": 71,
+  "body_parts": {
+   "MISSING": 71
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/miettinenGPCRbasedYeastBiosensor2022.md",
+    "reference": "Miettinen 2022",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "the collection and extraction procedure of the plant material is detailed in Miettinen et al. [42]."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "SampleExtractionMethod",
+    "value": "methanol (100%)",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: University of Copenhagen",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "MS/MS library match",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "UHPLC-qToF-HRMS/MS (model not stated)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "crude methanol extracts of plant tissues (collection/extraction detailed in Miettinen et al.)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS1540",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID32295884_Frailty_markers_comprise_blood_metabolites_involved_in_antioxidation_cognition_a.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 38,
+  "body_parts": {
+   "venous blood": 38
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male",
+     "female"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.53,
+    "existing_values": [
+     "unhealthy (NOS)"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "Later Adulthood (>65 yrs)"
+    ]
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "80.0",
+     "90.0",
+     "81.0",
+     "83.0",
+     "94.0",
+     "98.0"
+    ]
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25010571_Unexpected_similarities_between_the_Schizosaccharomyces_and_human_blood_metabolo.md",
+    "reference": "Chaleckis 2014",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Preparation of human blood samples for metabolomic analysis has been described previously (9, 10, 40)."
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md",
+    "reference": "Chaleckis 2016",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Preparation of human blood samples for metabolomic analysis has been described previously (9, 10, 40)."
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID30696848_Diverse_metabolic_reactions_activated_during_58-hr_fasting_are_revealed_by_non-t.md",
+    "reference": "Teruya 2019",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Preparation of human blood samples for metabolomic analysis has been described previously (9, 10, 40)."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "InternalStandardsUsed",
+    "value": "HEPES; PIPES",
+    "status": "ok"
+   },
+   {
+    "field": "FastingStatus",
+    "value": "fasted",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "Japan",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Okinawa Institute of Science and Technology (OIST)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "LTQ Orbitrap (Thermo Fisher Scientific) with Ultimate 3000 DGP-3600RS LC",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "whole blood quenched at -40 C in methanol, Hepes/Pipes internal standards added",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS201",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33618670_An_ambient-temperature_storage_and_stabilization_device_performs_comparably_to_f.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 256,
+  "body_parts": {
+   "feces": 256
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/loftfieldComparisonCollectionMethods2016.md",
+    "reference": "Loftfield 2016",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "The homogenates were subjected to automated biochemical extraction and analysis by liquid chromatography and high-resolution tandem mass spectrometry (LC-MS/MS) on Metabolon's Global Platform, as prev"
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/bridgewaterbrHighResolutionMass2014.md",
+    "reference": "Evans 2014",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "The homogenates were subjected to automated biochemical extraction and analysis by liquid chromatography and high-resolution tandem mass spectrometry (LC-MS/MS) on Metabolon's Global Platform, as prev"
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/evansIntegratedNontargetedUltrahigh2009.md",
+    "reference": "Evans 2009",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "The homogenates were subjected to automated biochemical extraction and analysis by liquid chromatography and high-resolution tandem mass spectrometry (LC-MS/MS) on Metabolon's Global Platform, as prev"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "SampleCollectionMethod",
+    "value": "feces",
+    "status": "ok"
+   },
+   {
+    "field": "InternalStandardsUsed",
+    "value": "deuterium labeled standards (Metabolon, spiked into every sample)",
+    "status": "ok"
+   },
+   {
+    "field": "LifeStage",
+    "value": "Infancy (<2 yrs)",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "United States of America",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "Metabolon",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "authentic-standard library",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "Frozen samples lyophilized, OMNImet.GUT samples dried; resuspended in water 50 \u00b5L/mg, then Metabolon automated biochemical extraction (details not given)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS263",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 12,
+  "body_parts": {
+   "blood": 12
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25010571_Unexpected_similarities_between_the_Schizosaccharomyces_and_human_blood_metabolo.md",
+    "reference": "Chaleckis 2014",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "Metabolomic samples were prepared as reported previously (4)."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "InternalStandardsUsed",
+    "value": "HEPES;PIPES",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "Japan",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Okinawa Institute of Science and Technology Graduate University (OIST)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "rapid quenching of whole blood (no centrifugation); details in SI",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS265",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 60,
+  "body_parts": {
+   "blood": 60
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25010571_Unexpected_similarities_between_the_Schizosaccharomyces_and_human_blood_metabolo.md",
+    "reference": "Chaleckis 2014",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "Metabolomic samples were prepared as reported previously (4)."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "InternalStandardsUsed",
+    "value": "HEPES; PIPES",
+    "status": "ok"
+   },
+   {
+    "field": "HealthStatus",
+    "value": "healthy",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "Japan",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Okinawa Institute of Science and Technology (OIST)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (rapid quenching of blood samples; details in SI and ref 4)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS267",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27036001_Individual_variability_in_human_blood_metabolites_identifies_age-related_differe.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 60,
+  "body_parts": {
+   "erythrocyte": 60
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID25010571_Unexpected_similarities_between_the_Schizosaccharomyces_and_human_blood_metabolo.md",
+    "reference": "Chaleckis 2014",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "Metabolomic samples were prepared as reported previously (4)."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "InternalStandardsUsed",
+    "value": "HEPES;PIPES",
+    "status": "ok"
+   },
+   {
+    "field": "HealthStatus",
+    "value": "healthy",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "Japan",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Okinawa Institute of Science and Technology / Kyoto University",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "polar metabolites",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (details in SI; rapid quenching, whole blood without centrifugation, HILIC LC-MS)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS2841",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35453629_Machine_Learning-Based_Retention_Time_Prediction_of_Trimethylsilyl_Derivatives_o.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 20,
+  "body_parts": {
+   "blood serum": 20
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "male",
+     "female"
+    ]
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "unhealthy (NOS)",
+     "healthy"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "ulcerative colitis"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/domingo-almenaraBaitmetComputationalApproach2017.md",
+    "reference": "Domingo-Almenara 2017",
+    "deferred_step": "identification",
+    "quote_in_study_paper": "Empirical RI values were determined by using naturally occurring metabolites in samples (identified using standard materials) as internal RI reference as described elsewhere [8]"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "NOTE",
+    "value": "minor: paper describes the GC-ToF-MS samples as plasma (10 UC patients, 10 age/weight/sex-matched controls), study body part is blood serum; extraction and instrument details only in Supplementary Materials",
+    "status": "note"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "mixed",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "GC-ToF-MS (model not stated in main text)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (Supplementary Materials S1)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS3345",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37367877_Effect_of_Genetically_Reduced_Maternal_Myostatin_on_Late_Gestation_Maternal_Feta.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 236,
+  "body_parts": {
+   "placenta": 108,
+   "blood serum": 64,
+   "MISSING": 64
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.73,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/guoPlasmaMetabolomicProfiles2015.md",
+    "reference": "Guo 2015",
+    "deferred_step": "several",
+    "quote_in_study_paper": "using combination reverse phase and HILIC chromatography methods, as described previously [18]"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "Country",
+    "value": "United States of America",
+    "status": "ok"
+   },
+   {
+    "field": "BiologicalSex",
+    "value": "male",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "Metabolon",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "authentic-standard library",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "Samples prepared and extracted at Metabolon (UHPLC-MS/MS, RP and HILIC, positive and negative); details not given",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS3750",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID35071031_Diallyl_Disulfide_DADS_Ameliorates_Intestinal_Candida_albicans_Infection_by_Modu.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 60,
+  "body_parts": {
+   "feces": 60
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol-water (4:1)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (negative)",
+     "electrospray ionization (positive)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID33689815_Alterations_in_the_gut_microbiota_and_metabolic_profiles_coincide_with_intestina.md",
+    "reference": "Hu 2021",
+    "deferred_step": "several",
+    "quote_in_study_paper": "The composition of the gut microbiota and profile of metabolites were assessed as previously described (Hu et al., 2021)."
+   },
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/liuMetaboliteSupportLongTerm2020.md",
+    "reference": "Liu 2020",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "Fecal sample preparation and analysis were performed as previously described (Liu et al., 2020)."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "BiologicalSex",
+    "value": "female",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "China",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "OE BioTech (Shanghai, China)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "AB Sciex TripleTOF 6600",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "60 mg fecal pellets mixed with 500 \u00b5L of solvent (not specified), ground, vortexed, centrifuged, filtered 0.22 \u00b5m",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS4497",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36311795_Branched-chain_ketoacids_derived_from_cancer_cells_modulate_macrophage_polarizat.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 28,
+  "body_parts": {
+   "macrophage": 28
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/neubauerLCMSMSbasedAnalysis2015.md",
+    "reference": "Neubauer 2015",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "The analysis of cellular acetyl-CoA and succinyl-CoA was performed using microflow liquid chromatography in combination with an Orbitrap Elite mass spectrometer according to Neubauer et al."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "SampleExtractionMethod",
+    "value": "methanol-water (4:1)",
+    "status": "ok"
+   },
+   {
+    "field": "InternalStandardsUsed",
+    "value": "pentaerythritol;phenyl beta-D-glucopyranoside",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "Austria",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Vienna Metabolomics Center, University of Vienna",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated (GC-MS, standard protocols)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "iBMDM extracted in 80% methanol with internal standards, dried, methoxyamine/MSTFA derivatization",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS4894",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID37636040_Intergenerational_association_of_gut_microbiota_and_metabolism_with_perinatal_fo.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 12,
+  "body_parts": {
+   "brain": 12
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "unhealthy (NOS)"
+    ]
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 0.5,
+    "existing_values": [
+     "neural tube defect"
+    ]
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36338029_Sodium_butyrate_mediates_histone_crotonylation_and_alleviated_neonatal_rats_hypo.md",
+    "reference": "He 2022",
+    "deferred_step": "several",
+    "quote_in_study_paper": "Metabolomic experiments were performed as previously described."
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "ColonizationStatus",
+    "value": "specific-pathogen-free",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "China",
+    "status": "ok"
+   },
+   {
+    "field": "NOTE",
+    "value": "paper describes LC-MS (UPLC-VION IMS QTof, C18, ESI+/-) for brain metabolomics while current metadata says GC-EI; GC-MS in paper only for feces of pregnant mice",
+    "status": "note"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Capital Institute of Pediatrics, Beijing",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "Waters ACQUITY UPLC I-Class with VION IMS Q-Tof (ESI+/-), BEH C18 column",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (sample pretreatment/extraction referred to earlier publication)",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS656",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID29215023_A_Pilot_Characterization_of_the_Human_Chronobiome.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 208,
+  "body_parts": {
+   "saliva": 136,
+   "blood plasma": 72
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.65,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (alternating)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/yuanPositiveNegativeIon2012.md",
+    "reference": "Yuan 2012",
+    "deferred_step": "acquisition",
+    "quote_in_study_paper": "Plasma and saliva metabolites were analyzed using LC-MS as previously described 25"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "BiologicalSex",
+    "value": "male",
+    "status": "ok"
+   },
+   {
+    "field": "HealthStatus",
+    "value": "healthy",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "United States of America",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: ITMAT, University of Pennsylvania",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS726",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID31150625_Human_Gut_Microbiota_from_Autism_Spectrum_Disorder_Promote_Behavioral_Symptoms_i.md"
+  ],
+  "organism": [
+   "10090|Mus musculus"
+  ],
+  "n_samples": 67,
+  "body_parts": {
+   "feces": 35,
+   "blood plasma": 32
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.52,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "gas chromatography (NOS)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electron ionization"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID27892936_Influence_of_early_life_exposure_host_genetics_and_diet_on_the_mouse_gut_microbi.md",
+    "reference": "Snijders 2016",
+    "deferred_step": "extraction",
+    "quote_in_study_paper": "Metabolites were extracted from murine colon contents and plasma samples using methanol (Snijders et al., 2016)"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "Diet",
+    "value": "chow diet",
+    "status": "ok"
+   },
+   {
+    "field": "Country",
+    "value": "United States of America",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "in-house: Pacific Northwest National Laboratory",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "not stated",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "mixed",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "Agilent GC-MS with HP-5MS column (model not stated), EI 70 eV",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "colon contents: chilled methanol 1 mL per 100 mg; serum: 50 \u00b5L + 200 \u00b5L chilled methanol; dried, methoxyamine/MSTFA derivatization",
+    "status": "paper-only"
+   }
+  ]
+ },
+ {
+  "study": "MTBLS833",
+  "papers": [
+   "/home/matthieu/Documents/ICN/MetaBoKG/data_retriever/MM_papers_md/PMID36357675_Rare_and_common_genetic_determinants_of_metabolic_individuality_and_their_effect.md"
+  ],
+  "organism": [
+   "9606|Homo sapiens"
+  ],
+  "n_samples": 252,
+  "body_parts": {
+   "blood plasma": 252
+  },
+  "current": {
+   "SampleCollectionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "blood NOS"
+    ]
+   },
+   "SampleExtractionMethod": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "methanol (100%)"
+    ]
+   },
+   "InternalStandardsUsed": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ChromatographyAndPhase": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "reverse phase (C18)",
+     "normal phase (HILIC)"
+    ]
+   },
+   "IonizationSourceAndPolarity": {
+    "fraction_missing": 0.0,
+    "existing_values": [
+     "electrospray ionization (positive)",
+     "electrospray ionization (negative)"
+    ]
+   },
+   "BiologicalSex": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "HealthStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "LifeStage": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Diet": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "FastingStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "ColonizationStatus": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "Country": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "DOIDCommonName": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   },
+   "AgeInYears": {
+    "fraction_missing": 1.0,
+    "existing_values": []
+   }
+  },
+  "protocol_papers": [
+   {
+    "path": "/home/matthieu/Documents/ICN/PhD_Matthieu/papers/md/pietznerPlasmaMetabolitesProfile2021.md",
+    "reference": "Pietzner 2021",
+    "deferred_step": "several",
+    "quote_in_study_paper": "(Metabolon HD4), as previously described 8 (Supplementary Table 1)"
+   }
+  ],
+  "already_extracted": [
+   {
+    "field": "Country",
+    "value": "United Kingdom",
+    "status": "ok"
+   },
+   {
+    "field": "PAPER_PlatformProvider",
+    "value": "Metabolon",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Approach",
+    "value": "untargeted",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Focus",
+    "value": "global",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_AnnotationMethod",
+    "value": "authentic-standard library",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_Instrument",
+    "value": "not stated (Metabolon DiscoveryHD4 UHPLC/tandem accurate mass spectrometry)",
+    "status": "paper-only"
+   },
+   {
+    "field": "PAPER_ExtractionFreeText",
+    "value": "not stated (described in ref)",
+    "status": "paper-only"
+   }
+  ]
+ }
+]

@@ -90,9 +90,12 @@ A single entry point, [main.py](main.py), drives six stages:
 5. **`load`** — [mapping/load_to_virtuoso.py](mapping/load_to_virtuoso.py)  
    Start [OpenLink Virtuoso 7](https://virtuoso.openlinksw.com/) via
    `docker compose`; bulk-load `/data` (per-job KGs), `/schema` (project
-   schema), and `/ontology` (external OWL files) into named graphs. The
+   schema), and `/ontology` (external OWL files) into named graphs, then
+   add the sample links of [virtuoso/link_samples.sql](virtuoso/link_samples.sql).
+   The load is resumable: rerun the script after an interruption, and use
+   `--status` to see its progress. The
    `Ontology/` directory is not tracked in git — pass
-   `--populate-ontology` once to download SIO, MS, ENVO, NCBITaxon, NCIT,
+   `--populate-ontology` once to download SIO, MS, ENVO, NCBITaxon,
    Uberon, PROV-O, DCAT, CHMO, and AFO from their canonical web URLs.
 6. **`cq`** — [mapping/load_and_query_kg.py](mapping/load_and_query_kg.py)  
    Run the competency questions in [mapping/CQ/](mapping/CQ/) — self-contained
@@ -162,7 +165,7 @@ properties (`MBS:collectionID`, `MBS:mzml`, `MBS:annotation`, `MBS:hit`,
 |----------------------------------|--------------------------------------------------------------|-------------------------------------------------------------------------------|
 | Per-job materialised TTLs        | [mapping/kg/](mapping/kg/)                                   | One TTL per GNPS / ReDU artifact                                              |
 | Project schema (classes + props) | [Schema/](Schema/)                                           | Full MetaBoKG schema (classes, properties, ReDU hierarchies)                  |
-| Imported ontologies              | [Ontology/](Ontology/)                                       | SIO, MS, ENVO, NCBITaxon, NCIT, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched) |
+| Imported ontologies              | [Ontology/](Ontology/)                                       | SIO, MS, ENVO, NCBITaxon, Uberon, PROV-O, DCAT, CHMO, AFO (web-fetched); NCIT as the subset `ncit_restricted.ttl` |
 | RML mappings                     | [mapping/rml/](mapping/rml/)                                 | One template per source (GNPS, FBMN, MN, ReDU)                                |
 | Competency questions             | [mapping/CQ/](mapping/CQ/)                                  | Self-contained SPARQL (`.rq`) files; results in `mapping/CQ/results/`         |
 ### Schema and prefixes

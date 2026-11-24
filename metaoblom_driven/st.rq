@@ -1,0 +1,9 @@
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?task ?id ?paper (COUNT(DISTINCT ?ann) AS ?n)
+WHERE { GRAPH <https://ns.inria.fr/metaboKG/graph/main> {
+  ?task prov:hadMember ?ann . ?ann a MBS:MolecularAnnotation .
+  OPTIONAL { ?task dct:identifier ?id } OPTIONAL { ?task dct:isReferencedBy ?paper } } }
+GROUP BY ?task ?id ?paper
