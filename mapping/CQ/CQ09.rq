@@ -10,7 +10,7 @@
 # spectra of other jobs matched to the same library spectrum (an inferred
 # relationship through the annotation). Each spectral match carries its
 # cosine (MS:1003304, spectral dot product) on an RDF 1.2 reifier of the
-# SIO:000482 triple, written by virtuoso/spectrum_match_cosine.sql.
+# SIO:001242 triple, written by virtuoso/spectrum_match_cosine.sql.
 
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -39,7 +39,7 @@ WHERE {
   ?spectrum SIO:000673 ?usi .
   {
     # spectral match: GNPS spectrum <-> most similar scan of a MassIVE raw file.
-    # The cosine sits on the reifier ?match rdf:reifies <<( ?spectrum SIO:000482
+    # The cosine sits on the reifier ?match rdf:reifies <<( ?spectrum SIO:001242
     # ?relatedSpectrum )>> (virtuoso/spectrum_match_cosine.sql). Virtuoso 7.2
     # cannot use an index for a <<( )>> pattern (even with constants it scans
     # the 56.7 M reifiers), so the reifier IRI is rebuilt the way the loader
@@ -52,7 +52,7 @@ WHERE {
              (IRI(CONCAT("https://ns.inria.fr/metaboKG/data/spectrum-match/",
                          bif:md5(CONCAT(?u, " ", ?relatedUSI)))) AS ?match)
       WHERE {
-        ?spectrum SIO:000673 ?u ; SIO:000482 ?relatedSpectrum .
+        ?spectrum SIO:000673 ?u ; SIO:001242 ?relatedSpectrum .
         BIND (REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(
               REPLACE(REPLACE(REPLACE(
                 STRAFTER(STR(?relatedSpectrum), "/msn-spectrum/"),

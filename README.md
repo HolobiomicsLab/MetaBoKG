@@ -268,6 +268,19 @@ SQL
 To wipe everything and start fresh:
 `docker compose -f docker-compose.virtuoso.yml down -v && docker compose -f docker-compose.virtuoso.yml up -d`.
 
+## Future work
+
+- **SPARQL Micro-Service for USI resolution.** A planned future work item is
+  to wrap the USI resolver as a
+  [SPARQL Micro-Service](https://github.com/frmichel/sparql-micro-service),
+  so that spectra and peak lists can be fetched at query time with `SERVICE`
+  instead of being materialised first. The planned test uses PROXI
+  (`https://proteomecentral.proteomexchange.org/api/proxi/v0.1/spectra?usi={usi}&resultType=full`)
+  with a USI such as
+  `mzspec:PXD000561:Adult_Frontalcortex_bRP_Elite_85_f09:scan:17555:VLHPLEGAVVIIFK/2`.
+  Today, USI resolution is REST-only; no standard SPARQL endpoint resolves a
+  USI directly.
+
 ## Contributing
 
 Contributions are welcome — open a pull request or start a discussion if you

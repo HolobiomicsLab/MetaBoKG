@@ -79,11 +79,17 @@ Lists are separated by ` | `.
 | `pmid`, `title`, `authors`, `journal`, `year`, `doi`, `pmcid`, `abstract` | `pmid.py` |
 | `downloaded`, `filename` | `pmid.py` |
 | `PMID_cited`: which of the source papers it cites | `pmid.py` |
+| `license`: normalized id (`cc0`, `cc-by`, `cc-by-nc-nd`, `tdm`, `unknown`, …), `license_raw`: string/URL as reported, `license_url`, `license_source` (`pmc_s3`, `europepmc`, `crossref`, `openalex`), `oa_status` (`open`, `tdm`, `unknown`) | `pmid.py` |
 | `converted`, `gnps_task_ids`, `gnps_methods`, `MASSIVE` | `find_massive_gnps.py` |
 | `gnps_jobs_downloaded_*`, `gnps_2_jobs_downloaded`: one status per task | `job_download.py` |
 
 The table includes papers that couldn't be downloaded (`downloaded` = `no`), so
 filter on that column when you only want those with full text.
+
+Licenses are resolved from PMC (S3 metadata / Europe PMC) for articles with a
+`pmcid` and from Crossref / OpenAlex for DOI-only rows. To (back)fill them
+without re-fetching metadata or downloading, run
+`python pmid.py --licenses-only`; results are cached in `.license_cache.json`.
 
 `gnps_jobs_downloaded_workflow_view` is left over from an earlier version of
 `job_download.py` that also downloaded other workflows. Nothing reads it now.

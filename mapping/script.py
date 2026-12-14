@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 import time
+from urllib.parse import quote
+from uuid import NAMESPACE_URL, uuid5
 import morph_kgc
 import mwtab
 import numpy as np
@@ -20,6 +22,7 @@ import os
 from pathlib import Path
 import requests
 from rdkit import Chem, RDLogger
+import shortuuid
 from tqdm import tqdm
 from utils.config import bind_graph
 import xml.etree.ElementTree as ET
@@ -68,8 +71,6 @@ ALL_MATCHES_JSON = Path("spectral_matching/similarity_results/all_matches.json")
 SPECTRUM_MATCHES_CSV = Path("mapping/csv_output/spectrum_matches.csv")
 # one row per paper of the matched tasks, joined to the matches on pmid
 SPECTRUM_MATCH_PAPERS_CSV = Path("mapping/csv_output/spectrum_match_papers.csv")
-# markdown conversion of each paper, named after papers_summary.csv "filename"
-PAPERS_MD_DIR = Path("data_retriever/papers_md")
 
 
 def _is_gnps2(job_dir: Path) -> bool:
@@ -87,6 +88,31 @@ def _gnps_spectrum_usi(task_id: str, scan, gnps2: bool = False) -> str:
     if gnps2:
         return f"mzspec:GNPS2:TASK-{task_id}-nf_output/clustering/specs_ms.mgf:scan:{scan}"
     return f"mzspec:MassIVE:TASK-{task_id}-spectra/specs_ms.mgf:scan:{scan}"
+
+
+SPECTRUM_IRI_PREFIX = "https://ns.inria.fr/metaboKG/data/msn-spectrum/"
+SPECTRUM_MATCH_IRI_PREFIX = "https://ns.inria.fr/metaboKG/data/spectrum-match/"
+
+
+def _spectrum_iri(usi: str) -> str:
+    """IRI morph-kgc mints for a spectrum USI.
+
+    spectrum_match.ttl uses the ``msn-spectrum/{usi}`` template, which
+    percent-encodes the USI with ``quote(usi, safe='')``; the same IRIs are
+    read back by virtuoso/spectrum_match_cosine.sql.
+    """
+    return f"{SPECTRUM_IRI_PREFIX}{quote(usi, safe='')}"
+
+
+def _spectrum_match_uuid(gnps_usi: str, massive_usi_scan: str) -> str:
+    """Reifier suffix of a GNPS -> MASSIVE match, minted as ``shortuuid_uri``.
+
+    Same uuid5 + shortuuid scheme as ``utils/udf.py:shortuuid_uri``, hashed
+    over the spectrum-match prefix and the ``gnps_usi massive_usi_scan`` pair;
+    the prefix is prepended by virtuoso/spectrum_match_cosine.sql.
+    """
+    digest = uuid5(NAMESPACE_URL, f"{SPECTRUM_MATCH_IRI_PREFIX}{gnps_usi} {massive_usi_scan}")
+    return shortuuid.encode(digest)
 
 
 def _gnps_download_url(task_id: str, gnps2: bool) -> str:
@@ -852,39 +878,52 @@ MAF_NON_SAMPLE_COLUMNS = re.compile(
 )
 
 
-# papers citing MetaboLights / Metabolomics Workbench studies, and their
-# markdown conversion (named after the "filename" column)
+# papers citing MetaboLights / Metabolomics Workbench studies
 MM_PAPERS_CSV = Path("data_retriever/MM_papers_summary.csv")
-MM_PAPERS_MD_DIR = Path("data_retriever/MM_papers_md")
-STUDY_PAPERS_COLUMNS = ["study_id", "pmid", "doi_url", "title", "full_text"]
+STUDY_PAPERS_COLUMNS = ["study_id", "pmid", "doi_url", "title", "authors", "license_url"]
 _MM_PAPERS: "pd.DataFrame | None" = None
+_PAPER_LICENSES: "dict[str, str] | None" = None
+
+
+def _paper_licenses() -> dict[str, str]:
+    """license_url of the papers in papers_summary.csv, keyed by pmid."""
+    global _PAPER_LICENSES
+    if _PAPER_LICENSES is None:
+        if PAPERS_CSV.exists():
+            summary = pd.read_csv(
+                PAPERS_CSV, usecols=["pmid", "license_url"], dtype=str
+            )
+            _PAPER_LICENSES = dict(
+                summary.dropna(subset=["license_url"]).itertuples(index=False)
+            )
+        else:
+            _PAPER_LICENSES = {}
+    return _PAPER_LICENSES
 
 
 def _study_papers(study_id: str) -> pd.DataFrame:
     """Papers of one study: pmid, doi_url (paper IRI, as in
-    spectrum_match.ttl), title and markdown full text."""
+    spectrum_match.ttl), title, authors and license."""
     global _MM_PAPERS
     if _MM_PAPERS is None:
         if not MM_PAPERS_CSV.exists():
             _MM_PAPERS = pd.DataFrame(columns=STUDY_PAPERS_COLUMNS)
         else:
-            papers = pd.read_csv(
-                MM_PAPERS_CSV,
-                usecols=["pmid", "doi", "title", "filename", "studies"],
-                dtype=str,
-            )
+            columns = pd.read_csv(MM_PAPERS_CSV, nrows=0).columns
+            usecols = ["pmid", "doi", "title", "authors", "studies"]
+            if "license_url" in columns:
+                usecols.append("license_url")
+            papers = pd.read_csv(MM_PAPERS_CSV, usecols=usecols, dtype=str)
             papers["study_id"] = papers["studies"].str.split("|")
             papers = papers.explode("study_id")
             papers["study_id"] = papers["study_id"].str.strip()
 
-            def _full_text(filename) -> str | None:
-                if not isinstance(filename, str):
-                    return None
-                md = MM_PAPERS_MD_DIR / f"{Path(filename).stem}.md"
-                return md.read_text(errors="replace") if md.exists() else None
-
-            papers["doi_url"] = "https://doi.org/" + papers["doi"]
-            papers["full_text"] = papers["filename"].map(_full_text)
+            # license from the MetaboLights / Workbench summary when present,
+            # else from the shared papers summary
+            if "license_url" not in papers:
+                papers["license_url"] = papers["pmid"].map(_paper_licenses())
+            dois = papers["doi"].fillna("")
+            papers["doi_url"] = ("https://doi.org/" + dois).where(dois != "")
             _MM_PAPERS = papers[STUDY_PAPERS_COLUMNS].drop_duplicates(
                 ["study_id", "doi_url"]
             )
@@ -922,6 +961,91 @@ def _add_usis(files: pd.DataFrame, study_id: str) -> pd.DataFrame:
 
 
 FILES_COLUMNS = ["study_id", "sample", "filename", "USI", "in_pan_redu"]
+
+
+# Repository licences. MetaboLights moved to CC0 for submissions from
+# 2025-04-01; earlier submissions keep the EMBL-EBI Terms of Use. The
+# investigation file's Comment[License] wins when it names a known licence.
+LICENSE_CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
+LICENSE_CC_BY_4_0 = "https://creativecommons.org/licenses/by/4.0/"
+LICENSE_CC_BY_NC_ND_4_0 = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+LICENSE_EMBL_EBI_TOU = "https://www.ebi.ac.uk/about/terms-of-use"
+MTBLS_CC0_FROM = pd.Timestamp("2025-04-01")
+
+
+def _read_investigation_fields(study_dir: Path) -> dict[str, str]:
+    """Key/value pairs of the ISA-Tab investigation file (i_Investigation.txt)."""
+    path = study_dir / "i_Investigation.txt"
+    if not path.exists():
+        return {}
+    fields: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if "\t" not in line:
+            continue
+        key, value = line.split("\t", 1)
+        key, value = key.strip(), value.strip()
+        if key and value and key not in fields:
+            fields[key] = value
+    return fields
+
+
+def _iso_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    date = pd.to_datetime(value, errors="coerce")
+    return date.strftime("%Y-%m-%d") if pd.notna(date) else None
+
+
+def _mtbls_license(study_dir: Path) -> tuple[str, str, str | None]:
+    """Licence IRI, provenance and submission date of a MetaboLights study."""
+    fields = _read_investigation_fields(study_dir)
+    explicit = (fields.get("Comment[License]") or "").strip()
+    explicit_lower = explicit.lower()
+    submitted = (
+        fields.get("Investigation Submission Date")
+        or fields.get("Study Submission Date")
+        or fields.get("Investigation Public Release Date")
+        or fields.get("Study Public Release Date")
+    )
+    submission_date = _iso_date(submitted)
+
+    if explicit_lower:
+        if "cc0" in explicit_lower or "creative commons zero" in explicit_lower:
+            return LICENSE_CC0, "investigation", submission_date
+        if "by-nc-nd" in explicit_lower:
+            return LICENSE_CC_BY_NC_ND_4_0, "investigation", submission_date
+        if "cc by 4" in explicit_lower or "attribution 4" in explicit_lower:
+            return LICENSE_CC_BY_4_0, "investigation", submission_date
+        # EMBL-EBI Terms of Use and unknown values fall through to the date rule
+    if submission_date and pd.Timestamp(submission_date) >= MTBLS_CC0_FROM:
+        return LICENSE_CC0, "submission-date", submission_date
+    return (
+        LICENSE_EMBL_EBI_TOU,
+        "investigation" if explicit_lower else "fallback",
+        submission_date,
+    )
+
+
+def _mw_license(mwtabfile) -> tuple[str, str]:
+    """Licence of a Metabolomics Workbench analysis.
+
+    Uses a licence field from the mwTab header when one is present (the REST
+    API exposes it per study); otherwise the repository default, CC BY-NC-ND
+    4.0, applies.
+    """
+    for section in ("METABOLOMICS WORKBENCH", "STUDY", "PROJECT"):
+        values = mwtabfile.get(section, {}) or {}
+        for key, value in values.items():
+            if "licen" not in str(key).lower() or not value:
+                continue
+            text = str(value).lower()
+            if "cc0" in text or "creative commons zero" in text:
+                return LICENSE_CC0, "api"
+            if "by-nc-nd" in text:
+                return LICENSE_CC_BY_NC_ND_4_0, "api"
+            if "cc by" in text or "attribution" in text:
+                return LICENSE_CC_BY_4_0, "api"
+    return LICENSE_CC_BY_NC_ND_4_0, "default"
 
 
 def _mtbls_assay_files(maf_path: Path) -> pd.DataFrame:
@@ -984,12 +1108,19 @@ def maf_to_dfs(
     df["study_id"] = maf_path.parent.name
     df["maf_file"] = maf_path.stem
     df["annotation_file"] = str(maf_file)
+    license_url, license_source, submission_date = _mtbls_license(maf_path.parent)
+    df["license_url"] = license_url
+    df["license_source"] = license_source
+    df["submission_date"] = submission_date
 
     sample_cols = [
         c
         for c in df.columns
         if c not in MAF_COLUMNS
-        and c not in ("SML_ID", "study_id", "maf_file", "annotation_file")
+        and c not in (
+            "SML_ID", "study_id", "maf_file", "annotation_file",
+            "license_url", "license_source", "submission_date",
+        )
         and not MAF_NON_SAMPLE_COLUMNS.match(str(c))
     ]
     for col in MAF_COLUMNS:
@@ -1058,15 +1189,27 @@ def maf_to_dfs(
     if not sample_cols:
         raise NothingToMap(f"{maf_path} has no abundance linked to a data file")
 
-    # the presence only (feature measured in the sample's file), not the value
-    abundance_df = df[["SML_ID", "study_id", "maf_file", "annotation_key", *sample_cols]].melt(
-        id_vars=["SML_ID", "study_id", "maf_file", "annotation_key"],
-        var_name="sample",
-        value_name="abundance",
+    # The value is only read for its presence (feature measured in the
+    # sample): a line with no non-zero value in a linked sample is no
+    # feature, and gives no node at all.
+    measured = df[["SML_ID", *sample_cols]].melt(
+        id_vars="SML_ID", var_name="sample", value_name="abundance"
     )
-    abundance = pd.to_numeric(abundance_df["abundance"], errors="coerce")
-    abundance_df = abundance_df[abundance.notna() & (abundance != 0)]
-    abundance_df["abundance"] = None  # empty: morph-kgc maps no value
+    value = pd.to_numeric(measured["abundance"], errors="coerce")
+    measured = measured[value.notna() & (value != 0)].drop(columns="abundance")
+    df = df[df["SML_ID"].isin(measured["SML_ID"])]
+    if df.empty:
+        raise NothingToMap(f"{maf_path} has no non-zero abundance in a linked sample")
+
+    # annotation -> raw file pairs, resolved here through the sample so that
+    # MTBLS.ttl maps them without a join on the abundance table
+    annotation_files = (
+        measured.merge(df[["SML_ID", "study_id", "maf_file", "annotation_key"]], on="SML_ID")
+        .dropna(subset=["annotation_key"])
+        .merge(files_df[["sample", "USI"]].dropna(), on="sample")
+        [["study_id", "maf_file", "SML_ID", "annotation_key", "USI"]]
+        .drop_duplicates(["annotation_key", "USI"])
+    )
 
     # MTBLS.ttl types these as numbers; MAFs hold free text there at times
     # (MTBLS5219 puts the ion mode, "negative", in charge)
@@ -1080,9 +1223,10 @@ def maf_to_dfs(
             [
                 *MAF_COLUMNS, "SML_ID", "study_id", "maf_file", "annotation_file",
                 "annotation_key", "inchikey", "chebi", "chebi_match",
+                "license_url", "license_source", "submission_date",
             ]
         ],
-        "mtbls_abundance": abundance_df,
+        "mtbls_annotation_files": annotation_files,
         "mtbls_files": files_df,
         "mtbls_papers": _study_papers(maf_path.parent.name),
     }
@@ -1418,6 +1562,9 @@ def mw_to_dfs(
         metabolites["study_id"] = study_id
         metabolites["analysis_id"] = analysis_id
         metabolites["instrument"] = acquisition.get("INSTRUMENT_NAME", "")
+        license_url, license_source = _mw_license(mwtabfile)
+        metabolites["license_url"] = license_url
+        metabolites["license_source"] = license_source
         # MW.ttl maps it through pan_mapping, which only knows POSITIVE and
         # NEGATIVE; UNSPECIFIED and "POSITIVE and NEGATIVE" stay unmapped
         ion_mode = str(acquisition.get("ION_MODE", "")).strip().upper()
@@ -1429,37 +1576,45 @@ def mw_to_dfs(
         files = _mw_sample_files(mwtabfile, study_id, analysis_id, ion_mode)
         file_frames.append(files)
 
-        # the presence only (metabolite measured in the sample's file), not
-        # the value, and only for the samples tied to a data file
+        # The value is only read for its presence (metabolite measured in
+        # the sample), in the samples tied to a data file: a metabolite with
+        # no non-zero value there is no feature, and gives no node at all. A
+        # Data row naming no metabolite of the Metabolites table is ignored.
         data = _normalize_mw_table(mwtabfile.get_table_as_pandas("Data"))
-        if data.empty or "Metabolite" not in data.columns:
-            continue
         sample_cols = [c for c in data.columns if c in set(files["sample"])]
-        if not sample_cols:
+        if data.empty or "Metabolite" not in data.columns or not sample_cols:
+            metabolite_frames.pop()
             continue
-        data_long = data.melt(
+        data = data[data["Metabolite"].isin(metabolites["Metabolite"])]
+        measured = data.melt(
             id_vars=["Metabolite"],
             value_vars=sample_cols,
             var_name="sample",
             value_name="abundance",
         )
-        abundance = pd.to_numeric(data_long["abundance"], errors="coerce")
-        data_long = data_long[abundance.notna() & (abundance != 0)].copy()
-        data_long["abundance"] = None  # empty: morph-kgc maps no value
-        data_long["study_id"] = study_id
-        data_long["analysis_id"] = analysis_id
-        data_frames.append(data_long)
+        value = pd.to_numeric(measured["abundance"], errors="coerce")
+        measured = measured[value.notna() & (value != 0)].drop(columns="abundance")
+        metabolite_frames[-1] = metabolites[metabolites["Metabolite"].isin(measured["Metabolite"])].copy()
+        if metabolite_frames[-1].empty:
+            metabolite_frames.pop()
+            continue
+        # metabolite -> raw file pairs, resolved here through the sample so
+        # that MW.ttl maps them without a join on the abundance table
+        pairs = measured.merge(files[["sample", "USI"]].dropna(), on="sample")
+        pairs = pairs[["Metabolite", "USI"]].drop_duplicates()
+        pairs["study_id"] = study_id
+        pairs["analysis_id"] = analysis_id
+        data_frames.append(pairs)
 
     if not metabolite_frames:
-        # raw-data-only studies carry no MS_METABOLITE_DATA/NMR_* section
-        raise NothingToMap(f"No metabolite table found for {id_meta}")
+        # raw-data-only studies carry no MS_METABOLITE_DATA/NMR_* section;
+        # others give no non-zero value in a sample tied to a data file
+        raise NothingToMap(f"No measured metabolite with a data file for {id_meta}")
 
-    mw_data = (
+    mw_annotation_files = (
         pd.concat(data_frames, ignore_index=True)
         if data_frames
-        else pd.DataFrame(
-            columns=["Metabolite", "sample", "abundance", "study_id", "analysis_id"]
-        )
+        else pd.DataFrame(columns=["Metabolite", "USI", "study_id", "analysis_id"])
     )
 
     metabolites = _add_pubchem_structures(pd.concat(metabolite_frames, ignore_index=True))
@@ -1474,7 +1629,7 @@ def mw_to_dfs(
             metabolites[col] = pd.to_numeric(metabolites[col], errors="coerce")
     return {
         "mw_metabolites": metabolites,
-        "mw_data": mw_data,
+        "mw_annotation_files": mw_annotation_files,
         "mw_files": pd.concat(file_frames, ignore_index=True),
         "mw_papers": pd.concat(
             [_study_papers(s) for s in metabolites["study_id"].unique()],
@@ -1592,6 +1747,10 @@ def process_file(
         # ParserError: a malformed table, e.g. MTBLS12457's MAF has more
         # fields on its data rows than in its header
         tqdm.write(f"Skipping {id_meta}: {exc}")
+        # a rewrite must not leave the graph of an earlier mapping behind
+        if rewrite:
+            kg_path.unlink(missing_ok=True)
+            shutil.rmtree(csv_folder, ignore_errors=True)
         return
     # the mapping reads the saved tables, so materializing implies saving
     if save or materialize:
@@ -1690,33 +1849,32 @@ def metadata_source(rewrite: bool = True, materialize: bool = True):
 
 
 def _write_match_papers(pmids: set[str], out_csv: Path) -> None:
-    """Write pmid, doi_url, title and markdown full text of each paper once.
+    """Write pmid, doi_url, title, authors and license of each paper once.
 
-    The full texts are kept out of the matches CSV: repeated on every hit
-    they would weigh about a terabyte.
+    The full text is not included in the KG; only bibliographic metadata and
+    the license are kept.
     """
     papers = pd.read_csv(
-        PAPERS_CSV, usecols=["pmid", "doi", "title", "filename"], dtype=str
+        PAPERS_CSV,
+        usecols=["pmid", "doi", "title", "authors", "license", "license_url"],
+        dtype=str,
     ).drop_duplicates("pmid")
     papers = papers[papers["pmid"].isin(pmids)]
     missing = pmids - set(papers["pmid"])
     if missing:
         papers = pd.concat([papers, pd.DataFrame({"pmid": sorted(missing)})])
 
-    def _full_text(filename) -> str | None:
-        if not isinstance(filename, str):
-            return None
-        md = PAPERS_MD_DIR / f"{Path(filename).stem}.md"
-        return md.read_text(errors="replace") if md.exists() else None
-
-    papers["doi_url"] = "https://doi.org/" + papers["doi"]
-    papers["full_text"] = papers["filename"].map(_full_text)
-    papers = papers[["pmid", "doi_url", "title", "full_text"]].sort_values("pmid")
+    dois = papers["doi"].fillna("")
+    papers["doi_url"] = ("https://doi.org/" + dois).where(dois != "")
+    # only a Creative Commons URL is a real licence IRI; a text-mining policy
+    # page (or no URL at all) is kept as a dct:rights statement instead
+    is_cc = papers["license"].fillna("").str.startswith("cc")
+    papers["license_iri"] = papers["license_url"].where(is_cc)
+    papers = papers[
+        ["pmid", "doi_url", "title", "authors", "license", "license_iri"]
+    ].sort_values("pmid")
     papers.to_csv(out_csv, index=False)
-    tqdm.write(
-        f"{len(papers)} papers ({papers['full_text'].notna().sum()} with full text)"
-        f" -> {out_csv}"
-    )
+    tqdm.write(f"{len(papers)} papers -> {out_csv}")
 
 
 REDU_TSV = Path("test/data/redu_metadata.tsv")
@@ -2003,6 +2161,10 @@ def spectrum_matches_source(
     task_id, massive_id) row of ``data_retriever/job_massive_llm.csv``. The
     papers themselves go to ``papers_csv``.
 
+    The two spectrum IRIs are computed here, as morph-kgc mints them, and the
+    match uuid with the same shortuuid scheme as ``utils/udf.py``, so that the
+    SQL loader can read them instead of rebuilding them row by row.
+
     The combined JSON is several GB, but batch_similar_spectra writes one
     task record per line, so it is decoded one record at a time. Query keys
     that are not scan numbers (an MGF title fallback) cannot form a USI and
@@ -2023,6 +2185,9 @@ def spectrum_matches_source(
                 "pmid",
                 "task_id",
                 "massive_id",
+                "gnps_spectrum_iri",
+                "massive_spectrum_iri",
+                "spectrum_match_uuid",
             ]
         )
         for line in tqdm(src, desc="spectrum matches", unit="task"):
@@ -2039,18 +2204,24 @@ def spectrum_matches_source(
                     n_skipped += 1
                     continue
                 gnps_usi = _gnps_spectrum_usi(task_id, query, gnps2)
-                writer.writerows(
-                    (
+                gnps_iri = _spectrum_iri(gnps_usi)
+
+                def _match_row(hit):
+                    massive_usi_scan = f"mzspec:{massive_id}:{hit['file']}:scan:{hit['scan']}"
+                    return (
                         gnps_usi,
                         hit["score"],
-                        f"mzspec:{massive_id}:{hit['file']}:scan:{hit['scan']}",
+                        massive_usi_scan,
                         file_usi(massive_id, hit["file"]),
                         pmid,
                         task_id,
                         massive_id,
+                        gnps_iri,
+                        _spectrum_iri(massive_usi_scan),
+                        _spectrum_match_uuid(gnps_usi, massive_usi_scan),
                     )
-                    for hit in hits
-                )
+
+                writer.writerows(_match_row(hit) for hit in hits)
                 n_rows += len(hits)
             del record
     tqdm.write(
@@ -2170,7 +2341,7 @@ def main() -> int:
              "quantification tables. Off by default: the feature rows are "
              "mapped without their sample and abundance columns. "
              "MetaboLights and Metabolomics Workbench always map which "
-             "data file each feature was measured in, never the values.",
+             "raw files each annotation was derived from, never the values.",
     )
     parser.add_argument(
         "--shard",

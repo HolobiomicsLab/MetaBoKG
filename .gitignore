@@ -10,6 +10,7 @@ Ontology
 *.csv
 !data_retriever/job_massive_llm.csv
 !data_retriever/papers_summary.csv
+data_retriever/.license_cache.json
 .roo
 data_retriever/papers
 data_retriever/papers_md
@@ -40,8 +41,6 @@ mapping/rml/sirius_structure_identifications.ttl
 mapping/rml/SIRIUS.ttl
 mapping/rml/mzTab2.ttl
 mapping/rml/mzTab1.ttl
-mapping/rml/MW.ttl
-mapping/rml/MTBLS.ttl
 mapping/rml/maf.ttl
 mapping/csv_output
 mapping/kg_example
@@ -79,3 +78,12 @@ virtuoso/fix_catalogs.sql
 
 # LibreOffice lock files
 .~lock.*#
+doc
+
+# Ontop virtual KG (OBDA test, see its README)
+mapping/ontop/
+mapping/linkml
+metaoblom_driven
+metadata_evidence
+myDocumentation
+mapping/CQ/old

@@ -40,9 +40,16 @@
     rml:predicate dct:title ;
     rml:objectMap [ rml:reference "title"; rml:datatype xsd:string ] ;
   ] ;
+  # rml:predicateObjectMap [
+  #    rml:predicate schema:text ;
+  #   rml:objectMap [ rml:reference "full_text"; rml:datatype xsd:string ] ;
   rml:predicateObjectMap [
-    rml:predicate schema:text ;
-    rml:objectMap [ rml:reference "full_text"; rml:datatype xsd:string ] ;
+    rml:predicate dct:creator ;
+    rml:objectMap [ rml:reference "authors"; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:reference "license_iri"; rml:termType rml:IRI ] ;
   ].
 
 # GNPS jobs and MASSIVE datasets of each paper (data_retriever/job_massive_llm.csv).
@@ -94,6 +101,14 @@
   rml:predicateObjectMap [
     rml:predicate dcat:distribution ;
     rml:objectMap <#MASSIVE_File_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 <#MASSIVE_Catalog_Mapping> a rml:TriplesMap ;
@@ -107,12 +122,28 @@
     rml:objectMap [ rml:constant "MassIVE" ; rml:datatype xsd:string ] ;
   ] ;
   rml:predicateObjectMap [
+    rml:predicate dct:creator ;
+    rml:objectMap [ rml:constant "Center for Computational Mass Spectrometry, University of California San Diego" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:publisher ;
+    rml:objectMap [ rml:constant "University of California San Diego" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
     rml:predicate foaf:homepage ;
     rml:objectMap [ rml:constant <https://massive.ucsd.edu/> ; rml:termType rml:IRI ] ;
   ] ;
   rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <#MASSIVE_Dataset_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 <#MASSIVE_File_URI>
@@ -146,29 +177,32 @@
   rml:predicateObjectMap [
     rml:predicate prov:hadMember ;
     rml:objectMap <#MASSIVE_Spectrum_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 <#MASSIVE_Spectrum_URI>
   rml:termType rml:IRI ;
   rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{massive_usi_scan}" .
 
-<#MASSIVE_Spectrum_Mapping> a rml:TriplesMap ;
-  rml:logicalSource <#Matches_LogicalSource> ;
-  rml:subjectMap <#MASSIVE_Spectrum_URI> ;
-  rml:predicateObjectMap [
-    rml:predicate SIO:000482 ;
-    rml:objectMap <#GNPS_Spectrum_URI> ;
-  ].
-
 <#GNPS_Spectrum_URI>
   rml:termType rml:IRI ;
   rml:template "https://ns.inria.fr/metaboKG/data/msn-spectrum/{gnps_usi}" .
 
+# Canonical direction only: the GNPS spectrum is identical to the MassIVE scan.
+# The cosine confidence of this statement is reified by
+# virtuoso/spectrum_match_cosine.sql.
 <#GNPS_Spectrum_Mapping> a rml:TriplesMap ;
   rml:logicalSource <#Matches_LogicalSource> ;
   rml:subjectMap <#GNPS_Spectrum_URI> ;
   rml:predicateObjectMap [
-    rml:predicate SIO:000482 ;
+    rml:predicate SIO:001242 ;
     rml:objectMap <#MASSIVE_Spectrum_URI> ;
   ].
 
@@ -206,4 +240,12 @@
   rml:predicateObjectMap [
     rml:predicate prov:hadMember ;
     rml:objectMap <#GNPS_Spectrum_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].

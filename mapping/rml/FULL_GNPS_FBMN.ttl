@@ -1336,6 +1336,14 @@
       rml:reference "download_url";
       rml:termType rml:IRI
     ];
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # GNPS catalog: every job is one of its datasets, as MassIVE datasets are of
@@ -1359,6 +1367,14 @@
   rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <Task_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries

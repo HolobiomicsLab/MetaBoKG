@@ -13,7 +13,7 @@
 -- FBMN feature (MS:1003067, FBMN_GNPS.ttl) directly, or the clustered MSn
 -- spectrum of a molecular networking job (MS:1000580, MN_GPNS.ttl) through its
 -- spectrum cluster. Both are keyed on the task USI, so they are the GNPS
--- spectra of spectrum_match.ttl, matched there (SIO:000482) to MASSIVE
+-- spectra of spectrum_match.ttl, matched there (SIO:001242) to MASSIVE
 -- spectra, members of raw files whose IRI is the one PanRedu.ttl derives from
 -- their sample. The chain
 --   annotation -> [spectrum cluster ->] GNPS spectrum -> MASSIVE spectrum
@@ -50,7 +50,7 @@ FROM (SPARQL
     GRAPH <https://ns.inria.fr/metaboKG/graph/main> {
       VALUES ?spectrum_type { MS:1000580 MS:1003067 }
       ?gnps_spectrum a ?spectrum_type ;
-                     SIO:000482 ?massive_spectrum .
+                     SIO:001242 ?massive_spectrum .
       ?raw_file prov:hadMember ?massive_spectrum ;
                 prov:wasDerivedFrom ?sample .
       ?sample a SIO:001050 .

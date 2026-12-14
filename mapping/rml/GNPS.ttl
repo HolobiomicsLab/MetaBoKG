@@ -1336,6 +1336,14 @@
       rml:reference "download_url";
       rml:termType rml:IRI
     ];
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # GNPS catalog: every job is one of its datasets, as MassIVE datasets are of
@@ -1352,6 +1360,14 @@
     rml:objectMap [ rml:constant "GNPS" ; rml:datatype xsd:string ] ;
   ] ;
   rml:predicateObjectMap [
+    rml:predicate dct:creator ;
+    rml:objectMap [ rml:constant "GNPS team, Center for Computational Mass Spectrometry, University of California San Diego" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:publisher ;
+    rml:objectMap [ rml:constant "University of California San Diego" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
     rml:predicate foaf:homepage ;
     rml:objectMap [ rml:constant <https://gnps.ucsd.edu/> ; rml:termType rml:IRI ],
                   [ rml:constant <https://gnps2.org/> ; rml:termType rml:IRI ] ;
@@ -1359,6 +1375,14 @@
   rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <Task_URI> ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:license ;
+    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights ;
+    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries

@@ -4,20 +4,27 @@ Citing PMIDs are retrieved from the NIH iCite API (https://icite.od.nih.gov/api)
 Downloads full-text PDFs via the PMC AWS S3 Cloud Service (open access).
 Falls back to PMC XML/TXT if PDF is unavailable.
 Papers already on disk are not downloaded again.
-Keeps a single papers_summary.csv: metadata, abstract and download status of every
-paper, plus the columns the later stages add, which are carried over between runs.
+Keeps a single papers_summary.csv: metadata, abstract, download status and the
+per-article license (normalized) of every paper, plus the columns the later
+stages add, which are carried over between runs.
+Licenses are resolved from PMC (S3 metadata / Europe PMC) for articles with a
+PMCID and from Crossref / OpenAlex for DOI-only records.  Run with
+`--licenses-only` to (back)fill the license columns without re-downloading.
 
 PMC AWS Cloud Service documentation:
   https://www.ncbi.nlm.nih.gov/pmc/tools/cloud-service/
 """
 
+import argparse
 import time
 import re
 import csv
 import json
 import logging
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 # ── Configuration ────────────────────────────────────────────────────────────
@@ -28,6 +35,9 @@ CSV_OUTPUT  = Path(__file__).parent / "papers_summary.csv"
 ICITE_BASE    = "https://icite.od.nih.gov/api"
 ENTREZ_BASE   = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 NCBI_EMAIL    = "user@example.com"          # replace with your e-mail if needed
+CONTACT_EMAIL = NCBI_EMAIL                   # used for Crossref / OpenAlex polite pools
+
+LICENSE_CACHE = Path(__file__).parent / ".license_cache.json"
 
 # PMC AWS S3 Cloud Service – world-readable, no account required
 PMC_S3_BASE   = "https://pmc-oa-opendata.s3.amazonaws.com"
@@ -294,12 +304,352 @@ def download_paper(record: dict, output_dir: Path) -> tuple[bool, str]:
     return False, ""
 
 
+# ── License helpers ───────────────────────────────────────────────────────────
+
+#: Normalized license ids that represent an actual Creative Commons license.
+CC_LICENSES = {
+    "cc0",
+    "cc-by", "cc-by-sa", "cc-by-nd",
+    "cc-by-nc", "cc-by-nc-sa", "cc-by-nc-nd",
+}
+
+#: Columns added to papers_summary.csv for per-article license information.
+LICENSE_FIELDS = ["license", "license_raw", "license_url", "license_source", "oa_status"]
+
+_CC_CANONICAL = {
+    "cc0":           "https://creativecommons.org/publicdomain/zero/1.0/",
+    "cc-by":         "https://creativecommons.org/licenses/by/4.0/",
+    "cc-by-sa":      "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cc-by-nd":      "https://creativecommons.org/licenses/by-nd/4.0/",
+    "cc-by-nc":      "https://creativecommons.org/licenses/by-nc/4.0/",
+    "cc-by-nc-sa":   "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "cc-by-nc-nd":   "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+}
+
+
+def normalize_license(raw: str, url: str = "") -> str:
+    """
+    Map a license string or license URL to a short normalized id.
+
+    Returns one of: cc0, cc-by, cc-by-sa, cc-by-nd, cc-by-nc, cc-by-nc-sa,
+    cc-by-nc-nd, tdm (text-mining / fair-use only) or unknown.
+    """
+    text = f"{raw or ''} {url or ''}".strip().lower()
+    if not text:
+        return "unknown"
+
+    # Public domain / CC0
+    if any(k in text for k in ("publicdomain/zero", "cc0", "cc-zero", "public domain mark")):
+        return "cc0"
+
+    # Creative Commons – handles "CC BY-NC-ND" and ".../licenses/by-nc-nd/4.0/"
+    tokens = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    m = re.search(r"(?:cc|licenses)-by(?:-(nc))?(?:-(sa|nd))?", tokens)
+    if m:
+        parts = ["by"]
+        if m.group(1):
+            parts.append("nc")
+        if m.group(2):
+            parts.append(m.group(2))
+        return "cc-" + "-".join(parts)
+
+    # Text-and-data-mining-only terms
+    if "tdm" in tokens or "text-mining" in tokens or "text-and-data-mining" in tokens:
+        return "tdm"
+
+    return "unknown"
+
+
+def _canonical_license_url(license_id: str) -> str:
+    return _CC_CANONICAL.get(license_id, "")
+
+
+def _normalize_pmcid(pmcid: str) -> str:
+    pmcid = (pmcid or "").strip()
+    if pmcid and not pmcid.upper().startswith("PMC"):
+        pmcid = f"PMC{pmcid}"
+    return pmcid
+
+
+def _pmc_metadata_for_license(pmcid: str) -> dict | None:
+    """Return PMC S3 metadata, probing consecutive versions until the first gap."""
+    best = None
+    for version in range(1, 6):
+        meta = _fetch_pmc_metadata(pmcid, version)
+        if meta is None:
+            break
+        best = meta
+    return best
+
+
+def _europepmc_record(pmcid: str) -> dict | None:
+    url = (
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+        f"?query=PMCID:{quote(pmcid)}&resultType=core&format=json"
+    )
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=30)
+        if resp.status_code != 200:
+            return None
+        results = resp.json().get("resultList", {}).get("result", [])
+        return results[0] if results else None
+    except (requests.RequestException, ValueError) as exc:
+        log.debug("    Europe PMC metadata fetch failed: %s", exc)
+        return None
+
+
+def license_from_europepmc(pmcid: str) -> dict | None:
+    rec = _europepmc_record(_normalize_pmcid(pmcid))
+    if not rec:
+        return None
+    raw = (rec.get("license") or "").strip()
+    url = (rec.get("licenseUrl") or "").strip()
+    lic = normalize_license(raw, url)
+    is_oa = rec.get("isOpenAccess") == "Y"
+    if is_oa:
+        status = "open"
+    elif lic == "tdm" or rec.get("inPMC") == "Y":
+        status = "tdm"
+    else:
+        status = "unknown"
+    return {
+        "license": lic,
+        "license_raw": raw or url,
+        "license_url": url or _canonical_license_url(lic),
+        "license_source": "europepmc",
+        "oa_status": status,
+    }
+
+
+def license_from_pmc(pmcid: str) -> dict | None:
+    """License from the PMC AWS S3 metadata JSON (falling back to Europe PMC)."""
+    pmcid = _normalize_pmcid(pmcid)
+    if not pmcid:
+        return None
+
+    meta = _pmc_metadata_for_license(pmcid)
+    if meta is None:
+        return license_from_europepmc(pmcid)
+
+    code = (meta.get("license_code") or "").strip()
+    lic = normalize_license(code)
+    is_oa = bool(meta.get("is_pmc_openaccess"))
+    is_manuscript = bool(meta.get("is_manuscript"))
+
+    if lic == "unknown" and not code:
+        alt = license_from_europepmc(pmcid)
+        if alt and alt["license"] != "unknown":
+            return alt
+
+    if is_oa:
+        status = "open"
+    elif lic == "tdm" or is_manuscript:
+        status = "tdm"
+    else:
+        status = "unknown"
+
+    return {
+        "license": lic,
+        "license_raw": code,
+        "license_url": _canonical_license_url(lic),
+        "license_source": "pmc_s3",
+        "oa_status": status,
+    }
+
+
+def license_from_crossref(doi: str) -> dict | None:
+    """License from Crossref; keeps only Creative Commons entries (prefers VOR)."""
+    if not doi:
+        return None
+    url = f"https://api.crossref.org/works/{quote(doi)}?mailto={CONTACT_EMAIL}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=30)
+        if resp.status_code != 200:
+            return None
+        entries = resp.json().get("message", {}).get("license") or []
+    except (requests.RequestException, ValueError) as exc:
+        log.debug("    Crossref license fetch failed (%s): %s", doi, exc)
+        return None
+
+    cc, tdm = [], []
+    for entry in entries:
+        lic_url = (entry.get("URL") or "").strip()
+        version = entry.get("content-version", "")
+        lic = normalize_license(lic_url)
+        if lic in CC_LICENSES:
+            cc.append((version, lic, lic_url))
+        elif lic == "tdm" or version == "tdm":
+            tdm.append(lic_url)
+
+    if cc:
+        cc.sort(key=lambda x: 0 if x[0] == "vor" else 1)
+        _version, lic, lic_url = cc[0]
+        return {
+            "license": lic,
+            "license_raw": lic_url,
+            "license_url": lic_url,
+            "license_source": "crossref",
+            "oa_status": "open",
+        }
+    if tdm:
+        return {
+            "license": "tdm",
+            "license_raw": tdm[0] or "tdm",
+            "license_url": tdm[0],
+            "license_source": "crossref",
+            "oa_status": "tdm",
+        }
+    return None
+
+
+def license_from_openalex(doi: str) -> dict | None:
+    """License from OpenAlex (best OA location), used as a DOI-only fallback."""
+    if not doi:
+        return None
+    url = f"https://api.openalex.org/works/https://doi.org/{quote(doi)}?mailto={CONTACT_EMAIL}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=30)
+        if resp.status_code != 200:
+            return None
+        work = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        log.debug("    OpenAlex license fetch failed (%s): %s", doi, exc)
+        return None
+
+    best = work.get("best_oa_location") or {}
+    raw = (best.get("license") or work.get("license") or "").strip()
+    lic = normalize_license(raw)
+    if lic == "unknown":
+        return None
+    oa_status = (work.get("open_access") or {}).get("oa_status", "")
+    status = "open" if oa_status in {"gold", "green", "hybrid", "bronze"} else "unknown"
+    return {
+        "license": lic,
+        "license_raw": raw,
+        "license_url": _canonical_license_url(lic),
+        "license_source": "openalex",
+        "oa_status": status,
+    }
+
+
+def resolve_license(record: dict) -> dict:
+    """Resolve the license for one paper: PMC → Crossref → OpenAlex → unknown."""
+    pmcid = record.get("pmcid", "")
+    doi = (record.get("doi") or "").strip()
+
+    pmc_result = license_from_pmc(pmcid) if pmcid else None
+    if pmc_result and pmc_result["license"] != "unknown":
+        return pmc_result
+
+    if doi:
+        doi_result = license_from_crossref(doi) or license_from_openalex(doi)
+        if doi_result:
+            return doi_result
+
+    if pmc_result:
+        return pmc_result
+
+    return {
+        "license": "unknown",
+        "license_raw": "",
+        "license_url": "",
+        "license_source": "",
+        "oa_status": "unknown",
+    }
+
+
+def load_license_cache() -> dict:
+    if LICENSE_CACHE.exists():
+        try:
+            return json.loads(LICENSE_CACHE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    return {}
+
+
+def save_license_cache(cache: dict) -> None:
+    try:
+        LICENSE_CACHE.write_text(
+            json.dumps(cache, ensure_ascii=False), encoding="utf-8"
+        )
+    except OSError as exc:
+        log.debug("Could not write license cache: %s", exc)
+
+
+def enrich_licenses(records: list[dict], workers: int = 8) -> None:
+    """Fill the license columns of *records* in place (uses the JSON cache)."""
+    cache = load_license_cache()
+    pending: list[dict] = []
+
+    for record in records:
+        pmid = record.get("pmid", "")
+        cached = cache.get(pmid)
+        if not record.get("license") and cached:
+            record.update({k: cached.get(k, "") for k in LICENSE_FIELDS})
+        if not record.get("license"):
+            pending.append(record)
+
+    if not pending:
+        log.info("All licenses already known.")
+        return
+
+    log.info("Resolving licenses for %d/%d papers…", len(pending), len(records))
+
+    def _work(rec: dict) -> dict:
+        try:
+            return resolve_license(rec)
+        except Exception as exc:   # never let one paper abort the run
+            log.debug("License resolution failed for PMID %s: %s", rec.get("pmid"), exc)
+            return {k: "unknown" for k in ("license", "license_raw", "license_url",
+                                           "license_source", "oa_status")}
+
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(_work, rec): rec for rec in pending}
+        for fut in as_completed(futures):
+            rec = futures[fut]
+            rec.update(fut.result())
+            cache[rec.get("pmid", "")] = {k: rec.get(k, "") for k in LICENSE_FIELDS}
+            done += 1
+            if done % 25 == 0:
+                save_license_cache(cache)
+                log.info("  %d/%d licensed", done, len(pending))
+
+    save_license_cache(cache)
+
+
+def _log_license_tally(records: list[dict]) -> None:
+    tally: dict[str, int] = {}
+    status: dict[str, int] = {}
+    for record in records:
+        lic = record.get("license", "")
+        tally[lic] = tally.get(lic, 0) + 1
+        st = record.get("oa_status", "")
+        status[st] = status.get(st, 0) + 1
+    log.info("License tally   : %s", dict(sorted(tally.items(), key=lambda kv: -kv[1])))
+    log.info("OA status tally : %s", dict(sorted(status.items(), key=lambda kv: -kv[1])))
+    unknown = sum(1 for r in records if r.get("license") == "unknown")
+    log.info("Unknown licenses: %d/%d", unknown, len(records))
+
+
+def backfill_licenses(path: Path = CSV_OUTPUT, workers: int = 8) -> None:
+    """Add/refresh license columns in an existing summary CSV."""
+    rows = read_csv_rows(path)
+    if not rows:
+        log.warning("No rows in %s – nothing to do.", path)
+        return
+    enrich_licenses(rows, workers=workers)
+    write_csv(rows, path)
+    _log_license_tally(rows)
+
+
 # ── CSV output ────────────────────────────────────────────────────────────────
 
 CSV_FIELDS = [
     "pmid", "title", "authors", "journal", "year",
     "doi", "pmcid", "abstract",
     "downloaded", "filename", "PMID_cited",
+    "license", "license_raw", "license_url", "license_source", "oa_status",
 ]
 PIPE_SEP = " | "
 
@@ -310,6 +660,14 @@ def read_csv(path: Path) -> dict[str, dict]:
         return {}
     with open(path, newline="", encoding="utf-8") as fh:
         return {row["pmid"]: row for row in csv.DictReader(fh)}
+
+
+def read_csv_rows(path: Path) -> list[dict]:
+    """Rows of the summary CSV as an ordered list."""
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
 
 
 def write_csv(records: list[dict], path: Path) -> None:
@@ -325,6 +683,17 @@ def write_csv(records: list[dict], path: Path) -> None:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--licenses-only", action="store_true",
+        help="only (back)fill the license columns of papers_summary.csv",
+    )
+    args = parser.parse_args()
+
+    if args.licenses_only:
+        backfill_licenses()
+        return
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Collect citing PMIDs; a paper can cite both sources
@@ -363,7 +732,10 @@ def main() -> None:
             | {"PMID_cited": PIPE_SEP.join(sorted(cited[pmid]))}
         )
 
-    # 3. Download papers
+    # 3. Resolve per-article licenses (skips rows that already have one)
+    enrich_licenses(all_records)
+
+    # 4. Download papers
     for idx, record in enumerate(all_records, 1):
         log.info("[%d/%d] PMID %s | %s", idx, len(all_records), record["pmid"], record["title"][:60])
         downloaded, filename = download_paper(record, OUTPUT_DIR)
@@ -371,10 +743,11 @@ def main() -> None:
         record["filename"]   = filename
         time.sleep(0.1)   # polite delay between downloads
 
-    # 4. Write CSV
+    # 5. Write CSV
     write_csv(all_records, CSV_OUTPUT)
+    _log_license_tally(all_records)
 
-    # 5. Summary
+    # 6. Summary
     n_dl = sum(1 for r in all_records if r["downloaded"] == "yes")
     log.info("Done. %d / %d papers downloaded.", n_dl, len(all_records))
     log.info("Papers directory : %s", OUTPUT_DIR)
