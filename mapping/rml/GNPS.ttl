@@ -35,48 +35,9 @@
   rml:source "mapping/tmp/sources.csv";
   rml:referenceFormulation rml:CSV .
 
-# <#Paper_LogicalSource> a rml:LogicalSource;
-#   rml:source "mapping/tmp/paper.csv";
-#   rml:referenceFormulation rml:CSV .
-
 #################################################################
 # Universal Annotation Identifier (UAI)
 #################################################################
-
-<#GNPS_UAI_URI>
-  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{id}" ;
-  # rml:termType rml:IRI ;
-  # rml:functionExecution [
-  #   rml:function func:shortuuid_uri ;
-  #   rml:input [
-  #     rml:inputValueMap [
-  #       rml:template "https://ns.inria.fr/metaboKG/data/uai/"
-  #     ] ;
-  #     rml:parameter func:prefix ;
-  #   ], [
-  #     rml:inputValueMap <GNPS_Unique_Key> ;
-  #     rml:parameter func:frag ;
-  #   ]
-  # ] ;
-  rml:class MBS:UAI.
-
-# <#GNPS_AnnotationFile_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/annotation_file/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [
-#         rml:reference "annotation_file"
-#       ];
-#       rml:parameter func:frag ;
-#     ]
-#   ] ;
-#   rml:class dcat:Distribution.
 
 # Annotation subject URI templates
 <#GNPS_Annotation_URI>
@@ -581,16 +542,6 @@
 <#GNPS_Annotation_Mapping> a rml:TriplesMap;
   rml:logicalSource <#GNPS_LogicalSource>;
   rml:subjectMap <#GNPS_Annotation_URI>;
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000671;
-  #   rml:objectMap [
-  #     rml:parentTriplesMap <#GNPS_UAI_Mapping>;
-  #     rml:joinCondition [
-  #       rml:child "#Scan#";
-  #       rml:parent "id";
-  #     ];
-  #   ];
-  # ];
   rml:predicateObjectMap [
     rml:predicate rdfs:label;
     rml:objectMap [
@@ -1043,16 +994,6 @@
       <#GNPS_SharedPeaks_URI>, 
       <#GNPS_MassDiff_URI>;
   ].
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000671;
-  #   rml:objectMap [
-  #     rml:parentTriplesMap <#GNPS_UAI_Mapping>;
-  #     rml:joinCondition [
-  #       rml:child "#Scan#";
-  #       rml:parent "id";
-  #     ];
-  #   ];
-  # ].
 
 <#GNPS_Search_Mapping> a rml:TriplesMap;
   rml:logicalSource <#GNPS_LogicalSource>;
@@ -1144,166 +1085,8 @@
   ].
 
 #################################################################
-# UAI nodes (per annotation)
-#################################################################
-
-# <#GNPS_UAI_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#GNPS_UAI_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Universal Annotation Identifier";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:collectionID;
-#     rml:objectMap <#GNPS_CollectionID_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:mzml;
-#     rml:objectMap <#GNPS_mzMLFile_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:annotation;
-#     rml:objectMap <#GNPS_AnnotationFile_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:hit;
-#     rml:objectMap [ rml:reference "NumberHits"; rml:datatype xsd:integer ];
-#   ].
-
-# <#GNPS_CollectionID_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/collection/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [ 
-#         rml:reference "collectionID"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] ;
-#   rml:class dcat:Dataset, MS:1000878.
-
-# <#GNPS_CollectionID_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#GNPS_CollectionID_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Collection ID";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:title;
-#     rml:objectMap [ rml:reference "collectionID"; rml:datatype xsd:string ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:identifier;
-#     rml:objectMap [ rml:reference "collectionID"; rml:datatype xsd:string ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dcat:landingPage;
-#     rml:objectMap [
-#       rml:template "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession={collectionID}";
-#       rml:termType rml:IRI
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:isReferencedBy;
-#     rml:objectMap [ rml:reference "doi_url"; rml:termType rml:IRI ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dcat:distribution;
-#     rml:objectMap <#GNPS_mzMLFile_URI>;
-#   ].
-
-#################################################################
 # GNPS job and paper
 #################################################################
-
-# <#GNPS_Job_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap [
-#     rml:template "https://ns.inria.fr/metaboKG/data/gnps_job/{task_id}";
-#     rml:class dcat:Dataset
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "GNPS job";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   # rml:predicateObjectMap [
-#   #   rml:predicate dct:identifier;
-#   #   rml:objectMap [ rml:reference "task_id"; rml:datatype xsd:string ];
-#   # ];
-#   rml:predicateObjectMap [
-#     rml:predicate dcat:landingPage;
-#     rml:objectMap [
-#       rml:template "https://gnps.ucsd.edu/ProteoSAFe/status.jsp?task={task_id}";
-#       rml:termType rml:IRI
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:isReferencedBy;
-#     rml:objectMap [ rml:reference "doi_url"; rml:termType rml:IRI ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dcat:distribution;
-#     rml:objectMap <#GNPS_AnnotationFile_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:wasDerivedFrom;
-#     rml:objectMap <#GNPS_CollectionID_URI>;
-#   ].
-
-# <#Paper_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Paper_LogicalSource>;
-#   rml:subjectMap [
-#     rml:reference "doi_url";
-#     rml:termType rml:IRI;
-#     rml:class dct:BibliographicResource
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:identifier;
-#     rml:objectMap [ rml:reference "pmid"; rml:datatype xsd:string ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:title;
-#     rml:objectMap [ rml:reference "title"; rml:datatype xsd:string ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:abstract;
-#     rml:objectMap [ rml:reference "abstract"; rml:datatype xsd:string ];
-#   ].
-
-# <#GNPS_mzMLFile_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [ 
-#         rml:reference "USI"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] ;
-#   rml:class dcat:Distribution, MS:1003083.
 
 <Task_URI> 
   rml:termType rml:IRI ;
@@ -1351,38 +1134,10 @@
 # of any analysis from ?catalog dcat:dataset ?analysis ; dct:title ?database.
 <#GNPS_Catalog_Mapping> a rml:TriplesMap;
   rml:logicalSource <#Sources_LogicalSource>;
-  rml:subjectMap [
-    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/GNPS> ;
-    rml:class dcat:Catalog
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ rml:constant "GNPS" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:creator ;
-    rml:objectMap [ rml:constant "GNPS team, Center for Computational Mass Spectrometry, University of California San Diego" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:publisher ;
-    rml:objectMap [ rml:constant "University of California San Diego" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:constant <https://gnps.ucsd.edu/> ; rml:termType rml:IRI ],
-                  [ rml:constant <https://gnps2.org/> ; rml:termType rml:IRI ] ;
-  ] ;
+  rml:subject MBD:GNPS  ;
   rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <Task_URI> ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:license ;
-    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights ;
-    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries
@@ -1393,109 +1148,3 @@
     rml:predicate prov:hadMember;
     rml:objectMap <#GNPS_Annotation_URI>;
   ].
-
-
-# Same IRI as <#GNPS_mzMLFile_URI>, each set only on the rows of its route
-# <#GNPS_mzMLFile_Filename_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [
-#         rml:reference "filename_usi"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] .
-
-# <#GNPS_mzMLFile_Spectrum_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/mzml_file/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [
-#         rml:reference "spectrum_usi"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] .
-
-# Same IRI as <URI_Sample> in PanRedu.ttl: both are keyed on the USI
-# <#GNPS_Sample_URI>
-#   rml:termType rml:IRI ;
-#   rml:functionExecution [
-#     rml:function func:shortuuid_uri ;
-#     rml:input [
-#       rml:inputValueMap [
-#         rml:template "https://ns.inria.fr/metaboKG/data/sample/"
-#       ] ;
-#       rml:parameter func:prefix ;
-#     ], [
-#       rml:inputValueMap [
-#         rml:reference "sample_usi"
-#       ] ;
-#       rml:parameter func:frag ;
-#     ]
-#   ] .
-
-# <#GNPS_mzmlFile_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#GNPS_mzMLFile_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "mzML file";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:title;
-#     rml:objectMap [
-#       rml:reference "mzml";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:identifier;
-#     rml:objectMap [ rml:reference "USI"; rml:datatype xsd:string ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:wasDerivedFrom;
-#     rml:objectMap <#GNPS_Sample_URI>;
-#   ].
-
-# <#GNPS_AnnotationFile_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#GNPS_AnnotationFile_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Annotation file";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:title;
-#     rml:objectMap [
-#       rml:reference "annotation_file";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dcat:downloadURL;
-#     rml:objectMap [
-#       rml:reference "download_url";
-#       rml:termType rml:IRI ;
-#     ];
-#   ].
-

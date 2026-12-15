@@ -1,5 +1,4 @@
 @prefix : <https://ns.inria.fr/metaboKG/schema/> .
-@prefix AFO: <http://purl.obolibrary.org/obo/AFO_> .
 @prefix AFR: <http://purl.allotrope.org/ontologies/result#AFR_> .
 @prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix CHMO: <http://purl.obolibrary.org/obo/CHMO_> .
@@ -11,6 +10,7 @@
 @prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
 @prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -23,270 +23,265 @@
 @prefix schema: <http://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
-@prefix widoco: <https://w3id.org/widoco/vocab#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix npc: <https://w3id.org/emi/npc#> .
 @prefix isa: <http://purl.org/isaterms/> .
+@prefix MBD: <https://ns.inria.fr/metaboKG/data/> .
 
-dcat:distribution a owl:ObjectProperty ;
-    rdfs:label "Distribution"@en ;
-    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
-    rdfs:domain dcat:Dataset ;
-    rdfs:range dcat:Distribution .
-
-dcat:Catalog a owl:Class ;
-    rdfs:label "Catalog"@en ;
-    rdfs:comment "A curated collection of metadata about resources. In MetaboKG, a public repository listing studies (MassIVE, MetaboLights, Metabolomics Workbench)."@en .
-
-dcat:dataset a owl:ObjectProperty ;
-    rdfs:label "dataset"@en ;
-    rdfs:comment "Relates a catalog to a dataset that is part of the catalog: a repository to one of its studies."@en ;
-    rdfs:domain dcat:Catalog ;
-    rdfs:range dcat:Dataset .
-
-foaf:homepage a owl:ObjectProperty ;
-    rdfs:label "homepage"@en ;
-    rdfs:comment "Links a catalog to the home page of the repository."@en ;
-    rdfs:domain dcat:Catalog .
-
-dct:title a owl:ObjectProperty ;
-    rdfs:label "title";
-    rdfs:comment "A name given to the item."@en;
+dcat:distribution a rdf:Property ;
     rdfs:domain MS:1000878,
-        MS:1003083,
+        dcat:Dataset,
+        prov:Collection ;
+    rdfs:range MS:1003083,
+        dcat:Distribution .
+
+dcat:Catalog a owl:Class .
+
+dcat:dataset a rdf:Property ;
+    rdfs:domain dcat:Catalog ;
+    rdfs:range MS:1000878,
+        dcat:Dataset,
+        prov:Collection .
+
+foaf:homepage a rdf:Property ;
+    rdfs:domain dcat:Catalog,
+        dcat:Dataset .
+
+dct:title a rdf:Property ;
+    rdfs:domain dcat:Catalog,
         dcat:Dataset,
         dcat:Distribution,
-        dct:BibliographicResource ;
+        dct:BibliographicResource .
+
+dct:BibliographicResource a owl:Class .
+
+dct:identifier a rdf:Property ;
+    rdfs:domain MS:1000878,
+        dct:BibliographicResource,
+        dcat:Catalog,
+        dcat:Dataset,
+        prov:Collection ;
     rdfs:range xsd:string .
 
-dct:BibliographicResource a owl:Class ;
-    rdfs:label "Bibliographic Resource"@en ;
-    rdfs:comment "A book, article, or other documentary resource. In MetaboKG, a paper describing a dataset or a GNPS job. Its IRI is the DOI URL (https://doi.org/<doi>), so a paper cited by several studies or jobs is a single node."@en .
+dct:source a rdf:Property ;
+    rdfs:domain dcat:Catalog .
 
-dct:identifier a owl:DatatypeProperty ;
-    rdfs:label "identifier"@en ;
-    rdfs:comment "An unambiguous reference to the resource within a given context. In MetaboKG, the PubMed identifier (PMID) of a paper; the DOI is the paper's IRI."@en ;
-    rdfs:domain dct:BibliographicResource ;
-    rdfs:range xsd:string .
+dct:issued a rdf:Property ;
+    rdfs:domain dcat:Catalog .
 
-SIO:000008 a owl:ObjectProperty ;
-    rdfs:label "has attribute"@en ;
-    rdfs:comment "has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either directly or indirectly through generalization of entities of the same type."@en;
-    rdfs:domain MS:1000031,
-        MS:1000580,
-        MS:1003067,
+SIO:000008 a rdf:Property ;
+    rdfs:domain CHEBI:46787,
+        MS:1000031,
         MS:1003172,
-        MS:1003265,
         NCBITaxon:131567,
+        OBI:0000659,
         SIO:001043,
         SIO:001050,
+        SIO:001088,
         SIO:010427,
-        MBS:Feature,
-        MBS:MolecularAnnotation,
-        MBS:UAI ;
-    rdfs:range AFO:0000432,
-        CHEBI:24431,
-        CHEBI:46787,
-        CHMO:0001000,
-        MS:1000008,
+        dcat:Distribution,
+        MBS:MolecularAnnotation ;
+    rdfs:range CHEBI:24431,
         MS:1000031,
         MS:1000041,
-        MS:1000285,
         MS:1000463,
+        MS:1000866,
         MS:1000868,
         MS:1001117,
+        MS:1001405,
         MS:1002234,
-        MS:1002810,
         MS:1002813,
         MS:1002894,
-        MS:1003085,
         MS:1003172,
-        MS:1003188,
-        MS:1003213,
         MS:1003403,
-        MS:1003776,
-        NCIT:C210102,
         NCIT:C54682,
-        NCIT:C89335,
-        OBI:0000659,
         SIO:001013,
-        SIO:001088,
         SIO:010057,
+        xsd:decimal,
         xsd:gYear,
         MBS:ChemicalClassAnnotation,
-        MBS:FeatureAbundance,
-        MBS:LibrarySpecrumQuality,
-        MBS:MeanRT .
+        MBS:LibrarySpecrumQuality .
 
-SIO:000068 a owl:ObjectProperty ;
-    rdfs:label "is part of"@en ;
-    rdfs:comment "is part of is a transitive, reflexive and anti-symmetric mereological relation between a whole and itself or a part and its whole."@en ;
+SIO:000068 a rdf:Property ;
     rdfs:domain NCBITaxon:131567 ;
     rdfs:range ENVO:00000428,
-        ENVO:00010483 .
+        ENVO:00010483,
+        NCIT:C25464 .
 
-SIO:000217 a owl:ObjectProperty ;
-    rdfs:label "has quality"@en ;
-    rdfs:comment "has quality is a relation between an entity and the quality that it bears."@en ;
+SIO:000217 a rdf:Property ;
     rdfs:domain NCBITaxon:131567 ;
     rdfs:range SIO:010029 .
 
-SIO:000223 a owl:ObjectProperty ;
-    rdfs:label "has property"@en ;
-    rdfs:comment "has property is a relation between an entity and the quality, capability or role that it and it alone bears."@en ;
-    rdfs:domain MS:1000580,
-        MS:1003067,
-        MS:1003265,
-        MBS:ChemicalClassAnnotation,
+SIO:000223 a rdf:Property ;
+    rdfs:domain MBS:ChemicalClassAnnotation,
         MBS:Feature ;
-    rdfs:range MS:1000514,
-        MS:1000894,
-        MS:1002234,
-        skos:Concept .
+    rdfs:range MS:1000041,
+        MS:1000514,
+        MS:1000894 .
 
-SIO:000369 a owl:ObjectProperty ;
-    rdfs:label "has component part"@en ;
-    rdfs:comment "has component part is a relation between a whole and a component part where the component is instrinsic to the whole, and loss of the part would change the kind that it is."@en ;
+SIO:000369 a rdf:Property ;
     rdfs:domain CHEBI:46787 ;
-    rdfs:range SIO:010427 .
+    rdfs:range SIO:001088,
+        SIO:010427 .
 
-SIO:000671 a owl:ObjectProperty ;
-    rdfs:label "has identifier"@en ;
-    rdfs:domain MS:1001405,
-        MS:1003067,
-        MS:1003172,
-        MS:1003265,
-        SIO:001043,
-        SIO:001049,
-        SIO:001050,
-        MBS:MolecularAnnotation,
-        MBS:UAI ;
-    rdfs:range xsd:string,
-        MBS:UAI .
-
-oboInOwl:hasDbXref a owl:ObjectProperty ;
-    rdfs:label "database_cross_reference" ;
+SIO:000671 a rdf:Property ;
     rdfs:domain MS:1003172 ;
     rdfs:range xsd:string .
 
-prov:atLocation a owl:ObjectProperty ;
-    rdfs:label "atLocation" ;
-    rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#OWL-profile\">PROV-O OWL Profile</a>.",
-        "The Location of any resource."@en ;
+oboInOwl:hasDbXref a rdf:Property ;
+    rdfs:domain MS:1003172,
+        MBS:MolecularAnnotation ;
+    rdfs:range xsd:string .
+
+prov:atLocation a rdf:Property ;
     rdfs:domain MS:1003172 ;
     rdfs:range MS:1003188 .
 
-prov:hadPlan a owl:ObjectProperty ;
-    rdfs:label "hadPlan" ;
-    rdfs:comment "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification."@en ;
+prov:hadPlan a rdf:Property ;
     rdfs:domain SIO:001049 ;
     rdfs:range SIO:001043 .
 
-prov:hadMember a owl:ObjectProperty ;
-    rdfs:domain MS:1001405 ;
-    rdfs:range MS:1001976,
+prov:hadMember a rdf:Property ;
+    rdfs:domain MS:1001405,
+        MS:1003083,
+        dcat:Dataset,
+        dcat:Distribution,
+        prov:Collection ;
+    rdfs:range MS:1000294,
+        MS:1001153,
+        MS:1001405,
+        MS:1001976,
+        MS:1002896,
+        MS:1003067,
         MS:1003306,
         MS:4000072,
-        MBS:MQScore .
+        MBS:MQScore,
+        MBS:MolecularAnnotation .
 
-prov:hadPrimarySource a owl:ObjectProperty ;
+prov:hadPrimarySource a rdf:Property ;
     rdfs:domain MBS:MolecularAnnotation ;
     rdfs:range MS:1001405 .
 
-prov:used a owl:ObjectProperty ;
-    rdfs:label "used" ;
-    rdfs:comment "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven ."@en ;
+prov:used a rdf:Property ;
     rdfs:domain MS:1001080,
-        SIO:001049 ;
+        SIO:001049,
+        MBS:FBMN,
+        MBS:MolecularNetworking ;
     rdfs:range MS:1003067,
         MS:1003265,
-        NCBITaxon:131567,
-        MBS:UAI .
+        MBS:Feature .
 
-prov:value a owl:ObjectProperty ;
-    rdfs:label "value" ;
-    rdfs:comment "Provides a value that is a direct representation of an entity."@en ;
+prov:value a rdf:Property ;
     rdfs:domain MS:1000041,
-        MS:1000285,
         MS:1000463,
+        MS:1000514,
+        MS:1000866,
         MS:1000868,
         MS:1000894,
         MS:1001117,
+        MS:1001153,
+        MS:1001405,
         MS:1001976,
         MS:1002234,
         MS:1002813,
         MS:1002894,
+        MS:1002896,
         MS:1003188,
+        MS:1003304,
         MS:1003306,
         MS:1003403,
         MS:4000072,
         NCIT:C54682,
+        SIO:001013,
         MBS:ChemicalClassAnnotation,
         MBS:LibrarySpecrumQuality,
-        MBS:MQScore,
-        MBS:MeanRT ;
-    rdfs:range xsd:double,
+        MBS:MQScore ;
+    rdfs:range xsd:decimal,
+        xsd:double,
         xsd:integer,
         xsd:string .
 
-prov:wasAssociatedWith a owl:ObjectProperty ;
-    rdfs:label "wasAssociatedWith" ;
-    rdfs:comment "An instance of prov:Association provides additional descriptions about the binary prov:wasAssociatedWith relation from an prov:Activity to some prov:Agent that had some responsiblity for it. For example, :baking prov:wasAssociatedWith :baker; prov:qualifiedAssociation [ a prov:Association; prov:agent :baker; :foo :bar ]."@en ;
+prov:wasAssociatedWith a rdf:Property ;
     rdfs:domain MS:1001080,
         MS:1003067,
-        MBS:Feature ;
-    rdfs:range MS:1001456,
-        MS:1001457 .
+        MBS:FBMN,
+        MBS:Feature,
+        MBS:MolecularNetworking .
 
-prov:wasDerivedFrom a owl:ObjectProperty ;
-    rdfs:label "wasDerivedFrom" ;
-    rdfs:comment "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en ;
-    rdfs:subPropertyOf MBS:hasProvenanceAncestor .
+prov:wasDerivedFrom a rdf:Property ;
+    rdfs:domain MS:1001405,
+        MS:1003067,
+        MS:1003083,
+        MS:1003265,
+        SIO:001050,
+        dcat:Distribution,
+        MBS:Feature,
+        MBS:MolecularAnnotation ;
+    rdfs:range MS:1000294,
+        MS:1003067,
+        MS:1003083,
+        MS:1003265,
+        SIO:001050,
+        dcat:Distribution,
+        MBS:Feature .
 
-dct:abstract a owl:AnnotationProperty ;
-    rdfs:label "abstract"@en .
-
-dct:isReferencedBy a owl:ObjectProperty ;
-    rdfs:label "is referenced by"@en ;
-    rdfs:comment "Links a dataset or a GNPS job to the paper describing it."@en ;
+dct:isReferencedBy a rdf:Property ;
+    rdfs:domain MS:1000878,
+        dcat:Dataset,
+        prov:Collection ;
     rdfs:range dct:BibliographicResource .
 
-dcat:landingPage a owl:ObjectProperty ;
-    rdfs:label "landing page"@en ;
-    rdfs:comment "Links a dataset to its public MassIVE page, or a GNPS job to its status page."@en .
+dcat:landingPage a rdf:Property ;
+    rdfs:domain MS:1000878,
+        dcat:Dataset,
+        prov:Collection .
 
-MBS:spectrumMatchedFrom a owl:ObjectProperty ;
-    rdfs:label "spectrum matched from" ;
-    rdfs:comment "Links a GNPS spectrum to a raw file holding the scan most similar to it. Inferred by spectral similarity, unlike prov:wasDerivedFrom links recorded by GNPS. Several raw files can tie."@en ;
-    rdfs:subPropertyOf prov:wasDerivedFrom .
-
-MBS:hasProvenanceAncestor a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "has provenance ancestor" ;
-    rdfs:comment "Transitive closure of derivation, and of generation followed by usage. Kept apart from prov:wasDerivedFrom, which PROV leaves non-transitive."@en ;
-    rdfs:subPropertyOf prov:wasInfluencedBy ;
-    owl:propertyChainAxiom ( prov:wasGeneratedBy prov:used ) .
-
-MBS:hasProvenanceDescendant a owl:ObjectProperty ;
-    rdfs:label "has provenance descendant" ;
-    owl:inverseOf MBS:hasProvenanceAncestor .
-
-prov:wasGeneratedBy a owl:ObjectProperty ;
-    rdfs:label "wasGeneratedBy" ;
-    rdfs:comment "An instance of prov:Generation provides additional descriptions about the binary prov:wasGeneratedBy relation from a generated prov:Entity to the prov:Activity that generated it. For example, :cake prov:wasGeneratedBy :baking; prov:qualifiedGeneration [ a prov:Generation; prov:activity :baking; :foo :bar ]."@en ;
+prov:wasGeneratedBy a rdf:Property ;
     rdfs:domain MS:1001405,
         SIO:001050,
         MBS:MolecularAnnotation ;
     rdfs:range MS:1001080,
-        SIO:001049 .
+        SIO:001049,
+        MBS:FBMN,
+        MBS:MolecularNetworking .
 
 : a owl:Ontology ;
     rdfs:label "MetaboKG Ontology"@en ;
-    dct:abstract "MetaboKG defines core classes and properties to represent LC-MS/MS metabolomics experiments end-to-end, from harmonized sample metadata and source-organism context through molecular networking (MN) and feature-based molecular networking (FBMN) outputs, library matches, and chemical classification (ClassyFire, NPClassifier). It separates annotation data from annotation metadata, centralizes provenance identifiers through the Universal Annotation Identifier, and reuses standard ontologies via an n-ary relation pattern, enabling traceable annotation reuse, FAIR-compliant access, and reproducible SPARQL exploration of biochemical relationships that remain fragmented across repository-native resources."@en ;
     dct:contributor <https://orcid.org/0000-0001-6711-6719>,
         <https://orcid.org/0000-0003-0543-1232> ;
     dct:created "2026-01-12"^^xsd:date ;
+    dct:date "2026-12-15"^^xsd:date ;
     dct:creator <https://orcid.org/0000-0002-7384-5376> ;
-    dct:description "MetaboKG is an analysis-centric knowledge graph framework for untargeted metabolomics that engineers reusable knowledge from public repositories (GNPS/MassIVE, MetaboLights, Metabolomics Workbench), harmonized sample metadata from Pan-ReDU, and GNPS molecular networking results. It combines a transformation workflow preserving links between repository exports, files, spectra, features, and annotations; a semantic model grounded in PROV-O and SIO and aligned with the Mass Spectrometry ontology, ChEBI, NCBITaxon, ENVO, and NCIT; and a Universal Annotation Identifier (UAI) extending the Universal Spectrum Identifier (USI) for late binding and post hoc linkage across analyses. An example knowledge graph built with this ontology, covering 680 GNPS molecular networking jobs, is available in the Graph directory."@en ;
+    dct:description """
+    MetaboKG is an analysis-centric knowledge graph and OWL ontology for untargeted LC-MS/MS metabolomics that integrates the analysis outputs of GNPS/MassIVE, MetaboLights, and the Metabolomics Workbench together with sample metadata harmonized by Pan-ReDU. It models studies, assays, samples, raw files, spectra, features, molecular annotations, chemical entities, chemical classes, datasets, repositories, and publications together with their provenance, separating annotation data (spectra, features) from annotation metadata (identification results, chemical classes) so that competing annotations can coexist.
+
+    The semantic model is grounded in [PROV-O](https://www.w3.org/TR/prov-o/), [DCAT](https://www.w3.org/TR/vocab-dcat/), and [SIO](http://semanticscience.org/), and reuses domain ontologies: the [Mass Spectrometry ontology (MS)](https://www.ebi.ac.uk/ols/ontologies/ms) as the primary domain ontology (extended with metabolomics-specific concepts such as `Feature`), [ChEBI](https://www.ebi.ac.uk/chebi/) for chemical entities, [NCBITaxon](https://www.ncbi.nlm.nih.gov/taxonomy) for organisms, [ENVO](http://environmentontology.org/) for environments, [NCIT](https://ncithesaurus.nci.nih.gov/) for sample descriptors, CHMO for chromatography, OBI, and AFO, as well as ClassyFire and NPClassifier chemical classes. Qualified values follow the n-ary relation pattern: intermediate resources are typed with domain ontology terms and connected through generic SIO predicates, so adding a descriptor means typing a node rather than extending the predicate vocabulary. Annotations are attached to the assay that produced them (MetaboLights assignment file, Workbench analysis, or GNPS job) and linked through it to raw files and samples, never to the study as a whole. Studies and GNPS jobs are described as DCAT datasets, raw files as DCAT distributions, and repositories as DCAT catalogs; studies and jobs are linked with `dct:isReferencedBy` to the papers that describe them.
+
+    GNPS spectra are identified by their Universal Spectrum Identifier (USI), which also mints their IRI, so that the same spectrum receives the same node whichever source mentions it. Spectrum identity with a raw MassIVE scan is asserted with `SIO:001242`, and, following RDF 1.2 reification, each identity triple can be qualified by a reifier carrying the cosine score that supports the claim. The provenance chain therefore runs from a publication to its dataset, raw file, sample, spectrum, and annotation.
+
+    | Prefix | Namespace |
+    | --- | --- |
+    | `MBS` | `https://ns.inria.fr/metaboKG/schema/` |
+    | `MBD` | `https://ns.inria.fr/metaboKG/data/` |
+    | `prov` | `http://www.w3.org/ns/prov#` |
+    | `dcat` | `http://www.w3.org/ns/dcat#` |
+    | `dct` | `http://purl.org/dc/terms/` |
+    | `rdfs` | `http://www.w3.org/2000/01/rdf-schema#` |
+    | `owl` | `http://www.w3.org/2002/07/owl#` |
+    | `SIO` | `http://semanticscience.org/resource/SIO_` |
+    | `MS` | `http://purl.obolibrary.org/obo/MS_` |
+    | `CHEBI` | `http://purl.obolibrary.org/obo/CHEBI_` |
+    | `NCBITaxon` | `http://purl.obolibrary.org/obo/NCBITaxon_` |
+    | `ENVO` | `http://purl.obolibrary.org/obo/ENVO_` |
+    | `NCIT` | `http://purl.obolibrary.org/obo/NCIT_` |
+    | `CHMO` | `http://purl.obolibrary.org/obo/CHMO_` |
+    | `OBI` | `http://purl.obolibrary.org/obo/OBI_` |
+    | `AFR` | `http://purl.allotrope.org/ontologies/result#AFR_` |
+    | `skos` | `http://www.w3.org/2004/02/skos/core#` |
+    | `bibo` | `http://purl.org/ontology/bibo/` |
+    | `schema` | `http://schema.org/` |
+
+    The schema is designed to make the analytical layer of public metabolomics repositories queryable across sources: which chemical entities are associated with a spectrum and what evidence supports each association, which annotations were asserted for an entity and by which workflow, and in which studies, samples, organisms, and papers a compound or chemical class has been observed. This document specifies the classes and properties defined by MetaboKG together with their alignment to the reused ontologies."""@en ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dct:modified "2026-05-21"^^xsd:date ;
     dct:publisher <https://www.inria.fr> ;
@@ -307,23 +302,14 @@ prov:wasGeneratedBy a owl:ObjectProperty ;
         <https://w3id.org/emi#> ;
     dct:title "MetaboKG Ontology"@en ;
     bibo:status <http://purl.org/ontology/bibo/status/draft> ;
+    bibo:doi <https://doi.org/10.48550/arXiv.2605.24706> ;
+    dct:bibliographicCitation "Féraud, M., Boukhajou, D., Gandon, F., Nothias, L.-F. (2026). MetaboKG: An Analysis-Centric Knowledge Graph Framework for Untargeted Metabolomics. arXiv:2605.24706. https://doi.org/10.48550/arXiv.2605.24706. Open Access at: http://arxiv.org/abs/2605.24706" ;
     vann:preferredNamespacePrefix "MBS" ;
     vann:preferredNamespaceUri "https://ns.inria.fr/metaboKG/schema/" ;
     schema:codeRepository <https://github.com/HolobiomicsLab/MetaBoKG> ;
     schema:image <MetaboKG.svg> ;
-    widoco:introduction """<p>MetaboKG is an OWL ontology for representing untargeted LC-MS/MS metabolomics experiments end-to-end, from harmonized sample metadata and source-organism context to molecular networking outputs, library matches, and chemical classification. It solves three concrete problems left open by repository-native tables and existing exchange formats:</p>
-
-<ul>
-<li><strong>Fragmented annotation outputs.</strong> Results from Molecular Networking (MN), Feature-Based Molecular Networking (FBMN), and downstream tools are exposed as heterogeneous CSV/TSV files with inconsistent confidence reporting. MetaboKG maps these outputs to a common semantic structure that separates annotation data (spectra, features) from annotation metadata (identification results, chemical classes), so that quality descriptors such as MQScore, shared peaks, and mass error can be queried uniformly across collections.</li>
-<li><strong>Cross-workflow and incremental linkage.</strong> The <strong>Universal Annotation Identifier (UAI)</strong> extends the Universal Spectrum Identifier (USI) by decomposing it into reusable components (collection, run/file, scan, hit, feature). Entities produced at different processing stages can be connected by matching shared identifier components, datasets can be loaded first and annotated later, and identifiers remain stable even when metadata is sparse. File-level provenance is captured through <a href=\"https://www.w3.org/TR/vocab-dcat/\">DCAT</a> distributions.</li>
-<li><strong>Joining analytical results with sample context.</strong> Sample-level metadata harmonized in Pan-ReDU (source organism, environment, sample type, instrument, ionization) is linked to GNPS analytical outputs through the same UAI bridge, making it possible to ask in a single SPARQL query, for example, in which sample types and organisms a given InChIKey has been observed across the integrated repositories.</li>
-</ul>
-
-<p>The ontology is grounded in <a href=\"https://www.w3.org/TR/prov-o/\">PROV-O</a> to make analytical origin, file-level traceability, and cross-workflow linkage central design principles. Subjects are linked to qualifying values through the n-ary relation pattern: rather than committing to a context-specific datatype property for each value, an intermediate resource carries the value together with its semantic context through its <code>rdf:type</code>, drawn from a restricted set of complementary ontologies — the <a href=\"https://www.ebi.ac.uk/ols/ontologies/ms\">Mass Spectrometry ontology (MS)</a> as the primary domain ontology (extended for metabolomics-specific needs such as the Feature concept), <a href=\"https://www.ebi.ac.uk/chebi/\">ChEBI</a> for chemical entities, <a href=\"https://www.ncbi.nlm.nih.gov/taxonomy\">NCBITaxon</a> for organisms, <a href=\"http://environmentontology.org/\">ENVO</a> for environmental context, and <a href=\"https://ncithesaurus.nci.nih.gov/\">NCIT</a> for descriptors such as sample type and life stage. Predicates connecting subjects to these intermediate resources are reused from <a href=\"http://semanticscience.org/\">SIO</a>, whose generic relations come with inverse counterparts already declared.</p>
-
-<p>This document specifies the classes and properties defined by MetaboKG together with their alignment to the reused ontologies. An example knowledge graph built with this ontology, covering 680 GNPS molecular networking jobs and their associated Pan-ReDU metadata, is distributed alongside the ontology in the <code>Graph</code> directory and illustrates the competency questions that MetaboKG is designed to support.</p>"""@en ;
-    owl:versionIRI :1.0.0 ;
-    owl:versionInfo "1.0.0" .
+    owl:versionIRI :2.0.0 ;
+    owl:versionInfo "2.0.0" .
 
 MBS:FBMN a owl:Class ;
     rdfs:label "Feature-Based Molecular Networking" ;
@@ -334,45 +320,6 @@ MBS:MolecularNetworking a owl:Class ;
     rdfs:label "Molecular Networking" ;
     rdfs:comment "A molecular networking is a computational approach used in GNPS workflow to group and visualize related spectra based on their similarity, often used to identify and annotate compounds in complex mixtures." ;
     rdfs:subClassOf MS:1001080 .
-
-MBS:annotation a owl:ObjectProperty ;
-    rdfs:label "annotation file" ;
-    rdfs:comment "A property linking a universal annotation identifier to its annotation distribution file." ;
-    rdfs:domain MBS:UAI ;
-    rdfs:range dcat:Distribution ;
-    owl:inverseOf MBS:annotationOf .
-
-MBS:collectionID a owl:ObjectProperty ;
-    rdfs:label "collection ID" ;
-    rdfs:comment "A property linking a universal annotation identifier to its collection identifier." ;
-    rdfs:domain MBS:UAI ;
-    rdfs:range MS:1000878 ;
-    owl:inverseOf MBS:collectionIDOf .
-
-MBS:feature a owl:ObjectProperty ;
-    rdfs:label "feature" ;
-    rdfs:comment "A property linking a universal annotation identifier to its feature identifier." ;
-    rdfs:domain MBS:UAI ;
-    rdfs:range xsd:integer .
-
-MBS:hit a owl:ObjectProperty ;
-    rdfs:label "hit" ;
-    rdfs:comment "A property linking a universal annotation identifier to its hit count." ;
-    rdfs:domain MBS:UAI ;
-    rdfs:range xsd:integer .
-
-MBS:mzml a owl:ObjectProperty ;
-    rdfs:label "mzML file" ;
-    rdfs:comment "A property linking a universal annotation identifier to its mzML distribution file." ;
-    rdfs:domain MBS:FeatureAbundance,
-        MBS:UAI ;
-    rdfs:range MS:1003083 .
-
-MBS:scan a owl:ObjectProperty ;
-    rdfs:label "scan" ;
-    rdfs:comment "A property linking a universal annotation identifier to its scan identifier." ;
-    rdfs:domain MBS:UAI ;
-    rdfs:range xsd:integer .
 
 <https://orcid.org/0000-0001-6711-6719> org:memberOf <https://icn.univ-cotedazur.fr>,
         <https://univ-cotedazur.fr>,
@@ -389,20 +336,67 @@ MBS:scan a owl:ObjectProperty ;
         <https://www.inria.fr> ;
     foaf:name "Fabien Gandon"@en .
 
+MBD:GNPS a dcat:Catalog , owl:NamedIndividual ;
+    rdfs:label "GNPS"@en ;
+    dct:title "GNPS"@en ;
+    dct:identifier "GNPS" ;
+    dct:description "Global Natural Products Social Molecular Networking (GNPS) is an open-access, community-curated analysis platform for sharing natural product mass spectrometry data and enabling continuous, automatic reanalysis of deposited living datasets."@en ;
+    foaf:homepage <https://gnps.ucsd.edu/>,
+        <https://gnps2.org/> ;
+    dct:creator "GNPS team, Center for Computational Mass Spectrometry, University of California San Diego" ;
+    dct:publisher "University of California San Diego" ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:accessRights "open access" ;
+    dct:source <https://doi.org/10.1038/nbt.3597> ;
+    dct:issued "2016-08"^^xsd:gYearMonth ;
+    dct:conformsTo <https://www.w3.org/TR/vocab-dcat-3/> .
+
+MBD:MassIVE a dcat:Catalog , owl:NamedIndividual ;
+    rdfs:label "MassIVE"@en ;
+    dct:title "MassIVE"@en ;
+    dct:identifier "MassIVE" ;
+    dct:description "MassIVE is a community resource and repository infrastructure for reproducible mass spectrometry-based proteomics, storing raw experimental data, experimental design metadata, quantitative analysis workflow scripts, intermediate files and alternative reanalyses, compatible with all mass spectrometry data acquisition types and computational analysis tools."@en ;
+    foaf:homepage <https://massive.ucsd.edu/> ;
+    dct:creator "Center for Computational Mass Spectrometry, University of California San Diego" ;
+    dct:publisher "University of California San Diego" ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:accessRights "open access" ;
+    dct:source <https://doi.org/10.1038/s41592-020-0955-0> ;
+    dct:issued "2020-10"^^xsd:gYearMonth ;
+    dct:conformsTo <https://www.w3.org/TR/vocab-dcat-3/> .
+
+MBD:MetaboLights a dcat:Catalog , owl:NamedIndividual ;
+    rdfs:label "MetaboLights"@en ;
+    dct:title "MetaboLights"@en ;
+    dct:identifier "MetaboLights" ;
+    dct:description "MetaboLights is a general-purpose, open-access repository for metabolomics studies, their raw experimental data and associated metadata, maintained by EMBL-EBI and powered by the open-source ISA framework; studies receive stable unique accession numbers such as MTBLS1."@en ;
+    foaf:homepage <https://www.ebi.ac.uk/metabolights/> ;
+    dct:creator "MetaboLights team, EMBL-EBI" ;
+    dct:publisher "European Molecular Biology Laboratory - European Bioinformatics Institute (EMBL-EBI)" ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:accessRights "open access" ;
+    dct:source <https://doi.org/10.1093/nar/gks1004> ;
+    dct:issued "2013-01-01"^^xsd:date ;
+    dct:conformsTo <https://www.w3.org/TR/vocab-dcat-3/> .
+
+MBD:MetabolomicsWorkbench a dcat:Catalog, owl:NamedIndividual ;
+    rdfs:label "Metabolomics Workbench"@en ;
+    dct:title "Metabolomics Workbench"@en ;
+    dct:identifier "Metabolomics Workbench" ;
+    dct:description "The Metabolomics Workbench is a public repository for metabolomics metadata and experimental data spanning species and analytical platforms, as well as metabolite standards, protocols, tutorials and analysis tools; it is part of the NIH Common Fund's Metabolomics Program."@en ;
+    foaf:homepage <https://www.metabolomicsworkbench.org/> ;
+    dct:creator "National Metabolomics Data Repository (NMDR), San Diego Supercomputer Center, University of California San Diego" ;
+    dct:publisher "NIH Common Fund" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dct:accessRights "open access" ;
+    dct:source <https://doi.org/10.1093/nar/gkv1042> ;
+    dct:issued "2016-01-04"^^xsd:date ;
+    dct:conformsTo <https://www.w3.org/TR/vocab-dcat-3/> .
+
 MBS:FeatureAbundance a owl:Class ;
     rdfs:label "Feature Abundance" ;
     rdfs:comment "A class representing the abundance of a feature, typically measured as intensity or area under the curve in mass spectrometry data."@en ;
     rdfs:subClassOf AFR:0001073 .
-
-AFR:0001073 a owl:Class ;
-    rdfs:label "peak area" ;
-    rdfs:subClassOf AFR:0000947,
-        AFR:0003009 ;
-    rdfs:isDefinedBy <http://purl.allotrope.org/voc/afo/REC/2026/09/aft> ;
-    skos:changeNote "2018-07-19 Definition changed. [Allotrope]",
-        "2024-06-16 Changed parent term. [Allotrope]" ;
-    skos:definition "A peak facet that quantitates the area enclosed by a peak and the selected baseline. [Allotrope]" ;
-    skos:prefLabel "peak area" .
 
 MBS:LibrarySpecrumQuality a owl:Class ;
     rdfs:label "Library spectrum quality" ;
@@ -421,15 +415,9 @@ MBS:MeanRT a owl:Class ;
     rdfs:subClassOf MS:1000894,
         MS:1002962 .
 
-MBS:SpectrumAnnotation a owl:Class ;
-    rdfs:label "Spectrum Annotation" ;
-    rdfs:comment "A class representing the annotation of spectra based on various criteria."@en ;
-    skos:exactMatch emi:SpectrumAnnotation .
-
 MBS:ChemicalClassAnnotation a owl:Class ;
     rdfs:label "Chemical Class Annotation" ;
     rdfs:comment "A class representing the classification of chemical entities into classes based on their structural or spectral characteristics."@en ;
-    rdfs:subClassOf MBS:SpectrumAnnotation ;
     skos:exactMatch emi:ChemicalTaxonAnnotation .
 
 MBS:Feature a owl:Class ;
@@ -440,13 +428,7 @@ MBS:Feature a owl:Class ;
 MBS:MolecularAnnotation a owl:Class ;
     rdfs:label "Molecular Annotation" ;
     rdfs:comment "A class representing the annotation of molecular entities based on spectral data."@en ;
-    rdfs:subClassOf MBS:SpectrumAnnotation ;
     skos:closeMatch emi:StructuralAnnotation .
-
-MBS:UAI a owl:Class ;
-    rdfs:label "Universal Annotation Identifier" ;
-    rdfs:comment "A class representing a universal identifier for molecular annotation entities across workflows."@en ;
-    rdfs:subClassOf SIO:000115 .
 
 MBS:CF_Level6 a owl:Class ;
     rdfs:label "Classyfire Level 6" ;
@@ -525,7 +507,6 @@ isa:process skos:narrowMatch SIO:001049 ,             # sampling
 isa:data_transformation skos:narrowMatch MBS:MolecularNetworking ,
         MBS:FBMN .
 isa:raw_data_file skos:narrowMatch MS:1003083 .       # MS raw data file
-isa:identifier skos:narrowMatch MBS:UAI .
 isa:characteristic skos:narrowMatch SIO:001013 ,      # age
         SIO:010029 ,                                  # biological sex
         SIO:010057 .                                  # life status

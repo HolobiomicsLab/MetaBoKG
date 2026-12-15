@@ -31,7 +31,7 @@ PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
 SELECT DISTINCT ?usi ?step ?value ?valueLabel
 WHERE {
-  VALUES ?usi { "mzspec:MTBLS4823:FILES/DERIVED_FILES/pos_Ex3_L_UE_Null_10-MSMS_1-C__3_01_25289.mzML" }
+  # VALUES ?usi { "mzspec:MTBLS4823:FILES/DERIVED_FILES/pos_Ex3_L_UE_Null_10-MSMS_1-C__3_01_25289.mzML" }
   ?rawFile SIO:000673 ?usi ;
            a MS:1003083 ;
            prov:wasDerivedFrom ?sample .
@@ -72,3 +72,4 @@ WHERE {
   }
   OPTIONAL { ?value rdfs:label ?valueLabel }
 }
+LIMIT 1

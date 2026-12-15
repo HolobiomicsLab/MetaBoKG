@@ -1356,25 +1356,8 @@
     rml:class dcat:Catalog
   ] ;
   rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ rml:constant "GNPS" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:constant <https://gnps.ucsd.edu/> ; rml:termType rml:IRI ],
-                  [ rml:constant <https://gnps2.org/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <Task_URI> ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:license ;
-    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights ;
-    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries

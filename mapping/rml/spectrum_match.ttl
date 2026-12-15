@@ -113,37 +113,10 @@
 
 <#MASSIVE_Catalog_Mapping> a rml:TriplesMap ;
   rml:logicalSource <#Matches_LogicalSource> ;
-  rml:subjectMap [
-    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/MassIVE> ;
-    rml:class dcat:Catalog
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ rml:constant "MassIVE" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:creator ;
-    rml:objectMap [ rml:constant "Center for Computational Mass Spectrometry, University of California San Diego" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:publisher ;
-    rml:objectMap [ rml:constant "University of California San Diego" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:constant <https://massive.ucsd.edu/> ; rml:termType rml:IRI ] ;
-  ] ;
+  rml:subject MBD:MassIVE ;
   rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <#MASSIVE_Dataset_URI> ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:license ;
-    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights ;
-    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 <#MASSIVE_File_URI>

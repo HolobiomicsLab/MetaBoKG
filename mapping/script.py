@@ -1493,6 +1493,10 @@ def _mw_sample_files(
     repo = _repo_files()
     tree = repo._tree(study_id)
     mode = (ion_mode or "").strip().lower()[:3]
+    chrom = mwtabfile.get("CHROMATOGRAPHY") or {}
+    chromatography = tuple(
+        str(chrom.get(k) or "") for k in ("COLUMN_NAME", "CHROMATOGRAPHY_TYPE")
+    )
     rows = []
     for factor in factors:
         sample = str(factor.get("Sample ID") or "").strip()
@@ -1512,7 +1516,7 @@ def _mw_sample_files(
             rows.extend(
                 (sample, path)
                 for name in names
-                for path in repo.expand(study_id, name, ion_mode)
+                for path in repo.expand(study_id, name, ion_mode, chromatography)
                 if exact or (path in tree["paths"] if tree else repo(study_id, path) in repo.redu.usis)
             )
     # Sample ID = file name, for the samples no column links to a file
@@ -1528,7 +1532,7 @@ def _mw_sample_files(
             if sample and sample not in listed:
                 rows.extend(
                     (sample, path)
-                    for path in repo.expand(study_id, sample, ion_mode)
+                    for path in repo.expand(study_id, sample, ion_mode, chromatography)
                     if path in tree["paths"]
                 )
     files = pd.DataFrame(rows, columns=["sample", "filename"]).drop_duplicates()
@@ -1960,15 +1964,18 @@ class ReduFileUsis:
         )
         return dict(zip(zip(keyed["ATTRIBUTE_DatasetAccession"], keyed["key"]), keyed["USI"]))
 
+    def find(self, massive_id: str, path: str) -> str | None:
+        """The USI Pan-ReDU lists for this file, extension aside, or None."""
+        return (
+            self.by_path.get((massive_id, _redu_path_key(path)))
+            or self.by_parent_stem.get((massive_id, _redu_parent_stem_key(path)))
+            or self.by_stem.get((massive_id, _redu_stem_key(path)))
+        )
+
     def __call__(self, massive_id: str, path: str) -> str:
         usi = self.cache.get((massive_id, path))
         if usi is None:
-            usi = (
-                self.by_path.get((massive_id, _redu_path_key(path)))
-                or self.by_parent_stem.get((massive_id, _redu_parent_stem_key(path)))
-                or self.by_stem.get((massive_id, _redu_stem_key(path)))
-                or f"mzspec:{massive_id}:{path}"
-            )
+            usi = self.find(massive_id, path) or f"mzspec:{massive_id}:{path}"
             self.cache[(massive_id, path)] = usi
         return usi
 
@@ -1984,6 +1991,20 @@ _ARCHIVE_EXTENSIONS = (".zip", ".gz", ".tar.gz", ".tgz", ".tar", ".7z", ".rar")
 _POLARITY_MARK = re.compile(r"^[-_ .]?([+-]|pos(itive)?|neg(ative)?)$", re.IGNORECASE)
 # a polarity word in a folder or file name: Neg/, HILIC_pos_QE/, x-NEG1.raw
 _POLARITY_WORD = re.compile(r"(?<![a-z])(pos|neg)(?=itive|ative|[^a-z]|$)")
+# the same marks glued to a word in camelCase (mzXMLNeg, mzXMLPos), and the
+# ions of capillary electrophoresis folders (Anion = negative, Cation = positive)
+_POLARITY_CAMEL = re.compile(r"(?<=[A-Za-z0-9])(Pos|Neg)(?:itive|ative)?(?![a-z])")
+# words of a column or chromatography description that name no phase
+_CHROM_STOPWORDS = {
+    "the", "and", "with", "for", "column", "waters", "agilent", "thermo", "phenomenex",
+    "acquity", "inc", "lc", "ms", "hplc", "uplc", "mzml", "mzxml", "raw", "data",
+    "file", "files", "folder", "metabolites", "metabolite", "um", "mm", "min",
+}
+
+
+def _tokens(text: str) -> set[str]:
+    """Lower-case words (letters and digits) of a path or description."""
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
 # the end of one file name in a list of several: "a (1).mzML b (1).mzML"
 _AFTER_DATA_EXT = re.compile(
     r"(\.(?:mzml|mzxml|mzdata|raw|wiff|cdf|d))(?:\s*[,;/]\s*|\s+)(?=\S)", re.IGNORECASE
@@ -2059,10 +2080,31 @@ class RepoFileUsis:
     def _listed(self, study_id: str, path: str) -> bool:
         return f"mzspec:{study_id}:{path}" in self.redu.usis
 
-    def _siblings(self, study_id: str, paths: list[str]) -> list[str]:
+    def _narrow(self, paths: list[str], mode: str, chromatography: tuple[str, ...]) -> list[str]:
+        """Files of the same name kept for an analysis: those of its
+        polarity, else the unmarked ones its chromatography picks."""
+        if mode in ("pos", "neg"):
+            marked_mode = [p for p in paths if self._polarity(p) == mode]
+            if marked_mode:
+                paths = marked_mode
+            else:
+                # no folder tells the polarity: the files of the other
+                # polarity are out, the unmarked ones (HILIC/, AMIDE/) stay
+                # and only the chromatography may pick one of them
+                unmarked = [p for p in paths if self._polarity(p) is None]
+                paths = self._by_chromatography(unmarked, chromatography)
+                paths = paths if len(paths) == 1 else []
+        if len(paths) > 1 and chromatography:
+            paths = self._by_chromatography(paths, chromatography)
+        return paths
+
+    def _siblings(
+        self, study_id: str, paths: list[str], mode: str = "", chromatography: tuple[str, ...] = ()
+    ) -> list[str]:
         """Paths, plus the converted copy Pan-ReDU lists of a file it does
         not (x.raw named, x.mzML listed): same folder and stem first, else
-        same stem anywhere in the tree when that is a single file."""
+        same stem anywhere in the tree when that is a single file (or, with
+        several copies, the one of the analysis polarity or column)."""
         tree = self._tree(study_id)
         out = list(paths)
         for path in paths:
@@ -2077,16 +2119,52 @@ class RepoFileUsis:
                     p for p in tree["by_stem"].get(_redu_stem_key(path), [])
                     if p != path and self._listed(study_id, p)
                 ]
+                if len(listed) > 1:
+                    # one copy per polarity or column (mzXMLNeg/, mzXMLPos/)
+                    listed = self._narrow(listed, mode, chromatography)
                 listed = listed if len(listed) == 1 else []
             out.extend(listed)
         return list(dict.fromkeys(out))
 
     @staticmethod
     def _polarity(path: str) -> str | None:
-        hit = _POLARITY_WORD.findall(path.lower())
-        return hit[-1][:3] if hit else None
+        """pos or neg, from the last polarity mark of a path (Neg/, x-pos.raw,
+        mzXMLNeg/, Anion/ = neg, Cation/ = pos)."""
+        hits = [(m.start(), m.group(1)[:3]) for m in _POLARITY_WORD.finditer(path.lower())]
+        hits += [(m.start(), m.group(1).lower()) for m in _POLARITY_CAMEL.finditer(path)]
+        hits += [
+            (m.start(), "neg" if m.group(0) == "anion" else "pos")
+            for m in re.finditer(r"(?<![a-z])(?:anion|cation)(?![a-z])", path.lower())
+        ]
+        return max(hits)[1] if hits else None
 
-    def expand(self, study_id: str, name: str, ion_mode: str | None = None) -> list[str]:
+    @staticmethod
+    def _by_chromatography(paths: list[str], hints: tuple[str, ...]) -> list[str]:
+        """Narrow files of the same name to the folder of the analysis column.
+
+        The words of a path that not all candidates share (HILIC against
+        AMIDE) are compared with the words of each hint, the column name
+        first, then the chromatography type: the XBridge Amide column of an
+        analysis typed HILIC is the AMIDE folder, not the HILIC one. A hint
+        that keeps none or all of the candidates tells nothing and the next
+        one is tried.
+        """
+        words = [_tokens(p.rsplit("/", 1)[0]) for p in paths]
+        common = set.intersection(*words) if words else set()
+        for hint in hints:
+            hint_words = _tokens(hint or "") - _CHROM_STOPWORDS
+            kept = [p for p, w in zip(paths, words) if (w - common) & hint_words]
+            if 0 < len(kept) < len(paths):
+                return kept
+        return paths
+
+    def expand(
+        self,
+        study_id: str,
+        name: str,
+        ion_mode: str | None = None,
+        chromatography: tuple[str, ...] = (),
+    ) -> list[str]:
         """The tree files a mwTab RAW_FILE_NAME entry stands for.
 
         A name the tree holds stands for itself. Otherwise it may be several
@@ -2095,23 +2173,27 @@ class RepoFileUsis:
         5_Pos"), taken when the tree holds each of them; a sample name whose
         files carry a polarity mark ("DS1-28-02" for DS1-28-02-.raw and
         DS1-28-02+.raw); or a stem several folders hold (Neg/x.mzXML,
-        Pos/x.mzXML), narrowed to the analysis ``ion_mode``. A file Pan-ReDU
-        lists only as a converted copy brings that copy along. Anything else
-        is kept as is.
+        Pos/x.mzXML), narrowed to the analysis ``ion_mode`` and then to its
+        ``chromatography`` (column name, type: HILIC/, AMIDE/). A file
+        Pan-ReDU lists only as a converted copy brings that copy along.
+        Anything else is kept as is.
         """
         tree = self._tree(study_id)
         clean = re.sub(r"^(\./|/)+", "", name.strip().replace("\\", "/"))
         if tree is None:
             return [name]
+        mode = (ion_mode or "").strip().lower()[:3]
         path = self._resolve(study_id, clean)
         if path:
-            return self._siblings(study_id, [path])
+            return self._siblings(study_id, [path], mode, chromatography)
         for parts in (_split_after_data_ext(clean), clean.split()):
             parts = [p.strip() for p in parts if p.strip()]
             if len(parts) > 1:
                 paths = [self._resolve(study_id, p) for p in parts]
                 if all(paths):
-                    return self._siblings(study_id, list(dict.fromkeys(paths)))
+                    return self._siblings(
+                        study_id, list(dict.fromkeys(paths)), mode, chromatography
+                    )
         stem = _redu_stem_key(clean)
         marked = [
             p for key, paths in tree["by_stem"].items()
@@ -2120,14 +2202,11 @@ class RepoFileUsis:
         ]
         if marked:
             return marked
-        same = tree["by_stem"].get(stem, [])
-        mode = (ion_mode or "").strip().lower()[:3]
-        if mode in ("pos", "neg"):
-            same = [p for p in same if self._polarity(p) == mode]
+        same = self._narrow(tree["by_stem"].get(stem, []), mode, chromatography)
         listed = [p for p in same if self._listed(study_id, p)]
         same = listed or same
         if 0 < len(same) <= 2:
-            return self._siblings(study_id, same)
+            return self._siblings(study_id, same, mode, chromatography)
         return [name]
 
     def __call__(self, study_id: str, name: str) -> str:
@@ -2143,6 +2222,13 @@ class RepoFileUsis:
                 for ext in _ARCHIVE_EXTENSIONS:
                     if usi not in self.redu.usis and usi + ext in self.redu.usis:
                         usi += ext
+                # ... or lists the same file under another extension:
+                # x.d.tar.gz / x.d.zip, x.raw.rar / x.raw.zip, x.CDF.gz /
+                # x.CDF.zip, or the converted copy (x.d.zip / x.mzML.zip).
+                # The match is on the file name without its extensions,
+                # and only taken when Pan-ReDU has a single such file.
+                if usi not in self.redu.usis:
+                    usi = self.redu.find(study_id, path) or usi
             else:
                 usi = self.redu(study_id, clean)
             self.cache[key] = usi

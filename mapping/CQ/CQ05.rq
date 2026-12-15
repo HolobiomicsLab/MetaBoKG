@@ -35,9 +35,9 @@ PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 SELECT ?annotation ?step ?process
        (COUNT(DISTINCT ?entity) AS ?nEntities) (SAMPLE(?entity) AS ?exampleEntity)
 WHERE {
-  VALUES ?annotation {
-    <https://ns.inria.fr/metaboKG/data/molecular_annotation/2zU2EEfYoGoHDmbG6rw6xN>  # MetaboLights (MTBLS1051)
-  }
+  # VALUES ?annotation {
+  #   <https://ns.inria.fr/metaboKG/data/molecular_annotation/2zU2EEfYoGoHDmbG6rw6xN>  # MetaboLights (MTBLS1051)
+  # }
   {
     ?annotation prov:wasGeneratedBy ?act . ?act a ?actType .
     FILTER (?actType != owl:NamedIndividual)
@@ -80,3 +80,4 @@ WHERE {
   }
 }
 GROUP BY ?annotation ?step ?process
+LIMIT 10

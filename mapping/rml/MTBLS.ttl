@@ -321,33 +321,10 @@
 
 <#MTBLS_Catalog_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MTBLS_LogicalSource>;
-  rml:subjectMap [
-    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/MetaboLights>;
-    rml:class dcat:Catalog
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:title;
-    rml:objectMap [ rml:constant "MetaboLights"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:creator;
-    rml:objectMap [ rml:constant "MetaboLights team, EMBL-EBI"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:publisher;
-    rml:objectMap [ rml:constant "European Molecular Biology Laboratory - European Bioinformatics Institute (EMBL-EBI)"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage;
-    rml:objectMap [ rml:constant <https://www.ebi.ac.uk/metabolights/>; rml:termType rml:IRI ];
-  ];
+  rml:subject MBD:MetaboLights;
   rml:predicateObjectMap [
     rml:predicate dcat:dataset;
     rml:objectMap <#MTBLS_Study_URI>;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights;
-    rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
   ].
 
 #################################################################
@@ -463,13 +440,6 @@
     rml:objectMap [
       rml:constant "Feature";
       rml:datatype xsd:string
-    ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate MBS:id;
-    rml:objectMap [
-      rml:reference "SML_ID";
-      rml:datatype xsd:int
     ];
   ];
   rml:predicateObjectMap [

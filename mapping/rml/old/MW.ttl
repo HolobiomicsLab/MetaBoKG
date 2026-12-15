@@ -1,0 +1,652 @@
+@prefix rml: <http://w3id.org/rml/>.
+@prefix MBS: <https://ns.inria.fr/metaboKG/schema/>.
+@prefix MS: <http://purl.obolibrary.org/obo/MS_>.
+@prefix SIO: <http://semanticscience.org/resource/SIO_>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix func: <https://ns.inria.fr/metaboKG/schema/function/>.
+
+#################################################################
+# Metabolomics Workbench (MW) - mwTab export
+#
+# Logical sources written by mw_to_dfs (mapping/script.py):
+#   mw_metabolites: one row per metabolite of an analysis with a non-zero
+#     abundance in a sample tied to a data file (a metabolite without one
+#     gives no node)
+#     (MS_METABOLITE_DATA / NMR "Metabolites" table).
+#     columns: Metabolite, moverz_quant, ri, ri_type, pubchem_id,
+#              pubchem_cid (cleaned), inchi_key (the study's, else PubChem's),
+#              smiles, inchi (PubChem's, by pubchem_cid, else by inchi_key),
+#              kegg_id, other_id,
+#              other_id_type, study_id, analysis_id, instrument,
+#              ion_mode (Positive | Negative), annotation_file, chebi,
+#              chebi_match
+#   mw_annotation_files: one row per (metabolite, raw file of a sample where
+#     the "Data" table gives it a non-zero abundance), resolved by mw_to_dfs
+#     through the sample: the annotation -> raw file link, with no join here.
+#     No abundance node is mapped.
+#     columns: Metabolite, USI, study_id, analysis_id
+#   mw_files: one row per (sample, raw file), from SUBJECT_SAMPLE_FACTORS
+#     (RAW_FILE_NAME and its variants, else Sample ID = file name).
+#     columns: study_id, sample, filename, USI, in_pan_redu, analysis_id
+#
+# A metabolite row of an analysis is a feature (quantitation m/z)
+# together with the metabolite it was named as, so it gives one
+# MBS:Feature and one MBS:MolecularAnnotation derived from it.
+#################################################################
+
+<MW_Unique_Key> rml:template "{study_id}_{analysis_id}_{Metabolite}".
+
+<MW_Analysis_Key> rml:template "{study_id}_{analysis_id}".
+
+#################################################################
+# Logical Source
+#################################################################
+
+<#MW_Metabolites_LogicalSource> a rml:LogicalSource;
+  rml:source "mapping/tmp/mw_metabolites.csv";
+  rml:referenceFormulation rml:CSV .
+
+<#MW_AnnotationFiles_LogicalSource> a rml:LogicalSource;
+  rml:source "mapping/tmp/mw_annotation_files.csv";
+  rml:referenceFormulation rml:CSV .
+
+#################################################################
+# Subject URI definitions
+#################################################################
+
+<#MW_Study_URI>
+  rml:template "https://ns.inria.fr/metaboKG/data/study/{study_id}" ;
+  rml:class dcat:Dataset, prov:Collection.
+
+<#MW_File_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/annotation_file/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MW_Analysis_Key> ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Distribution.
+
+<#MW_Feature_URI>
+  rml:template "https://ns.inria.fr/metaboKG/data/feature/{study_id}_{analysis_id}_{Metabolite}" ;
+  rml:class MBS:Feature.
+
+<#MW_Annotation_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/molecular_annotation/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MW_Unique_Key> ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MBS:MolecularAnnotation.
+
+#################################################################
+# mwTab file attribute URIs
+#################################################################
+
+# Same IRIs as the GNPS library spectrum ion mode (MS:1000076 / MS:1000077)
+<#MW_IonMode_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:pan_mapping ;
+    rml:input [
+      rml:inputValueMap [
+        rml:reference "ion_mode"
+      ] ;
+      rml:parameter func:value ;
+    ], [
+      rml:inputValueMap [
+        rml:template "IonMode"
+      ] ;
+      rml:parameter func:column ;
+    ]
+  ] .
+
+#################################################################
+# Feature attribute URIs
+#################################################################
+
+<#MW_Feature_MZ_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/feature-mz/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "moverz_quant"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000514. # m/z array, as FBMN features
+
+<#MW_RetentionIndex_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/retention-index/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{analysis_id}_{Metabolite}_{ri}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] .
+
+#################################################################
+# Annotation attribute URIs
+#################################################################
+
+<#MW_InChIKey_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/inchikey/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{analysis_id}_{Metabolite}_{inchi_key}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1002894. # InChIKey
+
+<#MW_Smiles_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/smiles/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{analysis_id}_{Metabolite}_{smiles}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1000868. # SMILES formula
+
+<#MW_InChI_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/inchi/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{analysis_id}_{Metabolite}_{inchi}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1003403. # InChI
+
+#################################################################
+# Catalog: the repository listing the studies
+#################################################################
+
+<#MW_Catalog_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap [
+    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/MetabolomicsWorkbench>;
+    rml:class dcat:Catalog
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [ rml:constant "Metabolomics Workbench"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:creator;
+    rml:objectMap [ rml:constant "National Metabolomics Data Repository (NMDR), San Diego Supercomputer Center, University of California San Diego"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:publisher;
+    rml:objectMap [ rml:constant "NIH Common Fund"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate foaf:homepage;
+    rml:objectMap [ rml:constant <https://www.metabolomicsworkbench.org/>; rml:termType rml:IRI ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:dataset;
+    rml:objectMap <#MW_Study_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:license;
+    rml:objectMap [ rml:constant <https://creativecommons.org/licenses/by-nc-nd/4.0/>; rml:termType rml:IRI ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights;
+    rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
+  ].
+
+#################################################################
+# Study and mwTab file
+#################################################################
+
+<#MW_Study_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Study_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Metabolomics Workbench study";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier;
+    rml:objectMap [
+      rml:reference "study_id";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:landingPage;
+    rml:objectMap [
+      rml:template "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID={study_id}";
+      rml:termType rml:IRI
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:distribution;
+    rml:objectMap <#MW_File_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:license;
+    rml:objectMap [ rml:reference "license_url"; rml:termType rml:IRI ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights;
+    rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
+  ].
+
+<#MW_File_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_File_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "mwTab file";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:template "{study_id}_{analysis_id}.json";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dcat:downloadURL;
+    rml:objectMap [
+      rml:template "https://www.metabolomicsworkbench.org/rest/study/analysis_id/{analysis_id}/mwtab/json";
+      rml:termType rml:IRI
+    ];
+  ];
+  # the ion mode of the analysis the file holds
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#MW_IonMode_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:license;
+    rml:objectMap [ rml:reference "license_url"; rml:termType rml:IRI ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:accessRights;
+    rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
+  ].
+
+#################################################################
+# Feature
+#################################################################
+
+<#MW_Feature_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Feature_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Feature";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000223; # has property
+    rml:objectMap <#MW_Feature_MZ_URI>,
+      <#MW_RetentionIndex_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MW_File_URI>;
+  ].
+
+<#MW_Feature_MZ_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Feature_MZ_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Feature m/z";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "moverz_quant";
+      rml:datatype xsd:double
+    ];
+  ].
+
+# No MS term for a retention index: the index type (Kovats, ...) given by
+# the study says what it is
+<#MW_RetentionIndex_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_RetentionIndex_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Retention index";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "ri";
+      rml:datatype xsd:double
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:type;
+    rml:objectMap [
+      rml:reference "ri_type";
+      rml:datatype xsd:string
+    ];
+  ].
+
+#################################################################
+# Molecular annotation
+#################################################################
+
+<#MW_Annotation_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Annotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:reference "Metabolite";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [
+      rml:template "PUBCHEM.COMPOUND:{pubchem_cid}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [
+      rml:template "KEGG.COMPOUND:{kegg_id}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate oboInOwl:hasDbXref;
+    rml:objectMap [
+      rml:template "{other_id_type}:{other_id}";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#MW_Smiles_URI>,
+      <#MW_InChI_URI>,
+      <#MW_InChIKey_URI>;
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MW_Feature_URI>;
+  ].
+
+<#MW_InChIKey_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_InChIKey_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "InChIKey";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "inchi_key" ];
+  ].
+
+# from PubChem, by the study's CID, else by its InChIKey (mapping/script.py,
+# _add_pubchem_structures)
+<#MW_Smiles_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Smiles_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "SMILES";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "smiles" ];
+  ].
+
+<#MW_InChI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_InChI_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "InChI";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [ rml:reference "inchi" ];
+  ].
+
+
+#################################################################
+# ChEBI class of the annotated compound (http://purl.obolibrary.org/obo/
+# CHEBI_<id>), resolved by mapping/script.py (add_chebi_columns, as for
+# GNPS). An annotation with no ChEBI entry gets no link.
+# chebi: identified exactly (InChIKey, ChEBI ID, CAS number) or through the
+# PubChem CID given by the study
+#################################################################
+
+# the ChEBI class itself, as the ontology names it
+<#MW_ChEBI_URI>
+  rml:template "http://purl.obolibrary.org/obo/CHEBI_{chebi}" .
+
+<#MW_Annotation_ChEBI_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Metabolites_LogicalSource>;
+  rml:subjectMap <#MW_Annotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate SIO:000008; # has attribute
+    rml:objectMap <#MW_ChEBI_URI>;
+  ].
+
+#################################################################
+# Raw files (mzML, mzXML, CDF, ...) of the samples
+#
+# Keyed on the USI mzspec:<study>:<path>, the path being the file's in the
+# study tree (data_retriever/download_studies.py, file_tree.json), as Pan-ReDU
+# builds it: a file Pan-ReDU lists (in_pan_redu) gets the same IRI as
+# <URI_mzmlFile> in PanRedu.ttl and <#MASSIVE_File_URI> in spectrum_match.ttl.
+# mwTab file -> prov:wasDerivedFrom -> raw file; an annotation is derived
+# from the raw files of the samples its metabolite was measured in (non-zero
+# abundance).
+#################################################################
+
+<#MW_Files_LogicalSource> a rml:LogicalSource;
+  rml:source "mapping/tmp/mw_files.csv";
+  rml:referenceFormulation rml:CSV .
+
+<#MW_RawFile_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/file/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:reference "USI"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class dcat:Distribution, MS:1003083. # mass spectrometry data file
+
+<#MW_RawFile_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Files_LogicalSource>;
+  rml:subjectMap <#MW_RawFile_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "raw file";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [
+      rml:reference "filename";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate SIO:000673;
+    rml:objectMap [
+      rml:reference "USI";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#MW_Study_RawFile_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Files_LogicalSource>;
+  rml:subjectMap <#MW_Study_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dcat:distribution;
+    rml:objectMap <#MW_RawFile_URI>;
+  ].
+
+<#MW_SourceFile_RawFile_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Files_LogicalSource>;
+  rml:subjectMap <#MW_File_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MW_RawFile_URI>;
+  ].
+
+<#MW_Annotation_RawFile_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_AnnotationFiles_LogicalSource>;
+  rml:subjectMap <#MW_Annotation_URI>;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasDerivedFrom;
+    rml:objectMap <#MW_RawFile_URI>;
+  ].
+
+#################################################################
+# Papers citing the study (data_retriever/MM_papers_summary.csv)
+#
+# IRI = DOI URL, as <#Paper_URI> in spectrum_match.ttl, so a paper
+# shared with the GNPS jobs merges into one node.
+#################################################################
+
+<#MW_Papers_LogicalSource> a rml:LogicalSource;
+  rml:source "mapping/tmp/mw_papers.csv";
+  rml:referenceFormulation rml:CSV .
+
+<#MW_Paper_URI>
+  rml:termType rml:IRI ;
+  rml:reference "doi_url" ;
+  rml:class dct:BibliographicResource.
+
+<#MW_Paper_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Papers_LogicalSource>;
+  rml:subjectMap <#MW_Paper_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dct:identifier;
+    rml:objectMap [ rml:reference "pmid"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:title;
+    rml:objectMap [ rml:reference "title"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:creator;
+    rml:objectMap [ rml:reference "authors"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:license;
+    rml:objectMap [ rml:reference "license_url"; rml:termType rml:IRI ];
+  ].
+
+<#MW_Study_Paper_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MW_Papers_LogicalSource>;
+  rml:subjectMap <#MW_Study_URI>;
+  rml:predicateObjectMap [
+    rml:predicate dct:isReferencedBy;
+    rml:objectMap <#MW_Paper_URI>;
+  ].
+

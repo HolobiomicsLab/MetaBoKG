@@ -1,0 +1,1267 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="static/custom/favicon.ico">
+
+	
+		<title>Ontospy > https://ns.inria.fr/metaboKG/schema/</title>
+	
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="static/libs/bootstrap-3_3_7-dist/css/bootstrap.min.css" rel="stylesheet">  -->
+    <!-- Bootswatch:  -->
+    <!-- cerulean  | cyborg |  flatly |  lumen |  sandstone |   spacelab  |  yeti | cosmo |  darkly |  paper | simplex | superhero |  journal | readable  |   slate |  united -->
+    <link href="static/libs/bootswatch3_2/flatly/bootstrap.min.css" rel="stylesheet">
+    <link href="static/custom/css/simple-sidebar.css" rel="stylesheet">
+    <link href="static/custom/css/familytree.css" rel="stylesheet">
+    <link href="static/custom/css/tabletree.css" rel="stylesheet">
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <link href="static/libs/bootstrap-3_3_7-dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="static/custom/css/sticky-footer-navbar.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<style type="text/css">
+
+  .lead-plus {font-size: 26.5px;}
+  .label-xs {font-size: 10px;}
+  .label-dark {background: #2c3e50; color: white; padding: 1px;}
+  .margin50 {margin-top: 50px; margin-bottom: 50px;}
+
+  .namespaces {background: #ced2d6; width: 100%;}
+
+
+  /*so that the d3plus tooltip panel doesnt cover the top banner*/
+  .navbar {z-index: 3000;}
+
+
+  .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
+  .page-header  {margin-top: 30px;}
+  #wrapper {margin-top: 50px;}
+
+  .implementation-panel {
+    overflow: auto;
+    /*max-height: 500px;*/
+  }
+
+  tr.table-classproperties {
+      /*background: #f5f5f5;*/
+  }
+  tr.table-classproperties th {
+      font-size: 80%;
+      font-weight: normal;
+  }
+
+
+  tr.table-inheritanceinfo {
+      /*background: #f5f5f5;*/
+      text-align: left;
+  }
+
+  tr.table-inheritanceinfo th {
+      font-size: 90%;
+      font-weight: normal;
+  }
+
+
+  .breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .breadcrumb a {
+      text-transform: capitalize;
+  }
+  .breadcrumb li {
+      text-transform: none;
+      /*so to catch the uri @todo improve*/
+  }
+
+
+  .fromclass_link {
+    /*color: white;
+    text-decoration: underline;*/
+    /*background: #1c1e52;*/
+    color: inherit;
+    /*padding: 1px;*/
+  }
+
+		.mythumbnail {
+			display: block;
+			padding: 13px;
+			margin-bottom: 30px;
+			line-height: 13.428571;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			border-radius: 30px;
+		}
+
+		.mythumbnail:hover {
+			background: lightyellow;
+			text-decoration: none;
+		}
+
+
+		.img-container{
+		    height:100%;
+			overflow: hidden;
+		    max-height:200px;
+			padding: 10px;
+/*			margin: 20px 0px 20px 0px;*/
+			border: 1em #EAE5E5 solid;
+		}
+
+		.img-container:hover {
+			border: 1px grey solid;
+		}
+
+		img{
+/*		    height:100% !important;*/
+		}
+
+
+		.icon-xxs {
+			font-size: 15px;
+		}
+
+
+    /* dropdown open on hover */
+
+    @media (min-width: 979px) {
+      ul.nav li.dropdown:hover > ul.dropdown-menu {
+        display: block;
+      }
+    }
+
+
+
+/*pygments css*/
+
+
+/*overloading this class from pygments*/
+.highlight {
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+  </head>
+
+  <body>
+
+
+
+    
+
+    
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <a class="navbar-brand" id="menu-toggle" title="Toggle sidebar">
+        
+        <span class="glyphicon glyphicon-align-left" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navbar" class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li ><a href="index.html"><code style="font-size: 115%;">https://ns.inria.fr/metaboKG/schema/</code></a></li>
+
+        <li  ><a href="entities-az.html">Entities A-Z</a></li>
+        
+        <li ><a href="entities-tree-classes.html">Classes</a></li>
+        
+        
+        <li ><a href="entities-tree-properties.html">Properties</a></li>
+        
+        
+        
+        
+        <li ><a href="entities-tree-individuals.html">Individuals</a></li>
+        
+        <li class="active" ><a href="statistics.html">Statistics</a></li>
+
+
+
+
+
+      </ul>
+      
+    </div><!--/.nav-collapse -->
+
+  </div>
+</nav>
+
+    
+
+
+
+
+
+
+
+
+
+<div id="wrapper" class="toggled">
+
+
+    
+
+    
+        
+
+<!-- Sidebar -->
+<div id="sidebar-wrapper">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
+
+        <li>
+          <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
+        </li>
+
+        
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (69)</a>
+          </li>
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (25)</a>
+          </li>
+        
+
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_individuals" data-section="individuals"><a href="entities-tree-individuals.html">Individuals (4)</a>
+          </li>
+        
+
+        <li style="height: 140px;"></li>
+
+    </ul>
+</div>
+
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
+<!-- /#sidebar-wrapper -->
+    
+
+
+
+
+    <!-- Begin page content -->
+    <div class="container" id="page-content-wrapper">
+
+      
+
+	
+
+
+
+    
+        
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="active">
+        Statistics
+    </li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+        <div class="page-header">
+
+            <h3>Statistics
+
+            </h3>
+
+        </div>
+
+
+
+
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
+
+      <div class="row stats-top">
+
+        <div class="col-md-4">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Triples</h3>
+            </div>
+            <div class="panel-body">
+              <div class="triples-total">
+                <span class="number">540</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
+      </div>
+
+
+
+
+    <div class="container margin50">
+
+
+    </div> <!-- /container -->
+
+
+  
+
+
+	</div><!-- /#page-content-wrapper -->
+
+
+  
+
+
+
+  
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+    
+      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 14:43:05 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+
+    
+    </div>
+  </footer>
+
+
+</div><!-- /#wrapper -->
+
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="static/libs/jquery/1_12_4/jquery.min.js"></script>
+<script src="static/libs/bootstrap-3_3_7-dist/js/bootstrap.min.js"></script>
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+<script src="static/libs/bootstrap-3_3_7-dist/js/ie10-viewport-bug-workaround.js"></script>
+
+<script src="static/libs/chartjs-2_4_0/chart.bundle.js"></script>
+
+
+<!-- Menu Toggle Script -->
+<script>
+$("#menu-toggle").click(function(e) {
+    e.preventDefault();
+    $("#wrapper").toggleClass("toggled");
+});
+</script>
+
+
+
+
+<script type="text/javascript">
+
+$('#search-input-sidebar').keyup(function() {
+
+  var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+  // var $rows = $(this).next(".entities-list").find("div");
+  var $rows = $(this).parent().parent().find("li.second-level");
+
+  $rows.show().filter(function() {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+  }).hide();
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "AFR:0001073", "name": "peak area", "objid": 2, "size": 6, "realsize": 1}, {"qname": "AFR:0001073", "name": "peak area", "objid": 2, "children": [{"qname": "MBS:FeatureAbundance", "name": "Feature Abundance", "objid": 65, "size": 1, "realsize": 0}]}, {"qname": "CHEBI:24431", "name": "chemical entity", "objid": 3, "size": 1, "realsize": 0}, {"qname": "CHEBI:46787", "name": "solvent", "objid": 4, "size": 1, "realsize": 0}, {"qname": "ENVO:00000428", "name": "biome", "objid": 5, "size": 1, "realsize": 0}, {"qname": "ENVO:00010483", "name": "environmental material", "objid": 6, "size": 1, "realsize": 0}, {"qname": "MBS:ChemicalClassAnnotation", "name": "Chemical Class Annotation", "objid": 62, "size": 1, "realsize": 0}, {"qname": "MBS:MolecularAnnotation", "name": "Molecular Annotation", "objid": 69, "size": 1, "realsize": 0}, {"qname": "MS:1000031", "name": "instrument model", "objid": 7, "size": 1, "realsize": 0}, {"qname": "MS:1000041", "name": "charge state", "objid": 8, "size": 1, "realsize": 0}, {"qname": "MS:1000294", "name": "mass spectrum", "objid": 9, "size": 1, "realsize": 0}, {"qname": "MS:1000463", "name": "instrument", "objid": 10, "size": 1, "realsize": 0}, {"qname": "MS:1000514", "name": "m/z array", "objid": 11, "size": 1, "realsize": 0}, {"qname": "MS:1000866", "name": "molecular formula", "objid": 12, "size": 1, "realsize": 0}, {"qname": "MS:1000868", "name": "SMILES string", "objid": 13, "size": 1, "realsize": 0}, {"qname": "MS:1000878", "name": "external reference identifier", "objid": 14, "size": 1, "realsize": 0}, {"qname": "MS:1000894", "name": "retention time", "objid": 15, "size": 6, "realsize": 1}, {"qname": "MS:1000894", "name": "retention time", "objid": 15, "children": [{"qname": "MBS:MeanRT", "name": "Mean retention time", "objid": 68, "size": 1, "realsize": 0}]}, {"qname": "MS:1001080", "name": "search type", "objid": 16, "size": 7, "realsize": 2}, {"qname": "MS:1001080", "name": "search type", "objid": 16, "children": [{"qname": "MBS:FBMN", "name": "Feature-Based Molecular Networking", "objid": 63, "size": 1, "realsize": 0}, {"qname": "MBS:MolecularNetworking", "name": "Molecular Networking", "objid": 70, "size": 1, "realsize": 0}]}, {"qname": "MS:1001117", "name": "theoretical neutral mass", "objid": 17, "size": 1, "realsize": 0}, {"qname": "MS:1001129", "name": "quantification information", "objid": 18, "size": 6, "realsize": 1}, {"qname": "MS:1001129", "name": "quantification information", "objid": 18, "children": [{"qname": "MBS:Feature", "name": "Feature", "objid": 64, "size": 1, "realsize": 0}]}, {"qname": "MS:1001153", "name": "search engine specific score", "objid": 19, "size": 1, "realsize": 0}, {"qname": "MS:1001405", "name": "spectrum identification result details", "objid": 20, "size": 1, "realsize": 0}, {"qname": "MS:1001976", "name": "delta M", "objid": 21, "size": 1, "realsize": 0}, {"qname": "MS:1002234", "name": "selected precursor m/z", "objid": 22, "size": 1, "realsize": 0}, {"qname": "MS:1002813", "name": "adduct ion formula", "objid": 23, "size": 1, "realsize": 0}, {"qname": "MS:1002888", "name": "small molecule confidence measure", "objid": 24, "size": 6, "realsize": 1}, {"qname": "MS:1002888", "name": "small molecule confidence measure", "objid": 24, "children": [{"qname": "MBS:MQScore", "name": "MQ Score", "objid": 67, "size": 1, "realsize": 0}]}, {"qname": "MS:1002894", "name": "InChIKey", "objid": 25, "size": 1, "realsize": 0}, {"qname": "MS:1002896", "name": "compound identification confidence level", "objid": 26, "size": 1, "realsize": 0}, {"qname": "MS:1002962", "name": "mean", "objid": 27, "size": 6, "realsize": 1}, {"qname": "MS:1002962", "name": "mean", "objid": 27, "children": []}, {"qname": "MS:1003067", "name": "consensus spectrum", "objid": 28, "size": 1, "realsize": 0}, {"qname": "MS:1003083", "name": "raw data file", "objid": 29, "size": 1, "realsize": 0}, {"qname": "MS:1003172", "name": "library spectrum", "objid": 30, "size": 1, "realsize": 0}, {"qname": "MS:1003188", "name": "library name", "objid": 31, "size": 1, "realsize": 0}, {"qname": "MS:1003234", "name": "library spectrum attribute", "objid": 32, "size": 6, "realsize": 1}, {"qname": "MS:1003234", "name": "library spectrum attribute", "objid": 32, "children": [{"qname": "MBS:LibrarySpecrumQuality", "name": "Library spectrum quality", "objid": 66, "size": 1, "realsize": 0}]}, {"qname": "MS:1003265", "name": "spectrum cluster", "objid": 33, "size": 1, "realsize": 0}, {"qname": "MS:1003304", "name": "spectral dot product", "objid": 34, "size": 1, "realsize": 0}, {"qname": "MS:1003306", "name": "shared peak count", "objid": 35, "size": 1, "realsize": 0}, {"qname": "MS:1003403", "name": "InChI", "objid": 36, "size": 1, "realsize": 0}, {"qname": "MS:4000072", "name": "observed mass accuracy", "objid": 37, "size": 1, "realsize": 0}, {"qname": "NCBITaxon:131567", "name": "cellular organisms", "objid": 38, "size": 1, "realsize": 0}, {"qname": "NCIT:C25464", "name": "Country", "objid": 39, "size": 1, "realsize": 0}, {"qname": "NCIT:C54682", "name": "CAS Number", "objid": 40, "size": 1, "realsize": 0}, {"qname": "OBI:0000659", "name": "specimen collection process", "objid": 41, "size": 1, "realsize": 0}, {"qname": "SIO:001013", "name": "age", "objid": 43, "size": 1, "realsize": 0}, {"qname": "SIO:001043", "name": "experimental protocol", "objid": 44, "size": 1, "realsize": 0}, {"qname": "SIO:001049", "name": "sampling", "objid": 45, "size": 1, "realsize": 0}, {"qname": "SIO:001050", "name": "sample", "objid": 46, "size": 1, "realsize": 0}, {"qname": "SIO:001088", "name": "concentration", "objid": 47, "size": 1, "realsize": 0}, {"qname": "SIO:010029", "name": "biological sex", "objid": 48, "size": 1, "realsize": 0}, {"qname": "SIO:010057", "name": "life status", "objid": 49, "size": 1, "realsize": 0}, {"qname": "SIO:010427", "name": "liquid solution component", "objid": 50, "size": 1, "realsize": 0}, {"qname": "dcat:Catalog", "name": "Catalog", "objid": 52, "size": 1, "realsize": 0}, {"qname": "dcat:Dataset", "name": "Conjunto de datos", "objid": 53, "size": 1, "realsize": 0}, {"qname": "dcat:Distribution", "name": "Distribuce", "objid": 54, "size": 1, "realsize": 0}, {"qname": "dct:BibliographicResource", "name": "Bibliographic Resource", "objid": 42, "size": 1, "realsize": 0}, {"qname": "prov:Collection", "name": "Collection", "objid": 55, "size": 1, "realsize": 0}, {"qname": "skos:Concept", "name": "Concept", "objid": 51, "size": 11, "realsize": 6}, {"qname": "skos:Concept", "name": "Concept", "objid": 51, "children": [{"qname": "MBS:CF_Class", "name": "Classyfire Class", "objid": 56, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Kingdom", "name": "Classyfire Kingdom", "objid": 57, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Level5", "name": "Classyfire Level 5", "objid": 58, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Level6", "name": "Classyfire Level 6", "objid": 59, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Subclass", "name": "Classyfire Subclass", "objid": 60, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Superclass", "name": "Classyfire Superclass", "objid": 61, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "AFR:0001073", "name": "peak area", "objid": 2, "size": 6, "realsize": 1, "children": [{"qname": "MBS:FeatureAbundance", "name": "Feature Abundance", "objid": 65, "size": 1, "realsize": 0}]}, {"qname": "CHEBI:24431", "name": "chemical entity", "objid": 3, "size": 1, "realsize": 0}, {"qname": "CHEBI:46787", "name": "solvent", "objid": 4, "size": 1, "realsize": 0}, {"qname": "ENVO:00000428", "name": "biome", "objid": 5, "size": 1, "realsize": 0}, {"qname": "ENVO:00010483", "name": "environmental material", "objid": 6, "size": 1, "realsize": 0}, {"qname": "MBS:ChemicalClassAnnotation", "name": "Chemical Class Annotation", "objid": 62, "size": 1, "realsize": 0}, {"qname": "MBS:MolecularAnnotation", "name": "Molecular Annotation", "objid": 69, "size": 1, "realsize": 0}, {"qname": "MS:1000031", "name": "instrument model", "objid": 7, "size": 1, "realsize": 0}, {"qname": "MS:1000041", "name": "charge state", "objid": 8, "size": 1, "realsize": 0}, {"qname": "MS:1000294", "name": "mass spectrum", "objid": 9, "size": 1, "realsize": 0}, {"qname": "MS:1000463", "name": "instrument", "objid": 10, "size": 1, "realsize": 0}, {"qname": "MS:1000514", "name": "m/z array", "objid": 11, "size": 1, "realsize": 0}, {"qname": "MS:1000866", "name": "molecular formula", "objid": 12, "size": 1, "realsize": 0}, {"qname": "MS:1000868", "name": "SMILES string", "objid": 13, "size": 1, "realsize": 0}, {"qname": "MS:1000878", "name": "external reference identifier", "objid": 14, "size": 1, "realsize": 0}, {"qname": "MS:1000894", "name": "retention time", "objid": 15, "size": 6, "realsize": 1, "children": [{"qname": "MBS:MeanRT", "name": "Mean retention time", "objid": 68, "size": 1, "realsize": 0}]}, {"qname": "MS:1001080", "name": "search type", "objid": 16, "size": 7, "realsize": 2, "children": [{"qname": "MBS:FBMN", "name": "Feature-Based Molecular Networking", "objid": 63, "size": 1, "realsize": 0}, {"qname": "MBS:MolecularNetworking", "name": "Molecular Networking", "objid": 70, "size": 1, "realsize": 0}]}, {"qname": "MS:1001117", "name": "theoretical neutral mass", "objid": 17, "size": 1, "realsize": 0}, {"qname": "MS:1001129", "name": "quantification information", "objid": 18, "size": 6, "realsize": 1, "children": [{"qname": "MBS:Feature", "name": "Feature", "objid": 64, "size": 1, "realsize": 0}]}, {"qname": "MS:1001153", "name": "search engine specific score", "objid": 19, "size": 1, "realsize": 0}, {"qname": "MS:1001405", "name": "spectrum identification result details", "objid": 20, "size": 1, "realsize": 0}, {"qname": "MS:1001976", "name": "delta M", "objid": 21, "size": 1, "realsize": 0}, {"qname": "MS:1002234", "name": "selected precursor m/z", "objid": 22, "size": 1, "realsize": 0}, {"qname": "MS:1002813", "name": "adduct ion formula", "objid": 23, "size": 1, "realsize": 0}, {"qname": "MS:1002888", "name": "small molecule confidence measure", "objid": 24, "size": 6, "realsize": 1, "children": [{"qname": "MBS:MQScore", "name": "MQ Score", "objid": 67, "size": 1, "realsize": 0}]}, {"qname": "MS:1002894", "name": "InChIKey", "objid": 25, "size": 1, "realsize": 0}, {"qname": "MS:1002896", "name": "compound identification confidence level", "objid": 26, "size": 1, "realsize": 0}, {"qname": "MS:1002962", "name": "mean", "objid": 27, "size": 6, "realsize": 1, "children": [{"qname": "MBS:MeanRT", "name": "Mean retention time", "objid": 68, "size": 1, "realsize": 0}]}, {"qname": "MS:1003067", "name": "consensus spectrum", "objid": 28, "size": 1, "realsize": 0}, {"qname": "MS:1003083", "name": "raw data file", "objid": 29, "size": 1, "realsize": 0}, {"qname": "MS:1003172", "name": "library spectrum", "objid": 30, "size": 1, "realsize": 0}, {"qname": "MS:1003188", "name": "library name", "objid": 31, "size": 1, "realsize": 0}, {"qname": "MS:1003234", "name": "library spectrum attribute", "objid": 32, "size": 6, "realsize": 1, "children": [{"qname": "MBS:LibrarySpecrumQuality", "name": "Library spectrum quality", "objid": 66, "size": 1, "realsize": 0}]}, {"qname": "MS:1003265", "name": "spectrum cluster", "objid": 33, "size": 1, "realsize": 0}, {"qname": "MS:1003304", "name": "spectral dot product", "objid": 34, "size": 1, "realsize": 0}, {"qname": "MS:1003306", "name": "shared peak count", "objid": 35, "size": 1, "realsize": 0}, {"qname": "MS:1003403", "name": "InChI", "objid": 36, "size": 1, "realsize": 0}, {"qname": "MS:4000072", "name": "observed mass accuracy", "objid": 37, "size": 1, "realsize": 0}, {"qname": "NCBITaxon:131567", "name": "cellular organisms", "objid": 38, "size": 1, "realsize": 0}, {"qname": "NCIT:C25464", "name": "Country", "objid": 39, "size": 1, "realsize": 0}, {"qname": "NCIT:C54682", "name": "CAS Number", "objid": 40, "size": 1, "realsize": 0}, {"qname": "OBI:0000659", "name": "specimen collection process", "objid": 41, "size": 1, "realsize": 0}, {"qname": "SIO:001013", "name": "age", "objid": 43, "size": 1, "realsize": 0}, {"qname": "SIO:001043", "name": "experimental protocol", "objid": 44, "size": 1, "realsize": 0}, {"qname": "SIO:001049", "name": "sampling", "objid": 45, "size": 1, "realsize": 0}, {"qname": "SIO:001050", "name": "sample", "objid": 46, "size": 1, "realsize": 0}, {"qname": "SIO:001088", "name": "concentration", "objid": 47, "size": 1, "realsize": 0}, {"qname": "SIO:010029", "name": "biological sex", "objid": 48, "size": 1, "realsize": 0}, {"qname": "SIO:010057", "name": "life status", "objid": 49, "size": 1, "realsize": 0}, {"qname": "SIO:010427", "name": "liquid solution component", "objid": 50, "size": 1, "realsize": 0}, {"qname": "dcat:Catalog", "name": "Catalog", "objid": 52, "size": 1, "realsize": 0}, {"qname": "dcat:Dataset", "name": "Conjunto de datos", "objid": 53, "size": 1, "realsize": 0}, {"qname": "dcat:Distribution", "name": "Distribuce", "objid": 54, "size": 1, "realsize": 0}, {"qname": "dct:BibliographicResource", "name": "Bibliographic Resource", "objid": 42, "size": 1, "realsize": 0}, {"qname": "prov:Collection", "name": "Collection", "objid": 55, "size": 1, "realsize": 0}, {"qname": "skos:Concept", "name": "Concept", "objid": 51, "size": 11, "realsize": 6, "children": [{"qname": "MBS:CF_Class", "name": "Classyfire Class", "objid": 56, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Kingdom", "name": "Classyfire Kingdom", "objid": 57, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Level5", "name": "Classyfire Level 5", "objid": 58, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Level6", "name": "Classyfire Level 6", "objid": 59, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Subclass", "name": "Classyfire Subclass", "objid": 60, "size": 1, "realsize": 0}, {"qname": "MBS:CF_Superclass", "name": "Classyfire Superclass", "objid": 61, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 71}, "properties": {"bubble": {"children": [{"qname": "SIO:000008", "name": "has attribute", "objid": 76, "size": 1, "realsize": 0}, {"qname": "SIO:000068", "name": "is part of", "objid": 77, "size": 1, "realsize": 0}, {"qname": "SIO:000217", "name": "has quality", "objid": 78, "size": 1, "realsize": 0}, {"qname": "SIO:000223", "name": "has property", "objid": 79, "size": 1, "realsize": 0}, {"qname": "SIO:000369", "name": "has component part", "objid": 80, "size": 1, "realsize": 0}, {"qname": "SIO:000671", "name": "has identifier", "objid": 81, "size": 1, "realsize": 0}, {"qname": "dcat:dataset", "name": "conjunto de datos", "objid": 83, "size": 1, "realsize": 0}, {"qname": "dcat:distribution", "name": "distribuce", "objid": 84, "size": 1, "realsize": 0}, {"qname": "dcat:landingPage", "name": "landing page", "objid": 85, "size": 1, "realsize": 0}, {"qname": "dct:identifier", "name": "identifier", "objid": 71, "size": 1, "realsize": 0}, {"qname": "dct:isReferencedBy", "name": "is referenced by", "objid": 72, "size": 1, "realsize": 0}, {"qname": "dct:issued", "name": "issued", "objid": 73, "size": 1, "realsize": 0}, {"qname": "dct:source", "name": "source", "objid": 74, "size": 1, "realsize": 0}, {"qname": "dct:title", "name": "title", "objid": 75, "size": 1, "realsize": 0}, {"qname": "foaf:homepage", "name": "homepage", "objid": 95, "size": 1, "realsize": 0}, {"qname": "oboInOwl:hasDbXref", "name": "database_cross_reference", "objid": 82, "size": 1, "realsize": 0}, {"qname": "prov:atLocation", "name": "atLocation", "objid": 86, "size": 1, "realsize": 0}, {"qname": "prov:hadMember", "name": "hadMember", "objid": 87, "size": 1, "realsize": 0}, {"qname": "prov:hadPlan", "name": "hadPlan", "objid": 88, "size": 1, "realsize": 0}, {"qname": "prov:hadPrimarySource", "name": "hadPrimarySource", "objid": 89, "size": 1, "realsize": 0}, {"qname": "prov:used", "name": "used", "objid": 90, "size": 1, "realsize": 0}, {"qname": "prov:value", "name": "value", "objid": 91, "size": 1, "realsize": 0}, {"qname": "prov:wasAssociatedWith", "name": "wasAssociatedWith", "objid": 92, "size": 1, "realsize": 0}, {"qname": "prov:wasDerivedFrom", "name": "wasDerivedFrom", "objid": 93, "size": 1, "realsize": 0}, {"qname": "prov:wasGeneratedBy", "name": "wasGeneratedBy", "objid": 94, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "SIO:000008", "name": "has attribute", "objid": 76, "size": 1, "realsize": 0}, {"qname": "SIO:000068", "name": "is part of", "objid": 77, "size": 1, "realsize": 0}, {"qname": "SIO:000217", "name": "has quality", "objid": 78, "size": 1, "realsize": 0}, {"qname": "SIO:000223", "name": "has property", "objid": 79, "size": 1, "realsize": 0}, {"qname": "SIO:000369", "name": "has component part", "objid": 80, "size": 1, "realsize": 0}, {"qname": "SIO:000671", "name": "has identifier", "objid": 81, "size": 1, "realsize": 0}, {"qname": "dcat:dataset", "name": "conjunto de datos", "objid": 83, "size": 1, "realsize": 0}, {"qname": "dcat:distribution", "name": "distribuce", "objid": 84, "size": 1, "realsize": 0}, {"qname": "dcat:landingPage", "name": "landing page", "objid": 85, "size": 1, "realsize": 0}, {"qname": "dct:identifier", "name": "identifier", "objid": 71, "size": 1, "realsize": 0}, {"qname": "dct:isReferencedBy", "name": "is referenced by", "objid": 72, "size": 1, "realsize": 0}, {"qname": "dct:issued", "name": "issued", "objid": 73, "size": 1, "realsize": 0}, {"qname": "dct:source", "name": "source", "objid": 74, "size": 1, "realsize": 0}, {"qname": "dct:title", "name": "title", "objid": 75, "size": 1, "realsize": 0}, {"qname": "foaf:homepage", "name": "homepage", "objid": 95, "size": 1, "realsize": 0}, {"qname": "oboInOwl:hasDbXref", "name": "database_cross_reference", "objid": 82, "size": 1, "realsize": 0}, {"qname": "prov:atLocation", "name": "atLocation", "objid": 86, "size": 1, "realsize": 0}, {"qname": "prov:hadMember", "name": "hadMember", "objid": 87, "size": 1, "realsize": 0}, {"qname": "prov:hadPlan", "name": "hadPlan", "objid": 88, "size": 1, "realsize": 0}, {"qname": "prov:hadPrimarySource", "name": "hadPrimarySource", "objid": 89, "size": 1, "realsize": 0}, {"qname": "prov:used", "name": "used", "objid": 90, "size": 1, "realsize": 0}, {"qname": "prov:value", "name": "value", "objid": 91, "size": 1, "realsize": 0}, {"qname": "prov:wasAssociatedWith", "name": "wasAssociatedWith", "objid": 92, "size": 1, "realsize": 0}, {"qname": "prov:wasDerivedFrom", "name": "wasDerivedFrom", "objid": 93, "size": 1, "realsize": 0}, {"qname": "prov:wasGeneratedBy", "name": "wasGeneratedBy", "objid": 94, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 26}};
+    var info = {"classes": {"2": ["peak area", "AFR:0001073", "class-afr0001073", "A peak facet that quantitates the area enclosed by a peak and the selected baseline. [Allotrope]", [], 1], "3": ["chemical entity", "CHEBI:24431", "class-chebi24431", "A chemical entity is a physical entity of interest in chemistry including molecular entities, parts thereof, and chemical substances.", [], 0], "4": ["solvent", "CHEBI:46787", "class-chebi46787", "A liquid that can dissolve other substances (solutes) without any change in their chemical composition.", [], 0], "5": ["biome", "ENVO:00000428", "class-envo00000428", "In this definition, there is an assumption that no major perturbations are occurring or have occurred in a time frame affects the successional dynamics of the ecosystem. A \"major\" perturbation is one which disrupts the community's ability to restore its (near) equilibrium. Usually, pioneer or early…", [], 0], "6": ["environmental material", "ENVO:00010483", "class-envo00010483", "Everything under this parent must be a mass noun (i.e. not countable). All subclasses are to be understood as being composed primarily of the named entity, rather than restricted to that entity. For example, \"ENVO:water\" is to be understood as \"environmental material composed primarly of some…", [], 0], "56": ["Classyfire Class", "MBS:CF_Class", "class-mbscf_class", "A mid-level structural category within ChemOnt, providing finer grouping under a superclass based on shared scaffolds or features.", [51], 0], "57": ["Classyfire Kingdom", "MBS:CF_Kingdom", "class-mbscf_kingdom", "The top-level structural category in the ChemOnt taxonomy that broadly partitions all chemical entities.", [51], 0], "58": ["Classyfire Level 5", "MBS:CF_Level5", "class-mbscf_level5", "The direct ChemOnt parent concept for a compound, representing its immediate hierarchical placement.", [51], 0], "59": ["Classyfire Level 6", "MBS:CF_Level6", "class-mbscf_level6", "The ChemOnt molecular framework describing the core scaffold underlying the compound's structure.", [51], 0], "60": ["Classyfire Subclass", "MBS:CF_Subclass", "class-mbscf_subclass", "A more specific ChemOnt category nested under a class, grouping compounds with closely related structural motifs.", [51], 0], "61": ["Classyfire Superclass", "MBS:CF_Superclass", "class-mbscf_superclass", "A high-level structural category within the ChemOnt taxonomy. It represents a broad grouping of chemical compounds based on shared structural features.", [51], 0], "62": ["Chemical Class Annotation", "MBS:ChemicalClassAnnotation", "class-mbschemicalclassannotation", "A class representing the classification of chemical entities into classes based on their structural or spectral characteristics.", [], 0], "63": ["Feature-Based Molecular Networking", "MBS:FBMN", "class-mbsfbmn", "Feature-Based Molecular Networking (FBMN) is a specific type of molecular networking that focuses on grouping features (detected peaks) based on their MS/MS spectral similarity, allowing for more accurate annotation and visualization of complex datasets.", [16], 0], "64": ["Feature", "MBS:Feature", "class-mbsfeature", "A class representing a detected feature in mass spectrometry data, characterized by its m/z, retention time, and intensity.", [18], 0], "65": ["Feature Abundance", "MBS:FeatureAbundance", "class-mbsfeatureabundance", "A class representing the abundance of a feature, typically measured as intensity or area under the curve in mass spectrometry data.", [2], 0], "66": ["Library spectrum quality", "MBS:LibrarySpecrumQuality", "class-mbslibraryspecrumquality", "A class representing the quality of a library spectrum, which can be used to assess the reliability of spectral annotations. Gold, Silver, and Bronze are commonly used categories to indicate the confidence level of spectral matches.", [32], 0], "67": ["MQ Score", "MBS:MQScore", "class-mbsmqscore", "A class representing the Metabolomics Quality Score (MQScore) used to evaluate the quality of molecular annotations.", [24], 0], "68": ["Mean retention time", "MBS:MeanRT", "class-mbsmeanrt", "A class representing the mean retention time of a feature across multiple scans.", [15, 27], 0], "69": ["Molecular Annotation", "MBS:MolecularAnnotation", "class-mbsmolecularannotation", "A class representing the annotation of molecular entities based on spectral data.", [], 0], "70": ["Molecular Networking", "MBS:MolecularNetworking", "class-mbsmolecularnetworking", "A molecular networking is a computational approach used in GNPS workflow to group and visualize related spectra based on their similarity, often used to identify and annotate compounds in complex mixtures.", [16], 0], "7": ["instrument model", "MS:1000031", "class-ms1000031", "Instrument model name not including the vendor's name.", [], 0], "8": ["charge state", "MS:1000041", "class-ms1000041", "Number of net charges, positive or negative, on an ion.", [], 0], "9": ["mass spectrum", "MS:1000294", "class-ms1000294", "A plot of the relative abundance of a beam or other collection of ions as a function of the mass-to-charge ratio (m/z).", [], 0], "10": ["instrument", "MS:1000463", "class-ms1000463", "Description of the instrument or the mass spectrometer.", [], 0], "11": ["m/z array", "MS:1000514", "class-ms1000514", "A data array of m/z values.", [], 0], "12": ["molecular formula", "MS:1000866", "class-ms1000866", "A chemical compound formula expressing the number of atoms of each element present in a compound, without indicating how they are linked.", [], 0], "13": ["SMILES string", "MS:1000868", "class-ms1000868", "The simplified molecular input line entry specification or SMILES is a specification for unambiguously describing the structure of a chemical compound using a short ASCII string.", [], 0], "14": ["external reference identifier", "MS:1000878", "class-ms1000878", "An identifier/accession number to an external reference database.", [], 0], "15": ["retention time", "MS:1000894", "class-ms1000894", "A time interval from the start of chromatography when an analyte exits a chromatographic column.", [], 1], "16": ["search type", "MS:1001080", "class-ms1001080", "Enumeration of type of search value (i.e. from PMF, sequence tag, MS2).", [], 2], "17": ["theoretical neutral mass", "MS:1001117", "class-ms1001117", "The theoretical neutral mass of the molecule (e.g. the peptide sequence and its modifications) not including its charge carrier.", [], 0], "18": ["quantification information", "MS:1001129", "class-ms1001129", "Quantification information.", [], 1], "19": ["search engine specific score", "MS:1001153", "class-ms1001153", "Search engine specific scores.", [], 0], "20": ["spectrum identification result details", "MS:1001405", "class-ms1001405", "This subsection describes terms which can describe details of spectrum identification results.", [], 0], "21": ["delta M", "MS:1001976", "class-ms1001976", "The difference between a theoretically calculated molecular mass M and the corresponding experimentally measured M. It can be expressed as absolute or relative value.", [], 0], "22": ["selected precursor m/z", "MS:1002234", "class-ms1002234", "Mass-to-charge ratio of a precursor ion selected for fragmentation.", [], 0], "23": ["adduct ion formula", "MS:1002813", "class-ms1002813", "Adduct formation formula of the form M+X or M-X, as constrained by the provided regular expression.", [], 0], "24": ["small molecule confidence measure", "MS:1002888", "class-ms1002888", "The confidence score produced by a small molecule analysis software.", [], 1], "25": ["InChIKey", "MS:1002894", "class-ms1002894", "Unique chemical structure identifier for chemical compounds.", [], 0], "26": ["compound identification confidence level", "MS:1002896", "class-ms1002896", "Confidence level for annotation of identified compounds as defined by the Metabolomics Standards Initiative (MSI). The value slot can have the values 'Level 0' until 'Level 4'.", [], 0], "27": ["mean", "MS:1002962", "class-ms1002962", "The arithmetic mean.", [], 1], "28": ["consensus spectrum", "MS:1003067", "class-ms1003067", "Spectrum that is the result of merging several replicate spectra to form a spectrum that is more representative of its class and ideally less noisy that any of its source replicates.", [], 0], "29": ["raw data file", "MS:1003083", "class-ms1003083", "Data file that contains original data as generated by an instrument, although not necessarily in the original data format (i.e. an original raw file converted to a different format is still a raw data file).", [], 0], "30": ["library spectrum", "MS:1003172", "class-ms1003172", "An entry in a spectral library representing a spectrum", [], 0], "31": ["library name", "MS:1003188", "class-ms1003188", "A short name identifying the library to potential users. The same name may refer to multiple versions of the same continually updated library.", [], 0], "32": ["library spectrum attribute", "MS:1003234", "class-ms1003234", "An attribute that describes information about an entry in a spectral library", [], 1], "33": ["spectrum cluster", "MS:1003265", "class-ms1003265", "A group of spectra that are spectrally similar to each other", [], 0], "34": ["spectral dot product", "MS:1003304", "class-ms1003304", "The dot (inner) product of two vectorized spectra divided by the product of their vector norms. It ranges from 0 (orthogonal vectors) to 1 (collinear vectors). Also known as cosine similarity.", [], 0], "35": ["shared peak count", "MS:1003306", "class-ms1003306", "The number of peaks with closely matching m/z values that are common to two spectra.", [], 0], "36": ["InChI", "MS:1003403", "class-ms1003403", "IUPAC International Chemical Identifier.", [], 0], "37": ["observed mass accuracy", "MS:4000072", "class-ms4000072", "Observed mass accuracy in ppm, calculated by 1E6 x (observed m/z - theoretical m/z)/theoretical m/z of a selected and identified ion in a mass spectrum.", [], 0], "38": ["cellular organisms", "NCBITaxon:131567", "class-ncbitaxon131567", "", [], 0], "39": ["Country", "NCIT:C25464", "class-ncitc25464", "A collective generic term that refers here to a wide variety of dependencies, areas of special sovereignty, uninhabited islands, and other entities in addition to the traditional countries or independent states.", [], 0], "40": ["CAS Number", "NCIT:C54682", "class-ncitc54682", "A unique numerical identifier assigned, by the Chemical Abstract Service (CAS), a division of the American Chemical Society, to chemical compounds, polymers, biological sequences, mixtures, and alloys.", [], 0], "41": ["specimen collection process", "OBI:0000659", "class-obi0000659", "A planned process with the objective to obtain a material entity for potential use as an input upon which measurements or observations are performed.", [], 0], "43": ["age", "SIO:001013", "class-sio001013", "age is the length of time that a person has lived or a thing has existed.", [], 0], "44": ["experimental protocol", "SIO:001043", "class-sio001043", "An experimental protocol is an action specification with respect to the design and implementation of experiments. In addition to providing a detailed set of procedures and lists of required equipment and instruments, experimental protocols often include information on safety precautions, the…", [], 0], "45": ["sampling", "SIO:001049", "class-sio001049", "sampling is the act of obtaining a sample, whether through selection, collection or preparation.", [], 0], "46": ["sample", "SIO:001050", "class-sio001050", "A sample is a limited quantity of something (e.g. an individual or set of individuals from a population, or a portion of a substance) to be used for testing, analysis, inspection, investigation, demonstration, or trial use.", [], 0], "47": ["concentration", "SIO:001088", "class-sio001088", "concentration is the amount of substance per unit volume of a solution", [], 0], "48": ["biological sex", "SIO:010029", "class-sio010029", "biological sex is the quality of a biological organism based on reproductive function or organs.", [], 0], "49": ["life status", "SIO:010057", "class-sio010057", "life status is the quality of whether something is alive or dead.", [], 0], "50": ["liquid solution component", "SIO:010427", "class-sio010427", "A liquid solution component is a part of a liquid solution.", [], 0], "52": ["Catalog", "dcat:Catalog", "class-dcatcatalog", "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog).", [], 0], "53": ["Conjunto de datos", "dcat:Dataset", "class-dcatdataset", "1つのエージェントによって公開またはキュレートされ、1つ以上の形式でアクセスまたはダウンロードできるデータの集合。", [], 0], "54": ["Distribuce", "dcat:Distribution", "class-dcatdistribution", "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of…", [], 0], "42": ["Bibliographic Resource", "dct:BibliographicResource", "class-dctbibliographicresource", "A book, article, or other documentary resource.", [], 0], "55": ["Collection", "prov:Collection", "class-provcollection", "", [], 0], "51": ["Concept", "skos:Concept", "class-skosconcept", "An idea or notion; a unit of thought.", [], 6]}, "properties": {"76": ["has attribute", "SIO:000008", "prop-sio000008", "has attribute is a relation that associates a entity with an attribute where an attribute is an intrinsic characteristic such as a quality, capability, disposition, function, or is an externally derived attribute determined from some descriptor (e.g. a quantity, position, label/identifier) either…", [], 0, [[69, "Molecular Annotation"], [41, "specimen collection process"], [50, "liquid solution component"], [47, "concentration"], [44, "experimental protocol"], [54, "Distribuce"], [46, "sample"], [4, "solvent"], [7, "instrument model"], [30, "library spectrum"], [38, "cellular organisms"]], [[36, "InChI"], [13, "SMILES string"], [7, "instrument model"], [97, "gYear"], [66, "Library spectrum quality"], [3, "chemical entity"], [22, "selected precursor m/z"], [43, "age"], [23, "adduct ion formula"], [98, "decimal"], [62, "Chemical Class Annotation"], [30, "library spectrum"], [20, "spectrum identification result details"], [49, "life status"], [17, "theoretical neutral mass"], [10, "instrument"], [25, "InChIKey"], [40, "CAS Number"], [12, "molecular formula"], [8, "charge state"]]], "77": ["is part of", "SIO:000068", "prop-sio000068", "is part of is a transitive, reflexive and anti-symmetric mereological relation between a whole and itself or a part and its whole.", [], 0, [[38, "cellular organisms"]], [[39, "Country"], [6, "environmental material"], [5, "biome"]]], "78": ["has quality", "SIO:000217", "prop-sio000217", "has quality is a relation between an entity and the quality that it bears.", [], 0, [[38, "cellular organisms"]], [[48, "biological sex"]]], "79": ["has property", "SIO:000223", "prop-sio000223", "has property is a relation between an entity and the quality, capability or role that it and it alone bears.", [], 0, [[62, "Chemical Class Annotation"], [64, "Feature"]], [[8, "charge state"], [15, "retention time"], [11, "m/z array"]]], "80": ["has component part", "SIO:000369", "prop-sio000369", "has component part is a relation between a whole and a component part where the component is instrinsic to the whole, and loss of the part would change the kind that it is.", [], 0, [[4, "solvent"]], [[50, "liquid solution component"], [47, "concentration"]]], "81": ["has identifier", "SIO:000671", "prop-sio000671", "a relation between an entity and an identifier.", [], 0, [[30, "library spectrum"]], [[99, "string"]]], "83": ["conjunto de datos", "dcat:dataset", "prop-dcatdataset", "A dataset that is listed in the catalog.", [], 0, [[52, "Catalog"]], [[53, "Conjunto de datos"], [55, "Collection"], [14, "external reference identifier"]]], "84": ["distribuce", "dcat:distribution", "prop-dcatdistribution", "An available distribution of the dataset.", [], 0, [[55, "Collection"], [14, "external reference identifier"], [53, "Conjunto de datos"]], [[29, "raw data file"], [54, "Distribuce"]]], "85": ["landing page", "dcat:landingPage", "prop-dcatlandingpage", "A Web page that can be navigated to in a Web browser to gain access to the catalog, a dataset, its distributions and/or additional information.", [], 0, [[14, "external reference identifier"], [53, "Conjunto de datos"], [55, "Collection"]], []], "71": ["identifier", "dct:identifier", "prop-dctidentifier", "", [], 0, [[42, "Bibliographic Resource"], [14, "external reference identifier"], [52, "Catalog"], [53, "Conjunto de datos"], [55, "Collection"]], [[96, "string"]]], "72": ["is referenced by", "dct:isReferencedBy", "prop-dctisreferencedby", "", [], 0, [[53, "Conjunto de datos"], [55, "Collection"], [14, "external reference identifier"]], [[42, "Bibliographic Resource"]]], "73": ["issued", "dct:issued", "prop-dctissued", "", [], 0, [[52, "Catalog"]], []], "74": ["source", "dct:source", "prop-dctsource", "", [], 0, [[52, "Catalog"]], []], "75": ["title", "dct:title", "prop-dcttitle", "", [], 0, [[42, "Bibliographic Resource"], [52, "Catalog"], [53, "Conjunto de datos"], [54, "Distribuce"]], []], "95": ["homepage", "foaf:homepage", "prop-foafhomepage", "A homepage for some thing.", [], 0, [[52, "Catalog"], [53, "Conjunto de datos"]], []], "82": ["database_cross_reference", "oboInOwl:hasDbXref", "prop-oboinowlhasdbxref", "", [], 0, [[69, "Molecular Annotation"], [30, "library spectrum"]], [[100, "string"]]], "86": ["atLocation", "prov:atLocation", "prop-provatlocation", "The Location of any resource.", [], 0, [[30, "library spectrum"]], [[31, "library name"]]], "87": ["hadMember", "prov:hadMember", "prop-provhadmember", "", [], 0, [[20, "spectrum identification result details"], [54, "Distribuce"], [53, "Conjunto de datos"], [55, "Collection"], [29, "raw data file"]], [[67, "MQ Score"], [37, "observed mass accuracy"], [20, "spectrum identification result details"], [69, "Molecular Annotation"], [19, "search engine specific score"], [9, "mass spectrum"], [21, "delta M"], [28, "consensus spectrum"], [26, "compound identification confidence level"], [35, "shared peak count"]]], "88": ["hadPlan", "prov:hadPlan", "prop-provhadplan", "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification.", [], 0, [[45, "sampling"]], [[44, "experimental protocol"]]], "89": ["hadPrimarySource", "prov:hadPrimarySource", "prop-provhadprimarysource", "", [], 0, [[69, "Molecular Annotation"]], [[20, "spectrum identification result details"]]], "90": ["used", "prov:used", "prop-provused", "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven .", [], 0, [[70, "Molecular Networking"], [63, "Feature-Based Molecular Networking"], [16, "search type"], [45, "sampling"]], [[64, "Feature"], [33, "spectrum cluster"], [28, "consensus spectrum"]]], "91": ["value", "prov:value", "prop-provvalue", "", [], 0, [[21, "delta M"], [40, "CAS Number"], [12, "molecular formula"], [8, "charge state"], [34, "spectral dot product"], [35, "shared peak count"], [15, "retention time"], [36, "InChI"], [13, "SMILES string"], [66, "Library spectrum quality"], [26, "compound identification confidence level"], [22, "selected precursor m/z"], [43, "age"], [23, "adduct ion formula"], [67, "MQ Score"], [62, "Chemical Class Annotation"], [20, "spectrum identification result details"], [11, "m/z array"], [37, "observed mass accuracy"], [17, "theoretical neutral mass"], [10, "instrument"], [31, "library name"], [19, "search engine specific score"], [25, "InChIKey"]], [[101, "integer"], [102, "decimal"], [103, "string"], [104, "double"]]], "92": ["wasAssociatedWith", "prov:wasAssociatedWith", "prop-provwasassociatedwith", "An prov:Agent that had some (unspecified) responsibility for the occurrence of this prov:Activity.", [], 0, [[70, "Molecular Networking"], [63, "Feature-Based Molecular Networking"], [16, "search type"], [64, "Feature"], [28, "consensus spectrum"]], []], "93": ["wasDerivedFrom", "prov:wasDerivedFrom", "prop-provwasderivedfrom", "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable.", [], 0, [[46, "sample"], [33, "spectrum cluster"], [28, "consensus spectrum"], [20, "spectrum identification result details"], [29, "raw data file"], [64, "Feature"], [69, "Molecular Annotation"], [54, "Distribuce"]], [[54, "Distribuce"], [9, "mass spectrum"], [46, "sample"], [64, "Feature"], [33, "spectrum cluster"], [28, "consensus spectrum"], [29, "raw data file"]]], "94": ["wasGeneratedBy", "prov:wasGeneratedBy", "prop-provwasgeneratedby", "", [], 0, [[20, "spectrum identification result details"], [69, "Molecular Annotation"], [46, "sample"]], [[70, "Molecular Networking"], [63, "Feature-Based Molecular Networking"], [16, "search type"], [45, "sampling"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
+
+
+
+
+
+
+<script type="text/javascript">
+
+    // utility to assign colors dynamically at js level
+
+    function getColor(i) {
+        var colors = [["#F7464A", "#FF5A5E"],    // color , highlightColor
+                       ["#46BFBD", "#5AD3D1"],
+                       ["#FDB45C", "#FFC870"],
+                       ["#6588A8", "#CCD3FF"],
+                       ["#6960EC", "#736AFF"],
+                       ["#FFA62F", "#FBB917"],
+                       ["#7D0552", "#7E354D"],
+                       ["#FDB45C", "#FFC870"],
+                        ];
+        return colors[i]
+    }
+
+
+
+// FIRST CHART : types of entities
+
+
+	var ctx = document.getElementById("entitiesBarChart").getContext("2d");
+
+    var data = {
+    // labels: ["January", "February", "March", "April", "May", "June", "July"],
+    labels: [
+             
+                
+            
+                
+            
+                "Classes"
+                     , 
+                
+            
+                "Properties"
+                     , 
+                
+            
+                "Annotation Properties"
+                     , 
+                
+            
+                "Object Properties"
+                     , 
+                
+            
+                "Datatype Properties"
+                     , 
+                
+            
+                "Skos Concepts"
+                     , 
+                
+            
+                "Data Shapes"
+                     , 
+                
+            
+                "Individuals"
+                     , 
+                
+            
+                
+            
+    ],
+    datasets: [
+        {
+            label: "Entities Count",
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)',
+                'rgba(108, 240, 92, 0.2)',
+                'rgba(186, 186, 186, 0.2)'
+            ],
+            borderColor: [
+                'rgba(255,99,132,1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(33, 178, 15, 1)',
+                'rgba(74, 69, 69, 1)'
+            ],
+            borderWidth: 1,
+          // data: [65, 59, 80, 81, 56, 55, 40],
+            data: [
+             
+                
+            
+                
+            
+                69
+                     , 
+                
+            
+                25
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                4
+                     , 
+                
+            
+                
+            
+                 ],
+            }
+        ]
+        };
+
+    var myBarChart = new Chart(ctx, {
+    type: 'bar',
+    data: data,
+    options: {
+        legend: {
+            display: false,
+        }
+        }
+    });
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

@@ -66,19 +66,6 @@
 
 <#FBMN_Feature_URI>
   rml:template "https://ns.inria.fr/metaboKG/data/feature/{task_id}_{row ID}" ;
-  # rml:termType rml:IRI ;
-  # rml:functionExecution [
-  #   rml:function func:shortuuid_uri ;
-  #   rml:input [
-  #     rml:inputValueMap [
-  #       rml:template "https://ns.inria.fr/metaboKG/data/feature/"
-  #     ] ;
-  #     rml:parameter func:prefix ;
-  #   ], [
-  #     rml:inputValueMap <Feature_Unique_Key> ;
-  #     rml:parameter func:frag ;
-  #   ]
-  # ] ;
   rml:class MBS:Feature.
 
 <#FBMN_Charge_URI>
@@ -241,17 +228,6 @@
       rml:datatype xsd:string
     ];
   ];
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000008; # has attribute
-  #   rml:objectMap <#FBMN_Charge_URI>,
-  #     <#FBMN_Selected_Precursor_MZ_URI>,
-  #     <#FBMN_TIC_URI>;
-  # ];
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000223; # has property
-  #   rml:objectMap
-  #     <#FBMN_RTmean_URI>;
-  # ];
   rml:predicateObjectMap [
     rml:predicate prov:wasAssociatedWith;
     rml:objectMap <#FBMN_Software_URI>;
@@ -273,88 +249,6 @@
       ];
     ];
   ].
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000671;
-  #   rml:objectMap [
-  #     rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
-  #     rml:joinCondition [
-  #       rml:child "cluster index";
-  #       rml:parent "id";
-  #     ];
-  #   ];
-  # ].
-
-# <#FBMN_Charge_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-#   rml:subjectMap <#FBMN_Charge_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Charge state";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:value;
-#     rml:objectMap [
-#       rml:reference "precursor charge";
-#       rml:datatype xsd:integer
-#     ];
-#   ].
-
-# <#FBMN_Selected_Precursor_MZ_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-#   rml:subjectMap <#FBMN_Selected_Precursor_MZ_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Selected precursor m/z";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:value;
-#     rml:objectMap [
-#       rml:reference "parent mass";
-#       rml:datatype xsd:double
-#     ];
-#   ].
-
-# <#FBMN_Consensus_RT_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-#   rml:subjectMap <#FBMN_RTmean_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Mean retention time";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:value;
-#     rml:objectMap [
-#       rml:reference "RTMean";
-#       rml:datatype xsd:double
-#     ];
-#   ].
-
-# <#FBMN_TIC_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#FBMN_Cluster_Summary_LogicalSource>;
-#   rml:subjectMap <#FBMN_TIC_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Total ion current";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:value;
-#     rml:objectMap [
-#       rml:reference "SumPeakIntensity";
-#       rml:datatype xsd:double
-#     ];
-#   ].
 
 #################################################################
 # Feature
@@ -379,29 +273,11 @@
     rml:objectMap <#FBMN_Feature_RT_URI>,
       <#FBMN_Feature_MZ_URI>;
   ];
-  rml:predicateObjectMap [
-    rml:predicate MBS:id;
-    rml:objectMap [
-      rml:reference "row ID";
-      rml:datatype xsd:int
-    ];
-  ];
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008; # has attribute
     rml:objectMap <#FBMN_Feature_Abundance_URI>;
   ].
-
-  # rml:predicateObjectMap [
-  #   rml:predicate SIO:000671;
-  #   rml:objectMap [
-  #     rml:parentTriplesMap <#GNPS_UAI_Mapping_2>;
-  #     rml:joinCondition [
-  #       rml:child "row ID";
-  #       rml:parent "id";
-  #     ];
-  #   ];
-  # ].
 
 <#FBMN_Feature_RT_Mapping> a rml:TriplesMap;
   rml:logicalSource <#FBMN_Abundance_LogicalSource>;
@@ -475,46 +351,6 @@
   ] ;
   rml:class dcat:Distribution.
 
-
-
-# <#FBMN_Feature_FeatureTable_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#FBMN_Feature_FeatureTable_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate rdfs:label;
-#     rml:objectMap [
-#       rml:constant "Feature table";
-#       rml:datatype xsd:string
-#     ];
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate dct:title;
-#     rml:objectMap [
-#       rml:reference "feature_table";
-#       rml:datatype xsd:string
-#     ];
-#   ].
-
-#################################################################
-# UAI nodes (per annotation)
-#################################################################
-
-# <#GNPS_UAI_Mapping_2> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <#GNPS_UAI_URI>;
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:featureTable;
-#     rml:objectMap <#FBMN_Feature_FeatureTable_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:feature;
-#     rml:objectMap [
-#       rml:reference "id"; 
-#       rml:datatype xsd:integer
-#     ];
-#   ].
-
-
 #################################################################
 # Other
 #################################################################
@@ -581,20 +417,6 @@
 # Raw file links
 #################################################################
 
-# <#FBMN_Feature_RawFile_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap [
-#     rml:template "https://ns.inria.fr/metaboKG/data/feature/{task_id}_{id}"
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate prov:wasDerivedFrom;
-#     rml:objectMap <#GNPS_mzMLFile_Filename_URI>;
-#   ];
-#   rml:predicateObjectMap [
-#     rml:predicate MBS:spectrumMatchedFrom;
-#     rml:objectMap <#GNPS_mzMLFile_Spectrum_URI>;
-#   ].
-
 
 
 # <Task_URI> is defined in GNPS.ttl, which FULL_GNPS.ttl prepends; it gives
@@ -606,11 +428,3 @@
     rml:predicate prov:hadMember;
     rml:objectMap <#FBMN_Consensus_Spectrum_URI>;
   ].
-
-# <#FBMN_Task_FeatureTable_Mapping> a rml:TriplesMap;
-#   rml:logicalSource <#Sources_LogicalSource>;
-#   rml:subjectMap <Task_URI> ;
-#   rml:predicateObjectMap [
-#     rml:predicate prov:hadMember;
-#     rml:objectMap <#FBMN_Feature_FeatureTable_URI>;
-#   ].

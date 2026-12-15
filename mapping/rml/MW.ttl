@@ -228,37 +228,10 @@
 
 <#MW_Catalog_Mapping> a rml:TriplesMap;
   rml:logicalSource <#MW_Metabolites_LogicalSource>;
-  rml:subjectMap [
-    rml:constant <https://ns.inria.fr/metaboKG/data/catalog/MetabolomicsWorkbench>;
-    rml:class dcat:Catalog
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:title;
-    rml:objectMap [ rml:constant "Metabolomics Workbench"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:creator;
-    rml:objectMap [ rml:constant "National Metabolomics Data Repository (NMDR), San Diego Supercomputer Center, University of California San Diego"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:publisher;
-    rml:objectMap [ rml:constant "NIH Common Fund"; rml:datatype xsd:string ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage;
-    rml:objectMap [ rml:constant <https://www.metabolomicsworkbench.org/>; rml:termType rml:IRI ];
-  ];
+  rml:subjectMap MBD:MetabolomicsWorkbench;
   rml:predicateObjectMap [
     rml:predicate dcat:dataset;
     rml:objectMap <#MW_Study_URI>;
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:license;
-    rml:objectMap [ rml:constant <https://creativecommons.org/licenses/by-nc-nd/4.0/>; rml:termType rml:IRI ];
-  ];
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights;
-    rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
   ].
 
 #################################################################

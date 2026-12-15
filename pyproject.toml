@@ -31,4 +31,5 @@ dependencies = [
     "sentence-transformers>=5.7.0",
     "pyyaml>=6.0",
     "matchms>=0.34.0",
+    "ontospy>=2.7",
 ]

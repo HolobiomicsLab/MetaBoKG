@@ -78,7 +78,6 @@ virtuoso/fix_catalogs.sql
 
 # LibreOffice lock files
 .~lock.*#
-doc
 
 # Ontop virtual KG (OBDA test, see its README)
 mapping/ontop/
@@ -87,3 +86,9 @@ metaoblom_driven
 metadata_evidence
 myDocumentation
 mapping/CQ/old
+metabolom_evidence
+old_doc
+culture_environment
+config.ini
+.vscode
+virtuoso/catalog_authors.sql

@@ -1,0 +1,1200 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="static/custom/favicon.ico">
+
+	
+		<title>Ontospy > https://ns.inria.fr/metaboKG/schema/</title>
+	
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="static/libs/bootstrap-3_3_7-dist/css/bootstrap.min.css" rel="stylesheet">  -->
+    <!-- Bootswatch:  -->
+    <!-- cerulean  | cyborg |  flatly |  lumen |  sandstone |   spacelab  |  yeti | cosmo |  darkly |  paper | simplex | superhero |  journal | readable  |   slate |  united -->
+    <link href="static/libs/bootswatch3_2/flatly/bootstrap.min.css" rel="stylesheet">
+    <link href="static/custom/css/simple-sidebar.css" rel="stylesheet">
+    <link href="static/custom/css/familytree.css" rel="stylesheet">
+    <link href="static/custom/css/tabletree.css" rel="stylesheet">
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <link href="static/libs/bootstrap-3_3_7-dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="static/custom/css/sticky-footer-navbar.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<style type="text/css">
+
+  .lead-plus {font-size: 26.5px;}
+  .label-xs {font-size: 10px;}
+  .label-dark {background: #2c3e50; color: white; padding: 1px;}
+  .margin50 {margin-top: 50px; margin-bottom: 50px;}
+
+  .namespaces {background: #ced2d6; width: 100%;}
+
+
+  /*so that the d3plus tooltip panel doesnt cover the top banner*/
+  .navbar {z-index: 3000;}
+
+
+  .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
+  .page-header  {margin-top: 30px;}
+  #wrapper {margin-top: 50px;}
+
+  .implementation-panel {
+    overflow: auto;
+    /*max-height: 500px;*/
+  }
+
+  tr.table-classproperties {
+      /*background: #f5f5f5;*/
+  }
+  tr.table-classproperties th {
+      font-size: 80%;
+      font-weight: normal;
+  }
+
+
+  tr.table-inheritanceinfo {
+      /*background: #f5f5f5;*/
+      text-align: left;
+  }
+
+  tr.table-inheritanceinfo th {
+      font-size: 90%;
+      font-weight: normal;
+  }
+
+
+  .breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .breadcrumb a {
+      text-transform: capitalize;
+  }
+  .breadcrumb li {
+      text-transform: none;
+      /*so to catch the uri @todo improve*/
+  }
+
+
+  .fromclass_link {
+    /*color: white;
+    text-decoration: underline;*/
+    /*background: #1c1e52;*/
+    color: inherit;
+    /*padding: 1px;*/
+  }
+
+		.mythumbnail {
+			display: block;
+			padding: 13px;
+			margin-bottom: 30px;
+			line-height: 13.428571;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			border-radius: 30px;
+		}
+
+		.mythumbnail:hover {
+			background: lightyellow;
+			text-decoration: none;
+		}
+
+
+		.img-container{
+		    height:100%;
+			overflow: hidden;
+		    max-height:200px;
+			padding: 10px;
+/*			margin: 20px 0px 20px 0px;*/
+			border: 1em #EAE5E5 solid;
+		}
+
+		.img-container:hover {
+			border: 1px grey solid;
+		}
+
+		img{
+/*		    height:100% !important;*/
+		}
+
+
+		.icon-xxs {
+			font-size: 15px;
+		}
+
+
+    /* dropdown open on hover */
+
+    @media (min-width: 979px) {
+      ul.nav li.dropdown:hover > ul.dropdown-menu {
+        display: block;
+      }
+    }
+
+
+
+/*pygments css*/
+
+
+/*overloading this class from pygments*/
+.highlight {
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+  </head>
+
+  <body>
+
+
+
+
+
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <a class="navbar-brand" id="menu-toggle" title="Toggle sidebar">
+        
+        <span class="glyphicon glyphicon-align-left" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navbar" class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li ><a href="index.html"><code style="font-size: 115%;">https://ns.inria.fr/metaboKG/schema/</code></a></li>
+
+        <li class="active" ><a href="entities-az.html">Entities A-Z</a></li>
+        
+        <li ><a href="entities-tree-classes.html">Classes</a></li>
+        
+        
+        <li ><a href="entities-tree-properties.html">Properties</a></li>
+        
+        
+        
+        
+        <li ><a href="entities-tree-individuals.html">Individuals</a></li>
+        
+        <li  ><a href="statistics.html">Statistics</a></li>
+
+
+
+
+
+      </ul>
+      
+    </div><!--/.nav-collapse -->
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+<div id="wrapper" class="toggled">
+
+
+    
+
+
+
+
+<!-- Sidebar -->
+<div id="sidebar-wrapper">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="entities-az">
+
+        <li>
+          <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
+        </li>
+
+        
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (69)</a>
+          </li>
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (25)</a>
+          </li>
+        
+
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_individuals" data-section="individuals"><a href="entities-tree-individuals.html">Individuals (4)</a>
+          </li>
+        
+
+        <li style="height: 140px;"></li>
+
+    </ul>
+</div>
+
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
+<!-- /#sidebar-wrapper -->
+
+
+
+
+
+    <!-- Begin page content -->
+    <div class="container" id="page-content-wrapper">
+
+      
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="active">
+        Entities A-Z
+    </li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="page-header">
+
+  <h3>Entities A-Z
+    
+  </h3>
+  <input id="search-input" type="text" class="form-control" placeholder="Filter...">
+
+</div>
+
+
+<div class="row">
+
+  
+  <div class="col-md-6">
+
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Classes (69)</h3>
+          </div>
+          <div class="panel-body entities-list" style="overflow: auto;">
+            <dl>
+
+              
+              <dt><a href="class-afr0001073.html">peak area</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-chebi24431.html">chemical entity</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-chebi46787.html">solvent</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-envo00000428.html">biome</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-envo00010483.html">environmental material</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_class.html">Classyfire Class</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_kingdom.html">Classyfire Kingdom</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_level5.html">Classyfire Level 5</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_level6.html">Classyfire Level 6</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_subclass.html">Classyfire Subclass</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbscf_superclass.html">Classyfire Superclass</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbschemicalclassannotation.html">Chemical Class Annotation</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsfbmn.html">Feature-Based Molecular Networking</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsfeature.html">Feature</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsfeatureabundance.html">Feature Abundance</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbslibraryspecrumquality.html">Library spectrum quality</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsmqscore.html">MQ Score</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsmeanrt.html">Mean retention time</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsmolecularannotation.html">Molecular Annotation</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-mbsmolecularnetworking.html">Molecular Networking</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000031.html">instrument model</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000041.html">charge state</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000294.html">mass spectrum</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000463.html">instrument</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000514.html">m/z array</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000866.html">molecular formula</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000868.html">SMILES string</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000878.html">external reference identifier</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1000894.html">retention time</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001080.html">search type</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001117.html">theoretical neutral mass</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001129.html">quantification information</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001153.html">search engine specific score</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001405.html">spectrum identification result details</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1001976.html">delta M</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002234.html">selected precursor m/z</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002813.html">adduct ion formula</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002888.html">small molecule confidence measure</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002894.html">InChIKey</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002896.html">compound identification confidence level</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1002962.html">mean</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003067.html">consensus spectrum</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003083.html">raw data file</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003172.html">library spectrum</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003188.html">library name</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003234.html">library spectrum attribute</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003265.html">spectrum cluster</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003304.html">spectral dot product</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003306.html">shared peak count</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms1003403.html">InChI</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ms4000072.html">observed mass accuracy</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ncbitaxon131567.html">cellular organisms</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ncitc25464.html">Country</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-ncitc54682.html">CAS Number</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-obi0000659.html">specimen collection process</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio001013.html">age</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio001043.html">experimental protocol</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio001049.html">sampling</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio001050.html">sample</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio001088.html">concentration</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio010029.html">biological sex</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio010057.html">life status</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-sio010427.html">liquid solution component</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-dcatcatalog.html">Catalog</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-dcatdataset.html">Conjunto de datos</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-dcatdistribution.html">Distribuce</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-dctbibliographicresource.html">Bibliographic Resource</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-provcollection.html">Collection</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="class-skosconcept.html">Concept</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div> <!-- end of row -->
+    
+
+
+
+    
+
+
+
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Individuals (4)</h3>
+          </div>
+          <div class="panel-body entities-list" style="overflow: auto;">
+            <dl>
+
+              
+              <dt><a href="entity-mbdgnps.html">MBD:GNPS</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="entity-mbdmassive.html">MBD:MassIVE</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="entity-mbdmetabolights.html">MBD:MetaboLights</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="entity-mbdmetabolomicsworkbench.html">MBD:MetabolomicsWorkbench</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div> <!-- end of row -->
+    
+
+
+
+  </div> <!-- end of col-md-6 -->
+  
+
+
+  
+  <div class="col-md-6">
+
+
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Properties (25)</h3>
+          </div>
+          <div class="panel-body entities-list" style="overflow: auto;">
+            <dl>
+
+              
+              <dt><a href="prop-sio000008.html">has attribute</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-sio000068.html">is part of</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-sio000217.html">has quality</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-sio000223.html">has property</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-sio000369.html">has component part</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-sio000671.html">has identifier</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dcatdataset.html">conjunto de datos</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dcatdistribution.html">distribuce</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dcatlandingpage.html">landing page</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dctidentifier.html">identifier</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dctisreferencedby.html">is referenced by</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dctissued.html">issued</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dctsource.html">source</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-dcttitle.html">title</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-foafhomepage.html">homepage</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-oboinowlhasdbxref.html">database_cross_reference</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provatlocation.html">atLocation</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provhadmember.html">hadMember</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provhadplan.html">hadPlan</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provhadprimarysource.html">hadPrimarySource</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provused.html">used</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provvalue.html">value</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provwasassociatedwith.html">wasAssociatedWith</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provwasderivedfrom.html">wasDerivedFrom</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+              <dt><a href="prop-provwasgeneratedby.html">wasGeneratedBy</a></dt>
+              <dd>
+                
+              </dd>
+
+              
+
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div> <!-- end of row -->
+    
+
+
+
+
+
+    
+
+
+
+
+  </div>
+  
+
+</div>
+
+
+
+
+<div class="container margin50">
+
+
+</div> <!-- /container -->
+
+
+
+
+
+	</div><!-- /#page-content-wrapper -->
+
+
+  
+
+
+
+  
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+    
+      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 14:43:05 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+
+    
+    </div>
+  </footer>
+
+
+</div><!-- /#wrapper -->
+
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="static/libs/jquery/1_12_4/jquery.min.js"></script>
+<script src="static/libs/bootstrap-3_3_7-dist/js/bootstrap.min.js"></script>
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+<script src="static/libs/bootstrap-3_3_7-dist/js/ie10-viewport-bug-workaround.js"></script>
+
+<script src="static/libs/chartjs-2_4_0/chart.bundle.js"></script>
+
+
+<!-- Menu Toggle Script -->
+<script>
+$("#menu-toggle").click(function(e) {
+    e.preventDefault();
+    $("#wrapper").toggleClass("toggled");
+});
+</script>
+
+
+
+
+<script type="text/javascript">
+
+$('#search-input-sidebar').keyup(function() {
+
+  var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+  // var $rows = $(this).next(".entities-list").find("div");
+  var $rows = $(this).parent().parent().find("li.second-level");
+
+  $rows.show().filter(function() {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+  }).hide();
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+
+  // http://stackoverflow.com/questions/9127498/how-to-perform-a-real-time-search-and-filter-on-a-html-table
+
+  $('#search-input').keyup(function () {
+
+    var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+
+    // var $rows = $(this).next(".entities-list").find("div");
+    var $rows = $(this).parent().next().find(".entities-list dt");
+
+    $rows.show().filter(function () {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+    }).hide();
+  });
+
+
+</script>
+
+
+
+
+
+
+
+
+  </body>
+</html>

@@ -43,22 +43,22 @@
 # Universal Annotation Identifier (UAI)
 #################################################################
 
-<#GNPS_UAI_URI>
-  rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{id}" ;
-  # rml:termType rml:IRI ;
-  # rml:functionExecution [
-  #   rml:function func:shortuuid_uri ;
-  #   rml:input [
-  #     rml:inputValueMap [
-  #       rml:template "https://ns.inria.fr/metaboKG/data/uai/"
-  #     ] ;
-  #     rml:parameter func:prefix ;
-  #   ], [
-  #     rml:inputValueMap <GNPS_Unique_Key> ;
-  #     rml:parameter func:frag ;
-  #   ]
-  # ] ;
-  rml:class MBS:UAI.
+# <#GNPS_UAI_URI>
+#   rml:template "https://ns.inria.fr/metaboKG/data/uai/{task_id}_{id}" ;
+#   # rml:termType rml:IRI ;
+#   # rml:functionExecution [
+#   #   rml:function func:shortuuid_uri ;
+#   #   rml:input [
+#   #     rml:inputValueMap [
+#   #       rml:template "https://ns.inria.fr/metaboKG/data/uai/"
+#   #     ] ;
+#   #     rml:parameter func:prefix ;
+#   #   ], [
+#   #     rml:inputValueMap <GNPS_Unique_Key> ;
+#   #     rml:parameter func:frag ;
+#   #   ]
+#   # ] ;
+#   rml:class MBS:UAI.
 
 # <#GNPS_AnnotationFile_URI>
 #   rml:termType rml:IRI ;
@@ -1356,25 +1356,8 @@
     rml:class dcat:Catalog
   ] ;
   rml:predicateObjectMap [
-    rml:predicate dct:title ;
-    rml:objectMap [ rml:constant "GNPS" ; rml:datatype xsd:string ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:constant <https://gnps.ucsd.edu/> ; rml:termType rml:IRI ],
-                  [ rml:constant <https://gnps2.org/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
     rml:predicate dcat:dataset ;
     rml:objectMap <Task_URI> ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:license ;
-    rml:objectMap [ rml:constant <https://creativecommons.org/publicdomain/zero/1.0/> ; rml:termType rml:IRI ] ;
-  ] ;
-  rml:predicateObjectMap [
-    rml:predicate dct:accessRights ;
-    rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
   ].
 
 # the annotation IRI is keyed on #Scan#, which only gnps_data carries
@@ -1873,13 +1856,13 @@
     rml:objectMap <#FBMN_Feature_RT_URI>,
       <#FBMN_Feature_MZ_URI>;
   ];
-  rml:predicateObjectMap [
-    rml:predicate MBS:id;
-    rml:objectMap [
-      rml:reference "row ID";
-      rml:datatype xsd:int
-    ];
-  ];
+  # rml:predicateObjectMap [
+  #   rml:predicate MBS:id;
+  #   rml:objectMap [
+  #     rml:reference "row ID";
+  #     rml:datatype xsd:int
+  #   ];
+  # ];
 
   rml:predicateObjectMap [
     rml:predicate SIO:000008; # has attribute
