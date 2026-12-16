@@ -307,7 +307,7 @@ prov:wasGeneratedBy a rdf:Property ;
     vann:preferredNamespacePrefix "MBS" ;
     vann:preferredNamespaceUri "https://ns.inria.fr/metaboKG/schema/" ;
     schema:codeRepository <https://github.com/HolobiomicsLab/MetaBoKG> ;
-    schema:image <MetaboKG.svg> ;
+    schema:image <https://github.com/HolobiomicsLab/MetaboKG/blob/main/doc/core_metabokg.png> ;
     owl:versionIRI :2.0.0 ;
     owl:versionInfo "2.0.0" .
 

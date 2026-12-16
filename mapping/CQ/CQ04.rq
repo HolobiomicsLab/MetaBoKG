@@ -1,75 +1,33 @@
-# CQ04 — Sample preparation and instrument context
-#        (competency question 004-sample-preparation-and-instrument-context)
-#
-# Which sample preparation steps and instruments were used to generate a
-# given measurement?
-#
-# The measurement is a raw data file (by USI). It is followed back to its
-# Pan-ReDU sample, the sampling activity and its experimental protocol, which
-# carries the steps: sample collection, extraction solvent, internal
-# standard, chromatography, acquisition mode, mass spectrometer, ionization
-# source and polarity. Every value is an ontology term (OBI, ChEBI, AFO,
-# CHMO, MS) with its label. The example file (MTBLS4823) has every step but
-# sample collection: no raw file with a USI has all eight.
-
+# CQ04 (Basic). Within one analysis, which compounds are annotated with the same adduct on several features at clearly different retention times?
+# Parameters: minimum_relative_spread = 10 %
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
 PREFIX SIO: <http://semanticscience.org/resource/SIO_>
-PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
-PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
-PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
-PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
-PREFIX NPC: <https://w3id.org/emi/npc#>
-PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX dct: <http://purl.org/dc/terms/>
 
-SELECT DISTINCT ?usi ?step ?value ?valueLabel
+SELECT ?job ?compound ?adduct (SAMPLE(?name) AS ?exampleName) (COUNT(DISTINCT ?feature) AS ?features)
+       (MIN(?rt) AS ?rtMin) (MAX(?rt) AS ?rtMax)
 WHERE {
-  # VALUES ?usi { "mzspec:MTBLS4823:FILES/DERIVED_FILES/pos_Ex3_L_UE_Null_10-MSMS_1-C__3_01_25289.mzML" }
-  ?rawFile SIO:000673 ?usi ;
-           a MS:1003083 ;
-           prov:wasDerivedFrom ?sample .
-  ?sample a SIO:001050 ;
-          prov:wasGeneratedBy ?sampling .
-  ?sampling a SIO:001049 ;
-            prov:hadPlan ?protocol .
-
-  {
-    ?protocol SIO:000008 ?value . ?value a OBI:1110095 .
-    BIND ("sample collection" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?value . ?value a CHEBI:46787 .
-    BIND ("extraction solvent" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?value . ?value a AFO:0000432 .
-    BIND ("internal standard" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?value . ?value rdfs:subClassOf* CHMO:0001000 .
-    BIND ("chromatography" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?value . ?value rdfs:subClassOf* MS:1003213 .
-    BIND ("acquisition" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?instrument .
-    ?instrument a ?value . ?value rdfs:subClassOf* MS:1000031 .
-    BIND ("mass spectrometer" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?instrument .
-    ?instrument a ?model . ?model rdfs:subClassOf* MS:1000031 .
-    ?instrument SIO:000008 ?value . ?value rdfs:subClassOf* MS:1000008 .
-    BIND ("ionization source" AS ?step)
-  } UNION {
-    ?protocol SIO:000008 ?instrument .
-    ?instrument a ?model . ?model rdfs:subClassOf* MS:1000031 .
-    ?instrument SIO:000008 ?value . ?value rdfs:subClassOf MS:1003776 .
-    BIND ("polarity" AS ?step)
-  }
-  OPTIONAL { ?value rdfs:label ?valueLabel }
+  { SELECT ?job ?compound ?adduct ?name ?feature ?rt WHERE {
+      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result .
+      ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
+      FILTER(?massDiff <= 0.02)
+      ?task prov:hadMember ?ann ; dct:identifier ?job .
+      ?lib a MS:1003172 ; SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey .
+      ?lib rdfs:label ?name ; SIO:000008 ?adductNode .
+      ?adductNode a MS:1002813 ; prov:value ?spelling .
+      BIND(IF(CONTAINS(STR(?spelling), "]"), STRBEFORE(STR(?spelling), "]"), STR(?spelling)) AS ?adduct0)
+      BIND(IF(STRSTARTS(?adduct0, "["), SUBSTR(?adduct0, 2), ?adduct0) AS ?adduct)
+      ?ann prov:wasDerivedFrom ?spectrum .
+      ?spectrum a MS:1003067 ; prov:wasDerivedFrom ?feature .
+      ?feature a MBS:Feature ; SIO:000223 ?rtNode .
+      ?rtNode a MS:1000894 ; prov:value ?rt .
+      FILTER(?rt > 0)
+      BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?compound)
+    } }
 }
-LIMIT 1
+GROUP BY ?job ?compound ?adduct
+HAVING (COUNT(DISTINCT ?feature) >= 2 && MAX(?rt) > 1.1 * MIN(?rt))
+ORDER BY DESC(?features)

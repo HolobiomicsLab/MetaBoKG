@@ -1,0 +1,29 @@
+# CQ18 (Advanced). Which chemical classes are annotated in samples from marine biomes, and in how many samples from other biomes does each also occur?
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX ENVO: <http://purl.obolibrary.org/obo/ENVO_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?class (SUM(?marine) AS ?marineSamples) (SUM(1 - ?marine) AS ?otherBiomeSamples)
+WHERE {
+  { SELECT ?class ?samp (MAX(IF(BOUND(?isMarine), 1, 0)) AS ?marine) WHERE {
+      { SELECT DISTINCT ?class ?samp WHERE {
+          ?ann a MBS:MolecularAnnotation ; prov:hadPrimarySource ?result .
+          ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
+          FILTER(?massDiff <= 0.02)
+          ?ann SIO:000008 ?classNode . ?classNode SIO:000223 NPC:Class ; prov:value ?classes .
+          VALUES ?part { "^([^|]+).*$" "^[^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|][^|]+[|]([^|]+).*$" }
+          FILTER(REGEX(STR(?classes), ?part)) BIND(REPLACE(STR(?classes), ?part, "$1") AS ?class)
+          ?ann prov:wasDerivedFrom ?samp . ?samp a SIO:001050 .
+      } }
+      ?samp prov:wasDerivedFrom ?src . ?src SIO:000068 ?biome .
+      FILTER(STRSTARTS(STR(?biome), "http://purl.obolibrary.org/obo/ENVO_"))
+      OPTIONAL { { SELECT ?biome (1 AS ?isMarine) WHERE { ?biome rdfs:subClassOf* ENVO:00000447 } } }
+    } GROUP BY ?class ?samp }
+}
+GROUP BY ?class
+HAVING (SUM(?marine) >= 1)
+ORDER BY DESC(?marineSamples) ?otherBiomeSamples

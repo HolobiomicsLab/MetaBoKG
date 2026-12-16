@@ -1,0 +1,23 @@
+# CQ22 (Basic). What share of the features of each feature-based molecular networking analysis has a library match with a cosine of at least 0.7, at least 6 shared peaks and a precursor mass within 0.02 Da?
+# Parameters: cosine = 0.7; shared_peaks = 6; mass_difference = 0.02
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?job (COUNT(DISTINCT ?spectrum) AS ?features) (COUNT(DISTINCT ?annotated) AS ?annotatedFeatures)
+       (COUNT(DISTINCT ?annotated) * 1.0 / COUNT(DISTINCT ?spectrum) AS ?share)
+WHERE {
+  ?spectrum a MS:1003067 ; prov:wasDerivedFrom ?feature .
+  ?feature a MBS:Feature .
+  BIND(STRBEFORE(STRAFTER(STR(?feature), "data/feature/"), "_") AS ?job)
+  OPTIONAL { ?ann prov:wasDerivedFrom ?spectrum ; a MBS:MolecularAnnotation ; prov:hadPrimarySource ?result .
+             ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
+             FILTER(?massDiff <= 0.02)
+             ?result prov:hadMember ?scoreNode , ?peakNode .
+             ?scoreNode a MBS:MQScore ; prov:value ?cosine .
+             ?peakNode a MS:1003306 ; prov:value ?peaks .
+             FILTER(?cosine >= 0.7 && ?peaks >= 6)
+             BIND(?spectrum AS ?annotated) }
+}
+GROUP BY ?job
+ORDER BY DESC(?share)

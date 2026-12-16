@@ -1,80 +1,37 @@
-# CQ14 — Metabolite annotations of a study
-#        (competency question 014-metabolite-annotations, applied to every
-#        repository)
-#
-# For a given study, what metabolites were identified, what are their
-# chemical identifiers, what confidence levels were assigned, and which
-# measurements support each annotation?
-#
-# For each annotation published in the study annotation files (MetaboLights
-# MAF, Metabolomics Workbench mwTab) or held by a GNPS task (MN / FBMN):
-# compound name, InChIKey, SMILES, formula, ChEBI class, confidence (MSI
-# reliability level and search engine score for MetaboLights; library
-# quality class and MQScore for GNPS) and the m/z and retention time of the
-# supporting feature (MetaboLights / MW only: GNPS spectra carry neither).
-# Both are returned as one reliability (?level / ?reliability) but from two
-# points of view: MetaboLights gives the reliability of the search (MSI
-# level of the identification), GNPS the reliability of the reference
-# spectrum in the library (its quality class, shared by every annotation
-# matching it; the match itself is scored by the MQScore). Do not compare
-# the two scales.
-# ?source is the annotation file URL (MetaboLights / MW); a GNPS task is
-# identified by ?datasetID (its dct:identifier). The
-# repositories publish features, not spectra, so spectra are only available
-# for GNPS annotations (see CQ01).
-
+# CQ14 (Intermediate). Which chemical classes are annotated in samples from only one sex, in datasets that sampled both?
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
-PREFIX SIO: <http://semanticscience.org/resource/SIO_>
 PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX AFO: <http://purl.allotrope.org/ontologies/role#AFRL_>
-PREFIX OBI: <http://purl.obolibrary.org/obo/OBI_>
-PREFIX CHMO: <http://purl.obolibrary.org/obo/CHMO_>
-PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
-PREFIX NPC: <https://w3id.org/emi/npc#>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
+PREFIX NPC: <https://w3id.org/emi/npc#>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 
-SELECT DISTINCT ?datasetID ?database ?compound ?inchikey ?smiles ?formula ?chebi
-       ?reliability ?score ?mz ?retentionTime ?source
+SELECT ?dataset ?class (MIN(?sex) AS ?onlySex) (COUNT(DISTINCT ?samp) AS ?samples)
 WHERE {
-  VALUES ?datasetID { "MTBLS1051" "ST001922" "0837888b3dab43efa5bf9a50254c7c8f" }
-  ?dataset a dcat:Dataset ; dct:identifier ?datasetID .
-  ?catalog dcat:dataset ?dataset ; dct:title ?database .
-  {
-    # MetaboLights / MW: annotation file -> feature -> annotation
-    ?dataset dcat:distribution ?file .
-    ?file dcat:downloadURL ?source .
-    ?feature a MBS:Feature ;
-             prov:wasDerivedFrom ?file .
-    ?annotation a MBS:MolecularAnnotation ;
-                prov:wasDerivedFrom ?feature .
-    OPTIONAL { ?annotation rdfs:label ?compound }
-    OPTIONAL { ?feature SIO:000223 ?mzn . ?mzn a MS:1000514 ; prov:value ?mz }
-    OPTIONAL { ?feature SIO:000223 ?rtn . ?rtn a MS:1000894 ; prov:value ?retentionTime }
-    OPTIONAL { ?annotation prov:hadPrimarySource ?result .
-               OPTIONAL { ?result prov:hadMember ?r . ?r a MS:1002896 ; prov:value ?reliability }
-               OPTIONAL { ?result prov:hadMember ?s . ?s a MS:1001153 ; prov:value ?score } }
-  } UNION {
-    # GNPS: the task holds its annotations; the compound is the matched
-    # library spectrum, the quality its library class and the MQScore
-    ?dataset prov:hadMember ?annotation .
-    ?annotation SIO:000008 ?lib .
-    ?lib a MS:1003172 .
-    OPTIONAL { ?lib rdfs:label ?compound }
-    OPTIONAL { ?lib SIO:000008 ?q . ?q a MBS:LibrarySpecrumQuality ; prov:value ?reliability }
-    OPTIONAL { ?annotation prov:hadPrimarySource ?result .
-               ?result prov:hadMember ?s . ?s a MBS:MQScore ; prov:value ?score }
-  }
-  OPTIONAL { ?annotation SIO:000008 ?ik . ?ik a MS:1002894 ; prov:value ?inchikey }
-  OPTIONAL { ?annotation SIO:000008 ?sm . ?sm a MS:1000868 ; prov:value ?smiles }
-  OPTIONAL { ?annotation SIO:000008 ?fo . ?fo a MS:1000866 ; prov:value ?formula }
-  OPTIONAL { ?annotation SIO:000008 ?chebi .
-             FILTER STRSTARTS(STR(?chebi), "http://purl.obolibrary.org/obo/CHEBI_") }
+  { SELECT DISTINCT ?ds ?dataset ?class ?sex ?samp WHERE {
+      ?ann a MBS:MolecularAnnotation ; prov:hadPrimarySource ?result .
+      ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
+      FILTER(?massDiff <= 0.02)
+      ?ann SIO:000008 ?classNode . ?classNode SIO:000223 NPC:Class ; prov:value ?classes .
+      VALUES ?part { "^([^|]+).*$" "^[^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|][^|]+[|]([^|]+).*$" }
+      FILTER(REGEX(STR(?classes), ?part)) BIND(REPLACE(STR(?classes), ?part, "$1") AS ?class)
+      ?ann prov:wasDerivedFrom ?samp . ?samp a SIO:001050 .
+      ?samp prov:wasDerivedFrom ?src . ?src a NCBITaxon:9606 ; SIO:000217 ?sexNode .
+      VALUES (?sexNode ?sex) { (SIO:010052 "female") (SIO:010048 "male") }
+      ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+      ?ds a dcat:Dataset ; dcat:distribution ?raw ; dct:identifier ?dataset .
+  } }
+  { SELECT ?ds WHERE {
+      ?s a SIO:001050 ; prov:wasDerivedFrom ?o .
+      ?o a NCBITaxon:9606 ; SIO:000217 ?q .
+      VALUES ?q { SIO:010052 SIO:010048 }
+      ?raw a MS:1003083 ; prov:wasDerivedFrom ?s .
+      ?ds a dcat:Dataset ; dcat:distribution ?raw .
+  } GROUP BY ?ds HAVING (COUNT(DISTINCT ?q) = 2) }
 }
-ORDER BY ?datasetID ?compound
+GROUP BY ?dataset ?class
+HAVING (COUNT(DISTINCT ?sex) = 1)
+ORDER BY DESC(?samples)

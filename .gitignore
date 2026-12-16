@@ -92,3 +92,7 @@ culture_environment
 config.ini
 .vscode
 virtuoso/catalog_authors.sql
+mapping/CQ_cons
+data_retriever/job_massive_llm_gold_verified.xlsx
+data_retriever/job_massive_llm_gold.xlsx
+mapping/MetaboKG.zip

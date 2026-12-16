@@ -21,6 +21,7 @@ import re
 import csv
 import json
 import logging
+import shutil
 import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -30,7 +31,10 @@ from xml.etree import ElementTree as ET
 # ── Configuration ────────────────────────────────────────────────────────────
 SOURCE_PMIDS = ("27504778", "32839597")  # GNPS, FBMN
 OUTPUT_DIR  = Path(__file__).parent / "papers"
+MD_OUTPUT   = Path(__file__).parent / "papers_md"
+GNPS_JOBS   = Path(__file__).parent / "gnps_jobs"
 CSV_OUTPUT  = Path(__file__).parent / "papers_summary.csv"
+JOB_LLM_CSV = Path(__file__).parent / "job_massive_llm.csv"
 
 ICITE_BASE    = "https://icite.od.nih.gov/api"
 ENTREZ_BASE   = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
@@ -103,16 +107,19 @@ def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
 
     records = []
     for article in root.findall(".//PubmedArticle"):
-        pmid_el = article.find(".//PMID")
-        pmid    = pmid_el.text if pmid_el is not None else ""
+        medline = article.find("MedlineCitation")
+        pmid_el = medline.find("PMID") if medline is not None else None
+        pmid    = (pmid_el.text or "").strip() if pmid_el is not None else ""
+        art     = medline.find("Article") if medline is not None else None
 
-        title_el = article.find(".//ArticleTitle")
+        title_el = art.find("ArticleTitle") if art is not None else None
         # itertext: .text stops at the first inline tag (<i>, <sup>, ...)
         title    = "".join(title_el.itertext()).strip() if title_el is not None else ""
 
         # Authors
         authors = []
-        for author in article.findall(".//Author"):
+        author_list = art.findall("AuthorList/Author") if art is not None else []
+        for author in author_list:
             last  = author.findtext("LastName", "")
             first = author.findtext("ForeName", "") or author.findtext("Initials", "")
             if last:
@@ -120,28 +127,28 @@ def fetch_metadata_batch(pmids: list[str]) -> list[dict]:
         authors_str = "; ".join(authors[:5]) + (" et al." if len(authors) > 5 else "")
 
         # Journal + year
-        journal = article.findtext(".//Journal/Title", "")
-        year_el = article.find(".//PubDate/Year")
-        if year_el is None:
-            year_el = article.find(".//PubDate/MedlineDate")
+        journal = art.findtext("Journal/Title", "") if art is not None else ""
+        year_el = art.find("Journal/JournalIssue/PubDate/Year") if art is not None else None
+        if year_el is None and art is not None:
+            year_el = art.find("Journal/JournalIssue/PubDate/MedlineDate")
         year = (year_el.text or "")[:4] if year_el is not None else ""
 
-        # DOI
+        # IDs only from the article's own PubmedData (not from ReferenceList)
         doi = ""
-        for id_el in article.findall(".//ArticleId"):
-            if id_el.get("IdType") == "doi":
-                doi = id_el.text or ""
-                break
-
-        # PMCID
         pmcid = ""
-        for id_el in article.findall(".//ArticleId"):
-            if id_el.get("IdType") == "pmc":
-                pmcid = id_el.text or ""
-                break
+        pubmed_data = article.find("PubmedData")
+        id_list = pubmed_data.find("ArticleIdList") if pubmed_data is not None else None
+        for id_el in (id_list.findall("ArticleId") if id_list is not None else []):
+            id_type = id_el.get("IdType")
+            if id_type == "doi" and not doi:
+                doi = (id_el.text or "").strip()
+            elif id_type == "pmc" and not pmcid:
+                pmcid = (id_el.text or "").strip()
+        if pmcid and not pmcid.upper().startswith("PMC"):
+            pmcid = f"PMC{pmcid}"
 
         # Abstract
-        abstract_parts = article.findall(".//AbstractText")
+        abstract_parts = art.findall("Abstract/AbstractText") if art is not None else []
         abstract = " ".join(
             (el.get("Label", "") + ": " if el.get("Label") else "") + "".join(el.itertext())
             for el in abstract_parts
@@ -643,6 +650,163 @@ def backfill_licenses(path: Path = CSV_OUTPUT, workers: int = 8) -> None:
     _log_license_tally(rows)
 
 
+# ── Metadata audit / repair ──────────────────────────────────────────────────
+
+METADATA_FIELDS = ["title", "authors", "journal", "year", "doi", "pmcid", "abstract"]
+
+DOWNSTREAM_FIELDS = [
+    "downloaded", "filename", "converted",
+    "gnps_task_ids", "gnps_methods", "MASSIVE",
+    "gnps_jobs_downloaded_view_all_annotations_DB",
+    "gnps_2_jobs_downloaded",
+    "gnps_jobs_downloaded_download_clustered_spectra",
+    "gnps_jobs_downloaded_workflow_view",
+]
+
+
+def fetch_all_metadata(pmids: list[str], batch_size: int = 200) -> dict[str, dict]:
+    """Fetch PubMed metadata for all *pmids* in polite batches."""
+    fetched: dict[str, dict] = {}
+    for i in range(0, len(pmids), batch_size):
+        batch = pmids[i : i + batch_size]
+        fetched.update((r["pmid"], r) for r in fetch_metadata_batch(batch))
+        time.sleep(0.4)
+    return fetched
+
+
+def _metadata_equal(field: str, stored: str, real: str) -> bool:
+    stored = (stored or "").strip()
+    real = (real or "").strip()
+    if field == "pmcid":
+        return _normalize_pmcid(stored) == _normalize_pmcid(real)
+    return stored == real
+
+
+def _remove_wrong_artifacts(pmid: str) -> list[str]:
+    """Delete downloaded full text, markdown and job folder for *pmid*."""
+    removed: list[str] = []
+    for path in sorted(OUTPUT_DIR.glob(f"PMID{pmid}_*")):
+        if path.is_file():
+            path.unlink()
+            removed.append(str(path))
+    if MD_OUTPUT.exists():
+        for path in sorted(MD_OUTPUT.glob(f"PMID{pmid}_*.md")):
+            if path.is_file():
+                path.unlink()
+                removed.append(str(path))
+    job_dir = GNPS_JOBS / pmid
+    if job_dir.exists():
+        shutil.rmtree(job_dir)
+        removed.append(str(job_dir))
+    return removed
+
+
+def _reset_job_llm_rows(pmid: str) -> int:
+    """Drop stale job_massive_llm.csv rows for *pmid*; return rows removed."""
+    if not JOB_LLM_CSV.exists():
+        return 0
+    with JOB_LLM_CSV.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        fields = list(reader.fieldnames or [])
+        rows = list(reader)
+    kept = [r for r in rows if r.get("pmid") != pmid]
+    removed = len(rows) - len(kept)
+    if removed:
+        with JOB_LLM_CSV.open("w", newline="", encoding="utf-8") as fh:
+            writer = csv.DictWriter(fh, fieldnames=fields, restval="")
+            writer.writeheader()
+            writer.writerows(kept)
+    return removed
+
+
+def audit_or_repair_metadata(path: Path = CSV_OUTPUT, apply: bool = False) -> dict:
+    """
+    Compare all CSV rows against current PubMed metadata.
+
+    With apply=True, update mismatched metadata, reset rows whose stored PMCID
+    was wrong (wrong downloads, markdown, jobs, licenses) and drop stale LLM
+    rows, so later stages can rebuild them from the correct article.
+    """
+    rows = read_csv_rows(path)
+    if not rows:
+        log.warning("No rows in %s – nothing to do.", path)
+        return {}
+
+    pmids = [r["pmid"] for r in rows]
+    fetched = fetch_all_metadata(pmids)
+    missing = [p for p in pmids if p not in fetched]
+
+    field_counts: dict[str, int] = {}
+    pmcid_fixed = 0
+    wrong_pmcid_rows = 0
+    removed_artifacts = 0
+    removed_job_rows = 0
+    cache = load_license_cache() if apply else {}
+    cache_dirty = False
+
+    for row in rows:
+        pmid = row["pmid"]
+        real = fetched.get(pmid)
+        if not real:
+            continue
+
+        diffs = [f for f in METADATA_FIELDS
+                 if not _metadata_equal(f, row.get(f, ""), real.get(f, ""))]
+
+        for field in diffs:
+            field_counts[field] = field_counts.get(field, 0) + 1
+
+        if not apply or not diffs:
+            continue
+
+        stored_pmcid = _normalize_pmcid(row.get("pmcid", ""))
+        real_pmcid = _normalize_pmcid(real.get("pmcid", ""))
+
+        for field in diffs:
+            row[field] = (real.get(field) or "").strip()
+
+        if "pmcid" in diffs:
+            pmcid_fixed += 1
+            # Licenses may have come from the wrong PMC record.
+            for field in LICENSE_FIELDS:
+                row[field] = ""
+            if cache.pop(pmid, None) is not None:
+                cache_dirty = True
+            if stored_pmcid and stored_pmcid != real_pmcid:
+                wrong_pmcid_rows += 1
+                removed_artifacts += len(_remove_wrong_artifacts(pmid))
+                removed_job_rows += _reset_job_llm_rows(pmid)
+                for field in DOWNSTREAM_FIELDS:
+                    if field in row:
+                        row[field] = ""
+
+    if not apply:
+        log.info("Metadata audit:")
+        log.info("  rows checked     : %d (%d missing from PubMed: %s)",
+                 len(rows), len(missing), ", ".join(missing) or "none")
+        log.info("  field differences: %s",
+                 dict(sorted(field_counts.items(), key=lambda kv: -kv[1])))
+        return {"rows": len(rows), "missing": missing, "diffs": field_counts}
+
+    write_csv(rows, path)
+    if cache_dirty:
+        save_license_cache(cache)
+    log.info("Metadata repair:")
+    log.info("  rows checked          : %d (%d missing: %s)",
+             len(rows), len(missing), ", ".join(missing) or "none")
+    log.info("  fields updated        : %s",
+             dict(sorted(field_counts.items(), key=lambda kv: -kv[1])))
+    log.info("  PMCIDs corrected      : %d (%d had wrong stored PMCID)",
+             pmcid_fixed, wrong_pmcid_rows)
+    log.info("  artifacts removed     : %d", removed_artifacts)
+    log.info("  stale job_massive rows: %d", removed_job_rows)
+    return {
+        "rows": len(rows), "missing": missing, "diffs": field_counts,
+        "pmcid_fixed": pmcid_fixed, "wrong_pmcid_rows": wrong_pmcid_rows,
+        "removed_artifacts": removed_artifacts, "removed_job_rows": removed_job_rows,
+    }
+
+
 # ── CSV output ────────────────────────────────────────────────────────────────
 
 CSV_FIELDS = [
@@ -688,7 +852,22 @@ def main() -> None:
         "--licenses-only", action="store_true",
         help="only (back)fill the license columns of papers_summary.csv",
     )
+    parser.add_argument(
+        "--audit-metadata", action="store_true",
+        help="compare papers_summary.csv metadata with current PubMed",
+    )
+    parser.add_argument(
+        "--repair-metadata", action="store_true",
+        help="correct metadata and reset downloads for rows with wrong PMCIDs",
+    )
     args = parser.parse_args()
+
+    if args.audit_metadata:
+        audit_or_repair_metadata(apply=False)
+        return
+    if args.repair_metadata:
+        audit_or_repair_metadata(apply=True)
+        return
 
     if args.licenses_only:
         backfill_licenses()

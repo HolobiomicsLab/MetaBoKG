@@ -1,0 +1,28 @@
+# CQ19 (Basic). Which public runs from different datasets share sample type, organism, instrument model and polarity, and could be analysed together?
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?sampleType ?taxon ?instrumentModel ?polarity (COUNT(DISTINCT ?raw) AS ?runs) (COUNT(DISTINCT ?ds) AS ?datasets)
+WHERE {
+  ?samp a SIO:001050 ; SIO:000008 ?st ; prov:wasDerivedFrom ?src .
+  FILTER(STRSTARTS(STR(?st), "https://ns.inria.fr/metaboKG/schema/sampletype_"))
+  FILTER(!CONTAINS(STR(?st), "sampletype_sub_") && !CONTAINS(STR(?st), "blank") && !CONTAINS(STR(?st), "QC"))
+  BIND(STRAFTER(STR(?st), "sampletype_") AS ?sampleType)
+  ?src a ?taxon . FILTER(STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_"))
+  FILTER(?taxon != <http://purl.obolibrary.org/obo/NCBITaxon_131567>)
+  ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+  ?ds a dcat:Dataset ; dcat:distribution ?raw .
+  ?samp prov:wasGeneratedBy ?sampling . ?sampling prov:hadPlan ?protocol .
+  ?protocol a SIO:001043 ; SIO:000008 ?ms .
+  ?ms a ?instrumentModel ; SIO:000008 ?mode .
+  VALUES (?mode ?polarity) { (MS:1000077 "positive") (MS:1000076 "negative") }
+  FILTER(STRSTARTS(STR(?instrumentModel), STR(MS:)) && ?instrumentModel != MS:1000031)
+}
+GROUP BY ?sampleType ?taxon ?instrumentModel ?polarity
+HAVING (COUNT(DISTINCT ?ds) >= 2)
+ORDER BY DESC(?datasets) DESC(?runs)
