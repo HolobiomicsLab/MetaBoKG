@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">MetaboKG architecture</title>
+  <desc id="desc">Public sources feed a four-step pipeline that builds a provenance-grounded knowledge graph queryable with SPARQL.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 600 16px sans-serif; fill: #0f172a; }
+      .label { font: 600 13px sans-serif; fill: #334155; }
+      .box-title { font: 600 13px sans-serif; fill: #0f172a; }
+      .box-sub { font: 12px sans-serif; fill: #475569; }
+      .stage { font: 12px sans-serif; fill: #0f172a; }
+      .stage-small { font: 11px sans-serif; fill: #334155; }
+      .kg-title { font: 600 15px sans-serif; fill: #0f172a; }
+      .kg-text { font: 13px sans-serif; fill: #334155; }
+      .kg-small { font: 12px sans-serif; fill: #475569; }
+      .arrow { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .source-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; }
+      .band { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .stage-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .kg-box { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; }
+      .col-box { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="660" fill="#ffffff"/>
+
+  <!-- Public sources -->
+  <text x="40" y="30" class="label">Public sources</text>
+  <rect x="40" y="44" width="200" height="78" rx="12" class="source-box"/>
+  <text x="140" y="76" text-anchor="middle" class="box-title">PubMed / PMC</text>
+  <text x="140" y="96" text-anchor="middle" class="box-sub">papers and metadata</text>
+
+  <rect x="260" y="44" width="200" height="78" rx="12" class="source-box"/>
+  <text x="360" y="76" text-anchor="middle" class="box-title">GNPS / MassIVE</text>
+  <text x="360" y="96" text-anchor="middle" class="box-sub">MN and FBMN jobs</text>
+
+  <rect x="480" y="44" width="200" height="78" rx="12" class="source-box"/>
+  <text x="580" y="76" text-anchor="middle" class="box-title">MetaboLights</text>
+  <text x="580" y="96" text-anchor="middle" class="box-sub">MAF and assay files</text>
+
+  <rect x="700" y="44" width="200" height="78" rx="12" class="source-box"/>
+  <text x="800" y="76" text-anchor="middle" class="box-title">Metabolomics Workbench</text>
+  <text x="800" y="96" text-anchor="middle" class="box-sub">analyses and metabolite tables</text>
+
+  <rect x="920" y="44" width="200" height="78" rx="12" class="source-box"/>
+  <text x="1020" y="76" text-anchor="middle" class="box-title">Pan-ReDU</text>
+  <text x="1020" y="96" text-anchor="middle" class="box-sub">harmonized metadata and USIs</text>
+
+  <path d="M600,128 L600,168" class="arrow"/>
+
+  <!-- Pipeline band -->
+  <rect x="30" y="174" width="1140" height="316" rx="16" class="band"/>
+  <text x="52" y="200" class="label">Pipeline</text>
+
+  <!-- Column 1 -->
+  <rect x="55" y="214" width="250" height="258" rx="12" class="col-box"/>
+  <text x="180" y="238" text-anchor="middle" class="label">Ingest</text>
+
+  <rect x="70" y="252" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="180" y="275" text-anchor="middle" class="stage">fetch papers and metadata</text>
+
+  <rect x="70" y="296" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="180" y="319" text-anchor="middle" class="stage">extract PDFs, tasks, accessions</text>
+
+  <rect x="70" y="340" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="180" y="363" text-anchor="middle" class="stage">link tasks to MassIVE datasets</text>
+
+  <rect x="70" y="384" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="180" y="407" text-anchor="middle" class="stage">download GNPS job archives</text>
+
+  <rect x="70" y="428" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="180" y="451" text-anchor="middle" class="stage">download repository studies</text>
+
+  <path d="M305,343 L331,343" class="arrow"/>
+
+  <!-- Column 2 -->
+  <rect x="335" y="214" width="250" height="258" rx="12" class="col-box"/>
+  <text x="460" y="238" text-anchor="middle" class="label">Normalize &amp; map</text>
+
+  <rect x="350" y="252" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="460" y="275" text-anchor="middle" class="stage">CSV normalization</text>
+
+  <rect x="350" y="296" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="460" y="319" text-anchor="middle" class="stage">ChEBI and USI resolution</text>
+
+  <rect x="350" y="340" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="460" y="363" text-anchor="middle" class="stage">RML mappings + Morph-KGC</text>
+
+  <rect x="350" y="384" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="460" y="407" text-anchor="middle" class="stage">spectrum matching (matchms)</text>
+
+  <rect x="350" y="428" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="460" y="451" text-anchor="middle" class="stage">per-artifact RDF output</text>
+
+  <path d="M585,343 L611,343" class="arrow"/>
+
+  <!-- Column 3 -->
+  <rect x="615" y="214" width="250" height="258" rx="12" class="col-box"/>
+  <text x="740" y="238" text-anchor="middle" class="label">Load</text>
+
+  <rect x="630" y="252" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="740" y="275" text-anchor="middle" class="stage">Virtuoso 7 bulk load</text>
+
+  <rect x="630" y="296" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="740" y="319" text-anchor="middle" class="stage">schema and ontology graphs</text>
+
+  <rect x="630" y="340" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="740" y="363" text-anchor="middle" class="stage">sample linking</text>
+
+  <rect x="630" y="384" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="740" y="407" text-anchor="middle" class="stage">RDF 1.2 cosine reifiers</text>
+
+  <rect x="630" y="428" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="740" y="451" text-anchor="middle" class="stage">published upload</text>
+
+  <path d="M865,343 L891,343" class="arrow"/>
+
+  <!-- Column 4 -->
+  <rect x="895" y="214" width="250" height="258" rx="12" class="col-box"/>
+  <text x="1020" y="238" text-anchor="middle" class="label">Query</text>
+
+  <rect x="910" y="252" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="1020" y="275" text-anchor="middle" class="stage">SPARQL endpoint</text>
+
+  <rect x="910" y="296" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="1020" y="319" text-anchor="middle" class="stage">competency questions</text>
+
+  <rect x="910" y="340" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="1020" y="363" text-anchor="middle" class="stage">downstream queries</text>
+
+  <rect x="910" y="384" width="220" height="36" rx="8" class="stage-box"/>
+  <text x="1020" y="407" text-anchor="middle" class="stage">CSV result tables</text>
+
+  <path d="M600,490 L600,522" class="arrow"/>
+
+  <!-- Knowledge graph -->
+  <rect x="30" y="528" width="1140" height="110" rx="16" class="kg-box"/>
+  <text x="52" y="554" class="kg-title">Knowledge graph</text>
+  <text x="52" y="578" class="kg-text">PROV-O · DCAT · SIO · MS · ChEBI · NCBITaxon · ENVO · NCIT · CHMO · OBI · AFO · ClassyFire · NPClassifier</text>
+  <text x="52" y="600" class="kg-small">Anchored on USIs and deterministic MBS:/MBD: URIs</text>
+  <text x="52" y="622" class="kg-small">Studies · assays · samples · spectra · features · annotations · publications · datasets</text>
+</svg>
