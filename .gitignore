@@ -98,7 +98,7 @@ data_retriever/job_massive_llm_gold.xlsx
 mapping/MetaboKG.zip
 data_retriever/supp_info
 evaluation/fair_results
-metabokg_main.nt.gz
+metabokg.nt.gz
 ontology.nt.gz
 schema.nt.gz
 utils/metadata_info.py

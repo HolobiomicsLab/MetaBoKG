@@ -188,7 +188,7 @@ public SPARQL endpoint.
 | Dataset DOI and RDF dump        | <https://doi.org/10.5281/zenodo.25287023>                    |
 | Public SPARQL endpoint          | <https://ns.inria.fr/metaboKG/sparql>                        |
 | Code, mappings, documentation   | <https://github.com/HolobiomicsLab/MetaBoKG>                 |
-| Schema documentation            | <https://ns.inria.fr/MetaboKG/doc/index-en.html>             |
+| Schema documentation            | <https://ns.inria.fr/metaboKG>                               |
 | Schema and data namespaces      | `https://ns.inria.fr/metaboKG/schema/`, `.../data/`          |
 
 ## Knowledge graph layout
