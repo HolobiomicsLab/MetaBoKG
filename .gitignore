@@ -101,3 +101,10 @@ evaluation/fair_results
 metabokg_main.nt.gz
 ontology.nt.gz
 schema.nt.gz
+utils/metadata_info.py
+data_retriever/camembert_chart.png
+data_retriever/stacked.png
+data_retriever/plot_generation.py
+data_retriever/papers_funnel.png
+data_retriever/fetch_supplementary.py
+utils/create_research_table.py
