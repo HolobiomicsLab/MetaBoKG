@@ -1,0 +1,15 @@
+# CQ07 (Basic). How many annotations rely on library spectra that carry no InChIKey, for each library quality grade?
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?libraryGrade (COUNT(DISTINCT ?lib) AS ?librarySpectra) (COUNT(DISTINCT ?ann) AS ?dependentAnnotations)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib .
+  ?lib a MS:1003172 ; SIO:000008 ?gradeNode .
+  ?gradeNode a MBS:LibrarySpecrumQuality ; prov:value ?libraryGrade .
+  MINUS { ?lib SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey . }
+}
+GROUP BY ?libraryGrade
+ORDER BY DESC(?dependentAnnotations)

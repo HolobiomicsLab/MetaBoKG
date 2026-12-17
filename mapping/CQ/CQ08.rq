@@ -10,12 +10,17 @@ PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 SELECT ?dataset ?compound ?exampleName ?blankRuns (COUNT(DISTINCT ?samp) AS ?biologicalRuns)
 WHERE {
   { SELECT ?dataset ?compound (COUNT(DISTINCT ?samp) AS ?blankRuns) (SAMPLE(?label) AS ?exampleName) WHERE {
-      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result .
-      ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
-      FILTER(?massDiff <= 0.02)
-      ?lib a MS:1003172 ; SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey .
-      ?lib rdfs:label ?label .
-      ?ann prov:wasDerivedFrom ?samp .
+      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode ; prov:wasDerivedFrom ?samp .
+      ?ikNode a MS:1002894 ; prov:value ?inchikey .
+      OPTIONAL { ?ann rdfs:label ?annLabel }
+      OPTIONAL { ?ann SIO:000008 ?lib . ?lib a MS:1003172 ; rdfs:label ?libLabel }
+      BIND(COALESCE(?annLabel, ?libLabel) AS ?label)
+      OPTIONAL { ?ann prov:hadPrimarySource ?result .
+                 ?result prov:hadMember ?dm .
+                 ?dm a MS:1001976 ; prov:value ?md1 . }
+      OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+      BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+      FILTER(!BOUND(?massDiff) || ?massDiff <= 0.02)
       ?samp a SIO:001050 ; SIO:000008 ?st .
       ?st rdfs:label ?stLabel .
       FILTER(STRSTARTS(STR(?st), "https://ns.inria.fr/metaboKG/schema/sampletype_") && !CONTAINS(STR(?st), "sampletype_sub_"))
@@ -25,10 +30,14 @@ WHERE {
       BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?compound)
     } GROUP BY ?dataset ?compound }
   { SELECT DISTINCT ?ann2 ?compound WHERE {
-      ?ann2 a MBS:MolecularAnnotation ; SIO:000008 ?lib2 ; prov:hadPrimarySource ?res2 .
-      ?res2 prov:hadMember ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 .
-      FILTER(?md2 <= 0.02)
-      ?lib2 a MS:1003172 ; SIO:000008 ?ikNode2 . ?ikNode2 a MS:1002894 ; prov:value ?ik2 .
+      ?ann2 a MBS:MolecularAnnotation ; SIO:000008 ?ikNode2 .
+      ?ikNode2 a MS:1002894 ; prov:value ?ik2 .
+      OPTIONAL { ?ann2 prov:hadPrimarySource ?res2 .
+                 ?res2 prov:hadMember ?dm2a .
+                 ?dm2a a MS:1001976 ; prov:value ?md2a . }
+      OPTIONAL { ?ann2 SIO:000008 ?dm2b . ?dm2b a MS:1001976 ; prov:value ?md2b . }
+      BIND(COALESCE(?md2a, ?md2b) AS ?md2)
+      FILTER(!BOUND(?md2) || ?md2 <= 0.02)
       BIND(SUBSTR(STR(?ik2), 1, 14) AS ?compound)
     } }
   ?ann2 prov:wasDerivedFrom ?samp .

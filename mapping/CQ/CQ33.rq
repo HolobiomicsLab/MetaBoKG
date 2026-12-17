@@ -1,0 +1,44 @@
+# CQ33 (Advanced, partial). Among annotated candidate structures within 10 ppm of the mass of a given compound,
+# which has the closest mean observed retention time to the reference compound's observed retention time?
+# Partial: predicted retention times and candidate confidence scores are not in MetaBoKG; the mean observed RT
+# of library-annotated features is used as candidate RT. Parameters: compound = BHQCQFFYRZLCQQ (cholic acid); mass_tolerance = 10 ppm
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?candidate (SAMPLE(?name) AS ?exampleName) (AVG(?annRt) AS ?meanRt) (COUNT(DISTINCT ?ann) AS ?annotations)
+       ?referenceMeanRt (ABS(AVG(?annRt) - ?referenceMeanRt) AS ?rtDifference)
+WHERE {
+  { SELECT (AVG(?refAnnRt) AS ?referenceMeanRt) WHERE {
+      { SELECT ?refAnn (AVG(?refRt) AS ?refAnnRt) WHERE {
+          { SELECT DISTINCT ?refAnn WHERE {
+              ?refAnn a MBS:MolecularAnnotation ; SIO:000008 ?refLib ; prov:hadPrimarySource ?refRes .
+              ?refRes prov:hadMember ?refDm . ?refDm a MS:1001976 ; prov:value ?refMd . FILTER(?refMd <= 0.02)
+              ?refLib a MS:1003172 ; SIO:000008 ?refIkNode, ?refMassNode .
+              ?refIkNode a MS:1002894 ; prov:value ?refKey .
+              ?refMassNode a MS:1001117 ; prov:value ?refMass .
+              FILTER(STRSTARTS(STR(?refKey), "BHQCQFFYRZLCQQ"))
+              FILTER(?refMass >= 408.28391712 && ?refMass <= 408.29208288)
+          } }
+          ?refAnn prov:wasDerivedFrom ?refSpectrum . ?refSpectrum a MS:1003067 ; prov:wasDerivedFrom ?refFeature .
+          ?refFeature a MBS:Feature ; SIO:000223 ?refRtNode . ?refRtNode a MS:1000894 ; prov:value ?refRt .
+      } GROUP BY ?refAnn }
+  } }
+  { SELECT ?ann ?candidate (SAMPLE(?name) AS ?name) (AVG(?rt) AS ?annRt) WHERE {
+      { SELECT DISTINCT ?ann ?candidate ?name WHERE {
+          ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result .
+          ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff . FILTER(?massDiff <= 0.02)
+          ?lib a MS:1003172 ; SIO:000008 ?ikNode, ?massNode ; rdfs:label ?name .
+          ?ikNode a MS:1002894 ; prov:value ?inchikey .
+          ?massNode a MS:1001117 ; prov:value ?mass .
+          FILTER(?mass >= 408.28391712 && ?mass <= 408.29208288)
+          BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?candidate)
+      } }
+      ?ann prov:wasDerivedFrom ?spectrum . ?spectrum a MS:1003067 ; prov:wasDerivedFrom ?feature .
+      ?feature a MBS:Feature ; SIO:000223 ?rtNode . ?rtNode a MS:1000894 ; prov:value ?rt .
+  } GROUP BY ?ann ?candidate }
+}
+GROUP BY ?candidate ?referenceMeanRt
+ORDER BY ?rtDifference

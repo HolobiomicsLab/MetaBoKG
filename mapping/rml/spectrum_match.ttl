@@ -2,6 +2,7 @@
 @prefix AFO: <ttp://purl.allotrope.org/ontologies/role#AFRL_> .
 @prefix SIO: <http://semanticscience.org/resource/SIO_> .
 @prefix MBS: <https://ns.inria.fr/metaboKG/schema/> .
+@prefix MBD: <https://ns.inria.fr/metaboKG/data/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -109,6 +110,18 @@
   rml:predicateObjectMap [
     rml:predicate dct:accessRights ;
     rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:issued ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:modified ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy ;
+    rml:objectMap [ rml:constant <https://ns.inria.fr/metaboKG/data/build_2.0.0> ; rml:termType rml:IRI ] ;
   ].
 
 <#MASSIVE_Catalog_Mapping> a rml:TriplesMap ;
@@ -221,4 +234,16 @@
   rml:predicateObjectMap [
     rml:predicate dct:accessRights ;
     rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:issued ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:modified ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy ;
+    rml:objectMap [ rml:constant <https://ns.inria.fr/metaboKG/data/build_2.0.0> ; rml:termType rml:IRI ] ;
   ].

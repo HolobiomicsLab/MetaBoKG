@@ -1,0 +1,21 @@
+# CQ38 (Intermediate, partial). On which body sites is a given compound most abundant?
+# Partial: body site and per-sample abundance are not mapped in the current MetaBoKG schema;
+# returns the sample types/subtypes (human tissue vs biofluid etc.) in which the compound is annotated,
+# ordered by sample count as a proxy. Parameters: compound = WWUZIQQURGPMPG (C18-sphingosine)
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?sampleType ?sampleSubtype (COUNT(DISTINCT ?samp) AS ?samples)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode ; prov:hadPrimarySource ?result ; prov:wasDerivedFrom ?samp .
+  ?ikNode a MS:1002894 ; prov:value ?inchikey .
+  FILTER(STRSTARTS(STR(?inchikey), "WWUZIQQURGPMPG"))
+  ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff . FILTER(?massDiff <= 0.02)
+  ?samp a SIO:001050 ; SIO:000008 ?sampleType , ?sampleSubtype .
+  FILTER(STRSTARTS(STR(?sampleType), "https://ns.inria.fr/metaboKG/schema/sampletype_") && !CONTAINS(STR(?sampleType), "sampletype_sub_") && !CONTAINS(LCASE(STR(?sampleType)), "blank") && !CONTAINS(STR(?sampleType), "pool_QC"))
+  FILTER(STRSTARTS(STR(?sampleSubtype), "https://ns.inria.fr/metaboKG/schema/sampletype_sub_"))
+}
+GROUP BY ?sampleType ?sampleSubtype
+ORDER BY DESC(?samples)

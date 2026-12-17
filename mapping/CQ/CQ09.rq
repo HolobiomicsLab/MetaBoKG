@@ -7,22 +7,49 @@ PREFIX NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_>
 PREFIX ncbitaxon: <http://purl.obolibrary.org/obo/ncbitaxon#>
 PREFIX NPC: <https://w3id.org/emi/npc#>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
 
 SELECT ?class (COUNT(DISTINCT ?familyName) AS ?families) (COUNT(DISTINCT ?taxon) AS ?taxa)
 WHERE {
   { SELECT DISTINCT ?class ?taxon WHERE {
-      { SELECT DISTINCT ?class ?samp WHERE {
-          ?ann a MBS:MolecularAnnotation ; prov:hadPrimarySource ?result .
-          ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
-          FILTER(?massDiff <= 0.02)
-          ?ann SIO:000008 ?classNode . ?classNode SIO:000223 NPC:Class ; prov:value ?classes .
+      { # GNPS: NPClassifier class, linked to the sample the annotation was measured in
+        SELECT DISTINCT ?class ?taxon WHERE {
+          ?ann a MBS:MolecularAnnotation ; SIO:000008 ?classNode .
+          ?classNode SIO:000223 NPC:Class ; prov:value ?classes .
           VALUES ?part { "^([^|]+).*$" "^[^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|]([^|]+).*$" "^[^|]+[|][^|]+[|][^|]+[|]([^|]+).*$" }
-          FILTER(REGEX(STR(?classes), ?part)) BIND(REPLACE(STR(?classes), ?part, "$1") AS ?class)
-          ?ann prov:wasDerivedFrom ?samp . ?samp a SIO:001050 .
-      } }
-      ?samp prov:wasDerivedFrom ?src . ?src a ?taxon .
+          FILTER(REGEX(STR(?classes), ?part))
+          BIND(REPLACE(STR(?classes), ?part, "$1") AS ?class)
+          ?ann prov:hadPrimarySource ?result .
+          ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?md .
+          FILTER(?md <= 0.02)
+          ?ann prov:wasDerivedFrom ?samp . ?samp a SIO:001050 ; prov:wasDerivedFrom ?src .
+          ?src a ?taxon .
+        }
+      }
+      UNION
+      { # MetaboLights / Metabolomics Workbench: ChEBI class of the annotation, taxa of its assay/analysis
+        SELECT DISTINCT ?class ?taxon WHERE {
+          { SELECT DISTINCT ?class ?annotationFile WHERE {
+              ?ann a MBS:MolecularAnnotation ; prov:wasDerivedFrom ?feature .
+              ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
+              ?ann SIO:000008 ?chebiNode .
+              FILTER(STRSTARTS(STR(?chebiNode), "http://purl.obolibrary.org/obo/CHEBI_"))
+              OPTIONAL { GRAPH <https://ns.inria.fr/metaboKG/graph/ontology> { ?chebiNode rdfs:label ?chebiLabel } }
+              BIND(COALESCE(STR(?chebiLabel), STR(?chebiNode)) AS ?class)
+          } }
+          ?study a dcat:Dataset ; dcat:distribution ?annotationFile .
+          { SELECT DISTINCT ?study ?taxon WHERE {
+              ?study a dcat:Dataset ; dcat:distribution ?raw .
+              ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+              ?samp a SIO:001050 ; prov:wasDerivedFrom ?src .
+              ?src a ?taxon .
+              FILTER(STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_"))
+          } }
+        }
+      }
   } }
-  ?taxon rdfs:subClassOf* ?family . ?family ncbitaxon:has_rank NCBITaxon:family ; rdfs:label ?familyName .
+  ?taxon rdfs:subClassOf* ?family .
+  ?family ncbitaxon:has_rank NCBITaxon:family ; rdfs:label ?familyName .
 }
 GROUP BY ?class
 ORDER BY DESC(?families) DESC(?taxa)

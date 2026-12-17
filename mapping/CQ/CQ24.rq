@@ -1,0 +1,19 @@
+# CQ24 (Basic). Which ChEBI-annotated compounds are reported across the largest number of studies?
+# Derived from CQ09 for annotations that do not come from library spectra: uses the ChEBI link on each annotation and study metadata.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?chebi ?chebiLabel (COUNT(DISTINCT ?study) AS ?studies) (COUNT(DISTINCT ?ann) AS ?annotations)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?chebi ; prov:wasDerivedFrom ?feature .
+  FILTER(STRSTARTS(STR(?chebi), "http://purl.obolibrary.org/obo/CHEBI_"))
+  ?chebi rdfs:label ?chebiLabel .
+  ?feature a MBS:Feature ; prov:wasDerivedFrom ?file .
+  ?study dcat:distribution ?file .
+}
+GROUP BY ?chebi ?chebiLabel
+ORDER BY DESC(?studies) DESC(?annotations)

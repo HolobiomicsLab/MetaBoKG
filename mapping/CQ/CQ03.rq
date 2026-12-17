@@ -1,0 +1,47 @@
+# CQ03 (Basic). Which other annotated compounds have an exact mass within 5 ppm of that of a given compound, but a different planar structure?
+# Parameters: compound = BHQCQFFYRZLCQQ (cholic acid); tolerance_ppm = 5
+# Cholic acid exact mass = 408.288 Da (5 ppm bounds: 408.28595856 to 408.29004144 Da).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?isobar (SAMPLE(?name) AS ?exampleName) (COUNT(DISTINCT ?ann) AS ?annotations) (COUNT(DISTINCT ?dataset) AS ?datasets)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode .
+  ?ikNode a MS:1002894 ; prov:value ?inchikey .
+  OPTIONAL { ?ann rdfs:label ?annName }
+  OPTIONAL { ?ann SIO:000008 ?lib . ?lib a MS:1003172 ; rdfs:label ?libName }
+  BIND(COALESCE(?annName, ?libName) AS ?name)
+
+  # Theoretical neutral mass: on the annotation (MTBLS/MW) or its library spectrum (GNPS)
+  { ?ann SIO:000008 ?massNode .
+    ?massNode a MS:1001117 ; prov:value ?mass . }
+  UNION
+  { ?ann SIO:000008 ?libMass .
+    ?libMass a MS:1003172 ; SIO:000008 ?massNode .
+    ?massNode a MS:1001117 ; prov:value ?mass . }
+
+  FILTER(?mass >= 408.28595856 && ?mass <= 408.29004144 && !STRSTARTS(STR(?inchikey), "BHQCQFFYRZLCQQ"))
+
+  # Dataset: GNPS task or the study publishing the annotation file
+  OPTIONAL { ?task prov:hadMember ?ann }
+  OPTIONAL { ?ann prov:wasDerivedFrom ?feature . ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
+             ?study a dcat:Dataset ; dcat:distribution ?annotationFile . }
+  BIND(COALESCE(?task, ?study) AS ?dataset)
+  FILTER(BOUND(?dataset))
+
+  OPTIONAL { ?ann prov:hadPrimarySource ?result .
+             ?result prov:hadMember ?dm .
+             ?dm a MS:1001976 ; prov:value ?md1 . }
+  OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+  BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+  FILTER(!BOUND(?massDiff) || ?massDiff <= 0.02)
+
+  BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?isobar)
+}
+GROUP BY ?isobar
+ORDER BY DESC(?annotations)

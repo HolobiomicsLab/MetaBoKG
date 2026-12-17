@@ -1,0 +1,33 @@
+# CQ05 (Intermediate). How many annotations exceed the precursor mass tolerance expected for the mass spectrometer that acquired the data (0.01 Da for Orbitrap, 0.02 Da for Q-TOF)?
+# Parameters: tolerance = 0.01 Da Orbitrap, 0.02 Da Q-TOF
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?dataset ?instrument ?toleranceDa (COUNT(?ann) AS ?annotations) (SUM(?outside) AS ?outsideTolerance)
+WHERE {
+  { SELECT DISTINCT ?ann ?dataset ?instrument ?toleranceDa (IF(?massDiff > ?toleranceDa, 1, 0) AS ?outside) WHERE {
+      ?ann a MBS:MolecularAnnotation ; prov:wasDerivedFrom ?samp .
+      ?samp a SIO:001050 ; prov:wasGeneratedBy ?sampling .
+      ?sampling prov:hadPlan ?protocol . ?protocol a SIO:001043 ; SIO:000008 ?ms .
+      ?ms a ?model .
+      VALUES (?model ?instrument ?toleranceDa) {
+        (MS:1001911 "Q Exactive" 0.01) (MS:1002634 "Q Exactive Plus" 0.01) (MS:1002523 "Q Exactive HF" 0.01)
+        (MS:1000556 "LTQ Orbitrap XL" 0.01) (MS:1003095 "Orbitrap Exploris 120" 0.01)
+        (MS:1002077 "impact" 0.02) (MS:1002667 "impact HD" 0.02) (MS:1002666 "impact II" 0.02)
+        (MS:1001541 "maXis" 0.02) (MS:1002791 "6545 Q-TOF" 0.02) (MS:1002786 "6530A Q-TOF" 0.02) }
+      OPTIONAL { ?ann prov:hadPrimarySource ?result .
+                 ?result prov:hadMember ?dm .
+                 ?dm a MS:1001976 ; prov:value ?md1 . }
+      OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+      BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+      FILTER(BOUND(?massDiff) && ?massDiff <= 0.02)
+      ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+      ?ds a dcat:Dataset ; dcat:distribution ?raw ; dct:identifier ?dataset .
+  } }
+}
+GROUP BY ?dataset ?instrument ?toleranceDa
+ORDER BY DESC(?outsideTolerance)

@@ -1,0 +1,40 @@
+# CQ44 (Intermediate). How were the samples in which a given compound is annotated extracted, separated and measured, and how many samples follow each combination?
+# Parameters: compound = ASWBNKHCZGQVJV (lyso-PC 16:0)
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+
+SELECT ?extractionSolvent ?chromatography ?instrumentModel ?polarity (COUNT(DISTINCT ?samp) AS ?samples)
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount) (GROUP_CONCAT(DISTINCT ?dataset; separator=", ") AS ?datasets)
+WHERE {
+  { SELECT DISTINCT ?samp ?dataset WHERE {
+      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode .
+      ?ikNode a MS:1002894 ; prov:value ?inchikey .
+      FILTER(STRSTARTS(STR(?inchikey), "ASWBNKHCZGQVJV"))
+
+      OPTIONAL { ?ann prov:hadPrimarySource ?result .
+                 ?result prov:hadMember ?dm .
+                 ?dm a MS:1001976 ; prov:value ?md1 . }
+      OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+      BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+      FILTER(!BOUND(?massDiff) || ?massDiff <= 0.02)
+
+      ?ann prov:wasDerivedFrom ?samp . ?samp a SIO:001050 .
+      ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+      ?ds a dcat:Dataset ; dcat:distribution ?raw ; dct:identifier ?dataset .
+  } }
+  ?samp prov:wasGeneratedBy ?sampling . ?sampling prov:hadPlan ?protocol .
+  ?protocol a SIO:001043 .
+  OPTIONAL { ?protocol SIO:000008 ?solvent . ?solvent a CHEBI:46787 ; rdfs:label ?extractionSolvent }
+  OPTIONAL { ?protocol SIO:000008 ?chromatography . FILTER(STRSTARTS(STR(?chromatography), "http://purl.obolibrary.org/obo/CHMO_")) }
+  OPTIONAL { ?protocol SIO:000008 ?ms . ?ms a ?instrumentModel .
+             FILTER(STRSTARTS(STR(?instrumentModel), STR(MS:)) && ?instrumentModel != MS:1000031)
+             OPTIONAL { ?ms SIO:000008 ?mode . VALUES (?mode ?polarity) { (MS:1000077 "positive") (MS:1000076 "negative") } } }
+}
+GROUP BY ?extractionSolvent ?chromatography ?instrumentModel ?polarity
+ORDER BY DESC(?samples)

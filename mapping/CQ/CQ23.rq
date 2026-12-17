@@ -1,0 +1,24 @@
+# CQ23 (Basic). Which planar structures are annotated as two or more stereoisomers, and in how many studies?
+# Derived from CQ02 for annotations that do not come from library spectra: uses annotation InChIKeys and study metadata.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?compound (SAMPLE(?name) AS ?exampleName) (COUNT(DISTINCT ?stereo) AS ?stereoisomers) (COUNT(DISTINCT ?dataset) AS ?datasets)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; prov:wasDerivedFrom ?feature ; SIO:000008 ?ikNode .
+  ?ikNode a MS:1002894 ; prov:value ?inchikey .
+  OPTIONAL { ?ann rdfs:label ?name }
+  ?feature a MBS:Feature ; prov:wasDerivedFrom ?file .
+  ?study dcat:distribution ?file ; dct:identifier ?dataset .
+  BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?compound)
+  BIND(SUBSTR(STR(?inchikey), 16, 8) AS ?stereo)
+  FILTER(?stereo != "UHFFFAOY")
+}
+GROUP BY ?compound
+HAVING (COUNT(DISTINCT ?stereo) >= 2)
+ORDER BY DESC(?stereoisomers) DESC(?datasets)

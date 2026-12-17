@@ -1,23 +1,58 @@
 # CQ01 (Basic). Which adduct forms are reported for a given compound in each ion mode, and how many annotations support each form?
 # Parameters: compound = ASWBNKHCZGQVJV (LPC 16:0)
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
 PREFIX SIO: <http://semanticscience.org/resource/SIO_>
 PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
 
-SELECT ?adduct ?polarity (COUNT(DISTINCT ?ann) AS ?annotations) (COUNT(DISTINCT ?task) AS ?datasets)
+SELECT ?adduct ?polarity (COUNT(DISTINCT ?ann) AS ?annotations) (COUNT(DISTINCT ?dataset) AS ?datasets)
 WHERE {
-  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result .
-  ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
-  FILTER(?massDiff <= 0.02)
-  ?task prov:hadMember ?ann ; dct:identifier ?coll .
-  ?lib a MS:1003172 ; SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey .
-  ?lib SIO:000008 ?adductNode , ?mode .
-  ?adductNode a MS:1002813 ; prov:value ?spelling .
-  BIND(REPLACE(REPLACE(STR(?spelling), "^\\[|\\]([0-9]*[+-])?$", ""), "^M[+]H-([0-9]?H2O)$", "M-$1+H") AS ?adduct)
-  VALUES (?mode ?polarity) { (MS:1000077 "positive") (MS:1000076 "negative") }
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode .
+  ?ikNode a MS:1002894 ; prov:value ?inchikey .
   FILTER(STRSTARTS(STR(?inchikey), "ASWBNKHCZGQVJV"))
+
+  # Adduct on the annotation (MetaboLights/Metabolomics Workbench) or on its library spectrum (GNPS)
+  { ?ann SIO:000008 ?adductNode .
+    ?adductNode a MS:1002813 ; prov:value ?spelling . }
+  UNION
+  { ?ann SIO:000008 ?lib .
+    ?lib a MS:1003172 ; SIO:000008 ?adductNode .
+    ?adductNode a MS:1002813 ; prov:value ?spelling . }
+
+  # Polarity: GNPS library spectrum, Workbench analysis file, or Pan-ReDU protocol
+  { ?ann SIO:000008 ?libMode .
+    ?libMode a MS:1003172 ; SIO:000008 ?mode . }
+  UNION
+  { ?ann prov:wasDerivedFrom ?feature .
+    ?feature a MBS:Feature ; prov:wasDerivedFrom ?annotationFile .
+    ?annotationFile SIO:000008 ?mode . }
+  UNION
+  { ?ann prov:wasDerivedFrom ?samp .
+    ?samp a SIO:001050 ; prov:wasGeneratedBy ?sampling .
+    ?sampling prov:hadPlan ?protocol .
+    ?protocol SIO:000008 ?ms .
+    ?ms a ?instrument ; SIO:000008 ?mode . }
+  VALUES (?mode ?polarity) { (MS:1000077 "positive") (MS:1000076 "negative") }
+
+  # Dataset: GNPS task or the study publishing the annotation file
+  OPTIONAL { ?task prov:hadMember ?ann }
+  OPTIONAL { ?ann prov:wasDerivedFrom ?f . ?f a MBS:Feature ; prov:wasDerivedFrom ?af .
+             ?study a dcat:Dataset ; dcat:distribution ?af . }
+  BIND(COALESCE(?task, ?study) AS ?dataset)
+  FILTER(BOUND(?dataset))
+
+  # Mass-difference quality filter where the repository records it
+  OPTIONAL { ?ann prov:hadPrimarySource ?result .
+             ?result prov:hadMember ?dm .
+             ?dm a MS:1001976 ; prov:value ?md1 . }
+  OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+  BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+  FILTER(!BOUND(?massDiff) || ?massDiff <= 0.02)
+
+  BIND(REPLACE(REPLACE(STR(?spelling), "^\\[|\\]([0-9]*[+-])?$", ""), "^M[+]H-([0-9]?H2O)$", "M-$1+H") AS ?adduct)
 }
 GROUP BY ?adduct ?polarity
 ORDER BY DESC(?annotations)

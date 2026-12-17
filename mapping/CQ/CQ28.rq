@@ -1,0 +1,26 @@
+# CQ28 (Intermediate). In how many public datasets, organisms and sample types is a given compound annotated?
+# Adapted from the ASB MS/MS spectrum recurrence question to compound occurrence through its InChIKey.
+# Parameters: compound = ASWBNKHCZGQVJV (lyso-PC 16:0)
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT (COUNT(DISTINCT ?dataset) AS ?datasets) (COUNT(DISTINCT ?taxon) AS ?organisms)
+       (COUNT(DISTINCT ?sampleType) AS ?sampleTypes)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?sampleType), "sampletype_"); separator=", ") AS ?sampleTypeList)
+       (GROUP_CONCAT(DISTINCT ?dataset; separator=", ") AS ?datasetList)
+WHERE {
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result ; prov:wasDerivedFrom ?samp .
+  ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
+  FILTER(?massDiff <= 0.02)
+  ?lib a MS:1003172 ; SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey .
+  FILTER(STRSTARTS(STR(?inchikey), "ASWBNKHCZGQVJV"))
+  ?samp a SIO:001050 ; SIO:000008 ?sampleType ; prov:wasDerivedFrom ?src .
+  FILTER(STRSTARTS(STR(?sampleType), "https://ns.inria.fr/metaboKG/schema/sampletype_") && !CONTAINS(STR(?sampleType), "sampletype_sub_") && !CONTAINS(LCASE(STR(?sampleType)), "blank") && !CONTAINS(STR(?sampleType), "pool_QC"))
+  ?src a ?taxon . FILTER(STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_"))
+  ?raw a MS:1003083 ; prov:wasDerivedFrom ?samp .
+  ?ds a dcat:Dataset ; dcat:distribution ?raw ; dct:identifier ?dataset .
+}

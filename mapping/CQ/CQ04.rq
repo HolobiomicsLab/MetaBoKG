@@ -11,20 +11,46 @@ SELECT ?job ?compound ?adduct (SAMPLE(?name) AS ?exampleName) (COUNT(DISTINCT ?f
        (MIN(?rt) AS ?rtMin) (MAX(?rt) AS ?rtMax)
 WHERE {
   { SELECT ?job ?compound ?adduct ?name ?feature ?rt WHERE {
-      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?lib ; prov:hadPrimarySource ?result .
-      ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff .
-      FILTER(?massDiff <= 0.02)
-      ?task prov:hadMember ?ann ; dct:identifier ?job .
-      ?lib a MS:1003172 ; SIO:000008 ?ikNode . ?ikNode a MS:1002894 ; prov:value ?inchikey .
-      ?lib rdfs:label ?name ; SIO:000008 ?adductNode .
-      ?adductNode a MS:1002813 ; prov:value ?spelling .
-      BIND(IF(CONTAINS(STR(?spelling), "]"), STRBEFORE(STR(?spelling), "]"), STR(?spelling)) AS ?adduct0)
-      BIND(IF(STRSTARTS(?adduct0, "["), SUBSTR(?adduct0, 2), ?adduct0) AS ?adduct)
-      ?ann prov:wasDerivedFrom ?spectrum .
-      ?spectrum a MS:1003067 ; prov:wasDerivedFrom ?feature .
-      ?feature a MBS:Feature ; SIO:000223 ?rtNode .
+      ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode .
+      ?ikNode a MS:1002894 ; prov:value ?inchikey .
+
+      # Adduct on the annotation (MTBLS/MW) or its library spectrum (GNPS)
+      { ?ann SIO:000008 ?adductNode .
+        ?adductNode a MS:1002813 ; prov:value ?spelling . }
+      UNION
+      { ?ann SIO:000008 ?lib .
+        ?lib a MS:1003172 ; SIO:000008 ?adductNode .
+        ?adductNode a MS:1002813 ; prov:value ?spelling . }
+
+      # Feature of the annotation: direct for MTBLS/MW, through the consensus spectrum for FBMN
+      { ?ann prov:wasDerivedFrom ?feature . ?feature a MBS:Feature }
+      UNION
+      { ?ann prov:wasDerivedFrom ?spectrum .
+        ?spectrum a MS:1003067 ; prov:wasDerivedFrom ?feature .
+        ?feature a MBS:Feature }
+
+      ?feature SIO:000223 ?rtNode .
       ?rtNode a MS:1000894 ; prov:value ?rt .
       FILTER(?rt > 0)
+
+      OPTIONAL { ?ann rdfs:label ?annName }
+      OPTIONAL { ?ann SIO:000008 ?libLabelHolder . ?libLabelHolder a MS:1003172 ; rdfs:label ?libName }
+      BIND(COALESCE(?annName, ?libName) AS ?name)
+
+      OPTIONAL { ?task prov:hadMember ?ann ; dct:identifier ?jobId }
+      OPTIONAL { ?feature prov:wasDerivedFrom ?annotationFile . ?annotationFile dct:title ?fileTitle }
+      BIND(COALESCE(?jobId, ?fileTitle) AS ?job)
+      FILTER(BOUND(?job))
+
+      OPTIONAL { ?ann prov:hadPrimarySource ?result .
+                 ?result prov:hadMember ?dm .
+                 ?dm a MS:1001976 ; prov:value ?md1 . }
+      OPTIONAL { ?ann SIO:000008 ?dm2 . ?dm2 a MS:1001976 ; prov:value ?md2 . }
+      BIND(COALESCE(?md1, ?md2) AS ?massDiff)
+      FILTER(!BOUND(?massDiff) || ?massDiff <= 0.02)
+
+      BIND(IF(CONTAINS(STR(?spelling), "]"), STRBEFORE(STR(?spelling), "]"), STR(?spelling)) AS ?adduct0)
+      BIND(IF(STRSTARTS(?adduct0, "["), SUBSTR(?adduct0, 2), ?adduct0) AS ?adduct)
       BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?compound)
     } }
 }

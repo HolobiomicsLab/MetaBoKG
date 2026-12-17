@@ -2,6 +2,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import dataclass, field
+from functools import lru_cache
 import gc
 import gzip
 import io
@@ -22,6 +23,7 @@ import os
 from pathlib import Path
 import requests
 from rdkit import Chem, RDLogger
+from rdkit.Chem import Descriptors
 import shortuuid
 from tqdm import tqdm
 from utils.config import bind_graph
@@ -368,14 +370,19 @@ def _chebi_index() -> dict[str, dict[str, int]]:
     compounds["id"] = compounds["id"].astype(int)
     stars = compounds.set_index("id")["stars"].replace("", "0").astype(int)
 
-    structures = read("structures", ["compound_id", "standard_inchi_key"])
+    structures = read("structures", ["compound_id", "standard_inchi_key", "smiles"])
     structures["compound_id"] = structures["compound_id"].astype(int)
-    structures = structures[structures["standard_inchi_key"] != ""].drop_duplicates()
-    # one InChIKey shared by several entries: keep the best curated one
     structures["stars"] = structures["compound_id"].map(stars).fillna(0)
     best = structures.sort_values(["stars", "compound_id"], ascending=[False, True])
+    keyed = structures[structures["standard_inchi_key"] != ""].drop_duplicates()
+    keyed = keyed.sort_values(["stars", "compound_id"], ascending=[False, True])
     inchikey = dict(
-        best.drop_duplicates("standard_inchi_key")[["standard_inchi_key", "compound_id"]]
+        keyed.drop_duplicates("standard_inchi_key")[["standard_inchi_key", "compound_id"]]
+        .itertuples(index=False)
+    )
+    smiles_map = dict(
+        best[best["smiles"].fillna("") != ""]
+        .drop_duplicates("compound_id")[["compound_id", "smiles"]]
         .itertuples(index=False)
     )
 
@@ -408,6 +415,7 @@ def _chebi_index() -> dict[str, dict[str, int]]:
         "pubchem_cid": cid_map,
         "name": name_map,
         "primary": primary,
+        "smiles": smiles_map,
     }
     return _CHEBI_INDEX
 
@@ -417,6 +425,175 @@ def _clean(value) -> str | None:
         return None
     value = value.strip().strip('"').strip()
     return None if value.lower() in NULL_VALUES else value
+
+
+# Canonical adduct formula: no brackets, no trailing charge (MS:1002813
+# defines it as M+X or M-X), e.g. "[M+H]+" -> "M+H", "M-H20-H" -> "M-H2O-H"
+ADDUCT_RE = re.compile(r"^(?:2M|M)(?:[+-][A-Za-z0-9]+)+$")
+
+
+def _normalize_adduct(value) -> str | None:
+    """Canonical adduct formula from a free-text modifications/adduct cell."""
+    value = _clean(value)
+    if not value:
+        return None
+    value = (
+        value.replace("⁺", "+").replace("⁻", "-")
+        .replace("−", "-").replace("–", "-")
+    )
+    adducts = []
+    for part in re.split(r"[,;|]", value):
+        s = re.sub(r"\s+", "", part).strip("?.")
+        s = re.sub(r"\d*[+-]$", "", s).strip("()[]")
+        s = re.sub(r"(?<=[-+])H20(?=[-+]|$)", "H2O", s)
+        s = re.sub(r"^M2(?=[+-])", "2M", s)
+        s = re.sub(r"^m(?=[+-])", "M", s)
+        if ADDUCT_RE.fullmatch(s) and s not in adducts:
+            adducts.append(s)
+    return ", ".join(adducts) or None
+
+
+_FORMULA_TOKEN = re.compile(r"([A-Z][a-z]?)(\d*)")
+_ADDUCT_ALIASES = {
+    "FA": "CH2O2",
+    "Hac": "C2H4O2",
+    "HAc": "C2H4O2",
+    "ACN": "C2H3N",
+    "CH3CN": "C2H3N",
+    "CH3OH": "CH4O",
+    "CH3COO": "C2H3O2",
+    "HCOO": "CHO2",
+    "HCOOH": "CH2O2",
+    "MeOH": "CH4O",
+    "EtOH": "C2H6O",
+}
+
+
+@lru_cache(maxsize=None)
+def _formula_mass(formula: str) -> float | None:
+    """Monoisotopic mass of a neutral chemical formula."""
+    formula = formula.replace(" ", "")
+    if not formula:
+        return None
+    pt = Chem.GetPeriodicTable()
+    symbol_to_number = {
+        pt.GetElementSymbol(i): i for i in range(1, 119)
+    }
+    total = 0.0
+    pos = 0
+    for match in _FORMULA_TOKEN.finditer(formula):
+        if match.start() != pos or not match.group(1):
+            return None
+        symbol, count = match.group(1), match.group(2)
+        atomic_number = symbol_to_number.get(symbol)
+        if not atomic_number:
+            return None
+        total += pt.GetMostCommonIsotopeMass(atomic_number) * (int(count) if count else 1)
+        pos = match.end()
+    if pos != len(formula) or total <= 0:
+        return None
+    return total
+
+
+@lru_cache(maxsize=None)
+def _adduct_candidates(value: str):
+    """(M multiplier, mass delta, charge) of each adduct in a free-text cell."""
+    value = (
+        value.replace("⁺", "+").replace("⁻", "-")
+        .replace("−", "-").replace("–", "-")
+    )
+    candidates = []
+    for part in re.split(r"[,;|]", value):
+        s = re.sub(r"\s+", "", part).strip("?.")
+        if not s:
+            continue
+        charge = 1
+        sign = 1
+        m_charge = re.search(r"(\d*)([+-])$", s)
+        if m_charge and re.search(r"[\]\)]", s[:m_charge.start()]):
+            magnitude = int(m_charge.group(1)) if m_charge.group(1) else 1
+            sign = 1 if m_charge.group(2) == "+" else -1
+            charge = magnitude
+            s = s[:m_charge.start()]
+        s = s.strip("()[]")
+        s = re.sub(r"(?<=[-+])H20(?=[-+]|$)", "H2O", s)
+        m_mult = re.match(r"^(?:(\d+)M|M(\d*))", s)
+        if not m_mult:
+            continue
+        multiplier = int(m_mult.group(1) or m_mult.group(2) or 1)
+        rest = s[m_mult.end():]
+        if rest and rest[0] not in "+-":
+            continue
+        if not m_charge:
+            charge = 1 if "+" in rest else 1
+            sign = -1 if ("-" in rest and "+" not in rest) else 1
+        delta = 0.0
+        pos = 0
+        for term in re.finditer(r"([+-])(\d*)([A-Za-z0-9]+)", rest):
+            if term.start() != pos:
+                delta = None
+                break
+            t_sign = 1 if term.group(1) == "+" else -1
+            coeff = int(term.group(2)) if term.group(2) else 1
+            core = term.group(3)
+            formula = _ADDUCT_ALIASES.get(core, core)
+            mass = _formula_mass(formula)
+            if mass is None:
+                delta = None
+                break
+            delta += t_sign * coeff * mass
+            pos = term.end()
+        if delta is None or pos != len(rest):
+            continue
+        candidates.append((multiplier, delta, sign * charge))
+    return tuple(candidates)
+
+
+def _structure_exact_mass(inchi, smiles, formula=None) -> float | None:
+    """Theoretical neutral monoisotopic mass from a structure or formula."""
+    inchi, smiles = _clean(inchi), _clean(smiles)
+    mol = None
+    if inchi:
+        mol = Chem.MolFromInchi(inchi if inchi.startswith("InChI=") else f"InChI={inchi}")
+    if mol is None and smiles:
+        mol = Chem.MolFromSmiles(smiles)
+    if mol is not None:
+        mass = Descriptors.ExactMolWt(mol)
+        return float(mass) if mass and mass > 0 else None
+    formula = _clean(formula)
+    return _formula_mass(formula) if formula else None
+
+
+def _fill_exact_mass_from_chebi(df: pd.DataFrame) -> None:
+    """Fill missing exact_mass from the ChEBI structures of the ChEBI links."""
+    if "exact_mass" not in df or "chebi" not in df:
+        return
+    missing = df["exact_mass"].isna() & df["chebi"].notna()
+    if not missing.any():
+        return
+    smiles_map = _chebi_index().get("smiles", {})
+    chebi_smiles = df.loc[missing, "chebi"].map(smiles_map)
+    mass_by_smiles = {
+        sm: _structure_exact_mass(None, sm)
+        for sm in chebi_smiles.dropna().unique()
+    }
+    df.loc[missing, "exact_mass"] = chebi_smiles.map(mass_by_smiles)
+
+
+def _mass_difference(observed_mz, neutral_mass, adduct_text) -> float | None:
+    """Abs Da difference between observed m/z and the theoretical ion m/z."""
+    if pd.isna(observed_mz) or pd.isna(neutral_mass) or not isinstance(adduct_text, str):
+        return None
+    candidates = _adduct_candidates(adduct_text.strip())
+    if not candidates:
+        return None
+    errors = []
+    for multiplier, delta, charge in candidates:
+        if not charge:
+            continue
+        theoretical = (multiplier * float(neutral_mass) + delta) / abs(charge)
+        errors.append(abs(float(observed_mz) - theoretical))
+    return min(errors) if errors else None
 
 
 def _structure_inchikey(inchikey, inchi, smiles) -> str | None:
@@ -1175,6 +1352,22 @@ def maf_to_dfs(
     # unidentified lines carry no ChEBI node
     for col in ("chebi", "chebi_match"):
         df[col] = df[col].where(df["annotation_key"].notna())
+    # normalized adduct ion from the MAF modifications column
+    df["adduct"] = (
+        df["modifications"].map(_normalize_adduct)
+        .where(df["annotation_key"].notna())
+    )
+    structures = df[["inchi", "smiles", "chemical_formula"]].astype("string").where(
+        df["annotation_key"].notna()
+    )
+    masses = {
+        (i, s, f): _structure_exact_mass(None, i, s, f)
+        for i, s, f in structures.dropna(how="all").drop_duplicates().itertuples(index=False)
+    }
+    df["exact_mass"] = [
+        masses.get(triple) for triple in structures.itertuples(index=False)
+    ]
+    _fill_exact_mass_from_chebi(df)
 
     # Only MAFs giving abundances in sample columns that the assay ties to a
     # data file are mapped: there a metabolite links to the files it was
@@ -1217,12 +1410,26 @@ def maf_to_dfs(
         df[col] = pd.to_numeric(df[col], errors="coerce")
     charge = pd.to_numeric(df["charge"], errors="coerce")
     df["charge"] = charge.where(charge == charge.round()).astype("Int64")
+    df["mass_diff"] = None
+    mass_mask = (
+        df["mass_to_charge"].notna()
+        & df["exact_mass"].notna()
+        & df["modifications"].astype("string").str.strip().ne("").fillna(False)
+    )
+    if mass_mask.any():
+        df.loc[mass_mask, "mass_diff"] = [
+            _mass_difference(mz, mass, mods)
+            for mz, mass, mods in df.loc[
+                mass_mask, ["mass_to_charge", "exact_mass", "modifications"]
+            ].itertuples(index=False)
+        ]
 
     return {
         "mtbls_data": df[
             [
                 *MAF_COLUMNS, "SML_ID", "study_id", "maf_file", "annotation_file",
-                "annotation_key", "inchikey", "chebi", "chebi_match",
+                "annotation_key", "adduct", "exact_mass", "mass_diff",
+                "inchikey", "chebi", "chebi_match",
                 "license_url", "license_source", "submission_date",
             ]
         ],
@@ -1238,11 +1445,13 @@ MW_METABOLITE_COLUMNS = [
     "moverz_quant",
     "ri",
     "ri_type",
+    "retention_time",
     "pubchem_id",
     "inchi_key",
     "kegg_id",
     "other_id",
     "other_id_type",
+    "adduct",
 ]
 
 
@@ -1426,8 +1635,20 @@ MW_COLUMN_ALIASES = {
     ],
     "ri": ["ri", "retention index"],
     "ri_type": ["ri type"],
+    "retention_time": [
+        "retention time", "retention time min", "retention time [min]",
+        "retention_time", "retention_time_min", "retention time, min",
+        "rt", "rt min", "rt(min)", "rt [min]", "rt_min", "rt minute",
+        "ret time", "retention times", "medrt", "med rt", "average rt(min)",
+        "average rt min", "mean retention time", "median retention time",
+        "base rt", "baseRt".lower(), "time",
+    ],
     "other_id": ["other id"],
     "other_id_type": ["other id type"],
+    "adduct": [
+        "adduct", "adducts", "adduct type", "adduct ion", "adduct ion name",
+        "adduct name", "adduction", "adductname", "lib adduct",
+    ],
 }
 
 
@@ -1621,16 +1842,43 @@ def mw_to_dfs(
         else pd.DataFrame(columns=["Metabolite", "USI", "study_id", "analysis_id"])
     )
 
-    metabolites = _add_pubchem_structures(pd.concat(metabolite_frames, ignore_index=True))
+    metabolites = pd.concat(metabolite_frames, ignore_index=True)
+    metabolites = _add_pubchem_structures(metabolites)
     metabolites = add_chebi_columns_from(
         metabolites,
         # the study's CID, else the one PubChem gives for its InChIKey
         {"InChIKey": "inchi_key", "Compound_Name": "Metabolite", "Pubmed_ID": "structure_cid"},
     ).drop(columns="structure_cid")
     # MW.ttl types these as numbers; the mwTab tables hold free text there at times
-    for col in ("moverz_quant", "ri"):
+    for col in ("moverz_quant", "ri", "retention_time"):
         if col in metabolites:
             metabolites[col] = pd.to_numeric(metabolites[col], errors="coerce")
+    pairs = metabolites[["inchi", "smiles"]].drop_duplicates()
+    mass_map = {
+        (i, s): _structure_exact_mass(None, i, s)
+        for i, s in pairs.itertuples(index=False)
+    }
+    metabolites["exact_mass"] = [
+        mass_map.get(pair) for pair in metabolites[["inchi", "smiles"]].itertuples(index=False)
+    ]
+    _fill_exact_mass_from_chebi(metabolites)
+    raw_adducts = metabolites["adduct"].copy()
+    metabolites["mass_diff"] = None
+    mass_mask = (
+        metabolites["moverz_quant"].notna()
+        & metabolites["exact_mass"].notna()
+        & raw_adducts.astype("string").str.strip().ne("").fillna(False)
+    )
+    if mass_mask.any():
+        metabolites.loc[mass_mask, "mass_diff"] = [
+            _mass_difference(mz, mass, add)
+            for mz, mass, add in zip(
+                metabolites.loc[mass_mask, "moverz_quant"],
+                metabolites.loc[mass_mask, "exact_mass"],
+                raw_adducts[mass_mask],
+            )
+        ]
+    metabolites["adduct"] = raw_adducts.map(_normalize_adduct)
     return {
         "mw_metabolites": metabolites,
         "mw_annotation_files": mw_annotation_files,

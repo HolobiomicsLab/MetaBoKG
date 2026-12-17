@@ -96,3 +96,8 @@ mapping/CQ_cons
 data_retriever/job_massive_llm_gold_verified.xlsx
 data_retriever/job_massive_llm_gold.xlsx
 mapping/MetaboKG.zip
+data_retriever/supp_info
+evaluation/fair_results
+metabokg_main.nt.gz
+ontology.nt.gz
+schema.nt.gz

@@ -1,5 +1,6 @@
 @prefix rml: <http://w3id.org/rml/>.
 @prefix MBS: <https://ns.inria.fr/metaboKG/schema/>.
+@prefix MBD: <https://ns.inria.fr/metaboKG/data/>.
 @prefix MS: <http://purl.obolibrary.org/obo/MS_>.
 @prefix SIO: <http://semanticscience.org/resource/SIO_>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
@@ -23,6 +24,8 @@
 #                    data file: a line without one gives no node.
 #     columns: the MAF_COLUMNS of the specification, SML_ID (line number),
 #              study_id, maf_file, annotation_file, annotation_key,
+#              adduct (normalized from modifications), exact_mass,
+#              mass_diff (observed vs theoretical ion m/z),
 #              inchikey (RDKit, from the MAF's inchi, else its smiles),
 #              chebi (from database_identifier, else by that inchikey, else
 #              by the metabolite_identification name), chebi_match (the
@@ -50,6 +53,8 @@
 # identification and empty on the others, which so give no annotation.
 
 <MTBLS_File_Key> rml:template "{study_id}_{maf_file}".
+
+<MTBLS_Adduct_Key> rml:template "{annotation_key}_{adduct}".
 
 #################################################################
 # Logical Source
@@ -279,6 +284,63 @@
   ] ;
   rml:class MS:1002894. # InChIKey
 
+<#MTBLS_Adduct_Form_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:safe_uri_individual ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/molecular_annotation/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap <MTBLS_Adduct_Key> ;
+      rml:parameter func:id ;
+    ], [
+      rml:inputValueMap [
+        rml:constant "adduct_ion_formula"
+      ] ;
+      rml:parameter func:attribut ;
+    ]
+  ] ;
+  rml:class MS:1002813. # adduct ion formula
+
+<#MTBLS_ExactMass_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/exact-mass/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{maf_file}_{SML_ID}_{exact_mass}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1001117. # theoretical neutral mass
+
+<#MTBLS_MassDiff_URI>
+  rml:termType rml:IRI ;
+  rml:functionExecution [
+    rml:function func:shortuuid_uri ;
+    rml:input [
+      rml:inputValueMap [
+        rml:template "https://ns.inria.fr/metaboKG/data/mass_difference/"
+      ] ;
+      rml:parameter func:prefix ;
+    ], [
+      rml:inputValueMap [
+        rml:template "{study_id}_{maf_file}_{SML_ID}_{mass_diff}"
+      ] ;
+      rml:parameter func:frag ;
+    ]
+  ] ;
+  rml:class MS:1001976. # delta M
+
 <#MTBLS_Reliability_URI>
   rml:termType rml:IRI ;
   rml:functionExecution [
@@ -366,6 +428,18 @@
   rml:predicateObjectMap [
     rml:predicate dct:accessRights;
     rml:objectMap [ rml:constant "open access"; rml:datatype xsd:string ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:issued;
+    rml:objectMap [ rml:constant "2026-12-17"; rml:datatype xsd:date ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate dct:modified;
+    rml:objectMap [ rml:constant "2026-12-17"; rml:datatype xsd:date ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy;
+    rml:objectMap [ rml:constant <https://ns.inria.fr/metaboKG/data/build_2.0.0>; rml:termType rml:IRI ];
   ].
 
 <#MTBLS_MAF_Mapping> a rml:TriplesMap;
@@ -534,7 +608,10 @@
     rml:objectMap <#MTBLS_Formula_URI>,
       <#MTBLS_Smiles_URI>,
       <#MTBLS_InChI_URI>,
-      <#MTBLS_InChIKey_URI>;
+      <#MTBLS_InChIKey_URI>,
+      <#MTBLS_Adduct_Form_URI>,
+      <#MTBLS_ExactMass_URI>,
+      <#MTBLS_MassDiff_URI>;
   ];
   rml:predicateObjectMap [
     rml:predicate prov:hadPrimarySource;
@@ -611,6 +688,61 @@
   rml:predicateObjectMap [
     rml:predicate prov:value;
     rml:objectMap [ rml:reference "inchikey" ];
+  ].
+
+# Adduct ion form normalized by mapping/script.py from modifications
+<#MTBLS_Adduct_Form_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MTBLS_LogicalSource>;
+  rml:subjectMap <#MTBLS_Adduct_Form_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Adduct ion form";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "adduct";
+      rml:datatype xsd:string
+    ];
+  ].
+
+<#MTBLS_ExactMass_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MTBLS_LogicalSource>;
+  rml:subjectMap <#MTBLS_ExactMass_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Exact mass";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "exact_mass";
+      rml:datatype xsd:double
+    ];
+  ].
+
+<#MTBLS_MassDiff_Mapping> a rml:TriplesMap;
+  rml:logicalSource <#MTBLS_LogicalSource>;
+  rml:subjectMap <#MTBLS_MassDiff_URI>;
+  rml:predicateObjectMap [
+    rml:predicate rdfs:label;
+    rml:objectMap [
+      rml:constant "Mass difference";
+      rml:datatype xsd:string
+    ];
+  ];
+  rml:predicateObjectMap [
+    rml:predicate prov:value;
+    rml:objectMap [
+      rml:reference "mass_diff";
+      rml:datatype xsd:double
+    ];
   ].
 
 #################################################################

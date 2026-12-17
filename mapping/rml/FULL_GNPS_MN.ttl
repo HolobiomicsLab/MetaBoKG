@@ -1344,6 +1344,18 @@
   rml:predicateObjectMap [
     rml:predicate dct:accessRights ;
     rml:objectMap [ rml:constant "open access" ; rml:datatype xsd:string ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:issued ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate dct:modified ;
+    rml:objectMap [ rml:constant "2026-12-17" ; rml:datatype xsd:date ] ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate prov:wasGeneratedBy ;
+    rml:objectMap [ rml:constant <https://ns.inria.fr/metaboKG/data/build_2.0.0> ; rml:termType rml:IRI ] ;
   ].
 
 # GNPS catalog: every job is one of its datasets, as MassIVE datasets are of

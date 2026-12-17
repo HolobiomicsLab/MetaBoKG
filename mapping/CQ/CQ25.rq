@@ -1,0 +1,60 @@
+# CQ25 (Intermediate). Given a chemical entity with a taxon in culture or reference material, in which environmental samples and studies has it been observed, and which sample context and evidence support each observation?
+# Parameters: compound = COLNVLDHVKWLRT (phenylalanine); taxon = http://purl.obolibrary.org/obo/NCBITaxon_562 (Escherichia coli)
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+
+SELECT ?sample ?sampleSubType ?sampleSubTypeLabel ?taxon ?taxonLabel ?biome ?biomeLabel ?study ?rawFile ?annotation (SAMPLE(?name) AS ?annotationName)
+       (SAMPLE(?extractionSolvent) AS ?extractionSolvent)
+       (SAMPLE(?instrumentModel) AS ?instrumentModel)
+       (SAMPLE(?polarity) AS ?polarity)
+       (SAMPLE(?massDiff) AS ?massDiff)
+       (SAMPLE(?mqScore) AS ?mqScore)
+       (SAMPLE(?sharedPeaks) AS ?sharedPeaks)
+       (SAMPLE(?reliability) AS ?reliability)
+       (SAMPLE(?searchEngineScore) AS ?searchEngineScore)
+       (SAMPLE(?paper) AS ?paper)
+       (SAMPLE(?paperTitle) AS ?paperTitle)
+WHERE {
+  { SELECT DISTINCT ?compound WHERE {
+      ?cultAnn a MBS:MolecularAnnotation ; SIO:000008 ?cultIkNode ; prov:wasDerivedFrom ?cultSample .
+      ?cultIkNode a MS:1002894 ; prov:value ?cultIk .
+      FILTER(STRSTARTS(STR(?cultIk), "COLNVLDHVKWLRT"))
+      ?cultSample a SIO:001050 ; SIO:000008 ?cultSt ; prov:wasDerivedFrom ?cultSrc .
+      VALUES ?cultSt { MBS:sampletype_culture_bacterial MBS:sampletype_culture_fungal MBS:sampletype_culture_mammalian MBS:sampletype_culture_multiplespecies MBS:sampletype_reference_material }
+      ?cultSrc a <http://purl.obolibrary.org/obo/NCBITaxon_562> .
+      BIND(SUBSTR(STR(?cultIk), 1, 14) AS ?compound)
+    } }
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?ikNode ; prov:wasDerivedFrom ?sample .
+  ?ikNode a MS:1002894 ; prov:value ?inchikey .
+  FILTER(STRSTARTS(STR(?inchikey), "COLNVLDHVKWLRT"))
+  BIND(SUBSTR(STR(?inchikey), 1, 14) AS ?compound)
+  BIND(?ann AS ?annotation)
+  OPTIONAL { ?ann rdfs:label ?name }
+  ?sample a SIO:001050 ; SIO:000008 MBS:sampletype_environmental .
+  OPTIONAL { ?sample SIO:000008 ?sampleSubType . FILTER(STRSTARTS(STR(?sampleSubType), "https://ns.inria.fr/metaboKG/schema/sampletype_sub_")) OPTIONAL { ?sampleSubType rdfs:label ?sampleSubTypeLabel } }
+  OPTIONAL { ?sample prov:wasDerivedFrom ?src .
+             ?src a ?taxon . FILTER(STRSTARTS(STR(?taxon), "http://purl.obolibrary.org/obo/NCBITaxon_"))
+             OPTIONAL { ?taxon rdfs:label ?taxonLabel }
+             OPTIONAL { ?src SIO:000068 ?biome . OPTIONAL { ?biome rdfs:label ?biomeLabel } } }
+  OPTIONAL { ?sample prov:wasGeneratedBy ?sampling . ?sampling prov:hadPlan ?protocol .
+             OPTIONAL { ?protocol SIO:000008 ?solvent . ?solvent a CHEBI:46787 ; rdfs:label ?extractionSolvent }
+             OPTIONAL { ?protocol SIO:000008 ?ms . ?ms a ?instrumentModel . FILTER(STRSTARTS(STR(?instrumentModel), STR(MS:)) && ?instrumentModel != MS:1000031)
+                        OPTIONAL { ?ms SIO:000008 ?mode . VALUES (?mode ?polarity) { (MS:1000077 "positive") (MS:1000076 "negative") } } } }
+  ?rawFile a MS:1003083 ; prov:wasDerivedFrom ?sample .
+  ?ds a dcat:Dataset ; dcat:distribution ?rawFile ; dct:identifier ?study .
+  OPTIONAL { ?ds dct:isReferencedBy ?paper . OPTIONAL { ?paper dct:title ?paperTitle } }
+  OPTIONAL { ?ann prov:hadPrimarySource ?result .
+      OPTIONAL { ?result prov:hadMember ?dm . ?dm a MS:1001976 ; prov:value ?massDiff }
+      OPTIONAL { ?result prov:hadMember ?mq . ?mq a MBS:MQScore ; prov:value ?mqScore }
+      OPTIONAL { ?result prov:hadMember ?pk . ?pk a MS:1003306 ; prov:value ?sharedPeaks }
+      OPTIONAL { ?result prov:hadMember ?rel . ?rel a MS:1002896 ; prov:value ?reliability }
+      OPTIONAL { ?result prov:hadMember ?sc . ?sc a MS:1001153 ; prov:value ?searchEngineScore } }
+}
+GROUP BY ?sample ?sampleSubType ?sampleSubTypeLabel ?taxon ?taxonLabel ?biome ?biomeLabel ?study ?rawFile ?annotation
+ORDER BY ?study ?sample

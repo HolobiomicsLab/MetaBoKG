@@ -89,7 +89,7 @@ WHEN_PREDS = [DCT + "created", DCT + "issued", DCT + "modified",
               PROV + "generatedAtTime", SCHEMA + "dateCreated"]
 WHERE_PREDS = [DCAT + "landingPage", DCAT + "downloadURL", DCAT + "accessURL",
                FOAF + "homepage", DCT + "source"]
-HOW_PREDS = [PROV + "wasGeneratedBy", PROV + "used", DCT + "conformsTo"]
+HOW_PREDS = [PROV + "wasGeneratedBy"]
 WHAT_PREDS = [DCT + "identifier", DCT + "title", DCT + "description"]
 
 FAIR_METRICS = ["F1A", "F1B", "F2A", "F2B", "A1.1", "A1.2",

@@ -1,0 +1,24 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX MS: <http://purl.obolibrary.org/obo/MS_>
+PREFIX SIO: <http://semanticscience.org/resource/SIO_>
+PREFIX MBS: <https://ns.inria.fr/metaboKG/schema/>
+
+SELECT ?sampleType ?taxonLabel ?environmentLabel ?dataset ?repository ?paper ?usi
+WHERE {
+  ?key a MS:1002894 ; prov:value "WWNNZCOKKKDOPX-UHFFFAOYSA-N" .   # trigonelline
+  ?ann a MBS:MolecularAnnotation ; SIO:000008 ?key ; prov:wasDerivedFrom ?sample .
+  ?sample a SIO:001050 ; SIO:000008 ?sampleType .
+  FILTER REGEX(STR(?sampleType), "sampletype_(culture_|microalgae$|algae$|environmental$)")
+  OPTIONAL { ?sample prov:wasDerivedFrom ?source .
+    OPTIONAL { ?source a ?taxon . ?taxon rdfs:label ?taxonLabel .
+               FILTER REGEX(STR(?taxon), "NCBITaxon_") }
+    OPTIONAL { ?source SIO:000068 ?env . ?env rdfs:label ?environmentLabel } }
+  OPTIONAL { ?raw prov:wasDerivedFrom ?sample ; a MS:1003083 .
+    OPTIONAL { ?raw SIO:000673 ?usi }
+    ?study dcat:distribution ?raw ; dct:identifier ?dataset .
+    ?catalog dcat:dataset ?study ; dct:title ?repository .
+    OPTIONAL { ?study dct:isReferencedBy ?paper } }
+}
